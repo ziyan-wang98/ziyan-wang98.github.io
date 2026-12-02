@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Ongoing Projects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#ffffff;--fg:#111114;--fg2:#3f3f46;--mut:#686871;--line:#e5e5e8;--axis:#cdcdd4;--acc:#c43c19;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:780px;margin:0 auto;padding:56px max(16px,env(safe-area-inset-right,0px)) 80px max(16px,env(safe-area-inset-left,0px))}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--axis);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--acc)}
+.who{margin:0 0 10px;font-size:14px;color:var(--fg2)}
+h1{margin:0 0 8px;font:600 34px/1.15 "IBM Plex Serif",Georgia,serif;letter-spacing:-.01em}
+.sub{margin:0;color:var(--fg2)}
+ol.projects{list-style:none;margin:36px 0 0;padding:0;border-top:1.5px solid var(--fg);border-bottom:1.5px solid var(--fg)}
+ol.projects>li{display:grid;grid-template-columns:40px minmax(0,1fr);padding:24px 0;border-top:1px solid var(--line)}
+ol.projects>li:first-child{border-top:0}
+.n{font:500 17px/1.4 "IBM Plex Serif",Georgia,serif;color:var(--acc);padding-top:20px}
+.area{margin:0 0 2px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+h2{margin:0 0 6px;font:600 22px/1.3 "IBM Plex Serif",Georgia,serif}
+h2 a{text-decoration:none}
+h2 a:hover{text-decoration:underline;text-decoration-color:var(--acc)}
+.q{margin:0 0 8px}
+.meta{margin:0 0 8px;font-size:14px;color:var(--mut)}
+.st{margin:0 0 10px;font-size:14.5px;color:var(--fg2)}
+.st b{font-weight:600;color:var(--fg)}
+.links{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px;margin:0;font-size:14px}
+.links a{font-weight:500;color:var(--acc);text-decoration:none}
+.links a:hover{text-decoration:underline}
+.links .date{margin-left:auto;color:var(--mut)}
+li.pending h2,li.pending .q{color:var(--mut)}
+@media (max-width:560px){
+  main{padding-top:36px}
+  h1{font-size:28px}
+  ol.projects>li{grid-template-columns:28px minmax(0,1fr)}
+  .links .date{margin-left:0;flex-basis:100%}
+}
+</style>
+</head>
+<body>
+<main>
+<p class="who"><a href="/">Ziyan Wang</a> · Harvard University</p>
+<h1>Ongoing Projects</h1>
+<p class="sub">Each title opens the project page. Updated 2 December 2026.</p>
+
+<ol class="projects">
+
+<li>
+<span class="n">1</span>
+<div>
+<p class="area">Curriculum design</p>
+<h2><a href="/curriculum_learning/">Teaching by Curriculum</a></h2>
+<p class="q">Can a frontier model teach? As the teacher, it finds a small model's weaknesses in Crafter, designs lessons for them and trains the student for eight hours.</p>
+<p class="meta">Crafter · Teachers: Opus 5.5, GPT-6 · Student: Qwen3.5-0.8B</p>
+<p class="st"><b>Best run:</b> 53.85% held-out progression; PPO alone reaches 33.20% in the same eight hours.</p>
+<p class="links"><a href="/curriculum_learning/">Project page →</a><a href="/curriculum_learning/traces.html">Traces →</a><span class="date">Page updated 20 Nov 2026</span></p>
+</div>
+</li>
+
+<li>
+<span class="n">2</span>
+<div>
+<p class="area">Knowledge learning</p>
+<h2><a href="/knowledge_learning/">Experience to Knowledge</a></h2>
+<p class="q">Can a model turn its own experience into short, general knowledge, keep that knowledge in its weights, and use it?</p>
+<p class="meta">ARC-AGI-3 game cd82 · Qwen3.8 27B</p>
+<p class="st"><b>Now:</b> writing the checked knowledge into the weights without harming reasoning; next, reinforcement learning from the game's own reward.</p>
+<p class="links"><a href="/knowledge_learning/">Project page →</a><span class="date">Page updated 23 Nov 2026</span></p>
+</div>
+</li>
+
+<li class="pending">
+<span class="n">3</span>
+<div>
+<p class="area">Game theory</p>
+<h2>Game-Theory Benchmark</h2>
+<p class="q">Project page in preparation.</p>
+</div>
+</li>
+
+<li>
+<span class="n">4</span>
+<div>
+<p class="area">Singapore simulation</p>
+<h2><a href="/persona-evac-readout/">Persona Evacuation</a></h2>
+<p class="q">Do survey-based personas change what language-model agents do in an evacuation?</p>
+<p class="meta">A stadium sector inspired by the Singapore National Stadium · Qwen3.6-35B-A3B · 100 persona agents among 200 scripted spectators</p>
+<p class="st"><b>Finding:</b> with a persona, more agents do what their respondent answered; personas change timing and actions more than routes.</p>
+<p class="links"><a href="/persona-evac-readout/">Readout →</a><a href="/persona-evac-readout/simple/">Short version →</a><span class="date">Page updated 16 Nov 2026</span></p>
+</div>
+</li>
+
+</ol>
+</main>
+</body>
+</html>
