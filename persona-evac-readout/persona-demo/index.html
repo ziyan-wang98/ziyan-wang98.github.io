@@ -137,10 +137,18 @@ code { font-family: var(--mono); font-size: 0.86em; }
   <ol>
     <li>Text only. The scene does not run in Unreal yet.</li>
     <li>The officer has to be close and in sight. With the officer 30 metres away and out of sight, no witness told the police (an earlier run): the witnesses stayed with the fallen person, and only 2 of 100 started walking toward the officer.</li>
-    <li>For Unreal, the package needs four things: our prompt changes; walking to a person (the package can only walk to places, so the witness cannot walk to the officer and the officer cannot walk to the fallen person); words that reach the listener when the speaker comes close; and a log of who said what to whom.</li>
   </ol>
 
-  <h2><span class="n">5</span>How to run</h2>
+  <h2><span class="n">5</span>Integrating into Unreal</h2>
+  <p>To bring this into the Unreal version, the package needs four things:</p>
+  <ol>
+    <li>Our prompt changes: points 1 to 5 of section 1.</li>
+    <li>Walking to a person. The package can only use places as destinations, so the witness cannot walk to the officer and the officer cannot walk to the fallen person.</li>
+    <li>Talking. Words said to someone reach them when the speaker comes within talking distance (6 metres; a shout carries 25 metres).</li>
+    <li>A log of who said what, to whom and when, to count who told the police.</li>
+  </ol>
+
+  <h2><span class="n">6</span>How to run</h2>
 <pre># ours, then the baseline, then the tables
 python launch.py fall
 # a quick check with 10 witnesses instead of 100
