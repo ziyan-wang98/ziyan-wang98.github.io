@@ -133,7 +133,14 @@ code { font-family: var(--mono); font-size: 0.86em; }
     <li>Who tells the police follows the survey answer: 39 of the 40 witnesses who told the police had answered that they would go and tell a police officer; none of those who said they would keep moving did.</li>
   </ul>
 
-  <h2><span class="n">4</span>How to run</h2>
+  <h2><span class="n">4</span>Limits</h2>
+  <ol>
+    <li>Text only. The scene does not run in Unreal yet.</li>
+    <li>The officer has to be close and in sight. With the officer 30 metres away and out of sight, no witness told the police (an earlier run): the witnesses stayed with the fallen person, and only 2 of 100 started walking toward the officer.</li>
+    <li>For Unreal, the package needs four things: our prompt changes; walking to a person (the package can only walk to places, so the witness cannot walk to the officer and the officer cannot walk to the fallen person); words that reach the listener when the speaker comes close; and a log of who said what to whom.</li>
+  </ol>
+
+  <h2><span class="n">5</span>How to run</h2>
 <pre># ours, then the baseline, then the tables
 python launch.py fall
 # a quick check with 10 witnesses instead of 100
