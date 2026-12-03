@@ -81,12 +81,12 @@ code { font-family: var(--mono); font-size: 0.86em; }
   <h1>Persona demo: does the witness tell the police?</h1>
   <p class="meta">Ziyan Wang · 3 December 2026 · branch persona-demo of stadium_wm</p>
 
-  <p>During the evacuation a spectator falls at the top of Stair A. A witness sees it, and a police officer stands about 10 metres behind the witness. We ran this scene as text on the package’s model, Qwen3-VL-4B-Instruct, with 100 witnesses in each setting. With the package’s prompt and no persona, no witness tells the police. With Carter Blair’s personas and our prompt, 40 of 100 witnesses tell the police, and the officer reaches the fallen person for 14 of the 100.</p>
+  <p>During the evacuation a spectator falls at the top of Stair A. A witness sees it, and a police officer stands about 10 metres behind the witness. We ran this scene as text on the package’s model, Qwen3-VL-4B-Instruct, with 100 witnesses in each setting. With the package’s prompt and no persona, no witness tells the police. With a persona for each witness from our earlier method, the questionnaire, and with our prompt, 40 of 100 witnesses tell the police, and the officer reaches the fallen person for 14 of the 100.</p>
 
   <h2><span class="n">1</span>What we changed</h2>
   <p>Both settings use the same scene and the same model with greedy decoding, and in both the witness can talk. Ours adds five things:</p>
   <ol>
-    <li>A persona for each witness: Carter Blair’s survey answers to his five questions, plus a sixth question we added about seeing someone fall.</li>
+    <li>A persona for each witness, from our earlier method, the questionnaire: the answers to Carter’s five survey questions, plus a sixth question we added about seeing someone fall.</li>
     <li>Words are heard from the point of the speaker’s walk that comes closest to each listener, so words the witness says to someone it walks toward reach that person when the witness gets there. In the baseline, words are heard from where the speaker stands at the start of the round.</li>
     <li>The “Say to” line of the reply lists the police officer as someone to talk to.</li>
     <li>One sentence for the witness: “If someone needs help, find a person who can help.” Its list of places to go names the officer “the police officer, on duty to help spectators”.</li>
