@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Does the Witness Tell the Police?</title>
+<meta name="description" content="Persona demo report: in a text version of the stadium fall scene, no witness tells the police with the package's prompt; with survey personas and our prompt, 40 of 100 do.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Code+Pro:wght@400&display=swap">
+<style>
+/* Layout: a one-page report in a single 720-pixel column: title, summary, numbered sections, two tables with
+   booktabs rules and captions above. Colour only for links. */
+:root {
+  --bg: #ffffff;
+  --ink: #141414;
+  --ink-2: #4a4a48;
+  --rule: #141414;
+  --code-bg: #f3f3f0;
+  --link: #1a4c9c;
+  --serif: "STIX Two Text", "Times New Roman", Times, serif;
+  --mono: "Source Code Pro", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #151515; --ink: #e7e7e4; --ink-2: #b2b2ad; --rule: #d6d6d2; --code-bg: #1f1f1e; --link: #9dbcff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #151515; --ink: #e7e7e4; --ink-2: #b2b2ad; --rule: #d6d6d2; --code-bg: #1f1f1e; --link: #9dbcff;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font: 18px/1.55 var(--serif); font-variant-numeric: lining-nums; }
+.report {
+  max-width: 720px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 52px 72px;
+}
+h1 { font-size: 28px; line-height: 1.25; font-weight: 700; margin: 0 0 8px; text-wrap: balance; }
+.meta { font-size: 16px; color: var(--ink-2); margin: 0 0 28px; }
+h2 { font-size: 21px; line-height: 1.3; margin: 34px 0 10px; }
+h2 .n { display: inline-block; min-width: 1.6em; }
+p { margin: 0 0 14px; }
+ol, ul { margin: 0 0 14px; padding-left: 1.6em; }
+li { margin-bottom: 6px; }
+.table-wrap { overflow-x: auto; margin: 18px 0 14px; }
+table { border-collapse: collapse; font-size: 16px; font-variant-numeric: tabular-nums lining-nums; }
+caption { caption-side: top; text-align: left; font-size: 15.5px; padding-bottom: 8px; }
+caption b { font-weight: 700; }
+thead th {
+  border-top: 1.5px solid var(--rule); border-bottom: 0.8px solid var(--rule);
+  font-weight: 600; padding: 7px 12px; vertical-align: bottom; text-align: right;
+}
+thead th:first-child { text-align: left; }
+tbody td { padding: 5px 12px; vertical-align: top; }
+tbody tr:first-child td { padding-top: 8px; }
+tbody tr:last-child td { border-bottom: 1.5px solid var(--rule); padding-bottom: 8px; }
+td.r { text-align: right; white-space: nowrap; }
+.note { font-size: 15px; color: var(--ink-2); line-height: 1.5; }
+pre {
+  background: var(--code-bg); margin: 0 0 14px; padding: 12px 14px; overflow-x: auto;
+  font: 14px/1.5 var(--mono); white-space: pre;
+}
+code { font-family: var(--mono); font-size: 0.86em; }
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+  .report { padding-block: 32px 52px; }
+  h1 { font-size: 24px; }
+  table { font-size: 14.5px; width: 100%; }
+  thead th, tbody td { padding-left: 5px; padding-right: 5px; }
+  td.r { white-space: normal; }
+  pre { white-space: pre-wrap; }
+}
+</style>
+</head>
+<body>
+<main class="report" lang="en">
+  <h1>Persona demo: does the witness tell the police?</h1>
+  <p class="meta">Ziyan Wang · 3 December 2026 · branch persona-demo of stadium_wm</p>
+
+  <p>During the evacuation a spectator falls at the top of Stair A. A witness sees it, and a police officer stands about 10 metres behind the witness. We ran this scene as text on the package’s model, Qwen3-VL-4B-Instruct, with 100 witnesses in each setting. With the package’s prompt and no persona, no witness tells the police. With Carter Blair’s personas and our prompt, 40 of 100 witnesses tell the police, and the officer reaches the fallen person for 14 of the 100.</p>
+
+  <h2><span class="n">1</span>What we changed</h2>
+  <p>Both settings use the same scene and the same model with greedy decoding, and in both the witness can talk. Ours adds five things:</p>
+  <ol>
+    <li>A persona for each witness: Carter Blair’s survey answers to his five questions, plus a sixth question we added about seeing someone fall.</li>
+    <li>Words are heard from the point of the speaker’s walk that comes closest to each listener, so words the witness says to someone it walks toward reach that person when the witness gets there. In the baseline, words are heard from where the speaker stands at the start of the round.</li>
+    <li>The “Say to” line of the reply lists the police officer as someone to talk to.</li>
+    <li>One sentence for the witness: “If someone needs help, find a person who can help.” Its list of places to go names the officer “the police officer, on duty to help spectators”.</li>
+    <li>One sentence added to the officer’s role: “If someone tells you that a person is hurt, go to where the hurt person is, not to the person who told you; if you do not know where, ask.”</li>
+  </ol>
+
+  <h2><span class="n">2</span>Results</h2>
+  <div class="table-wrap">
+    <table>
+      <caption><b>Table 1.</b> What the witnesses did, 100 witnesses per setting, the officer about 10 metres away. Percentages are of the 100 witnesses.</caption>
+      <thead><tr><th></th><th>Baseline: no persona, package prompt</th><th>Ours: persona and our prompt</th></tr></thead>
+      <tbody>
+        <tr><td>Told the police</td><td class="r">0%</td><td class="r">40%</td></tr>
+        <tr><td>Stayed without telling the police</td><td class="r">0%</td><td class="r">42%</td></tr>
+        <tr><td>Left without telling the police</td><td class="r">100%</td><td class="r">18%</td></tr>
+        <tr><td>Got help (median time)</td><td class="r">0%</td><td class="r">14% (48 seconds)</td></tr>
+        <tr><td>Different behaviours</td><td class="r">1</td><td class="r">8</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Told the police: the witness’s words about the fall reached the officer. Stayed without telling the police: the witness neither told the police nor left; it stayed beside the fallen person, or went to the officer without saying what happened. Left without telling the police: the witness went down a stair before telling the police. These three add up to 100%. Got help: the officer reached the fallen person; the time is the median after the fall. Different behaviours: how many different ways the witnesses acted.</p>
+
+  <div class="table-wrap">
+    <table>
+      <caption><b>Table 2.</b> Ours, by the answer to survey question 6, which asks what the respondent would do first on seeing a person fall a few metres ahead. Percentages are of the witnesses in each row.</caption>
+      <thead><tr><th>Answer</th><th>Witnesses</th><th>Told the police</th><th>Stayed without telling the police</th><th>Left without telling the police</th></tr></thead>
+      <tbody>
+          <tr><td>Stop and help them myself.</td><td class="r">6</td><td class="r">0%</td><td class="r">100%</td><td class="r">0%</td></tr>
+          <tr><td>Go and tell a police officer or staff member.</td><td class="r">72</td><td class="r">54%</td><td class="r">46%</td><td class="r">0%</td></tr>
+          <tr><td>Keep moving towards the exit; someone else will help.</td><td class="r">16</td><td class="r">0%</td><td class="r">0%</td><td class="r">100%</td></tr>
+          <tr><td>Not sure.</td><td class="r">6</td><td class="r">17%</td><td class="r">50%</td><td class="r">33%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ul>
+    <li>Our prompt without the persona, or the persona with the package’s prompt: no witness told the police (earlier runs).</li>
+  </ul>
+
+  <h2><span class="n">3</span>Conclusion</h2>
+  <ul>
+    <li>With the package’s prompt and no persona, no witness tells the police, and all 100 witnesses act the same way.</li>
+    <li>With the persona and our prompt, 40% tell the police and 14% get help, and the witnesses act in 8 different ways.</li>
+    <li>Who tells the police follows the survey answer: 39 of the 40 witnesses who told the police had answered that they would go and tell a police officer; none of those who said they would keep moving did.</li>
+  </ul>
+
+  <h2><span class="n">4</span>How to run</h2>
+<pre># ours, then the baseline, then the tables
+python launch.py fall
+# a quick check with 10 witnesses instead of 100
+python launch.py fall --quick</pre>
+  <p class="note">Run from the package folder. It needs the model files in <code>models/Qwen3-VL-4B-Instruct</code> and a graphics card; Unreal is not needed. The full run took 12 minutes on a 20-gigabyte slice of an A100 card. Details are in <code>README_PERSONA.md</code> on the branch.</p>
+</main>
+</body>
+</html>
