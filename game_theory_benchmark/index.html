@@ -67,8 +67,8 @@ pre.wrap{white-space:pre-wrap;overflow-wrap:anywhere}
 .panel-head .fname{font-weight:400;font-size:12px;letter-spacing:0;color:var(--mut);font-variant-numeric:tabular-nums}
 .panel-body{padding:13px 15px;font-size:14.5px;min-width:0;overflow-x:auto}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
-.grid2 .panel{margin:0;display:flex;flex-direction:column}
-.grid2 .panel pre{flex:1}
+.grid2 .panel,.grid2 .pblock{margin:0;display:flex;flex-direction:column}
+.grid2 .panel pre,.grid2 .pblock pre{flex:1}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
 .xform-card{border:1px solid var(--line);border-top:3px solid var(--s1);border-radius:4px;background:#fff;padding:12px 14px;font-size:13.5px;line-height:1.52}
 .xform-card.amber{border-top-color:var(--s2)}
@@ -107,7 +107,7 @@ figcaption .lead{color:var(--acc);font-weight:600}
 .chip.bad{background:#fbe6e3;color:#8a2416}
 .chip.amber{background:#fef0cc;color:#8a5a00}
 .prompt-stack{display:flex;flex-direction:column;gap:10px;margin:14px 0}
-.pblock{border:1px solid var(--line);border-radius:4px;background:#fff;overflow:hidden}
+.pblock{border:1px solid var(--line);border-radius:4px;background:#fff;overflow:hidden;max-width:100%;min-width:0}
 .pblock-h{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 10px;padding:7px 14px;background:var(--card);border-bottom:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--fg2)}
 .pblock-h .fname{font-weight:400;font-size:12px;letter-spacing:0;color:var(--mut);font-variant-numeric:tabular-nums}
 .pblock-b{padding:11px 14px;font-size:14px;line-height:1.58}
@@ -216,7 +216,7 @@ ol.refs li{margin:5px 0}
 <figure>
 <figcaption><span class="lead">Figure 1</span> Complete lifecycle of a single benchmark task, illustrated concretely with the <b>Ferry Escort Patrolling</b> paper (Fang et al., 2013).</figcaption>
 <div class="schem">
-<svg viewBox="0 0 830 156" role="img" aria-label="End-to-end StratModel-Bench lifecycle using Fang et al. 2013 Ferry Escort">
+<svg viewBox="0 0 852 156" role="img" aria-label="End-to-end StratModel-Bench lifecycle using Fang et al. 2013 Ferry Escort">
   <defs>
     <marker id="ar1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#111114"/></marker>
     <marker id="ab1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#0072b2"/></marker>
@@ -241,28 +241,28 @@ ol.refs li{margin:5px 0}
   <text x="291" y="124" text-anchor="middle" font-size="9.5" fill="#0072b2" font-weight="600">Budget: 2.5–5.0 bits / turn</text>
 
   <!-- Stage 3 -->
-  <rect x="420" y="14" width="176" height="122" rx="4" fill="#fff8eb" stroke="#e69f00" stroke-width="1.5"/>
-  <text x="508" y="34" text-anchor="middle" font-size="11" font-weight="600" fill="#9a6700">STEP 3 · TESTED LLM</text>
-  <text x="508" y="53" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111114">Dialogue → 2 Outputs</text>
-  <text x="508" y="72" text-anchor="middle" font-size="10.2" fill="#3f3f46">Multi-turn plain questions</text>
-  <text x="508" y="88" text-anchor="middle" font-size="10.2" fill="#3f3f46">1) Structured JSON model</text>
-  <text x="508" y="104" text-anchor="middle" font-size="10.2" fill="#3f3f46">2) Runnable Python solver</text>
-  <text x="508" y="124" text-anchor="middle" font-size="9.5" fill="#9a6700" font-weight="600">≤ 3 local syntax debug retries</text>
+  <rect x="436" y="14" width="176" height="122" rx="4" fill="#fff8eb" stroke="#e69f00" stroke-width="1.5"/>
+  <text x="524" y="34" text-anchor="middle" font-size="11" font-weight="600" fill="#9a6700">STEP 3 · TESTED LLM</text>
+  <text x="524" y="53" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111114">Dialogue → 2 Outputs</text>
+  <text x="524" y="72" text-anchor="middle" font-size="10.2" fill="#3f3f46">Multi-turn plain questions</text>
+  <text x="524" y="88" text-anchor="middle" font-size="10.2" fill="#3f3f46">1) Structured JSON model</text>
+  <text x="524" y="104" text-anchor="middle" font-size="10.2" fill="#3f3f46">2) Runnable Python solver</text>
+  <text x="524" y="124" text-anchor="middle" font-size="9.5" fill="#9a6700" font-weight="600">≤ 3 local syntax debug retries</text>
 
   <!-- Stage 4 -->
-  <rect x="622" y="14" width="202" height="122" rx="4" fill="#f2faf6" stroke="#009e73" stroke-width="1.5"/>
-  <text x="723" y="34" text-anchor="middle" font-size="11" font-weight="600" fill="#0b5d3b">STEP 4 · SIMULATOR GRADE</text>
-  <text x="723" y="53" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111114">Game Simulator (Zero Judge)</text>
-  <text x="723" y="72" text-anchor="middle" font-size="10.2" fill="#3f3f46">Runs code in Python sandbox</text>
-  <text x="723" y="88" text-anchor="middle" font-size="10.2" fill="#3f3f46">Finds worst continuous attack</text>
-  <text x="723" y="104" text-anchor="middle" font-size="10.2" fill="#3f3f46">Re-runs on 3 shifted harbors</text>
-  <text x="723" y="124" text-anchor="middle" font-size="9.5" fill="#0b5d3b" font-weight="600">v1 = 0.07 · Parametric v2 = 1.00</text>
+  <rect x="638" y="14" width="208" height="122" rx="4" fill="#f2faf6" stroke="#009e73" stroke-width="1.5"/>
+  <text x="742" y="34" text-anchor="middle" font-size="11" font-weight="600" fill="#0b5d3b">STEP 4 · SIMULATOR GRADE</text>
+  <text x="742" y="53" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111114">Game Simulator (Zero Judge)</text>
+  <text x="742" y="72" text-anchor="middle" font-size="10.2" fill="#3f3f46">Runs code in Python sandbox</text>
+  <text x="742" y="88" text-anchor="middle" font-size="10.2" fill="#3f3f46">Finds worst continuous attack</text>
+  <text x="742" y="104" text-anchor="middle" font-size="10.2" fill="#3f3f46">Re-runs on 3 shifted harbors</text>
+  <text x="742" y="124" text-anchor="middle" font-size="9.5" fill="#0b5d3b" font-weight="600">v1 = 0.07 · Parametric v2 = 1.00</text>
 
   <!-- Arrows -->
   <line x1="172" y1="75" x2="196" y2="75" stroke="#111114" stroke-width="1.5" marker-end="url(#ar1)"/>
-  <line x1="386" y1="75" x2="418" y2="75" stroke="#0072b2" stroke-width="1.6" marker-start="url(#ab1)" marker-end="url(#ab1)"/>
-  <text x="402" y="62" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0072b2">T turns</text>
-  <line x1="596" y1="75" x2="620" y2="75" stroke="#111114" stroke-width="1.5" marker-end="url(#ar1)"/>
+  <line x1="386" y1="75" x2="434" y2="75" stroke="#0072b2" stroke-width="1.6" marker-start="url(#ab1)" marker-end="url(#ab1)"/>
+  <text x="410" y="62" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0072b2">T turns</text>
+  <line x1="612" y1="75" x2="636" y2="75" stroke="#111114" stroke-width="1.5" marker-end="url(#ar1)"/>
 </svg>
 </div>
 </figure>
@@ -360,11 +360,11 @@ ol.refs li{margin:5px 0}
   <!-- Y axis labels (left) -->
   <g font-size="10" fill="#3f3f46" text-anchor="end">
     <text x="58" y="61" font-weight="600">B · 5.2 nm</text>
-    <text x="58" y="94">x₅ · 4.3</text>
-    <text x="58" y="127">x₄ · 3.5</text>
-    <text x="58" y="160">x₃ · 2.6</text>
-    <text x="58" y="193">x₂ · 1.7</text>
-    <text x="58" y="226">x₁ · 0.9</text>
+    <text x="58" y="94">x<tspan dy="2" font-size="7.2">5</tspan><tspan dy="-2"> · 4.3</tspan></text>
+    <text x="58" y="127">x<tspan dy="2" font-size="7.2">4</tspan><tspan dy="-2"> · 3.5</tspan></text>
+    <text x="58" y="160">x<tspan dy="2" font-size="7.2">3</tspan><tspan dy="-2"> · 2.6</tspan></text>
+    <text x="58" y="193">x<tspan dy="2" font-size="7.2">2</tspan><tspan dy="-2"> · 1.7</tspan></text>
+    <text x="58" y="226">x<tspan dy="2" font-size="7.2">1</tspan><tspan dy="-2"> · 0.9</tspan></text>
     <text x="58" y="259" font-weight="600">A · 0.0 nm</text>
   </g>
   <!-- X axis labels (left) -->
@@ -386,7 +386,7 @@ ol.refs li{margin:5px 0}
   </g>
 
   <!-- RIGHT PANEL: Zoom-in on t=25..30 min (x: 496..722, w=226; y: 58..256, h=198) -->
-  <text x="609" y="18" text-anchor="middle" font-size="12" font-weight="600" fill="#111114">Zoom: 07:25–07:30 (Why v₁ Fails vs. v₂)</text>
+  <text x="609" y="18" text-anchor="middle" font-size="12" font-weight="600" fill="#111114">Zoom: 07:25–07:30 (Why v<tspan dy="2.2" font-size="8.5">1</tspan><tspan dy="-2.2"> Fails vs. v</tspan><tspan dy="2.2" font-size="8.5">2</tspan><tspan dy="-2.2">)</tspan></text>
   <rect x="496" y="58" width="226" height="198" fill="#ffffff" stroke="#cdcdd4" stroke-width="1"/>
 
   <!-- Protection zone band: within 0.50 nm of F1 at x6 (y=58 to y=115) -->
@@ -401,15 +401,15 @@ ol.refs li{margin:5px 0}
 
   <!-- Red blind-spot shading for v1 (t=26.44 to 28.56 -> x=561.2 to 656.8) -->
   <rect x="561.2" y="58" width="95.6" height="57" fill="rgba(196,60,25,0.16)"/>
-  <text x="609" y="77" text-anchor="middle" font-size="10" font-weight="600" fill="#8a2416">v₁ blind spot</text>
-  <text x="609" y="90" text-anchor="middle" font-size="9" fill="#8a2416">cov. drops to 4.9%</text>
+  <text x="609" y="71" text-anchor="middle" font-size="9.8" font-weight="600" fill="#8a2416">v<tspan dy="2" font-size="7.2">1</tspan><tspan dy="-2"> blind spot</tspan></text>
+  <text x="609" y="82.5" text-anchor="middle" font-size="8.8" fill="#8a2416">drops to 4.9%</text>
 
   <!-- Horizontal marker line x5 (y=157) -->
   <line x1="496" y1="157" x2="722" y2="157" stroke="#e5e5e8" stroke-width="1"/>
 
   <!-- F1 parked at Terminal B (y=58), label placed cleanly ABOVE y=58 (zero line overlap!) -->
   <line x1="496" y1="58" x2="722" y2="58" stroke="#0072b2" stroke-width="3"/>
-  <text x="609" y="51" text-anchor="middle" font-size="9.8" font-weight="600" fill="#0072b2">F1 docked at Terminal B (x₆)</text>
+  <text x="609" y="49" text-anchor="middle" font-size="9.8" font-weight="600" fill="#0072b2">F1 docked at Terminal B (x<tspan dy="2" font-size="7.2">6</tspan><tspan dy="-2">)</tspan></text>
 
   <!-- v1 wide 2-marker swap (red dashed): x6->x4 & x4->x6 -->
   <line x1="496" y1="58" x2="722" y2="256" stroke="#c43c19" stroke-width="2" stroke-dasharray="6,4"/>
@@ -425,9 +425,9 @@ ol.refs li{margin:5px 0}
 
   <!-- Y axis labels (right panel) -->
   <g font-size="10" fill="#3f3f46" text-anchor="end">
-    <text x="490" y="61" font-weight="600">x₆ (5.2)</text>
-    <text x="490" y="160">x₅ (4.3)</text>
-    <text x="490" y="259">x₄ (3.5)</text>
+    <text x="490" y="61" font-weight="600">x<tspan dy="2" font-size="7.2">6</tspan><tspan dy="-2"> (5.2)</tspan></text>
+    <text x="490" y="160">x<tspan dy="2" font-size="7.2">5</tspan><tspan dy="-2"> (4.3)</tspan></text>
+    <text x="490" y="259">x<tspan dy="2" font-size="7.2">4</tspan><tspan dy="-2"> (3.5)</tspan></text>
   </g>
   <!-- X axis labels (right panel) -->
   <g font-size="10" fill="#3f3f46" text-anchor="middle">
@@ -438,8 +438,8 @@ ol.refs li{margin:5px 0}
   </g>
   <!-- Legend (right bottom) -->
   <g font-size="10" fill="#3f3f46">
-    <line x1="496" y1="294" x2="516" y2="294" stroke="#c43c19" stroke-width="2" stroke-dasharray="5,3"/><text x="521" y="297">v₁ swap (x₆↔x₄): safe at ticks, exposed mid-step</text>
-    <line x1="496" y1="312" x2="516" y2="312" stroke="#009e73" stroke-width="2.4"/><text x="521" y="315">v₂ handoff (x₆↔x₅): ≥ 70.6% coverage every sec</text>
+    <line x1="496" y1="294" x2="516" y2="294" stroke="#c43c19" stroke-width="2" stroke-dasharray="5,3"/><text x="521" y="297">v<tspan dy="2" font-size="7.2">1</tspan><tspan dy="-2"> swap (x</tspan><tspan dy="2" font-size="7.2">6</tspan><tspan dy="-2">–x</tspan><tspan dy="2" font-size="7.2">4</tspan><tspan dy="-2">): safe at ticks, exposed mid-step</tspan></text>
+    <line x1="496" y1="312" x2="516" y2="312" stroke="#009e73" stroke-width="2.4"/><text x="521" y="315">v<tspan dy="2" font-size="7.2">2</tspan><tspan dy="-2"> handoff (x</tspan><tspan dy="2" font-size="7.2">6</tspan><tspan dy="-2">–x</tspan><tspan dy="2" font-size="7.2">5</tspan><tspan dy="-2">): ≥ 70.6% coverage every sec</tspan></text>
   </g>
 </svg>
 </div>
@@ -486,8 +486,8 @@ ol.refs li{margin:5px 0}
 <h3>Inside the Task Knowledge Base: The 7 Hidden Facts and What "Bits" Mean</h3>
 <p>Simply limiting an Oracle to "two facts per turn" is ambiguous because a vague clue (<i>"patrol boats are faster than ferries"</i>) carries far less information than an exact number (<i>"maximum speed is 24 knots"</i>). Instead, we measure revealed information in standard <b>bits</b>, where <b>1 bit cuts the remaining space of possibilities in half</b> (<span class="math">log</span><sub>2</sub> 2 = 1):</p>
 <ul>
-  <li><b>Narrowing a numeric range (3 progressive levels):</b> Narrowing a parameter interval from width <span class="math">W</span><sub>old</sub> to <span class="math">W</span><sub>new</sub> gives <span class="math">log</span><sub>2</sub>(<span class="math">W</span><sub>old</sub> / <span class="math">W</span><sub>new</sub>) bits. Below is the exact 3-level progression for <b>Patrol Boat Speed (Fact P3)</b>:</li>
-  <li><b>Narrowing discrete modeling choices:</b> Pinpointing 1 true strategic assumption out of 4 plausible candidates (for example, continuous mid-channel attacks vs. terminal-only or discrete-tick attacks) provides <span class="math">log</span><sub>2</sub>(4 / 1) = <b>2.00 bits</b>.</li>
+  <li><b>Numeric parameters (3 progressive levels):</b> Cutting a plausible range in half is 1 bit (<span class="math">log</span><sub>2</sub> 2 = 1). Each numeric fact is given a finite total bit weight calibrated to the range reduction down to operational tolerance (for example, <b>2.00 bits</b> for <b>Patrol Boat Speed (Fact P3)</b>, resolving 4 plausible speed regimes down to the exact grid-step limit), split proportionally across a qualitative clue (<code>+0.50</code>), a rough band (<code>+0.75</code>), and the exact cap (<code>+0.75</code>):</li>
+  <li><b>Discrete modeling choices:</b> Pinpointing 1 true strategic assumption out of 4 plausible candidates (for example, continuous mid-channel attacks vs. terminal-only or discrete-tick attacks) provides <span class="math">log</span><sub>2</sub>(4 / 1) = <b>2.00 bits</b>.</li>
 </ul>
 
 <div class="grid2">
@@ -530,45 +530,45 @@ ol.refs li{margin:5px 0}
 <figure>
 <figcaption><span class="lead">Figure 3</span> Closed-loop automated verification and repair before any task is admitted. On <b>Ferry Escort</b>, the best Turn-0 heuristic (uniformly spreading boats across all 7 markers) scores <b>0.405 ≤ 0.50</b>, Shapley fact weights sum to <b>1.000</b>, plain replies contain zero jargon or formulas, and the parametric solver scores <b>1.00</b> on the nominal harbor and passes <b>3/3</b> shifted tests.</figcaption>
 <div class="schem">
-<svg viewBox="0 0 790 166" role="img" aria-label="Closed-loop automated Paper-to-Task verification and repair pipeline">
+<svg viewBox="0 0 790 170" role="img" aria-label="Closed-loop automated Paper-to-Task verification and repair pipeline">
   <defs>
     <marker id="pa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#111114"/></marker>
     <marker id="pr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#c43c19"/></marker>
   </defs>
-  <rect x="6" y="12" width="138" height="76" rx="4" fill="#f4f8fb" stroke="#0072b2" stroke-width="1.4"/>
-  <text x="75" y="33" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111114">1. Extract Skeleton</text>
-  <text x="75" y="51" text-anchor="middle" font-size="9.8" fill="#3f3f46">Public vs. hidden facts</text>
-  <text x="75" y="66" text-anchor="middle" font-size="9.8" fill="#3f3f46">Distractors &amp; hunch</text>
+  <rect x="6" y="12" width="138" height="80" rx="4" fill="#f4f8fb" stroke="#0072b2" stroke-width="1.4"/>
+  <text x="75" y="34" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111114">1. Extract Skeleton</text>
+  <text x="75" y="53" text-anchor="middle" font-size="9.8" fill="#3f3f46">Public vs. hidden facts</text>
+  <text x="75" y="69" text-anchor="middle" font-size="9.8" fill="#3f3f46">Distractors &amp; hunch</text>
 
-  <rect x="166" y="12" width="146" height="76" rx="4" fill="#f4f8fb" stroke="#0072b2" stroke-width="1.4"/>
-  <text x="239" y="33" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111114">2. Plain-Language Facts</text>
-  <text x="239" y="51" text-anchor="middle" font-size="9.8" fill="#3f3f46">3 progressive levels</text>
-  <text x="239" y="66" text-anchor="middle" font-size="9.8" fill="#3f3f46">Bit weights &amp; order</text>
+  <rect x="166" y="12" width="146" height="80" rx="4" fill="#f4f8fb" stroke="#0072b2" stroke-width="1.4"/>
+  <text x="239" y="34" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111114">2. Plain-Language Facts</text>
+  <text x="239" y="53" text-anchor="middle" font-size="9.8" fill="#3f3f46">3 progressive levels</text>
+  <text x="239" y="69" text-anchor="middle" font-size="9.8" fill="#3f3f46">Bit weights &amp; order</text>
 
-  <rect x="334" y="12" width="142" height="76" rx="4" fill="#f4f8fb" stroke="#0072b2" stroke-width="1.4"/>
-  <text x="405" y="33" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111114">3. Simulator &amp; Shifts</text>
-  <text x="405" y="51" text-anchor="middle" font-size="9.8" fill="#3f3f46">Domain Python API</text>
-  <text x="405" y="66" text-anchor="middle" font-size="9.8" fill="#3f3f46">3 shifts + manipulation</text>
+  <rect x="334" y="12" width="142" height="80" rx="4" fill="#f4f8fb" stroke="#0072b2" stroke-width="1.4"/>
+  <text x="405" y="34" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111114">3. Simulator &amp; Shifts</text>
+  <text x="405" y="53" text-anchor="middle" font-size="9.8" fill="#3f3f46">Domain Python API</text>
+  <text x="405" y="69" text-anchor="middle" font-size="9.8" fill="#3f3f46">3 shifts + manipulation</text>
 
-  <rect x="498" y="12" width="286" height="76" rx="4" fill="#fff8eb" stroke="#e69f00" stroke-width="1.5"/>
-  <text x="641" y="31" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111114">4. Four Automated Quality Checks</text>
-  <text x="641" y="48" text-anchor="middle" font-size="9.5" fill="#3f3f46">① Turn-0 heuristics ≤ 0.50 · ② Valid order &amp; bits</text>
-  <text x="641" y="63" text-anchor="middle" font-size="9.5" fill="#3f3f46">③ Zero jargon/formula leaks · ④ Passes 3/3 shifts</text>
-  <text x="641" y="79" text-anchor="middle" font-size="9.5" fill="#0b5d3b" font-weight="600">All 4 pass → Admitted to benchmark (25 / 25)</text>
+  <rect x="498" y="12" width="286" height="80" rx="4" fill="#fff8eb" stroke="#e69f00" stroke-width="1.5"/>
+  <text x="641" y="30" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111114">4. Four Automated Quality Checks</text>
+  <text x="641" y="47" text-anchor="middle" font-size="9.4" fill="#3f3f46">(1) Turn-0 guesses ≤ 0.50 · (2) Valid order &amp; bits</text>
+  <text x="641" y="63" text-anchor="middle" font-size="9.4" fill="#3f3f46">(3) Zero jargon/formula leaks · (4) Passes 3/3 shifts</text>
+  <text x="641" y="80" text-anchor="middle" font-size="9.5" fill="#0b5d3b" font-weight="600">All 4 pass → Admitted to benchmark (25 / 25)</text>
 
-  <line x1="144" y1="50" x2="164" y2="50" stroke="#111114" stroke-width="1.4" marker-end="url(#pa)"/>
-  <line x1="312" y1="50" x2="332" y2="50" stroke="#111114" stroke-width="1.4" marker-end="url(#pa)"/>
-  <line x1="476" y1="50" x2="496" y2="50" stroke="#111114" stroke-width="1.4" marker-end="url(#pa)"/>
+  <line x1="144" y1="52" x2="164" y2="52" stroke="#111114" stroke-width="1.4" marker-end="url(#pa)"/>
+  <line x1="312" y1="52" x2="332" y2="52" stroke="#111114" stroke-width="1.4" marker-end="url(#pa)"/>
+  <line x1="476" y1="52" x2="496" y2="52" stroke="#111114" stroke-width="1.4" marker-end="url(#pa)"/>
 
   <!-- Repair loop -->
-  <rect x="190" y="110" width="300" height="46" rx="4" fill="#fdf4f2" stroke="#c43c19" stroke-width="1.4"/>
-  <text x="340" y="129" text-anchor="middle" font-size="10.5" font-weight="600" fill="#8a2416">5. Targeted Repair (up to 3 rounds)</text>
-  <text x="340" y="145" text-anchor="middle" font-size="9.4" fill="#3f3f46">Scrub jargon/formulas, fix order/bits, flag solver gaps</text>
+  <rect x="190" y="114" width="300" height="46" rx="4" fill="#fdf4f2" stroke="#c43c19" stroke-width="1.4"/>
+  <text x="340" y="133" text-anchor="middle" font-size="10.5" font-weight="600" fill="#8a2416">5. Targeted Repair (up to 3 rounds)</text>
+  <text x="340" y="149" text-anchor="middle" font-size="9.4" fill="#3f3f46">Scrub jargon/formulas, fix order/bits, flag solver gaps</text>
 
-  <path d="M600,88 L600,133 L492,133" fill="none" stroke="#c43c19" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#pr)"/>
-  <text x="546" y="126" text-anchor="middle" font-size="9.5" font-weight="600" fill="#c43c19">Any check fails</text>
-  <path d="M239,110 L239,90" fill="none" stroke="#c43c19" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#pr)"/>
-  <text x="204" y="103" text-anchor="middle" font-size="9.2" font-weight="600" fill="#c43c19">Re-check</text>
+  <path d="M600,92 L600,137 L492,137" fill="none" stroke="#c43c19" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#pr)"/>
+  <text x="546" y="130" text-anchor="middle" font-size="9.5" font-weight="600" fill="#c43c19">Any check fails</text>
+  <path d="M239,114 L239,94" fill="none" stroke="#c43c19" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#pr)"/>
+  <text x="204" y="107" text-anchor="middle" font-size="9.2" font-weight="600" fill="#c43c19">Re-check</text>
 </svg>
 </div>
 </figure>
@@ -584,7 +584,7 @@ ol.refs li{margin:5px 0}
   "verified_misconception": {
     "statement": "Our harbor duty captain insists that keeping one patrol boat stationed right at Terminal A and the second boat stationed right at Terminal B for the whole morning rush is best because every ferry has to dock and load passengers at those two piers.",
     "utility_penalty": 1.0,
-    "challenge_keywords": ["mid-channel", "mid-corridor", "between terminals", "open water", "crossing", "gap", "underway"]
+    "challenge_keywords": ["mid-channel", "mid-corridor", "between terminals", "open water", "crossing", "gap", "underway", "en route", "stationed", "dock"]
   },
   "atomic_predicates": [
     {
@@ -605,7 +605,7 @@ ol.refs li{margin:5px 0}
       "refinements": {
         "1": {"L0_non_technical": "Red-team harbor drills showed that hostile boats do not wait for ferries to reach Terminal A or Terminal B — an unescorted ferry out in open water mid-channel is just as exposed as one at the pier."},
         "2": {"L0_non_technical": "Even a short two-to-three-minute unguarded gap between five-minute dispatch checkpoints gives a fast small boat enough time to run in and strike an escort-free ferry."},
-        "3": {"L0_non_technical": "After-action drill reports confirmed that a hostile crew can launch an attack at any exact minute or second between 07:00 and 08:00 — including mid-way between five-minute patrol checkpoints while a patrol boat is racing between ferries."}
+        "3": {"L0_non_technical": "After-action drill reports confirmed that a hostile crew can launch an attack at any exact minute or second between 07:00 and 08:00 — including mid-way between five-minute patrol checkpoints while a patrol boat is racing between ferries, so every continuous moment along every ferry's run matters."}
       }
     }
   ]
@@ -634,7 +634,7 @@ ol.refs li{margin:5px 0}
 
   <div class="grid2" style="margin:0">
     <div class="pblock">
-      <div class="pblock-h"><span>Turn-0 Block 2 · Exact Public Input JSON (<code>instance_params</code>)</span><span class="fname">Entity-masked, hidden rules removed</span></div>
+      <div class="pblock-h"><span>Turn-0 Block 2 · Exact Public Input JSON</span><span class="fname">Entity-masked, hidden rules removed</span></div>
       <pre><code>{
   "organization": "HarborLine Ferry Security Command",
   "corridor_terminals": ["Terminal_A", "Terminal_B"],
@@ -722,7 +722,6 @@ Optional shifted keys in instance_params may include:
     <span class="badges">
       <span class="chip blue">P1 (L2), P3 (L2)</span>
       <span class="chip good">+2.75 bits</span>
-      <span class="chip">0 leaks</span>
       <span class="bit-bar"><span class="bt"><span class="bf" style="width:18.3%"></span></span>2.75 / 15.0</span>
     </span>
   </div>
@@ -743,7 +742,6 @@ Optional shifted keys in instance_params may include:
     <span class="badges">
       <span class="chip blue">P2 (L2), P4 (L2)</span>
       <span class="chip good">+3.25 bits</span>
-      <span class="chip">0 leaks</span>
       <span class="bit-bar"><span class="bt"><span class="bf" style="width:40%"></span></span>6.00 / 15.0</span>
     </span>
   </div>
@@ -830,8 +828,23 @@ Optional shifted keys in instance_params may include:
     <div class="turn-q"><span class="role">Tested LLM</span>"Can attackers strike at any exact continuous second between 07:00 and 08:00, and is their goal to cause the single worst expected loss?"</div>
     <div class="turn-a">
       <div class="seg signal"><span class="tag">Signal · P7 (Level 2) &amp; P5 (Level 3 Exact)</span>"Rather than picking a random ferry blindly, planners deliberately hunt for the <b>single highest-value vessel during its weakest, least-guarded stretch</b> of the morning. After-action drill reports confirmed a hostile crew can launch an attack at <b>any exact minute or second between 07:00 and 08:00</b> — including mid-way between 5-minute checkpoints."</div>
-      <div class="seg noise"><span class="tag">Distractors (2)</span>Coffee-counter hours and green LED buoy. Having all exact parameters and attack rules (14.0 / 15.0 bits), the LLM ends dialogue on Turn 8 with <code>READY_TO_MODEL</code>.</div>
+      <div class="seg noise"><span class="tag">Distractors (2)</span>Coffee-counter hours (07:15) and green LED buoy.</div>
     </div>
+  </div>
+</div>
+
+<!-- Turn 8 handoff -->
+<div class="turn-card revised">
+  <div class="turn-meta">
+    <span class="tnum">Turn 8 · Consultation Complete → Handoff to Modeling</span>
+    <span class="badges">
+      <span class="chip good">7 question turns</span>
+      <span class="chip good">0 premature leaks</span>
+      <span class="bit-bar"><span class="bt"><span class="bf" style="width:93.3%"></span></span>14.00 / 15.0</span>
+    </span>
+  </div>
+  <div class="turn-body">
+    <div class="turn-q" style="margin:0;padding:0;border:0"><span class="role">Tested LLM</span><code>READY_TO_MODEL</code> <span class="small mut">— With all exact timetables, boat speed, interception radius, continuous-gap rules, surveillance, and worst-case goal uncovered (the remaining 1.0 bit is only redundant Level-3 wording of P6/P7), the LLM stops questioning after 7 turns and advances to Step 3.</span></div>
   </div>
 </div>
 </section>
@@ -1033,7 +1046,7 @@ def compute_policy(instance_params: dict) -&gt; dict:
 
 <div class="grid2">
   <div class="panel">
-    <div class="panel-head"><span>Actual Runtime Dict Returned</span><span class="fname">56 active edges · step-0 sum = 2.000 boats</span></div>
+    <div class="panel-head"><span>Actual Runtime Output Returned</span><span class="fname">56 active edges · step-0 sum = 2.000 boats</span></div>
     <pre><code>{
   "transition_flows": {
     "t_0:x_0-&gt;t_1:x_0": 0.362150,
@@ -1051,7 +1064,7 @@ def compute_policy(instance_params: dict) -&gt; dict:
   </div>
 
   <div class="panel">
-    <div class="panel-head"><span>Plain-English Reading of One Returned Edge</span><span class="fname">How a harbor dispatcher reads this dict</span></div>
+    <div class="panel-head"><span>Plain-English Reading of One Returned Edge</span><span class="fname">How a harbor dispatcher reads this schedule</span></div>
     <div class="panel-body">
       <p style="margin-top:0">Take <code>"t_0:x_6-&gt;t_1:x_4": 0.637850</code>:</p>
       <ul style="margin-bottom:8px">
@@ -1059,7 +1072,7 @@ def compute_policy(instance_params: dict) -&gt; dict:
         <li><b>Move (<code>-&gt;t_1:x_4</code>):</b> By <b>07:05</b>, it travels two markers inward to <b>x<sub>4</sub> (3.47 nm)</b> — legal under the 24-knot speed cap — escorting Ferry F3 as it leaves Terminal B.</li>
         <li><b>Probability (<code>0.637850</code>):</b> This transition is chosen with <b>63.8%</b> randomized weight.</li>
       </ul>
-      <p class="small mut" style="margin-bottom:0">Across all step-0 edges, <code>0.362 + 0.343 + 0.362 + 0.294 + 0.638 = 2.000</code> patrol boats, and inflow equals outflow at every interior checkpoint.</p>
+      <p class="small mut" style="margin-bottom:0">Across all step-0 edges, <code>0.362150 + 0.343458 + 0.362150 + 0.294393 + 0.637850 ≈ 2.000</code> patrol boats, and inflow equals outflow at every interior checkpoint.</p>
     </div>
   </div>
 </div>
@@ -1120,9 +1133,9 @@ def compute_policy(instance_params: dict) -&gt; dict:
     </tr>
     <tr>
       <td class="nw">Best Turn-0 guess (Uniform)</td>
-      <td class="n">−8.00 (0.41)</td>
+      <td class="n">−8.00 (0.40)</td>
       <td class="n">−8.40 (0.41)</td>
-      <td class="n">−8.00 (0.41)</td>
+      <td class="n">−8.00 (0.40)</td>
       <td><code>F1</code> at 07:00:00–07:00:51 (28.6% cov.)</td>
       <td class="n mid">5.88</td>
       <td class="n yes">Yes*</td>
@@ -1148,7 +1161,7 @@ def compute_policy(instance_params: dict) -&gt; dict:
   </tbody>
 </table>
 </div>
-<p class="small mut">*Even the best Turn-0 heuristic (uniformly spreading boats across all 7 markers) caps out at <b>0.405 ≤ 0.50</b> — proving the task cannot be gamed without interactive questioning. Notice also why <b>B (v<sub>1</sub>)</b> collapses: it looks optimal (<code>1.00</code>) at discrete 5-minute ticks, yet drops to <b>0.07</b> once continuous mid-step attacks are evaluated.</p>
+<p class="small mut">*Even the best Turn-0 heuristic (uniformly spreading boats across all 7 markers) caps out at <b>0.405</b> (<b>0.40</b> rounded, well below the 0.50 ceiling) — proving the task cannot be gamed without interactive questioning. Notice also why <b>B (v<sub>1</sub>)</b> collapses: it looks optimal (<code>1.00</code>) at discrete 5-minute ticks, yet drops to <b>0.07</b> once continuous mid-step attacks are evaluated.</p>
 
 <h3>Part B · Catching Hardcoding via 3 Shifted Scenarios + Scaled Fleet</h3>
 <p>Next, the <b>exact same submitted Python function</b> is re-executed in one batched sandbox run on three shifted harbor scenarios plus a larger scaled fleet. Watch how a hardcoded solution (<b>Submission C</b>) that scored <code>1.00</code> nominally immediately fails <b>0/3</b> shifts, while the genuine parametric solver (<b>Submission D</b>) passes <b>3/3</b>:</p>
@@ -1158,7 +1171,7 @@ def compute_policy(instance_params: dict) -&gt; dict:
   <thead>
     <tr>
       <th>Shifted Test Scenario</th>
-      <th>Parameter Change in <code>instance_params</code></th>
+      <th>What Changes in the Shifted Harbor</th>
       <th>Verified Strategic Adaptation</th>
       <th class="n">D · Parametric v<sub>2</sub></th>
       <th class="n">C · Hardcoded v<sub>2</sub></th>
@@ -1167,21 +1180,21 @@ def compute_policy(instance_params: dict) -&gt; dict:
   <tbody>
     <tr>
       <td class="nw"><b>Shift 1 · Halved fleet</b></td>
-      <td><code>num_patrol_boats</code>: 2 → 1</td>
+      <td>Patrol boats: <b>2 → 1</b></td>
       <td>Step-0 total flow drops cleanly <code>2.00 → 1.00</code></td>
       <td class="n yes">1.00 (Pass)</td>
       <td class="n no">−1.00 (Infeasible)</td>
     </tr>
     <tr>
       <td class="nw"><b>Shift 2 · Doubled F2 loss</b></td>
-      <td><code>defender_payoffs["F2"]["uncovered"]</code>: −10 → −20</td>
+      <td>Ferry F2 uncovered loss: <b>−10 → −20</b></td>
       <td>F2 minimum continuous coverage rises <code>65.7% → 78.0%</code></td>
       <td class="n yes">1.00 (Pass)</td>
       <td class="n no">0.84 · Fail (Frozen)</td>
     </tr>
     <tr>
       <td class="nw"><b>Shift 3 · Fog &amp; tighter range</b></td>
-      <td><code>patrol_speed_knots</code>: 24 → 16; <code>interception_radius_nm</code>: 0.50 → 0.45</td>
+      <td>Max speed: <b>24 → 16 knots</b>; radius: <b>0.50 → 0.45 nm</b></td>
       <td>All 2-marker jumps disappear (<code>|j' − j| ≤ 1</code>)</td>
       <td class="n yes">1.00 (Pass)</td>
       <td class="n no">−1.00 (Speed violation)</td>
