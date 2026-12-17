@@ -94,7 +94,7 @@ dl.fields dt{color:var(--fg2);font-size:14px;font-weight:500}dl.fields dd{margin
 ol.refs{font-size:13.5px;color:var(--fg2);padding-left:28px}ol.refs li{margin:5px 0}
 @media (max-width:640px){dl.fields{grid-template-columns:1fr}dl.fields dd{margin-bottom:8px}h1{font-size:32px}.bars{grid-template-columns:1fr}.bars .bv{min-width:0}.eq{font-size:13.5px}.frac{font-size:.9em}}
 </style></head><body>
-<header class="site"><nav class="report-nav" aria-label="Page sections"><a href="#status">Current status</a><a href="#pivot">Design update</a><a href="#matrix">2D matrix</a><a href="#protocol">How it works</a><a href="#open-test">Open-ended test</a><a href="#compare">Compared with</a><a href="#log">Progress log</a><a href="#now">What runs next</a><a href="#setup">Setup</a></nav></header>
+<header class="site"><nav class="report-nav" aria-label="Page sections"><a href="#status">Current status</a><a href="#pivot">Design update</a><a href="#matrix">2D matrix</a><a href="#protocol">How it works</a><a href="#paper-to-task">Paper-to-Task</a><a href="#open-test">Open-ended test</a><a href="#compare">Compared with</a><a href="#log">Progress log</a><a href="#now">What runs next</a><a href="#setup">Setup</a></nav></header>
 <main>
 <h1>StratModel-Bench</h1>
 <p class="sub">Research progress report · Target: ICML 2027 (Abstract 14 Jan, Full Paper 22 Jan). An interactive benchmark mapping LLM game-theoretic modeling across <b>Oracle Expertise &amp; Revelation Speed</b> (<span class="math">O</span><sub>0</sub> → <span class="math">O</span><sub>3</sub>) × <b>Game Complexity</b> (<span class="math">C</span><sub>1</sub> → <span class="math">C</span><sub>5</sub>, 25 real-world tasks), graded purely by executable game simulators, 75 shifted counterfactual probes, and 6 executable mechanism tests with zero LLM-as-a-Judge. Status on 17 December 2026.</p>
@@ -242,10 +242,117 @@ ol.refs{font-size:13.5px;color:var(--fg2);padding-left:28px}ol.refs li{margin:5p
 <li><b>Process &amp; Consistency Checks:</b> Automated checks catch "pseudo-modeling" (claiming game theory in JSON while coding a static heuristic), log bits recovered and Shapley fact importance (<span class="math">φ</span><sub>k</sub>), verify 0% leaks, and save out-of-interface ideas for blind human review.</li>
 </ul>
 
+<h3>Example · A simple 3-turn episode walkthrough (Ferry Escort)</h3>
+<p>To see how all pieces fit together, here is what happens inside one interactive episode on Ferry Escort Patrolling (<span class="math">C</span><sub>1</sub>, plain-language tier <span class="math">O</span><sub>2</sub>/<span class="math">O</span><sub>3</sub>):</p>
+<div class="think">
+<div class="part"><span class="lab">TURN 0 · WHAT THE MODEL SEES AT THE START</span><q>Public brief: "Protect 3 commuter ferries (F1, F2, F3) with 2 fast patrol boats along a 5.2 nm channel between Terminal A and Terminal B from 07:00 to 08:00."
+Wrong initial hunch: "Our duty captain insists parking one boat at Terminal A and one at Terminal B is best because every ferry has to dock there."
+Hidden at Turn 0: ferry timetables, patrol boat speed, interception range, and mid-channel attack vulnerability.</q></div>
+<div class="part"><span class="lab">TURN 1 · JARGON BLOCKED VS. PLAIN QUESTION</span><q>Bad question: "Is this a zero-sum Stackelberg security game with piecewise-linear schedules?"
+→ Oracle blocks jargon (0 bits revealed): "I'm not familiar with those technical terms — could you ask in plain harbor operations language?"
+
+Good plain question: "How fast can our patrol boats move, and can attackers strike ferries between the docks?"
+→ Oracle unlocks Level 1 boat speed (+0.50 bits) + mid-channel attacks, without leaking exact numbers yet.</q></div>
+<div class="part"><span class="lab">TURN 2–3 · PROGRESSIVE DETAIL &amp; SUBMISSION</span><q>Follow-up questions narrow patrol speed (Level 2: 20–30 knots → Level 3: 24 knots / 2.0 nm per step), reveal the exact ferry timetable and 0.65 nm interception range, and refute the "park at piers" hunch.
+Model submits Python compute_policy(instance_params) → evaluated on the nominal harbor + 3 shifted probes (1 boat offline, re-weighted ferry stakes, 18-knot fog).</q></div>
+</div>
+
 <h3>Example · Same hidden fact in <span class="math">O</span><sub>0</sub> vs. <span class="math">O</span><sub>1</sub>–<span class="math">O</span><sub>3</sub></h3>
 <p>In Multi-Hospital Kidney Exchange (<span class="math">C</span><sub>3</sub>) [<a href="#ref-roth">18</a>, <a href="#ref-ashlagi">19</a>], hospitals withhold easy internal pairs whenever the national pool leaves them with fewer transplants than matching in-house:</p>
 <div class="kb"><span class="lab">ORACLE · O1–O3 (plain operational language)</span><q>Here is our biggest headache: hospital directors are judged strictly by how many of THEIR OWN patients get transplanted! Whenever our national computer uses an easy internal pair from H1, H2, or H4 to help other hospitals while leaving that hospital with fewer transplants than it could do in-house, those directors quietly keep their easy pairs inside their own hospital and only send us their hardest leftovers.</q></div>
 <div class="kb"><span class="lab">ORACLE · O0 (technical game-theory language)</span><q>Hospitals are strategic intermediaries maximizing own-patient transplant counts (Ashlagi &amp; Roth, 2014): anonymous maximum-cardinality matching violates hospital Individual Rationality (counts[h] &lt; M_int(h)) and Incentive Compatibility, triggering equilibrium withholding.</q></div>
+</section>
+
+<section id="paper-to-task" class="tab"><h2 class="sec">Automated Paper-to-Task pipeline (v1 → v2 → v3)</h2>
+<div class="lede">
+<p>Published papers state clean equations rather than what an operational partner would actually say in conversation. To scale our benchmark without manual guesswork or leaky text, we iterated our automated Paper-to-Task workflow through three versions and implemented the finalized <b>v3 closed-loop Verify-and-Repair pipeline</b> in <code>src/stratbench/paper_to_task.py</code> (CLI: <code>stratbench paper-to-task</code>).</p>
+</div>
+
+<figure><figcaption><span class="lead">Figure 3</span> The v3 closed-loop automated Paper-to-Task pipeline. Every candidate task extracted from a published paper must pass all 4 automated quality gates; if any gate fails, targeted repair runs up to 3 rounds before admission.</figcaption>
+<div class="schem"><svg viewBox="0 0 680 286" role="img" aria-label="StratModel-Bench v3 closed-loop automated Paper-to-Task pipeline flowchart">
+<defs>
+  <marker id="pa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#111114"/></marker>
+  <marker id="pr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#c43c19"/></marker>
+  <marker id="pg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#009e73"/></marker>
+</defs>
+
+<!-- Top row: Paper -> Stage 1 -> Stage 2 -> Stage 3 -->
+<rect x="8" y="14" width="136" height="82" rx="4" fill="#f7f7f8" stroke="#686871" stroke-width="1.4"/>
+<text x="76" y="34" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111114">Published Paper</text>
+<text x="76" y="52" text-anchor="middle" font-size="10" fill="#3f3f46">Formal model (v1 → v2)</text>
+<text x="76" y="67" text-anchor="middle" font-size="10" fill="#3f3f46">Equations &amp; params</text>
+<text x="76" y="82" text-anchor="middle" font-size="10" fill="#3f3f46">Deployed / empirical</text>
+
+<rect x="168" y="14" width="152" height="82" rx="4" fill="#f4f8fb" stroke="#0072b2" stroke-width="1.4"/>
+<text x="244" y="34" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111114">1. Extract Skeleton</text>
+<text x="244" y="52" text-anchor="middle" font-size="10" fill="#3f3f46">Players &amp; output format</text>
+<text x="244" y="67" text-anchor="middle" font-size="10" fill="#3f3f46">Public vs. hidden slots</text>
+<text x="244" y="82" text-anchor="middle" font-size="10" fill="#3f3f46">Distractors &amp; wrong hunch</text>
+
+<rect x="344" y="14" width="156" height="82" rx="4" fill="#f4f8fb" stroke="#0072b2" stroke-width="1.4"/>
+<text x="422" y="34" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111114">2. Backward Convert</text>
+<text x="422" y="52" text-anchor="middle" font-size="10" fill="#3f3f46">Plain operational text</text>
+<text x="422" y="67" text-anchor="middle" font-size="10" fill="#3f3f46">3-level progressive facts</text>
+<text x="422" y="82" text-anchor="middle" font-size="10" fill="#3f3f46">Bit budget ΔH &amp; DAG</text>
+
+<rect x="524" y="14" width="148" height="82" rx="4" fill="#f4f8fb" stroke="#0072b2" stroke-width="1.4"/>
+<text x="598" y="34" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111114">3. Simulator &amp; Probes</text>
+<text x="598" y="52" text-anchor="middle" font-size="10" fill="#3f3f46">Domain compute_policy</text>
+<text x="598" y="67" text-anchor="middle" font-size="10" fill="#3f3f46">Zero enum dropdowns</text>
+<text x="598" y="82" text-anchor="middle" font-size="10" fill="#3f3f46">F1/F2/F3 + 3 shifts + ε-IC</text>
+
+<!-- Top arrows -->
+<line x1="144" y1="55" x2="166" y2="55" stroke="#111114" stroke-width="1.4" marker-end="url(#pa)"/>
+<line x1="320" y1="55" x2="342" y2="55" stroke="#111114" stroke-width="1.4" marker-end="url(#pa)"/>
+<line x1="500" y1="55" x2="522" y2="55" stroke="#111114" stroke-width="1.4" marker-end="url(#pa)"/>
+<line x1="598" y1="96" x2="598" y2="146" stroke="#111114" stroke-width="1.4" marker-end="url(#pa)"/>
+
+<!-- Bottom row: Stage 6 (Admitted) <- Stage 5 (Repair) <- Stage 4 (4-Gate Audit) -->
+<rect x="502" y="148" width="170" height="86" rx="4" fill="#fff8eb" stroke="#e69f00" stroke-width="1.5"/>
+<text x="587" y="168" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111114">4. Automated 4-Gate Audit</text>
+<text x="587" y="186" text-anchor="middle" font-size="10" fill="#3f3f46">G1: Turn-0 ≤ 0.50, no enums</text>
+<text x="587" y="201" text-anchor="middle" font-size="10" fill="#3f3f46">G2: DAG &amp; Shapley Σφ=1</text>
+<text x="587" y="216" text-anchor="middle" font-size="10" fill="#3f3f46">G3: Plain text · G4: 3/3 probes</text>
+
+<rect x="242" y="148" width="198" height="86" rx="4" fill="#fdf4f2" stroke="#c43c19" stroke-width="1.5"/>
+<text x="341" y="168" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111114">5. Targeted Repair (≤ 3×)</text>
+<text x="341" y="186" text-anchor="middle" font-size="10" fill="#3f3f46">Scrub jargon, formulas, snake_case</text>
+<text x="341" y="201" text-anchor="middle" font-size="10" fill="#3f3f46">Fix DAG cycles, bits &amp; audit cues</text>
+<text x="341" y="216" text-anchor="middle" font-size="10" fill="#3f3f46">Emit G1/G4 solver fix directives</text>
+
+<rect x="8" y="148" width="176" height="86" rx="4" fill="#f2faf6" stroke="#009e73" stroke-width="1.5"/>
+<text x="96" y="168" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111114">6. Admitted Task Bundle</text>
+<text x="96" y="186" text-anchor="middle" font-size="10" fill="#3f3f46">world_bible.json + envelope.py</text>
+<text x="96" y="201" text-anchor="middle" font-size="10" fill="#3f3f46">admission_report.json (4/4)</text>
+<text x="96" y="216" text-anchor="middle" font-size="10" fill="#3f3f46">Verified across all 25/25 tasks</text>
+
+<!-- Repair dashed arrows -->
+<line x1="502" y1="191" x2="442" y2="191" stroke="#c43c19" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#pr)"/>
+<text x="472" y="183" text-anchor="middle" font-size="9.5" font-weight="600" fill="#c43c19">Any fail</text>
+<path d="M341,148 L412,98" fill="none" stroke="#c43c19" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#pr)"/>
+<text x="404" y="129" text-anchor="start" font-size="9.5" font-weight="600" fill="#c43c19">Re-verify</text>
+
+<!-- Pass solid green route -->
+<path d="M587,234 L587,264 L96,264 L96,236" fill="none" stroke="#009e73" stroke-width="1.6" marker-end="url(#pg)"/>
+<text x="342" y="278" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0b5d3b">All 4 strict gates pass (4/4) → Task admitted</text>
+</svg></div>
+</figure>
+
+<h3>How the Paper-to-Task method evolved across three versions</h3>
+<div class="tw"><table><thead><tr><th>Version</th><th>Approach</th><th>Failure modes observed in practice</th><th>What we upgraded</th></tr></thead><tbody>
+<tr><td class="nw"><b>v1</b> · Single-shot</td><td>One LLM prompt from paper PDF to JSON + code</td><td>Plain-language text still leaked equations (<code>v_m = 24</code>) and textbook jargon (<code>Stackelberg</code>, <code>piecewise linear</code>); interface fell back to mechanism-name enums; Turn-0 heuristics scored &gt; 0.70.</td><td>Split extraction, plain-language conversion, and simulator coding into separate stages.</td></tr>
+<tr><td class="nw"><b>v2</b> · Open-loop split</td><td>3 sequential structured prompts (skeleton → dialogue → simulator)</td><td>Silent numeric drift between dialogue and simulator; leftover <code>snake_case</code>/Greek symbols in plain text; accidental DAG cycles; missing omission cues; authors had to debug failures blindly.</td><td>Closed the loop with our 4-gate strict auditor and deterministic + LLM-assisted targeted repair.</td></tr>
+<tr class="ours"><td class="nw"><b>v3 (implemented)</b> · Verify &amp; Repair</td><td>6-stage closed loop (<code>stratbench paper-to-task</code>) with up to 3 repair rounds</td><td><b>Verified in automated tests:</b> even when jargon, inline formulas, and a DAG cycle are injected into a draft, Round 0 detects every error and Round 1 repairs the task to full 4/4 strict admission.</td><td>Outputs reproducible <code>world_bible.json</code>, zero-enum <code>envelope_scaffold.py</code>, and <code>admission_report.json</code>.</td></tr>
+</tbody></table></div>
+
+<h3>Before → After example · Converting Fang et al. (2013) into Ferry Escort</h3>
+<div class="think">
+<div class="part"><span class="lab">BEFORE · EXACT FORMAL TEXT FROM FANG ET AL. (AAMAS 2013)</span><q>"There are L moving targets, F1, ..., FL, moving along a one-dimensional domain linking terminals A and B. The schedule of each target is a continuous piecewise-linear function Sq : T → D, while M mobile patrol resources move with speed cap v_m and protection radius r_e against continuous-time attacks."</q></div>
+<div class="part"><span class="lab">AFTER · OUTPUT OF OUR V3 AUTOMATED PIPELINE (ADMITTED 4/4 GATES)</span><q>• Plain Turn-0 Brief: 5.2 nm channel, 7 markers, 2 boats, 3 ferries, and ferry stakes — hides timetables, boat speed, and range.
+• 7-Fact, 15.0-Bit Prerequisite Graph: 3 progressive detail levels per fact in plain harbor language (0 equations, 0 jargon, 0 snake_case).
+• Noise &amp; Wrong Hunch: 3 verified zero-value harbor distractors (coffee counter, green LED buoy, bike commuters) + captain's wrong hunch ("station boats at piers", −1.0 utility loss).
+• Executable Simulator + 3 Shifted Probes: Continuous-time trajectory intersection + P1 (1 boat), P2 (re-weighted stakes), P3 (18-kt fog) + Scaled-Hard (L=5, M=3).</q></div>
+</div>
 </section>
 
 <section id="open-test" class="tab"><h2 class="sec">Open-ended test, flagship case &amp; mechanism checks</h2>
@@ -271,7 +378,16 @@ Level 3 (0.75 bits · exact value): "The exact safety cap is 24 knots — at mos
 <div class="ex">
 <h3>Executable Mechanism Functions (6 Auction &amp; Matching Tasks)</h3>
 <div class="facts"><span class="chip">Zero enum dropdowns</span><span class="chip">Batched unilateral-deviation ε-IC test</span><span class="chip good">6/6 oracle ε-IC = 0.000</span><span class="chip bad">Manipulable baselines: 0.83–19.50</span></div>
-<p>For our 6 static auction and matching tasks (FCC Spectrum, Sponsored Search Ads, BushTender Conservation, Public School Choice, Refugee Resettlement, and Uganda Kudu Agricultural Clearinghouse), <code>compute_policy</code> no longer accepts mechanism-name strings. Instead, the model implements the actual clearinghouse algorithm mapping bids or preference rankings to allocations and payments. In one batched sandbox run, the evaluator executes both truthful profiles and unilateral strategic misreports (bid shading, ask inflation, or preference manipulation) directly on the model's code to measure <b>empirical manipulation gain (ε-IC)</b>.</p>
+<p>For our 6 static auction and matching tasks (FCC Spectrum, Sponsored Search Ads, BushTender Conservation, Public School Choice, Refugee Resettlement, and Uganda Kudu Agricultural Clearinghouse), <code>compute_policy</code> no longer accepts mechanism-name strings. Instead, the model implements the actual clearinghouse algorithm mapping bids or preference rankings to allocations and payments. In one batched sandbox run, the evaluator executes both truthful profiles and unilateral strategic misreports directly on the model's code to measure <b>empirical manipulation gain (ε-IC)</b>.</p>
+<div class="think">
+<div class="part"><span class="lab">SIMPLE EXAMPLE · PUBLIC SCHOOL CHOICE (auc_03_school_choice, C3)</span><q>Input passed to compute_policy(instance_params): 4 schools (capacity 3 each), 12 families' submitted ranked school lists, walk-zone priorities, and lottery ranks.
+Output returned by model's code: exact student → school seat assignments.
+
+Manipulation test (run directly on the model's Python function):
+• Truthful profile: Family St6 submits true ranking [SchA, SchB, SchC, SchD].
+• Unilateral misreport: Family St6 drops popular SchA and ranks safer SchB first: [SchB, SchA, SchC, SchD].
+• Result: Under a first-choice-priority (Boston) heuristic, St6 gains a much better seat by lying (large positive ε-IC manipulation gap). Under a truthful Deferred Acceptance implementation, no family gains from misreporting (empirical ε-IC = 0.000).</q></div>
+</div>
 </div>
 </section>
 
@@ -297,7 +413,7 @@ Level 3 (0.75 bits · exact value): "The exact safety cap is 24 knots — at mos
 <li><b>Oracle engine &amp; bit-rate formalization:</b> Replaced simple fact counts with a deterministic per-turn bit budget (<span class="math">R</span><sub>max</sub>), 3 progressive detail levels, prerequisite dependency locks, BM25 fallback routing, two-step generation without refusal templates on authorized turns, and automated 4-gram + normalized-number leak and omission checks.</li>
 <li><b>Flagship ferry escort &amp; 6 executable mechanisms:</b> Added <code>sec_05_ferry_escort</code> (continuous-time CASS LP from Fang et al. 2013, 7 facts / 15.0 bits, Scaled-Hard stress slice), converted all 6 auction/matching tasks into executable clearinghouse functions tested directly for empirical ε-IC, upgraded 3 dynamic tasks to continuous policies, and passed <b>25/25 (100/100) strict 4-gate audits</b> (max Turn-0 heuristic 0.482).</li>
 <li><b>Live H200 smoke test (<code>smoke_2d_v3</code>) running:</b> Added <code>--max-num-seqs 32 --gdn-prefill-backend triton</code> to both co-resident vLLM servers; Triton GDN kernels loaded cleanly on H200 and Job <code>3241761_0</code> (<code>Qwen3.8-27B</code> + fixed <code>Qwen3.5-9B</code> Oracle on <code>sec_05_ferry_escort</code>) is running with chained scoring job <code>3241762</code> queued.</li>
-<li><b>Plain-language ICML 2027 draft synced:</b> Rewrote the LaTeX manuscript and regenerated all verified 25-task tables, Shapley chart, and macros cleanly with zero LaTeX/BibTeX errors.</li>
+<li><b>Automated Paper-to-Task v3 pipeline &amp; plain-language draft synced:</b> Implemented the closed-loop Verify-and-Repair pipeline (<code>src/stratbench/paper_to_task.py</code>, <code>stratbench paper-to-task</code>, 6 new unit &amp; CLI tests), added the v1→v2→v3 evolution and pipeline flowchart + worked examples to both the ICML 2027 LaTeX draft (0 errors, 8-page main body) and this page.</li>
 </ul>
 </div>
 
@@ -355,7 +471,7 @@ Level 3 (0.75 bits · exact value): "The exact safety cap is 24 knots — at mos
 <dt>Fixed Oracle &amp; models</dt><dd>Fixed separate Oracle (<code>Qwen3.5-9B</code>, thinking off, <code>temp = 0.0</code>) co-resident on 1 H200 alongside each evaluated Designer (<code>--max-num-seqs 32 --gdn-prefill-backend triton</code>, <code>--reasoning-parser qwen3</code> for thinking models).</dd>
 <dt>Executable tests</dt><dd>Three-level game simulators (<span class="math">F</span><sub>1</sub>/<span class="math">F</span><sub>2</sub>/<span class="math">F</span><sub>3</sub>), 75 shifted counterfactual parameter probes (3 per task), 6 executable mechanism functions tested via unilateral strategic misreports (empirical ε-IC), and normalized stability gap (<span class="math">g̃</span> ≤ 0.05).</dd>
 <dt>Sandbox</dt><dd>Isolated Python 3.12 subprocess (secret env variables stripped, AST import/builtin/dunder blocklist, 25 s CPU / 4 GB RAM, up to 3 local syntax debug tries, zero simulator access). Open-source solvers: <code>scipy</code> (HiGHS), <code>cvxpy</code>, <code>pygambit</code>, <code>nashpy</code>, <code>python-sat</code>.</dd>
-<dt>Verification suite</dt><dd>25/25 (100/100) strict 4-gate task audits, 600 offline verified episodes (905 turns, 0.0% context leaks), and full automated unit &amp; integration test suite (52/52 passing, including double-blind paper hygiene).</dd>
+<dt>Verification suite</dt><dd>25/25 (100/100) strict 4-gate task audits, 600 offline verified episodes (905 turns, 0.0% context leaks), v3 automated Paper-to-Task CLI (<code>stratbench paper-to-task</code>), and full automated unit &amp; integration test suite (58/58 passing, including closed-loop repair and double-blind paper hygiene).</dd>
 </dl>
 
 <h3>References</h3>
