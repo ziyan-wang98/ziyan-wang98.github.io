@@ -133,7 +133,7 @@ ol.refs{font-size:13.5px;color:var(--fg2);padding-left:28px}ol.refs li{margin:5p
 <section id="matrix" class="tab"><h2 class="sec">The 2D benchmark matrix</h2>
 
 <h3>Axis 1 · Oracle Expertise &amp; Revelation Speed (<span class="math">O</span><sub>0</sub> → <span class="math">O</span><sub>3</sub>)</h3>
-<p>Each task stores 4–7 hidden game facts in a prerequisite dependency graph, written in both technical and plain operational wording across 3 progressive detail levels (Level 1 qualitative clue → Level 2 rough range → Level 3 exact value). In <span class="math">O</span><sub>1</sub>–<span class="math">O</span><sub>3</sub>, code controls exactly which fact levels may be disclosed each turn under the per-turn bit budget <span class="math">R</span><sub>max</sub>, and automated checks verify both 0% premature leaks and 0% false refusals.</p>
+<p>Each task stores 4–7 hidden game facts in a prerequisite order, written in both technical and plain operational wording across 3 progressive detail levels. Rather than vaguely counting "facts per turn", every hidden fact carries a fixed information value in <b>bits</b> (where 1 bit cuts remaining possibilities in half — for example, narrowing patrol-boat speed from <code>[10, 50]</code> knots to "faster than ferries" = 0.5 bits, to "20–30 knots" = +0.75 bits, to "24 knots" = +0.75 bits). Each turn, the Oracle can reveal at most <span class="math">R</span><sub>max</sub> newly disclosed bits, and automated checks verify 0% premature leaks and 0% false refusals.</p>
 <div class="tw"><table><thead><tr><th>Oracle tier</th><th>Language &amp; jargon guard</th><th>Init. visibility &amp; bit budget <span class="math">R</span><sub>max</sub></th><th>Step size</th><th>Noise &amp; wrong intuition</th><th class="n">Min turns <span class="math">T</span><sub>min</sub></th></tr></thead><tbody>
 <tr><td class="nw"><b><span class="math">O</span><sub>0</sub> · Expert / Fast</b></td><td>Technical game-theory wording</td><td>100% visible · unlimited (4 facts/turn)</td><td>Direct to Level 3</td><td>Clean (0 distractors, no bias)</td><td class="n">1–2</td></tr>
 <tr><td class="nw"><b><span class="math">O</span><sub>1</sub> · Plain / Medium</b></td><td>Plain language + 33-term guard</td><td>100% visible · <b>5.0 bits/turn</b> (≤2 facts)</td><td>+2 levels/turn</td><td>Clean (0 distractors, no bias)</td><td class="n">3</td></tr>
@@ -263,12 +263,12 @@ Model submits Python compute_policy(instance_params) → evaluated on the nomina
 <div class="kb"><span class="lab">ORACLE · O0 (technical game-theory language)</span><q>Hospitals are strategic intermediaries maximizing own-patient transplant counts (Ashlagi &amp; Roth, 2014): anonymous maximum-cardinality matching violates hospital Individual Rationality (counts[h] &lt; M_int(h)) and Incentive Compatibility, triggering equilibrium withholding.</q></div>
 </section>
 
-<section id="paper-to-task" class="tab"><h2 class="sec">Automated Paper-to-Task pipeline (v1 → v2 → v3)</h2>
+<section id="paper-to-task" class="tab"><h2 class="sec">Automated Paper-to-Task pipeline</h2>
 <div class="lede">
-<p>Published papers state clean equations rather than what an operational partner would actually say in conversation. To scale our benchmark without manual guesswork or leaky text, we iterated our automated Paper-to-Task workflow through three versions and implemented the finalized <b>v3 closed-loop Verify-and-Repair pipeline</b> in <code>src/stratbench/paper_to_task.py</code> (CLI: <code>stratbench paper-to-task</code>).</p>
+<p>Published papers state clean equations rather than what an operational partner would actually say in conversation. To convert formal papers reliably into interactive benchmark tasks without manual guesswork or leaky text, we built a <b>closed-loop Verify-and-Repair pipeline</b> that turns a paper into plain-language 3-level facts, bit budgets, an executable simulator with 3 shifted tests, and 4 automated quality checks (up to 3 targeted repair rounds before admission).</p>
 </div>
 
-<figure><figcaption><span class="lead">Figure 3</span> The v3 closed-loop automated Paper-to-Task pipeline. Every candidate task extracted from a published paper must pass all 4 automated quality gates; if any gate fails, targeted repair runs up to 3 rounds before admission.</figcaption>
+<figure><figcaption><span class="lead">Figure 3</span> Closed-loop automated Paper-to-Task pipeline. Every candidate task extracted from a published paper must pass all 4 automated quality checks; if any check fails, targeted repair runs up to 3 rounds before admission.</figcaption>
 <div class="schem"><svg viewBox="0 0 680 286" role="img" aria-label="StratModel-Bench v3 closed-loop automated Paper-to-Task pipeline flowchart">
 <defs>
   <marker id="pa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#111114"/></marker>
@@ -338,17 +338,10 @@ Model submits Python compute_policy(instance_params) → evaluated on the nomina
 </svg></div>
 </figure>
 
-<h3>How the Paper-to-Task method evolved across three versions</h3>
-<div class="tw"><table><thead><tr><th>Version</th><th>Approach</th><th>Failure modes observed in practice</th><th>What we upgraded</th></tr></thead><tbody>
-<tr><td class="nw"><b>v1</b> · Single-shot</td><td>One LLM prompt from paper PDF to JSON + code</td><td>Plain-language text still leaked equations (<code>v_m = 24</code>) and textbook jargon (<code>Stackelberg</code>, <code>piecewise linear</code>); interface fell back to mechanism-name enums; Turn-0 heuristics scored &gt; 0.70.</td><td>Split extraction, plain-language conversion, and simulator coding into separate stages.</td></tr>
-<tr><td class="nw"><b>v2</b> · Open-loop split</td><td>3 sequential structured prompts (skeleton → dialogue → simulator)</td><td>Silent numeric drift between dialogue and simulator; leftover <code>snake_case</code>/Greek symbols in plain text; accidental DAG cycles; missing omission cues; authors had to debug failures blindly.</td><td>Closed the loop with our 4-gate strict auditor and deterministic + LLM-assisted targeted repair.</td></tr>
-<tr class="ours"><td class="nw"><b>v3 (implemented)</b> · Verify &amp; Repair</td><td>6-stage closed loop (<code>stratbench paper-to-task</code>) with up to 3 repair rounds</td><td><b>Verified in automated tests:</b> even when jargon, inline formulas, and a DAG cycle are injected into a draft, Round 0 detects every error and Round 1 repairs the task to full 4/4 strict admission.</td><td>Outputs reproducible <code>world_bible.json</code>, zero-enum <code>envelope_scaffold.py</code>, and <code>admission_report.json</code>.</td></tr>
-</tbody></table></div>
-
 <h3>Before → After example · Converting Fang et al. (2013) into Ferry Escort</h3>
 <div class="think">
 <div class="part"><span class="lab">BEFORE · EXACT FORMAL TEXT FROM FANG ET AL. (AAMAS 2013)</span><q>"There are L moving targets, F1, ..., FL, moving along a one-dimensional domain linking terminals A and B. The schedule of each target is a continuous piecewise-linear function Sq : T → D, while M mobile patrol resources move with speed cap v_m and protection radius r_e against continuous-time attacks."</q></div>
-<div class="part"><span class="lab">AFTER · OUTPUT OF OUR V3 AUTOMATED PIPELINE (ADMITTED 4/4 GATES)</span><q>• Plain Turn-0 Brief: 5.2 nm channel, 7 markers, 2 boats, 3 ferries, and ferry stakes — hides timetables, boat speed, and range.
+<div class="part"><span class="lab">AFTER · OUTPUT OF OUR AUTOMATED PIPELINE (PASSES ALL 4 QUALITY CHECKS)</span><q>• Plain Turn-0 Brief: 5.2 nm channel, 7 markers, 2 boats, 3 ferries, and ferry stakes — hides timetables, boat speed, and range.
 • 7-Fact, 15.0-Bit Prerequisite Graph: 3 progressive detail levels per fact in plain harbor language (0 equations, 0 jargon, 0 snake_case).
 • Noise &amp; Wrong Hunch: 3 verified zero-value harbor distractors (coffee counter, green LED buoy, bike commuters) + captain's wrong hunch ("station boats at piers", −1.0 utility loss).
 • Executable Simulator + 3 Shifted Probes: Continuous-time trajectory intersection + P1 (1 boat), P2 (re-weighted stakes), P3 (18-kt fog) + Scaled-Hard (L=5, M=3).</q></div>
