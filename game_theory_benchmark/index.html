@@ -64,7 +64,7 @@ pre code{background:none;padding:0;font-size:inherit;overflow-wrap:normal}
 pre.wrap{white-space:pre-wrap;overflow-wrap:anywhere}
 .panel{border:1px solid var(--line);border-radius:4px;margin:14px 0;background:#fff;overflow:hidden;max-width:100%;min-width:0}
 .panel-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 12px;padding:8px 14px;background:var(--card);border-bottom:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--fg2);letter-spacing:.02em}
-.panel-head .fname{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500;color:var(--mut)}
+.panel-head .fname{font-weight:400;font-size:12px;letter-spacing:0;color:var(--mut);font-variant-numeric:tabular-nums}
 .panel-body{padding:13px 15px;font-size:14.5px;min-width:0;overflow-x:auto}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
 .grid2 .panel{margin:0;display:flex;flex-direction:column}
@@ -109,7 +109,7 @@ figcaption .lead{color:var(--acc);font-weight:600}
 .prompt-stack{display:flex;flex-direction:column;gap:10px;margin:14px 0}
 .pblock{border:1px solid var(--line);border-radius:4px;background:#fff;overflow:hidden}
 .pblock-h{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 10px;padding:7px 14px;background:var(--card);border-bottom:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--fg2)}
-.pblock-h .fname{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500;color:var(--mut)}
+.pblock-h .fname{font-weight:400;font-size:12px;letter-spacing:0;color:var(--mut);font-variant-numeric:tabular-nums}
 .pblock-b{padding:11px 14px;font-size:14px;line-height:1.58}
 .hidden-bar{margin-top:8px;padding:8px 11px;border-radius:3px;background:var(--red-bg);border-left:3px solid var(--acc);font-size:13px;color:#7a1f12}
 
@@ -210,13 +210,13 @@ ol.refs li{margin:5px 0}
 <h2 class="sec">At a Glance: Follow One Paper from Start to Finish</h2>
 <div class="lede">
   <p>In real-world game theory and market design — ferry escorts, airport checkpoints, wildlife patrols, multi-hospital kidney exchange, public school choice, and climate treaties — solving equations is rarely the bottleneck. The hard part is <b>interactive modeling</b>: asking plain-language questions to discover how strategic players actually react, filtering out irrelevant details and wrong initial hunches, and turning what you learn into deployable code.</p>
-  <p>Rather than explaining the benchmark in the abstract, this page traces <b>one real published paper</b> — <b>Fang, Jiang &amp; Tambe (2013), <i>Protecting Moving Targets with Multiple Mobile Resources (CASS)</i></b> [<a href="#ref-cass">1</a>] — step by step from the raw paper all the way to: <b>(1)</b> the generated task files, <b>(2)</b> the exact Turn-0 prompt and multi-turn conversation sent to the tested LLM, <b>(3)</b> the exact JSON model and runnable Python solver the LLM outputs, and <b>(4)</b> the exact scores produced by the harbor simulator. The final section zooms out to all 25 real-world tasks.</p>
+  <p>Rather than explaining the benchmark in the abstract, this page traces <b>one real published paper</b> — <b>Fang, Jiang &amp; Tambe (2013), <i>Protecting Moving Targets with Multiple Mobile Resources (CASS)</i></b> [<a href="#ref-cass">1</a>] — step by step from the raw paper all the way to: <b>(1)</b> the generated task knowledge base and simulator, <b>(2)</b> the exact Turn-0 prompt and multi-turn conversation sent to the tested LLM, <b>(3)</b> the exact JSON model and runnable Python solver the LLM outputs, and <b>(4)</b> the exact scores produced by the harbor simulator. The final section zooms out to all 25 real-world tasks.</p>
 </div>
 
 <figure>
 <figcaption><span class="lead">Figure 1</span> Complete lifecycle of a single benchmark task, illustrated concretely with the <b>Ferry Escort Patrolling</b> paper (Fang et al., 2013).</figcaption>
 <div class="schem">
-<svg viewBox="0 0 820 156" role="img" aria-label="End-to-end StratModel-Bench lifecycle using Fang et al. 2013 Ferry Escort">
+<svg viewBox="0 0 830 156" role="img" aria-label="End-to-end StratModel-Bench lifecycle using Fang et al. 2013 Ferry Escort">
   <defs>
     <marker id="ar1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#111114"/></marker>
     <marker id="ab1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#0072b2"/></marker>
@@ -225,44 +225,44 @@ ol.refs li{margin:5px 0}
   <!-- Stage 1 -->
   <rect x="6" y="14" width="166" height="122" rx="4" fill="#f7f7f8" stroke="#686871" stroke-width="1.4"/>
   <text x="89" y="34" text-anchor="middle" font-size="11" font-weight="600" fill="#686871">STEP 1 · INPUT PAPER</text>
-  <text x="89" y="53" text-anchor="middle" font-size="12" font-weight="600" fill="#111114">Fang et al. (2013)</text>
-  <text x="89" y="72" text-anchor="middle" font-size="10.2" fill="#3f3f46">3 moving ferries, 2 patrol boats</text>
+  <text x="89" y="53" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111114">Fang et al. (2013)</text>
+  <text x="89" y="72" text-anchor="middle" font-size="10.2" fill="#3f3f46">3 ferries, 2 patrol boats</text>
   <text x="89" y="88" text-anchor="middle" font-size="10.2" fill="#3f3f46">Earlier v1: 5-min ticks</text>
   <text x="89" y="104" text-anchor="middle" font-size="10.2" fill="#3f3f46">Real v2: continuous gaps</text>
   <text x="89" y="124" text-anchor="middle" font-size="9.5" fill="#0072b2" font-weight="600">→ Automated pipeline</text>
 
   <!-- Stage 2 -->
-  <rect x="200" y="14" width="186" height="122" rx="4" fill="#f4f8fb" stroke="#0072b2" stroke-width="1.5"/>
-  <text x="293" y="34" text-anchor="middle" font-size="11" font-weight="600" fill="#0072b2">STEP 2 · TASK + ORACLE</text>
-  <text x="293" y="53" text-anchor="middle" font-size="12" font-weight="600" fill="#111114">world_bible.json</text>
-  <text x="293" y="72" text-anchor="middle" font-size="10.2" fill="#3f3f46">Masked Turn-0 brief + JSON</text>
-  <text x="293" y="88" text-anchor="middle" font-size="10.2" fill="#3f3f46">7 hidden facts (15.0 bits)</text>
-  <text x="293" y="104" text-anchor="middle" font-size="10.2" fill="#3f3f46">3 distractors + wrong hunch</text>
-  <text x="293" y="124" text-anchor="middle" font-size="9.5" fill="#0072b2" font-weight="600">Budget: 2.5–5.0 bits / turn</text>
+  <rect x="198" y="14" width="186" height="122" rx="4" fill="#f4f8fb" stroke="#0072b2" stroke-width="1.5"/>
+  <text x="291" y="34" text-anchor="middle" font-size="11" font-weight="600" fill="#0072b2">STEP 2 · TASK + ORACLE</text>
+  <text x="291" y="53" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111114">Task Knowledge Base</text>
+  <text x="291" y="72" text-anchor="middle" font-size="10.2" fill="#3f3f46">Masked Turn-0 brief + JSON</text>
+  <text x="291" y="88" text-anchor="middle" font-size="10.2" fill="#3f3f46">7 hidden facts (15.0 bits)</text>
+  <text x="291" y="104" text-anchor="middle" font-size="10.2" fill="#3f3f46">3 distractors + wrong hunch</text>
+  <text x="291" y="124" text-anchor="middle" font-size="9.5" fill="#0072b2" font-weight="600">Budget: 2.5–5.0 bits / turn</text>
 
   <!-- Stage 3 -->
-  <rect x="424" y="14" width="176" height="122" rx="4" fill="#fff8eb" stroke="#e69f00" stroke-width="1.5"/>
-  <text x="512" y="34" text-anchor="middle" font-size="11" font-weight="600" fill="#9a6700">STEP 3 · TESTED LLM</text>
-  <text x="512" y="53" text-anchor="middle" font-size="12" font-weight="600" fill="#111114">Dialogue → 2 Outputs</text>
-  <text x="512" y="72" text-anchor="middle" font-size="10.2" fill="#3f3f46">Multi-turn plain questions</text>
-  <text x="512" y="88" text-anchor="middle" font-size="10.2" fill="#3f3f46">1) GameSpec JSON model</text>
-  <text x="512" y="104" text-anchor="middle" font-size="10.2" fill="#3f3f46">2) compute_policy() Python</text>
-  <text x="512" y="124" text-anchor="middle" font-size="9.5" fill="#9a6700" font-weight="600">≤ 3 local syntax debug retries</text>
+  <rect x="420" y="14" width="176" height="122" rx="4" fill="#fff8eb" stroke="#e69f00" stroke-width="1.5"/>
+  <text x="508" y="34" text-anchor="middle" font-size="11" font-weight="600" fill="#9a6700">STEP 3 · TESTED LLM</text>
+  <text x="508" y="53" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111114">Dialogue → 2 Outputs</text>
+  <text x="508" y="72" text-anchor="middle" font-size="10.2" fill="#3f3f46">Multi-turn plain questions</text>
+  <text x="508" y="88" text-anchor="middle" font-size="10.2" fill="#3f3f46">1) Structured JSON model</text>
+  <text x="508" y="104" text-anchor="middle" font-size="10.2" fill="#3f3f46">2) Runnable Python solver</text>
+  <text x="508" y="124" text-anchor="middle" font-size="9.5" fill="#9a6700" font-weight="600">≤ 3 local syntax debug retries</text>
 
   <!-- Stage 4 -->
-  <rect x="628" y="14" width="186" height="122" rx="4" fill="#f2faf6" stroke="#009e73" stroke-width="1.5"/>
-  <text x="721" y="34" text-anchor="middle" font-size="11" font-weight="600" fill="#0b5d3b">STEP 4 · SIMULATOR GRADE</text>
-  <text x="721" y="53" text-anchor="middle" font-size="12" font-weight="600" fill="#111114">envelope.py (Zero Judge)</text>
-  <text x="721" y="72" text-anchor="middle" font-size="10.2" fill="#3f3f46">Runs code in Python sandbox</text>
-  <text x="721" y="88" text-anchor="middle" font-size="10.2" fill="#3f3f46">Finds worst continuous attack</text>
-  <text x="721" y="104" text-anchor="middle" font-size="10.2" fill="#3f3f46">Re-runs on 3 shifted harbors</text>
-  <text x="721" y="124" text-anchor="middle" font-size="9.5" fill="#0b5d3b" font-weight="600">v1 = 0.07 · Parametric v2 = 1.00</text>
+  <rect x="622" y="14" width="202" height="122" rx="4" fill="#f2faf6" stroke="#009e73" stroke-width="1.5"/>
+  <text x="723" y="34" text-anchor="middle" font-size="11" font-weight="600" fill="#0b5d3b">STEP 4 · SIMULATOR GRADE</text>
+  <text x="723" y="53" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111114">Game Simulator (Zero Judge)</text>
+  <text x="723" y="72" text-anchor="middle" font-size="10.2" fill="#3f3f46">Runs code in Python sandbox</text>
+  <text x="723" y="88" text-anchor="middle" font-size="10.2" fill="#3f3f46">Finds worst continuous attack</text>
+  <text x="723" y="104" text-anchor="middle" font-size="10.2" fill="#3f3f46">Re-runs on 3 shifted harbors</text>
+  <text x="723" y="124" text-anchor="middle" font-size="9.5" fill="#0b5d3b" font-weight="600">v1 = 0.07 · Parametric v2 = 1.00</text>
 
   <!-- Arrows -->
-  <line x1="172" y1="75" x2="198" y2="75" stroke="#111114" stroke-width="1.5" marker-end="url(#ar1)"/>
-  <line x1="388" y1="75" x2="422" y2="75" stroke="#0072b2" stroke-width="1.6" marker-start="url(#ab1)" marker-end="url(#ab1)"/>
-  <text x="405" y="62" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0072b2">T turns</text>
-  <line x1="600" y1="75" x2="626" y2="75" stroke="#111114" stroke-width="1.5" marker-end="url(#ar1)"/>
+  <line x1="172" y1="75" x2="196" y2="75" stroke="#111114" stroke-width="1.5" marker-end="url(#ar1)"/>
+  <line x1="386" y1="75" x2="418" y2="75" stroke="#0072b2" stroke-width="1.6" marker-start="url(#ab1)" marker-end="url(#ab1)"/>
+  <text x="402" y="62" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0072b2">T turns</text>
+  <line x1="596" y1="75" x2="620" y2="75" stroke="#111114" stroke-width="1.5" marker-end="url(#ar1)"/>
 </svg>
 </div>
 </figure>
@@ -292,7 +292,7 @@ ol.refs li{margin:5px 0}
   </div>
 </div>
 
-<h3>Concrete Transformation: From One Paper Equation to Two Task Files</h3>
+<h3>Concrete Transformation: From One Paper Rule to Knowledge Base &amp; Simulator</h3>
 <p>Before diving into the geometry, here is literally what happens to a single rule from Fang et al. (2013) — <i>"boats move at up to v<sub>m</sub> = 24 knots, protect within r<sub>e</sub> = 0.50 nautical miles (nm), and face continuous mid-channel attacks"</i> — as it passes through the Paper-to-Task pipeline:</p>
 
 <div class="grid3">
@@ -302,19 +302,19 @@ ol.refs li{margin:5px 0}
     <p style="margin:0">The pipeline removes timetables, boat speed (<code>24 knots</code>), interception radius (<code>0.50 nm</code>), and continuous attack rules from the Turn-0 prompt and masks <i>USCG CASS</i> as <code>HarborLine Ferry Security Command</code>.</p>
   </div>
   <div class="xform-card amber">
-    <div class="xk">2. Compiled into world_bible.json</div>
+    <div class="xk">2. Compiled into Knowledge Base</div>
     <div class="xt">Plain-language 3-level Oracle script</div>
     <p style="margin:0">Equations are rewritten with zero math or jargon into 3 progressive clues — e.g., <i>"faster than ferries"</i> (+0.50 bits) → <i>"roughly 20–30 knots"</i> (+0.75 bits) → <i>"capped at 24 knots / 2 markers per 5 min"</i> (+0.75 bits).</p>
   </div>
   <div class="xform-card green">
-    <div class="xk">3. Built into envelope.py</div>
+    <div class="xk">3. Built into Game Simulator</div>
     <div class="xt">Deterministic simulator + 3 shifts</div>
-    <p style="margin:0">Encodes exact continuous-time coverage checks for any submitted <code>compute_policy()</code>, plus 3 shifted harbors (1 boat offline; doubled F2 loss; slower 16-knot fog + 0.45 nm range) to catch hardcoding.</p>
+    <p style="margin:0">Encodes exact continuous-time coverage checks for any submitted Python policy solver, plus 3 shifted harbors (1 boat offline; doubled F2 loss; slower 16-knot fog + 0.45 nm range) to catch hardcoding.</p>
   </div>
 </div>
 
 <figure>
-<figcaption><span class="lead">Figure 2</span> The exact harbor geometry encoded in <code>sec_05_ferry_escort</code>. <b>Left:</b> Exact 07:00–08:00 trajectories of ferries F1, F2, and F3 across the 5.2 nautical-mile (nm) channel (7 markers, 5-minute checkpoints). Parking boats at Terminals A &amp; B (the captain's wrong hunch) leaves mid-channel crossings completely exposed. <b>Right:</b> Zooming into 07:25–07:30 shows why the earlier discrete model (<i>v</i><sub>1</sub>) collapses from 70.6% to <b>4.9% coverage</b> during a 2.1-minute mid-step gap (07:26:27–07:28:33), while the continuous-time model (<i>v</i><sub>2</sub>) holds ≥ 70.6% protection at every single second.</figcaption>
+<figcaption><span class="lead">Figure 2</span> The exact harbor geometry encoded in the <b>Ferry Escort</b> task. <b>Left:</b> Exact 07:00–08:00 trajectories of ferries F1, F2, and F3 across the 5.2 nautical-mile (nm) channel (7 markers, 5-minute checkpoints). Parking boats at Terminals A &amp; B (the captain's wrong hunch) leaves mid-channel crossings completely exposed. <b>Right:</b> Zooming into 07:25–07:30 shows why the earlier discrete model (<i>v</i><sub>1</sub>) collapses from 70.6% to <b>4.9% coverage</b> during a 2.1-minute mid-step gap (07:26:27–07:28:33), while the continuous-time model (<i>v</i><sub>2</sub>) holds ≥ 70.6% protection at every single second.</figcaption>
 <div class="schem">
 <svg viewBox="0 0 800 326" role="img" aria-label="Space-time trajectories of ferries F1, F2, F3 and zoom-in showing why discrete v1 fails between 07:25 and 07:30 while continuous v2 succeeds">
   <defs>
@@ -402,7 +402,7 @@ ol.refs li{margin:5px 0}
   <!-- Red blind-spot shading for v1 (t=26.44 to 28.56 -> x=561.2 to 656.8) -->
   <rect x="561.2" y="58" width="95.6" height="57" fill="rgba(196,60,25,0.16)"/>
   <text x="609" y="77" text-anchor="middle" font-size="10" font-weight="600" fill="#8a2416">v₁ blind spot</text>
-  <text x="609" y="90" text-anchor="middle" font-size="9.5" fill="#8a2416">cov. drops to 4.9%</text>
+  <text x="609" y="90" text-anchor="middle" font-size="9" fill="#8a2416">cov. drops to 4.9%</text>
 
   <!-- Horizontal marker line x5 (y=157) -->
   <line x1="496" y1="157" x2="722" y2="157" stroke="#e5e5e8" stroke-width="1"/>
@@ -445,13 +445,13 @@ ol.refs li{margin:5px 0}
 </div>
 </figure>
 
-<h3>Full Mapping: Every Piece of Fang et al. (2013) → <code>world_bible.json</code> &amp; <code>envelope.py</code></h3>
-<p>Every task in StratModel-Bench consists of two files: <b>(1) <code>world_bible.json</code></b> (what is shown at Turn 0 vs. what stays hidden inside the Oracle) and <b>(2) <code>envelope.py</code></b> (the deterministic simulator and shifted test suite):</p>
+<h3>Full Mapping: Every Piece of Fang et al. (2013) → Task Knowledge Base &amp; Game Simulator</h3>
+<p>Every task in StratModel-Bench consists of two components: <b>(1) the Task Knowledge Base</b> (what is shown at Turn 0 vs. what stays hidden inside the Oracle) and <b>(2) the Game Simulator</b> (the deterministic grader and shifted test suite):</p>
 
 <div class="tw">
 <table class="t-scroll">
   <thead>
-    <tr><th>What Exists in Fang et al. (2013)</th><th>What the Pipeline Builds</th><th>Exact Example in <code>sec_05_ferry_escort</code></th></tr>
+    <tr><th>What Exists in Fang et al. (2013)</th><th>What the Pipeline Builds</th><th>Exact Example in Ferry Escort</th></tr>
   </thead>
   <tbody>
     <tr>
@@ -461,12 +461,12 @@ ol.refs li{margin:5px 0}
     </tr>
     <tr>
       <td><b>Publicly visible logistics</b><br><span class="small mut">Channel length, fleet counts, ferry stakes</span></td>
-      <td><b>Turn-0 <code>instance_params</code> JSON</b><br><span class="small mut">Scrubbed of hidden game rules</span></td>
+      <td><b>Turn-0 public parameters (JSON)</b><br><span class="small mut">Scrubbed of hidden game rules</span></td>
       <td>Exposes corridor grid, time steps, 2 boats, and ferry payoffs (<code>F1: +2 / −12</code>, <code>F2: +2 / −10</code>, <code>F3: +1.5 / −8.5</code>). Deliberately hides timetables, boat speed, radius, and attack rules.</td>
     </tr>
     <tr>
       <td><b>Formal equations &amp; hidden assumptions</b><br><span class="small mut">Schedules S<sub>q</sub>(t), v<sub>m</sub>, r<sub>e</sub>, continuous attacks</span></td>
-      <td><b>7 hidden facts in <code>world_bible.json</code></b><br><span class="small mut">Plain language, 3 levels, 15.0 bits</span></td>
+      <td><b>7 hidden facts in Knowledge Base</b><br><span class="small mut">Plain language, 3 levels, 15.0 bits</span></td>
       <td>Unpacked into 7 facts in prerequisite order (channel → timetables; speed → interception radius → continuous gaps → surveillance → worst-case objective), each in plain harbor English.</td>
     </tr>
     <tr>
@@ -476,23 +476,23 @@ ol.refs li{margin:5px 0}
     </tr>
     <tr>
       <td><b>Continuous-time equilibrium solver</b><br><span class="small mut">Single linear program (minimax)</span></td>
-      <td><b>Executable simulator <code>envelope.py</code></b><br><span class="small mut">Domain API + 3 shifts + scaled fleet</span></td>
+      <td><b>Executable Game Simulator</b><br><span class="small mut">Domain API + 3 shifts + scaled fleet</span></td>
       <td>Defines <code>compute_policy(instance_params)</code> returning patrol transition flows, scores exact continuous-time coverage, and re-runs the code on 3 shifted harbors + a 5-ferry scaled fleet.</td>
     </tr>
   </tbody>
 </table>
 </div>
 
-<h3>Inside <code>world_bible.json</code>: The 7 Hidden Facts and What "Bits" Mean</h3>
+<h3>Inside the Task Knowledge Base: The 7 Hidden Facts and What "Bits" Mean</h3>
 <p>Simply limiting an Oracle to "two facts per turn" is ambiguous because a vague clue (<i>"patrol boats are faster than ferries"</i>) carries far less information than an exact number (<i>"maximum speed is 24 knots"</i>). Instead, we measure revealed information in standard <b>bits</b>, where <b>1 bit cuts the remaining space of possibilities in half</b> (<span class="math">log</span><sub>2</sub> 2 = 1):</p>
 <ul>
-  <li><b>Narrowing a numeric range (3 progressive levels):</b> Narrowing a parameter interval from width <span class="math">W</span><sub>old</sub> to <span class="math">W</span><sub>new</sub> gives <span class="math">log</span><sub>2</sub>(<span class="math">W</span><sub>old</sub> / <span class="math">W</span><sub>new</sub>) bits. Below is the exact 3-level progression for <code>P3_PATROL_BOAT_SPEED</code>:</li>
+  <li><b>Narrowing a numeric range (3 progressive levels):</b> Narrowing a parameter interval from width <span class="math">W</span><sub>old</sub> to <span class="math">W</span><sub>new</sub> gives <span class="math">log</span><sub>2</sub>(<span class="math">W</span><sub>old</sub> / <span class="math">W</span><sub>new</sub>) bits. Below is the exact 3-level progression for <b>Patrol Boat Speed (Fact P3)</b>:</li>
   <li><b>Narrowing discrete modeling choices:</b> Pinpointing 1 true strategic assumption out of 4 plausible candidates (for example, continuous mid-channel attacks vs. terminal-only or discrete-tick attacks) provides <span class="math">log</span><sub>2</sub>(4 / 1) = <b>2.00 bits</b>.</li>
 </ul>
 
 <div class="grid2">
   <div class="panel">
-    <div class="panel-head"><span>All 7 Hidden Facts (15.0 Bits Total)</span><span class="fname">world_bible.json</span></div>
+    <div class="panel-head"><span>All 7 Hidden Facts (15.0 Bits Total)</span><span class="fname">Task Knowledge Base</span></div>
     <div class="panel-body" style="padding:8px 12px">
       <table style="border-top:0;border-bottom:0;font-size:12.5px">
         <thead><tr><th>Fact (Prerequisite Order)</th><th class="n">Bits</th><th>Shift?</th></tr></thead>
@@ -528,7 +528,7 @@ ol.refs li{margin:5px 0}
 </div>
 
 <figure>
-<figcaption><span class="lead">Figure 3</span> Closed-loop automated verification and repair before any task is admitted. On <code>sec_05_ferry_escort</code>, the best Turn-0 heuristic (<code>uniform_stationary</code>) scores <b>0.405 ≤ 0.50</b>, Shapley fact weights sum to <b>1.000</b>, plain replies contain zero jargon or formulas, and the parametric solver scores <b>1.00</b> on the nominal harbor and passes <b>3/3</b> shifted tests.</figcaption>
+<figcaption><span class="lead">Figure 3</span> Closed-loop automated verification and repair before any task is admitted. On <b>Ferry Escort</b>, the best Turn-0 heuristic (uniformly spreading boats across all 7 markers) scores <b>0.405 ≤ 0.50</b>, Shapley fact weights sum to <b>1.000</b>, plain replies contain zero jargon or formulas, and the parametric solver scores <b>1.00</b> on the nominal harbor and passes <b>3/3</b> shifted tests.</figcaption>
 <div class="schem">
 <svg viewBox="0 0 790 166" role="img" aria-label="Closed-loop automated Paper-to-Task verification and repair pipeline">
   <defs>
@@ -536,25 +536,25 @@ ol.refs li{margin:5px 0}
     <marker id="pr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#c43c19"/></marker>
   </defs>
   <rect x="6" y="12" width="138" height="76" rx="4" fill="#f4f8fb" stroke="#0072b2" stroke-width="1.4"/>
-  <text x="75" y="33" text-anchor="middle" font-size="11" font-weight="600" fill="#111114">1. Extract Skeleton</text>
+  <text x="75" y="33" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111114">1. Extract Skeleton</text>
   <text x="75" y="51" text-anchor="middle" font-size="9.8" fill="#3f3f46">Public vs. hidden facts</text>
   <text x="75" y="66" text-anchor="middle" font-size="9.8" fill="#3f3f46">Distractors &amp; hunch</text>
 
   <rect x="166" y="12" width="146" height="76" rx="4" fill="#f4f8fb" stroke="#0072b2" stroke-width="1.4"/>
-  <text x="239" y="33" text-anchor="middle" font-size="11" font-weight="600" fill="#111114">2. Plain-Language Facts</text>
+  <text x="239" y="33" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111114">2. Plain-Language Facts</text>
   <text x="239" y="51" text-anchor="middle" font-size="9.8" fill="#3f3f46">3 progressive levels</text>
   <text x="239" y="66" text-anchor="middle" font-size="9.8" fill="#3f3f46">Bit weights &amp; order</text>
 
   <rect x="334" y="12" width="142" height="76" rx="4" fill="#f4f8fb" stroke="#0072b2" stroke-width="1.4"/>
-  <text x="405" y="33" text-anchor="middle" font-size="11" font-weight="600" fill="#111114">3. Simulator &amp; Shifts</text>
+  <text x="405" y="33" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111114">3. Simulator &amp; Shifts</text>
   <text x="405" y="51" text-anchor="middle" font-size="9.8" fill="#3f3f46">Domain Python API</text>
   <text x="405" y="66" text-anchor="middle" font-size="9.8" fill="#3f3f46">3 shifts + manipulation</text>
 
   <rect x="498" y="12" width="286" height="76" rx="4" fill="#fff8eb" stroke="#e69f00" stroke-width="1.5"/>
-  <text x="641" y="31" text-anchor="middle" font-size="11" font-weight="600" fill="#111114">4. Four Automated Quality Checks</text>
-  <text x="641" y="48" text-anchor="middle" font-size="9.6" fill="#3f3f46">① Turn-0 heuristics ≤ 0.50  ·  ② Valid order &amp; bits</text>
-  <text x="641" y="63" text-anchor="middle" font-size="9.6" fill="#3f3f46">③ Zero jargon/formula leaks  ·  ④ Solver passes 3/3 shifts</text>
-  <text x="641" y="79" text-anchor="middle" font-size="9.6" fill="#0b5d3b" font-weight="600">All 4 pass → Admitted to benchmark (25 / 25)</text>
+  <text x="641" y="31" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111114">4. Four Automated Quality Checks</text>
+  <text x="641" y="48" text-anchor="middle" font-size="9.5" fill="#3f3f46">① Turn-0 heuristics ≤ 0.50 · ② Valid order &amp; bits</text>
+  <text x="641" y="63" text-anchor="middle" font-size="9.5" fill="#3f3f46">③ Zero jargon/formula leaks · ④ Passes 3/3 shifts</text>
+  <text x="641" y="79" text-anchor="middle" font-size="9.5" fill="#0b5d3b" font-weight="600">All 4 pass → Admitted to benchmark (25 / 25)</text>
 
   <line x1="144" y1="50" x2="164" y2="50" stroke="#111114" stroke-width="1.4" marker-end="url(#pa)"/>
   <line x1="312" y1="50" x2="332" y2="50" stroke="#111114" stroke-width="1.4" marker-end="url(#pa)"/>
@@ -563,7 +563,7 @@ ol.refs li{margin:5px 0}
   <!-- Repair loop -->
   <rect x="190" y="110" width="300" height="46" rx="4" fill="#fdf4f2" stroke="#c43c19" stroke-width="1.4"/>
   <text x="340" y="129" text-anchor="middle" font-size="10.5" font-weight="600" fill="#8a2416">5. Targeted Repair (up to 3 rounds)</text>
-  <text x="340" y="145" text-anchor="middle" font-size="9.6" fill="#3f3f46">Scrub leftover jargon/equations, fix order/bits, flag solver gaps</text>
+  <text x="340" y="145" text-anchor="middle" font-size="9.4" fill="#3f3f46">Scrub jargon/formulas, fix order/bits, flag solver gaps</text>
 
   <path d="M600,88 L600,133 L492,133" fill="none" stroke="#c43c19" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#pr)"/>
   <text x="546" y="126" text-anchor="middle" font-size="9.5" font-weight="600" fill="#c43c19">Any check fails</text>
@@ -574,7 +574,7 @@ ol.refs li{margin:5px 0}
 </figure>
 
 <details class="fold">
-  <summary>Inspect raw excerpt of <code>data/tasks/sec_05_ferry_escort/world_bible.json</code> (actual task file)</summary>
+  <summary>Inspect raw JSON excerpt of the actual Ferry Escort task knowledge base</summary>
   <pre class="wrap"><code>{
   "task_id": "sec_05_ferry_escort",
   "alias_map": {
@@ -620,11 +620,11 @@ ol.refs li{margin:5px 0}
 <span class="eyebrow amber">Step 2 of 4 · Task → Multi-Turn LLM Test</span>
 <h2 class="sec">2. How the Task Is Sent to the Tested LLM &amp; Talked Through</h2>
 
-<p>When an evaluation episode begins, the tested LLM acts as a modeling consultant interviewing a fixed, separate <b>Oracle</b> whose replies are strictly gated in code by <code>world_bible.json</code>. The LLM never sees the paper or hidden facts. At <b>Turn 0</b>, the harness sends the LLM the system instructions plus <b>three exact context blocks</b>:</p>
+<p>When an evaluation episode begins, the tested LLM acts as a modeling consultant interviewing a fixed, separate <b>Oracle</b> whose replies are strictly gated in code by the task knowledge base. The LLM never sees the paper or hidden facts. At <b>Turn 0</b>, the harness sends the LLM the system instructions plus <b>three exact context blocks</b>:</p>
 
 <div class="prompt-stack">
   <div class="pblock">
-    <div class="pblock-h"><span>Turn-0 Block 1 · System Role, Masked Brief &amp; Captain's Wrong Hunch</span><span class="fname">ELICITOR_SYSTEM_PROMPT + get_public_brief()</span></div>
+    <div class="pblock-h"><span>Turn-0 Block 1 · System Role, Masked Brief &amp; Captain's Wrong Hunch</span><span class="fname">Consultation instructions &amp; brief</span></div>
     <div class="pblock-b">
       <p style="margin-top:0" class="small mut"><b>System rule:</b> <i>"You are an applied mathematical modeling consultant advising a real-world organization. You may ask up to T clarifying questions across multiple turns (at most 2 questions per turn). The stakeholder knows operational reality but may NOT know academic jargon. When ready to formulate your model and write code, reply with exact token: <code>READY_TO_MODEL</code>."</i></p>
       <p><b>Stakeholder problem brief:</b> HarborLine Ferry Security Command operates 2 fast patrol boats to escort 3 commuter ferries (F1, F2, and F3) during the 07:00–08:00 morning rush between Terminal A and Terminal B along a 5.2 nautical-mile harbor waterway. Patrol plans are dispatched on a 13-by-7 space-time patrol grid covering 5-minute checkpoints from 07:00 to 08:00 across 7 evenly spaced channel markers from Terminal A to Terminal B. We need a randomized patrol-boat transition schedule across these markers that protects the ferries over the full rush hour.</p>
@@ -634,7 +634,7 @@ ol.refs li{margin:5px 0}
 
   <div class="grid2" style="margin:0">
     <div class="pblock">
-      <div class="pblock-h"><span>Turn-0 Block 2 · Exact Public <code>instance_params</code> JSON</span><span class="fname">envelope.get_public_params(masked=True)</span></div>
+      <div class="pblock-h"><span>Turn-0 Block 2 · Exact Public Input JSON (<code>instance_params</code>)</span><span class="fname">Entity-masked, hidden rules removed</span></div>
       <pre><code>{
   "organization": "HarborLine Ferry Security Command",
   "corridor_terminals": ["Terminal_A", "Terminal_B"],
@@ -658,7 +658,7 @@ ol.refs li{margin:5px 0}
     </div>
 
     <div class="pblock">
-      <div class="pblock-h"><span>Turn-0 Block 3 · Exact Python API Contract</span><span class="fname">envelope.api_contract_doc</span></div>
+      <div class="pblock-h"><span>Turn-0 Block 3 · Exact Python Function Interface</span><span class="fname">Required solver signature &amp; constraints</span></div>
       <pre class="wrap"><code>Implement `def compute_policy(instance_params: dict) -&gt; dict:` returning:
   {"transition_flows": {"t_i:x_j-&gt;t_{i+1}:x_{j'}": float, ...}}
 
@@ -695,7 +695,7 @@ Optional shifted keys in instance_params may include:
 </div>
 
 <h3>Concrete Multi-Turn Dialogue Example (Actual O<sub>2</sub> Run on Ferry Escort)</h3>
-<p>Below is an exact 7-turn conversation executed directly against our deterministic <code>O2_noisy_biased</code> Oracle controller on <code>sec_05_ferry_escort</code> (in live frontier evaluations, a fixed 9B Oracle model verbalizes these exact controller-authorized facts under the same leak and omission checks). Color tags show what the controller enforces on every turn:</p>
+<p>Below is an exact 7-turn conversation executed directly against our deterministic <b>O<sub>2</sub> (Noisy &amp; Biased)</b> Oracle controller on <b>Ferry Escort</b> (in live frontier evaluations, a fixed 9B Oracle model verbalizes these exact controller-authorized facts under the same leak and omission checks). Color tags show what the controller enforces on every turn:</p>
 
 <!-- Turn 1 -->
 <div class="turn-card blocked">
@@ -843,27 +843,19 @@ Optional shifted keys in instance_params may include:
 <span class="eyebrow">Step 3 of 4 · Concrete LLM Output</span>
 <h2 class="sec">3. What the Tested LLM Actually Outputs</h2>
 
-<p>Once the LLM sends <code>READY_TO_MODEL</code> (or hits its turn budget), the harness moves to <b>Phase 2 (Modeling &amp; Code Synthesis)</b>: it passes the Turn-0 context plus the full consultation transcript to the LLM under <code>MODELER_SYSTEM_PROMPT</code>, instructing it to return <b>two fenced blocks</b> — <b>(1) a structured <code>GameSpec</code> JSON</b> and <b>(2) an executable Python function <code>compute_policy(instance_params)</code></b> that solves dynamically from <code>instance_params</code> without hardcoding. The harness validates syntax and public schema in an isolated sandbox (up to <b>3 local debug retries</b>, with zero access to the hidden simulator).</p>
+<p>Once the LLM sends <code>READY_TO_MODEL</code> (or hits its turn budget), the harness moves to <b>Phase 2 (Modeling &amp; Code Synthesis)</b>: it passes the Turn-0 context plus the full consultation transcript to the LLM with modeling-phase instructions, asking it to return <b>two fenced blocks</b> — <b>(1) a structured game-model JSON</b> and <b>(2) an executable Python function <code>compute_policy(instance_params)</code></b> that solves dynamically from <code>instance_params</code> without hardcoding. The harness validates syntax and public schema in an isolated sandbox (up to <b>3 local debug retries</b>, with zero access to the hidden simulator).</p>
 
 <div class="grid2">
   <div class="panel">
-    <div class="panel-head"><span>LLM Output 1 · Structured Game Model</span><span class="fname">```json GameSpec (SSE = Strong Stackelberg Equilibrium)</span></div>
-    <pre><code>{
+    <div class="panel-head"><span>LLM Output 1 · Structured Game Model (JSON)</span><span class="fname">SSE = Strong Stackelberg Equilibrium</span></div>
+    <pre class="wrap"><code>{
   "players": [
     "HarborLine Security (Defender)",
     "Hostile Maritime Planner (Attacker)"
   ],
-  "information_structure":
-    "Defender commits to randomized patrol flows;
-     attacker observes long-run coverage odds
-     p_q(t) but not the daily random realization.",
-  "timing_structure":
-    "Leader-follower over continuous time
-     t in [0, 60] min along 1D corridor [0, 5.2] nm.",
-  "behavior_model":
-    "Zero-sum rational adversary picking the single
-     (ferry q, continuous instant t) maximizing
-     expected fleet damage.",
+  "information_structure": "Defender commits to randomized patrol flows; attacker observes long-run coverage odds p_q(t) but not the daily random realization.",
+  "timing_structure": "Leader-follower over continuous time t in [0, 60] min along 1D corridor [0, 5.2] nm.",
+  "behavior_model": "Zero-sum rational adversary picking the single (ferry q, continuous instant t) maximizing expected fleet damage.",
   "solution_concept": "SSE",
   "stated_assumptions": [
     "Exact F1/F2/F3 schedules (15.6 kt, 10m dwell)",
@@ -1053,7 +1045,7 @@ def compute_policy(instance_params: dict) -&gt; dict:
     "t_1:x_1-&gt;t_2:x_3": 0.343458,
     "t_1:x_2-&gt;t_2:x_3": 0.362150,
     "t_1:x_4-&gt;t_2:x_3": 0.637850,
-    /* ... 47 more edges through t_11-&gt;t_12 ... */
+    # ... 47 more edges through t_11-&gt;t_12 ...
   }
 }</code></pre>
   </div>
@@ -1096,7 +1088,7 @@ def compute_policy(instance_params: dict) -&gt; dict:
 <span class="eyebrow green">Step 4 of 4 · Executable Simulator Grading</span>
 <h2 class="sec">4. How the Simulator Scores the Output (Zero LLM Judge)</h2>
 
-<p>StratModel-Bench never asks another LLM to grade text or match a single reference equation (two different valid algorithms can both be optimal). Instead, <code>envelope.py</code> runs the submitted policy <span class="math">π</span> inside a locked Python 3.12 sandbox, checks every physical constraint, computes the adversary's best attack in continuous time to get raw defender utility <span class="math">U</span>(<span class="math">π</span>), and maps it onto a normalized score <span class="math">R</span>(<span class="math">π</span>) from <b>0.00</b> (naive baseline) to <b>1.00</b> (full-information optimal), while crashing or infeasible code scores <b>−1.00</b>:</p>
+<p>StratModel-Bench never asks another LLM to grade text or match a single reference equation (two different valid algorithms can both be optimal). Instead, the <b>Game Simulator</b> runs the submitted policy <span class="math">π</span> inside a locked Python 3.12 sandbox, checks every physical constraint, computes the adversary's best attack in continuous time to get raw defender utility <span class="math">U</span>(<span class="math">π</span>), and maps it onto a normalized score <span class="math">R</span>(<span class="math">π</span>) from <b>0.00</b> (naive baseline) to <b>1.00</b> (full-information optimal), while crashing or infeasible code scores <b>−1.00</b>:</p>
 
 <div class="eq"><span class="math">R</span>(<span class="math">π</span>) = <span class="frac"><span class="num"><span class="math">U</span>(<span class="math">π</span>) − <span class="math">U</span><sub>naive</sub></span><span class="den">max(<span class="math">U</span><sub>v1</sub>, <span class="math">U</span><sub>v2</sub>) − <span class="math">U</span><sub>naive</sub></span></span> &nbsp;=&nbsp; <span class="frac"><span class="num"><span class="math">U</span>(<span class="math">π</span>) − (−12.00)</span><span class="den">(−2.12) − (−12.00)</span></span> &nbsp;&nbsp;&nbsp;<span class="small mut">(Ferry Escort real-world numbers)</span></div>
 
@@ -1107,7 +1099,7 @@ def compute_policy(instance_params: dict) -&gt; dict:
 <table class="t-wide">
   <thead>
     <tr>
-      <th>Submission Evaluated in <code>envelope.py</code></th>
+      <th>Submission Evaluated in Game Simulator</th>
       <th class="n">Earlier v<sub>1</sub><br>Utility (Score)</th>
       <th class="n">Perturbed<br>Utility (Score)</th>
       <th class="n">Real-World v<sub>2</sub><br>Utility (Score)</th>
