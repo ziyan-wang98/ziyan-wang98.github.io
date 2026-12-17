@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>StratModel-Bench · Progress Report</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:ital@1&display=swap"><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>StratModel-Bench · Interactive Game-Theoretic Modeling Benchmark</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:ital@1&display=swap"><style>
 :root{--bg:#ffffff;--fg:#111114;--fg2:#3f3f46;--mut:#686871;--line:#e5e5e8;--axis:#cdcdd4;--card:#f7f7f8;--acc:#c43c19;--chip:#efeff2;--hover:rgba(17,17,20,.03);--track:#e9e9ed;--base:#a1a1aa;--s1:#0072b2;--s2:#e69f00;--s3:#009e73;--s4:#d55e00;--s5:#cc79a7;--mark:#fff1c2;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
@@ -6,16 +6,16 @@ main{max-width:960px;margin:0 auto;padding:36px max(16px,env(safe-area-inset-rig
 a{color:inherit;text-decoration:underline;text-decoration-color:var(--axis);text-underline-offset:3px}a:hover{text-decoration-color:var(--acc)}
 h1{font-size:40px;line-height:1.12;margin:0 0 10px;font-weight:600;letter-spacing:-.02em}
 h2.sec{font-size:28px;line-height:1.25;margin:0 0 18px;font-weight:600;letter-spacing:-.02em;border-left:3px solid #000;padding-left:12px}
-h3{font-size:18px;margin:30px 0 8px;font-weight:600}
+h3{font-size:18px;margin:28px 0 8px;font-weight:600}
 p,ul,ol{margin:8px 0}li{margin:4px 0}ol,ul{padding-left:24px}
 .sub{color:var(--fg2);margin:0;font-size:16px}
 header.site{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
-nav.report-nav{max-width:960px;margin:0 auto;padding:0 16px;display:flex;gap:15px;font-size:14px;overflow-x:auto}
+nav.report-nav{max-width:960px;margin:0 auto;padding:0 16px;display:flex;gap:18px;font-size:14px;overflow-x:auto}
 .report-nav a{display:block;padding:13px 0;text-decoration:none;white-space:nowrap;color:var(--fg2)}
 .report-nav a:hover{color:var(--fg);text-decoration:underline}
 [id]{scroll-margin-top:64px}
-section.tab{margin-top:64px;font-size:16px}
-main>h1+p.sub+section.tab{margin-top:32px}
+section.tab{margin-top:60px;font-size:16px}
+main>h1+p.sub+section.tab{margin-top:28px}
 .lede p{margin:0 0 10px}
 .math{font-family:"IBM Plex Serif",Georgia,serif;font-style:italic}
 .eq{display:block;margin:12px 0;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:3px;font-size:15px;overflow-x:auto;white-space:nowrap}
@@ -27,7 +27,7 @@ main>h1+p.sub+section.tab{margin-top:32px}
 .tile .l{font-size:13px;color:var(--fg2);font-weight:500}
 .tile .v{font-size:28px;font-weight:600;line-height:1.2;margin:4px 0 4px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .tile .s{font-size:13px;color:var(--fg2);line-height:1.5}
-.callout{border-left:3px solid var(--acc);background:var(--card);padding:10px 14px;border-radius:0 6px 6px 0;font-size:14.5px;color:var(--fg2);margin:16px 0}
+.callout{border-left:3px solid var(--s1);background:#f4f8fb;padding:12px 15px;border-radius:0 6px 6px 0;font-size:14.5px;color:var(--fg);margin:16px 0}
 .mut{color:var(--fg2)}.small{font-size:13px}.na{color:var(--mut)}
 code{font:12.5px/1.4 "IBM Plex Mono",ui-monospace,monospace;background:var(--chip);border-radius:2px;padding:1px 4px}
 .tw{overflow-x:auto;margin:14px 0}
@@ -45,426 +45,350 @@ figure{margin:24px 0}
 figcaption{font-size:14.5px;line-height:1.6;color:var(--fg2);margin:0 0 10px}
 figcaption .lead{color:var(--acc);font-weight:600}
 .schem{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:12px}
-.schem svg{width:100%;height:auto;display:block;max-width:680px;margin:0 auto}
+.schem svg{width:100%;height:auto;display:block;max-width:740px;margin:0 auto}
 .schem svg text{font-family:"IBM Plex Sans",system-ui,sans-serif}
-.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:8px 22px;margin:12px 0 0;font-size:14px}
-.keys div b{font-weight:600}
-.bars{display:grid;grid-template-columns:minmax(185px,1.4fr) minmax(0,2fr);gap:8px 16px;align-items:center;font-size:14px}
+.bars{display:grid;grid-template-columns:minmax(210px,1.4fr) minmax(0,2fr);gap:8px 16px;align-items:center;font-size:14px}
 .bars .grp{grid-column:1/-1;font-size:12.5px;font-weight:600;color:var(--mut);letter-spacing:.04em;margin-top:12px;padding-bottom:2px;border-bottom:1px solid var(--line)}
 .bars .pair{display:flex;flex-direction:column;gap:3px}
 .bar{display:flex;align-items:center;gap:8px}
 .bar .track{position:relative;flex:1;height:9px;background:var(--track);max-width:420px}
 .bar .fill{position:absolute;left:0;top:0;bottom:0}
-.fill.off{background:var(--base)}.fill.on{background:var(--s1)}.fill.tk{background:var(--s3)}.fill.s2{background:var(--s2)}
+.fill.off{background:var(--base)}.fill.on{background:var(--s1)}
 .bar .bv{min-width:11em;font-size:12.5px;color:var(--fg2);font-variant-numeric:tabular-nums}
 .legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--fg2);margin:4px 0 10px}
 .legend>span{display:inline-flex;align-items:center;gap:6px}
 .sw{width:14px;height:9px;display:inline-block}
-.sw.off{background:var(--base)}.sw.on{background:var(--s1)}.sw.tk{background:var(--s3)}.sw.s2{background:var(--s2)}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px;margin:16px 0}
-.steps .st{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:14px 16px}
-.steps .st.now{border-color:var(--s1);box-shadow:inset 0 3px 0 var(--s1)}
-.steps .st.done{border-color:var(--line);box-shadow:inset 0 3px 0 var(--s3)}
-.steps .st h4{margin:0 0 6px;font-size:15.5px}
-.steps .st .tag{font-size:11.5px;font-weight:600;color:var(--mut);letter-spacing:.04em}
-.steps .st.now .tag{color:var(--s1)}
-.steps .st.done .tag{color:#0b5d3b}
-.steps .st p{margin:4px 0;font-size:14px}
-.earlier{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
-.earlier .pg{border:1px solid var(--line);border-radius:3px;padding:14px 16px}
-.earlier .pg h4{margin:0 0 4px;font-size:16px}
-.earlier .pg .when{font-size:12.5px;color:var(--mut);margin-bottom:6px}
-.earlier .pg ul{margin:6px 0 0}
-.ex{border-top:1px solid var(--line);padding-top:20px;margin-top:28px}
-.ex h3{margin-top:0}
-.ex .facts{display:flex;flex-wrap:wrap;gap:6px 10px;margin:6px 0 12px}
+.sw.off{background:var(--base)}.sw.on{background:var(--s1)}
+.stage-card{border:1px solid var(--line);border-left:3.5px solid var(--s1);border-radius:3px;padding:16px 18px;margin:18px 0;background:#ffffff}
+.stage-card.orange{border-left-color:var(--s2)}
+.stage-card.green{border-left-color:var(--s3)}
+.stage-card.red{border-left-color:var(--acc)}
+.stage-card .stag{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.05em;color:var(--s1);margin-bottom:4px;text-transform:uppercase}
+.stage-card.orange .stag{color:#9a6700}
+.stage-card.green .stag{color:#0b5d3b}
+.stage-card.red .stag{color:var(--acc)}
+.stage-card h3{margin:2px 0 8px;font-size:17.5px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 8px;margin:8px 0 12px}
 .chip{display:inline-block;font-size:12.5px;line-height:22px;padding:0 9px;border-radius:11px;background:var(--chip);color:var(--fg2)}
-.chip.good{background:#e3f1ea;color:#0b5d3b}.chip.bad{background:#fbe6e3;color:#8a2416}.chip.wip{background:#e8f2fa;color:#005282}
-.think{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:14px 16px;margin:12px 0;font-size:14px;line-height:1.6}
+.chip.good{background:#e3f1ea;color:#0b5d3b}.chip.bad{background:#fbe6e3;color:#8a2416}
+.think{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:13px 15px;margin:10px 0;font-size:14px;line-height:1.6}
 .think .part{margin:0 0 10px}.think .part:last-child{margin-bottom:0}
-.think .lab{display:block;font-size:12px;font-weight:600;color:var(--mut);letter-spacing:.04em;margin-bottom:2px}
+.think .lab{display:block;font-size:12px;font-weight:600;color:var(--mut);letter-spacing:.04em;margin-bottom:3px}
 .think q{quotes:none;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12.5px;color:var(--fg);display:block;white-space:pre-wrap;overflow-wrap:anywhere}
-mark{background:var(--mark);padding:0 1px}
 .kb{border-left:3px solid var(--s1);padding:8px 12px;margin:10px 0;font-size:14px;background:#f4f8fb}
+.kb.bad{border-left-color:var(--acc);background:#fdf4f2}
+.kb.good{border-left-color:var(--s3);background:#f2faf6}
 .kb .lab{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-bottom:2px}
-.kb q{quotes:none;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12.5px;display:block;white-space:pre-wrap;overflow-wrap:anywhere}
+.kb q{quotes:none;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:14px;color:var(--fg);display:block}
 details.fold{border:0;padding:0;margin:14px 0 4px}details.fold>summary{color:var(--fg2);font-weight:500;cursor:pointer}details.fold>summary:hover{color:var(--fg)}
 dl.fields{display:grid;grid-template-columns:190px 1fr;gap:10px 18px;margin:10px 0}
 dl.fields dt{color:var(--fg2);font-size:14px;font-weight:500}dl.fields dd{margin:0}
 ol.refs{font-size:13.5px;color:var(--fg2);padding-left:28px}ol.refs li{margin:5px 0}
 @media (max-width:640px){dl.fields{grid-template-columns:1fr}dl.fields dd{margin-bottom:8px}h1{font-size:32px}.bars{grid-template-columns:1fr}.bars .bv{min-width:0}.eq{font-size:13.5px}.frac{font-size:.9em}}
 </style></head><body>
-<header class="site"><nav class="report-nav" aria-label="Page sections"><a href="#status">Current status</a><a href="#pivot">Design update</a><a href="#matrix">2D matrix</a><a href="#protocol">How it works</a><a href="#paper-to-task">Paper-to-Task</a><a href="#open-test">Open-ended test</a><a href="#compare">Compared with</a><a href="#log">Progress log</a><a href="#now">What runs next</a><a href="#setup">Setup</a></nav></header>
+<header class="site"><nav class="report-nav" aria-label="Page sections"><a href="#overview">Overview</a><a href="#matrix">2D Benchmark</a><a href="#eval">Evaluation</a><a href="#pipeline">Paper-to-Task</a><a href="#walkthrough">Full Walkthrough</a><a href="#compare">Compare &amp; Verification</a></nav></header>
 <main>
 <h1>StratModel-Bench</h1>
-<p class="sub">Research progress report · Target: ICML 2027 (Abstract 14 Jan, Full Paper 22 Jan). An interactive benchmark mapping LLM game-theoretic modeling across <b>Oracle Expertise &amp; Revelation Speed</b> (<span class="math">O</span><sub>0</sub> → <span class="math">O</span><sub>3</sub>) × <b>Game Complexity</b> (<span class="math">C</span><sub>1</sub> → <span class="math">C</span><sub>5</sub>, 25 real-world tasks), graded purely by executable game simulators, 75 shifted counterfactual probes, and 6 executable mechanism tests with zero LLM-as-a-Judge. Status on 17 December 2026.</p>
+<p class="sub">An interactive benchmark evaluating how well Large Language Models uncover hidden strategic incentives through plain-language questioning and synthesize working game-theoretic policies — mapped across <b>Oracle Expertise &amp; Revelation Speed</b> (<span class="math">O</span><sub>0</sub> → <span class="math">O</span><sub>3</sub>) × <b>Game Complexity</b> (<span class="math">C</span><sub>1</sub> → <span class="math">C</span><sub>5</sub>, 25 real-world tasks) with purely executable grading and zero LLM judges.</p>
 
-<section id="status" class="tab"><h2 class="sec">Current status</h2>
+<section id="overview" class="tab"><h2 class="sec">Overview</h2>
 <div class="lede">
-<p><b>Where we stand today:</b> We completed our full benchmark upgrade and paper-grade formalization around two controlled axes — <b>Oracle Expertise &amp; Revelation Speed</b> (with a per-turn bit budget <span class="math">R</span><sub>max</sub>, prerequisite fact graphs, 3 progressive detail levels, and automated leak/omission checks) and <b>Game Complexity</b> (25 real-world tasks including our new continuous-time ferry escort flagship, 75 shifted counterfactual parameter probes, and 6 executable auction/matching mechanism functions tested directly for manipulation). All 25 tasks pass all four strict quality gates (100/100 gates; max Turn-0 heuristic ≤ 0.482), our full offline verification (600 episodes, 905 turns, 0.0% context leaks) and ICML 2027 LaTeX draft are up to date, and our H200 fixed-Oracle smoke test (<code>smoke_2d_v3</code>) is actively running on the cluster before the full 2D sweep (<code>icml_v2</code>).</p>
+<p>In real-world applications of game theory and market design — airport security, ferry patrols, wildlife protection, kidney exchange, public school choice, and climate treaties — the hardest step is rarely running a solver. The real bottleneck is <b>interactive modeling</b>: asking plain-language questions to discover how strategic players will react, filtering irrelevant details and wrong initial hunches, and translating those findings into a policy that holds up when conditions change.</p>
+<p><b>StratModel-Bench</b> tests this end-to-end loop. Rather than claiming an LLM partner equals a real human client, we formalize the partner as a controlled, rate-limited <b>Oracle</b> backed by a frozen task knowledge base. An evaluated LLM asks clarifying questions for up to <span class="math">T</span> turns and submits an executable Python policy, which is scored deterministically inside a game simulator across nominal, perturbed, and shifted instances.</p>
 </div>
 
 <div class="tiles">
-<div class="tile"><div class="l">2D benchmark matrix</div><div class="v">O<sub>0</sub>–O<sub>3</sub> × C<sub>1</sub>–C<sub>5</sub></div><div class="s">4 rate-limited Oracle tiers × 5 Game Complexity categories across <b>25 real-world tasks</b> (0 toy games).</div></div>
-<div class="tile"><div class="l">Strict 4-gate quality audit</div><div class="v">25 / 25</div><div class="s">100/100 gates passed: max Turn-0 shortcut ≤ 0.482, <b>75/75 shifted probes</b> verified, 0 enum dropdowns.</div></div>
-<div class="tile"><div class="l">Executable mechanisms</div><div class="v">6 / 6</div><div class="s">Auction &amp; matching functions tested directly via unilateral misreports: 0.000 oracle ε-IC vs. 0.83–19.50 naive.</div></div>
-<div class="tile"><div class="l">Live H200 smoke test</div><div class="v">Running</div><div class="s"><code>smoke_2d_v3</code> live on H200 (<code>Qwen3.8-27B</code> + fixed <code>Qwen3.5-9B</code> Oracle) with Triton GDN &amp; <code>--max-num-seqs 32</code>.</div></div>
+<div class="tile"><div class="l">2D evaluation matrix</div><div class="v">O<sub>0</sub>–O<sub>3</sub> × C<sub>1</sub>–C<sub>5</sub></div><div class="s">4 Oracle speed &amp; expertise tiers × 5 game-complexity categories.</div></div>
+<div class="tile"><div class="l">Real-world tasks</div><div class="v">25 tasks</div><div class="s">15 field-deployed, 8 empirical, 2 policy models across 6 domains (0 toy games).</div></div>
+<div class="tile"><div class="l">Executable tests</div><div class="v">75 shifts + 6 ε-IC</div><div class="s">3 parameter-shift tests per task + direct manipulation tests on 6 mechanisms.</div></div>
+<div class="tile"><div class="l">Quality checks</div><div class="v">25 / 25 pass</div><div class="s">No zero-turn heuristic beats 0.50; 0.0% premature context leaks offline.</div></div>
 </div>
 
-<div class="steps">
-<div class="st done"><span class="tag">PHASE 1 · DONE (NOV 28–30)</span><h4>24 tasks &amp; pilot live run</h4><p>Built 24 real-world tasks across 6 domains and ran a 1,536-episode diagnostic pilot (<code>icml_v1</code>), uncovering thinking-tag truncation and same-model partner confounds.</p></div>
-<div class="st done"><span class="tag">PHASE 2 · DONE (DEC 13–17)</span><h4>25-task hardening &amp; bit-rate Oracle</h4><p>Built per-turn bit budget <span class="math">R</span><sub>max</sub>, 3-level progressive facts, two-step leak/omission checks, ferry escort flagship (CASS), 6 executable mechanisms, 75 shifted probes, and 25/25 4-gate audit.</p></div>
-<div class="st now"><span class="tag">PHASE 3 · NOW (DEC 17–22)</span><h4>H200 smoke test &amp; full 2D sweep</h4><p><code>smoke_2d_v3</code> is running on H200 with fixed <code>Qwen3.5-9B</code> Oracle; next launch full <code>icml_v2</code> across 4 local Qwen3 checkpoints (6 variants) + optional frontier APIs.</p></div>
-<div class="st"><span class="tag">PHASE 4 · NEXT (DEC 23–JAN 22)</span><h4>Final tables &amp; ICML submission</h4><p>Drop live 2D results directly into the refreshed plain-language LaTeX draft, run blind human validation, and submit to ICML 2027 (Abstract Jan 14, Paper Jan 22).</p></div>
-</div>
+<figure><figcaption><span class="lead">Figure 1</span> End-to-end benchmark architecture. The evaluated LLM interviews a fixed, separate Oracle (<span class="math">O</span><sub>0</sub>–<span class="math">O</span><sub>3</sub>) under a per-turn bit budget (<span class="math">R</span><sub>max</sub>), submits a written model and an executable policy, and is graded automatically inside a deterministic game simulator.</figcaption>
+<div class="schem"><svg viewBox="0 0 740 132" role="img" aria-label="StratModel-Bench end-to-end architecture diagram">
+<defs>
+  <marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#111114"/></marker>
+  <marker id="ab" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#0072b2"/></marker>
+</defs>
+<rect x="6" y="18" width="126" height="96" rx="4" fill="#f4f8fb" stroke="#0072b2" stroke-width="1.4"/>
+<text x="69" y="40" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111114">Task Knowledge Base</text>
+<text x="69" y="59" text-anchor="middle" font-size="10" fill="#3f3f46">Masked public brief</text>
+<text x="69" y="75" text-anchor="middle" font-size="10" fill="#3f3f46">Hidden facts (3 levels)</text>
+<text x="69" y="91" text-anchor="middle" font-size="10" fill="#3f3f46">Distractors &amp; wrong hunch</text>
+
+<rect x="154" y="18" width="132" height="96" rx="4" fill="#f4f8fb" stroke="#0072b2" stroke-width="1.4"/>
+<text x="220" y="40" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111114">Controlled Oracle (O0–O3)</text>
+<text x="220" y="59" text-anchor="middle" font-size="10" fill="#3f3f46">Bit budget Rmax / turn</text>
+<text x="220" y="75" text-anchor="middle" font-size="10" fill="#3f3f46">Plain-language guard</text>
+<text x="220" y="91" text-anchor="middle" font-size="10" fill="#3f3f46">Leak &amp; omission checks</text>
+
+<rect x="364" y="18" width="118" height="96" rx="4" fill="#fff8eb" stroke="#e69f00" stroke-width="1.5"/>
+<text x="423" y="40" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111114">Evaluated LLM</text>
+<text x="423" y="59" text-anchor="middle" font-size="10" fill="#3f3f46">Asks clarifying questions</text>
+<text x="423" y="75" text-anchor="middle" font-size="10" fill="#3f3f46">Writes game model</text>
+<text x="423" y="91" text-anchor="middle" font-size="10" fill="#3f3f46">Submits Python policy</text>
+
+<rect x="536" y="18" width="198" height="96" rx="4" fill="#f2faf6" stroke="#009e73" stroke-width="1.5"/>
+<text x="635" y="40" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111114">Executable Game Simulator</text>
+<text x="635" y="59" text-anchor="middle" font-size="10" fill="#3f3f46">Baseline, perturbed &amp; shifted games</text>
+<text x="635" y="75" text-anchor="middle" font-size="10" fill="#3f3f46">3 parameter shifts + manipulation tests</text>
+<text x="635" y="91" text-anchor="middle" font-size="10" fill="#0b5d3b" font-weight="600">→ 2D Score, Stability &amp; Worst-20%</text>
+
+<line x1="132" y1="66" x2="152" y2="66" stroke="#111114" stroke-width="1.4" marker-end="url(#ar)"/>
+<line x1="288" y1="66" x2="362" y2="66" stroke="#0072b2" stroke-width="1.6" marker-start="url(#ab)" marker-end="url(#ab)"/>
+<text x="325" y="48" text-anchor="middle" font-size="10" font-weight="600" fill="#0072b2">Up to T turns</text>
+<text x="325" y="83" text-anchor="middle" font-size="9.5" fill="#686871">≤ Rmax bits/turn</text>
+<line x1="482" y1="66" x2="534" y2="66" stroke="#111114" stroke-width="1.4" marker-end="url(#ar)"/>
+<text x="508" y="50" text-anchor="middle" font-size="9.5" fill="#3f3f46">Model</text>
+<text x="508" y="61" text-anchor="middle" font-size="9.5" fill="#3f3f46">&amp; policy</text>
+</svg></div>
+</figure>
 </section>
 
-<section id="pivot" class="tab"><h2 class="sec">Direction update: what changed and why</h2>
-<p>Following advisor discussions, we tightened both the scientific framing and the benchmark engineering around four clean commitments:</p>
-<ol>
-<li><b>No real-human equivalence claim.</b> Proving an LLM matches real institutional clients is hard to verify. Instead, we study a transparent, code-gated <b>Oracle</b> backed by a frozen task knowledge base, and measure how benchmarked LLMs trade off <b>revelation speed / turns</b> against <b>game-theoretic modeling accuracy</b>.</li>
-<li><b>Formal bit-rate control (<span class="math">R</span><sub>max</sub>) instead of counting sentences.</b> Every hidden fact and 3-level numeric refinement carries a deterministic bit count (narrowing discrete modeling assumptions + shrinking numeric ranges from qualitative → rough band → exact value), yielding a clean lower bound on required turns <span class="math">T</span><sub>min</sub> = ⌈<span class="math">H</span><sub>total</sub> / <span class="math">R</span><sub>max</sub>⌉.</li>
-<li><b>Eliminating shortcuts and mechanism dropdowns.</b> All 6 static auction and matching tasks now require executable clearinghouse functions taking bids/preferences directly (tested via batched unilateral misreports for empirical ε-IC), all 25 simulators re-solve true shifted counterfactual instances (75 probes total), and four automated quality gates block any Turn-0 heuristic above 0.50.</li>
-<li><b>Converting published math back into operational dialogue.</b> Using our new continuous-time ferry escort flagship (Fang et al., 2013) [<a href="#ref-cass">22</a>], we show how a clean textbook formulation is unpacked backward into plain operational facts revealed gradually across prerequisite levels.</li>
-</ol>
-<div class="callout"><b>Pilot &amp; cluster confounds now resolved in code:</b> (1) The Oracle runs as a <b>fixed separate model</b> (<code>Qwen3.5-9B</code> non-thinking on a dedicated local vLLM port) rather than same-model self-play; (2) thinking models use <code>--reasoning-parser qwen3</code>, larger token budgets, and automatic retry guards; (3) H200 dual-vLLM startup runs cleanly with <code>--max-num-seqs 32 --gdn-prefill-backend triton</code> and automated GPU preflight checks.</div>
-</section>
-
-<section id="matrix" class="tab"><h2 class="sec">The 2D benchmark matrix</h2>
+<section id="matrix" class="tab"><h2 class="sec">The 2D Benchmark</h2>
 
 <h3>Axis 1 · Oracle Expertise &amp; Revelation Speed (<span class="math">O</span><sub>0</sub> → <span class="math">O</span><sub>3</sub>)</h3>
-<p>Each task stores 4–7 hidden game facts in a prerequisite order, written in both technical and plain operational wording across 3 progressive detail levels. Rather than vaguely counting "facts per turn", every hidden fact carries a fixed information value in <b>bits</b> (where 1 bit cuts remaining possibilities in half — for example, narrowing patrol-boat speed from <code>[10, 50]</code> knots to "faster than ferries" = 0.5 bits, to "20–30 knots" = +0.75 bits, to "24 knots" = +0.75 bits). Each turn, the Oracle can reveal at most <span class="math">R</span><sub>max</sub> newly disclosed bits, and automated checks verify 0% premature leaks and 0% false refusals.</p>
-<div class="tw"><table><thead><tr><th>Oracle tier</th><th>Language &amp; jargon guard</th><th>Init. visibility &amp; bit budget <span class="math">R</span><sub>max</sub></th><th>Step size</th><th>Noise &amp; wrong intuition</th><th class="n">Min turns <span class="math">T</span><sub>min</sub></th></tr></thead><tbody>
-<tr><td class="nw"><b><span class="math">O</span><sub>0</sub> · Expert / Fast</b></td><td>Technical game-theory wording</td><td>100% visible · unlimited (4 facts/turn)</td><td>Direct to Level 3</td><td>Clean (0 distractors, no bias)</td><td class="n">1–2</td></tr>
-<tr><td class="nw"><b><span class="math">O</span><sub>1</sub> · Plain / Medium</b></td><td>Plain language + 33-term guard</td><td>100% visible · <b>5.0 bits/turn</b> (≤2 facts)</td><td>+2 levels/turn</td><td>Clean (0 distractors, no bias)</td><td class="n">3</td></tr>
-<tr><td class="nw"><b><span class="math">O</span><sub>2</sub> · Noisy &amp; Biased</b></td><td>Plain language + 33-term guard</td><td>100% visible · <b>5.0 bits/turn</b> (≤2 facts)</td><td>+2 levels/turn</td><td>2 verified distractors + 1 wrong hunch</td><td class="n">3–4</td></tr>
-<tr><td class="nw"><b><span class="math">O</span><sub>3</sub> · Slow / Partial</b></td><td>Plain language + terse (1 Q/turn)</td><td>50% visible (DAG locks) · <b>2.5 bits/turn</b> (1 fact)</td><td>+1 level/turn</td><td>2 verified distractors + 1 wrong hunch</td><td class="n">6</td></tr>
+<p>Simply limiting "facts per turn" is ambiguous because a vague clue (<i>"patrol boats are faster than ferries"</i>) carries far less information than an exact parameter (<i>"maximum speed is 24 knots"</i>). Instead, we measure revealed information in standard <b>bits</b>, where <b>1 bit cuts the remaining space of possibilities in half</b>:</p>
+<ul>
+<li><b>Discrete modeling choices:</b> Narrowing <span class="math">N</span><sub>before</sub> plausible game assumptions down to <span class="math">N</span><sub>after</sub> provides log<sub>2</sub>(<span class="math">N</span><sub>before</sub> / <span class="math">N</span><sub>after</sub>) bits (e.g., pinpointing 1 true attacker timing rule out of 4 gives 2.0 bits).</li>
+<li><b>Numeric ranges (3 progressive levels):</b> Narrowing a hidden parameter interval from width <span class="math">W</span><sub>old</sub> to <span class="math">W</span><sub>new</sub> gives log<sub>2</sub>(<span class="math">W</span><sub>old</sub> / <span class="math">W</span><sub>new</sub>) bits. For example, patrol boat speed starts in <code>[10, 50]</code> knots: <b>Level 1</b> (<i>"faster than 16-knot ferries"</i>) = <b>0.50 bits</b> → <b>Level 2</b> (<i>"20 to 30 knots"</i>) = <b>+0.75 bits</b> → <b>Level 3</b> (<i>"exact cap 24 knots"</i>) = <b>+0.75 bits</b> (2.00 bits total).</li>
+</ul>
+<p>A typical task totals 13.5–15.0 bits across 4–7 hidden facts. Capping newly revealed information at <span class="math">R</span><sub>max</sub> bits per turn yields an exact minimum turn lower bound <span class="math">T</span><sub>min</sub> = ⌈<span class="math">H</span><sub>total</sub> / <span class="math">R</span><sub>max</sub>⌉ (3 turns for a 15-bit task at 5.0 bits/turn; 6 turns at 2.5 bits/turn).</p>
+
+<div class="tw"><table><thead><tr><th>Oracle Tier</th><th>Language Style</th><th>Information Speed</th><th>Noise &amp; Wrong Hunch</th><th class="n">Min. Turns</th></tr></thead><tbody>
+<tr><td class="nw"><b><span class="math">O</span><sub>0</sub> · Fast Expert</b></td><td>Technical game-theory terms</td><td>Unlimited (full detail immediately)</td><td>None</td><td class="n">1–2</td></tr>
+<tr><td class="nw"><b><span class="math">O</span><sub>1</sub> · Plain Medium</b></td><td>Plain language (blocks 33 jargon terms)</td><td><b>5.0 bits/turn</b> (up to 2 levels/turn)</td><td>None</td><td class="n">3</td></tr>
+<tr><td class="nw"><b><span class="math">O</span><sub>2</sub> · Noisy &amp; Biased</b></td><td>Plain language (blocks jargon)</td><td><b>5.0 bits/turn</b> (up to 2 levels/turn)</td><td>2 distractors + 1 wrong hunch</td><td class="n">3–4</td></tr>
+<tr><td class="nw"><b><span class="math">O</span><sub>3</sub> · Slow &amp; Partial</b></td><td>Plain language (1 question/turn)</td><td><b>2.5 bits/turn</b> (1 level/turn; half locked)</td><td>2 distractors + 1 wrong hunch</td><td class="n">6</td></tr>
 </tbody></table></div>
-<p class="small mut"><b>Appendix single-factor ablations:</b> Four isolated presets starting from <span class="math">O</span><sub>0</sub> at <span class="math">T</span>=5 turn on one friction factor at a time — plain language only, slow bit-rate &amp; dependency locks only, distractors &amp; wrong intuition only, and terse 1-question cap only — to measure each factor separately without cluttering the main 2D table.</p>
 
-<h3>Axis 2 · Game Complexity (<span class="math">C</span><sub>1</sub> → <span class="math">C</span><sub>5</sub>, 25 real-world tasks)</h3>
-<p>Our 25 empirically grounded tasks (15 field-deployed systems, 8 empirical cases, 2 policy models anchored in real data; 11 equilibrium concepts; 7 social-good market-design tasks) span five structural complexity classes. The chart below shows how much room published <span class="math">v</span><sub>1</sub> baselines leave on the real-world <span class="math">v</span><sub>1</sub> → <span class="math">v</span><sub>2</sub> shift (<span class="math">F</span><sub>3</sub>) across all 25 tasks — with the largest headroom in continuous-time, mechanism, dynamic, and coalition games.</p>
+<h3>Axis 2 · Game Complexity (<span class="math">C</span><sub>1</sub> → <span class="math">C</span><sub>5</sub>, 25 Real-World Tasks)</h3>
+<p>Our 25 tasks come directly from deployed systems (15), empirical studies (8), and empirically anchored policy models (2) across six domains and 11 game-theoretic concepts. As game complexity increases from leader–follower settings (<span class="math">C</span><sub>1</sub>) to cooperative treaties (<span class="math">C</span><sub>5</sub>), earlier published baselines (<span class="math">v</span><sub>1</sub>) drop sharply on real-world shifts (<span class="math">v</span><sub>2</sub>), leaving wide room for interactive modeling.</p>
 
-<figure><figcaption><span class="lead">Figure 1</span> Published <span class="math">v</span><sub>1</sub> score vs. remaining gap to full-information <span class="math">v</span><sub>2</sub> across all 5 game-complexity categories (0.00 = naive baseline, 1.00 = full-information reference; exact verified 25-task simulator values).</figcaption>
-<div class="legend"><span><i class="sw off"></i><span>Published <span class="math">v</span><sub>1</sub> score on ground-truth game (<span class="math">F</span><sub>3</sub>)</span></span><span><i class="sw on"></i><span>Gap up to full-info reference (1 − <span class="math">R</span>(<span class="math">v</span><sub>1</sub>))</span></span></div>
+<figure><figcaption><span class="lead">Figure 2</span> Earlier published baseline (<span class="math">v</span><sub>1</sub>) score vs. room to improve up to the updated real-world model (<span class="math">v</span><sub>2</sub>) across all five complexity categories (0.00 = naive baseline, 1.00 = full-information optimal policy).</figcaption>
+<div class="legend"><span><i class="sw off"></i><span>Earlier published model (<span class="math">v</span><sub>1</sub>) score</span></span><span><i class="sw on"></i><span>Room to improve (1 − <span class="math">R</span>(<span class="math">v</span><sub>1</sub>))</span></span></div>
 <div class="bars">
-<div><b><span class="math">C</span><sub>1</sub> · Stackelberg &amp; Potential</b> <span class="small na">(5 tasks)</span></div><div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:52.6%"></span></span><span class="bv"><span class="math">v</span><sub>1</sub> = 0.526</span></div><div class="bar"><span class="track"><span class="fill on" style="width:47.4%"></span></span><span class="bv">gap = 0.474</span></div></div>
-<div><b><span class="math">C</span><sub>2</sub> · Bounded &amp; Incomplete-Info</b> <span class="small na">(8 tasks)</span></div><div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:71.2%"></span></span><span class="bv"><span class="math">v</span><sub>1</sub> = 0.712</span></div><div class="bar"><span class="track"><span class="fill on" style="width:28.8%"></span></span><span class="bv">gap = 0.288</span></div></div>
-<div><b><span class="math">C</span><sub>3</sub> · Mechanism &amp; Matching</b> <span class="small na">(6 tasks)</span></div><div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:50.9%"></span></span><span class="bv"><span class="math">v</span><sub>1</sub> = 0.509</span></div><div class="bar"><span class="track"><span class="fill on" style="width:49.1%"></span></span><span class="bv">gap = 0.491</span></div></div>
-<div><b><span class="math">C</span><sub>4</sub> · Dynamic, Repeated &amp; Queue</b> <span class="small na">(3 tasks)</span></div><div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:46.4%"></span></span><span class="bv"><span class="math">v</span><sub>1</sub> = 0.464</span></div><div class="bar"><span class="track"><span class="fill on" style="width:53.6%"></span></span><span class="bv">gap = 0.536</span></div></div>
-<div><b><span class="math">C</span><sub>5</sub> · Cooperative Coalition</b> <span class="small na">(3 tasks)</span></div><div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:28.3%"></span></span><span class="bv"><span class="math">v</span><sub>1</sub> = 0.283</span></div><div class="bar"><span class="track"><span class="fill on" style="width:71.7%"></span></span><span class="bv">gap = 0.717</span></div></div>
-<div class="grp">ALL 25 TASKS</div>
-<div>Mean across <span class="math">C</span><sub>1</sub>–<span class="math">C</span><sub>5</sub> <span class="small na">(15 deployed, 8 empirical, 2 policy)</span></div><div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:54.5%"></span></span><span class="bv"><span class="math">v</span><sub>1</sub> = 0.545</span></div><div class="bar"><span class="track"><span class="fill on" style="width:45.5%"></span></span><span class="bv">gap = 0.455</span></div></div>
+<div><b><span class="math">C</span><sub>1</sub> · Complete-Info Leader–Follower</b> <span class="small na">(5 tasks)</span></div><div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:52.6%"></span></span><span class="bv"><span class="math">v</span><sub>1</sub> = 0.53</span></div><div class="bar"><span class="track"><span class="fill on" style="width:47.4%"></span></span><span class="bv">room = 0.47</span></div></div>
+<div><b><span class="math">C</span><sub>2</sub> · Bounded Rationality &amp; Auctions</b> <span class="small na">(8 tasks)</span></div><div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:71.2%"></span></span><span class="bv"><span class="math">v</span><sub>1</sub> = 0.71</span></div><div class="bar"><span class="track"><span class="fill on" style="width:28.8%"></span></span><span class="bv">room = 0.29</span></div></div>
+<div><b><span class="math">C</span><sub>3</sub> · Multi-Agent Mechanisms &amp; Matching</b> <span class="small na">(6 tasks)</span></div><div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:50.9%"></span></span><span class="bv"><span class="math">v</span><sub>1</sub> = 0.51</span></div><div class="bar"><span class="track"><span class="fill on" style="width:49.1%"></span></span><span class="bv">room = 0.49</span></div></div>
+<div><b><span class="math">C</span><sub>4</sub> · Dynamic, Repeated &amp; Queue Games</b> <span class="small na">(3 tasks)</span></div><div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:46.4%"></span></span><span class="bv"><span class="math">v</span><sub>1</sub> = 0.46</span></div><div class="bar"><span class="track"><span class="fill on" style="width:53.6%"></span></span><span class="bv">room = 0.54</span></div></div>
+<div><b><span class="math">C</span><sub>5</sub> · Cooperative Coalitions &amp; Treaties</b> <span class="small na">(3 tasks)</span></div><div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:28.3%"></span></span><span class="bv"><span class="math">v</span><sub>1</sub> = 0.28</span></div><div class="bar"><span class="track"><span class="fill on" style="width:71.7%"></span></span><span class="bv">room = 0.72</span></div></div>
+<div class="grp">ALL 25 REAL-WORLD TASKS</div>
+<div>Average across <span class="math">C</span><sub>1</sub>–<span class="math">C</span><sub>5</sub> <span class="small na">(15 deployed, 8 empirical, 2 policy)</span></div><div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:54.5%"></span></span><span class="bv"><span class="math">v</span><sub>1</sub> = 0.54</span></div><div class="bar"><span class="track"><span class="fill on" style="width:45.5%"></span></span><span class="bv">room = 0.46</span></div></div>
 </div></figure>
 
-<details class="fold"><summary>Show all 25 tasks grouped by Game Complexity (<span class="math">C</span><sub>1</sub>–<span class="math">C</span><sub>5</sub>)</summary>
-<div class="tw"><table><thead><tr><th class="n">#</th><th>Complexity</th><th>Task (* = social good · † = executable mech.)</th><th>Source</th><th>Solution concept</th><th>Published <span class="math">v</span><sub>1</sub> → <span class="math">v</span><sub>2</sub> lineage</th><th class="n"><span class="math">v</span><sub>1</sub> score</th></tr></thead><tbody>
-<tr><td class="n">1</td><td class="nw"><span class="math">C</span><sub>1</sub></td><td>Transit Fare Inspection (TRUSTS)</td><td>Deployed</td><td>Stackelberg</td><td>Yin et al. (2012) → Delle Fave et al. (2014)</td><td class="n">0.46</td></tr>
-<tr><td class="n">2</td><td class="nw"><span class="math">C</span><sub>1</sub></td><td><b>Ferry Escort Patrolling (CASS)</b></td><td>Deployed</td><td>Continuous-time Stackelberg</td><td>Discrete Patrolling → Fang et al. (2013)</td><td class="n">0.07</td></tr>
-<tr><td class="n">3</td><td class="nw"><span class="math">C</span><sub>1</sub></td><td>HFT Frequent Batch Auctions</td><td>Empirical</td><td>Stackelberg</td><td>CLOB → Budish et al. (2015)</td><td class="n">0.90</td></tr>
-<tr><td class="n">4</td><td class="nw"><span class="math">C</span><sub>1</sub></td><td>Flu Vaccine Supply Chain</td><td>Empirical</td><td>Stackelberg</td><td>Chick et al. (2008) → Mamani et al. (2013)</td><td class="n">0.85</td></tr>
-<tr><td class="n">5</td><td class="nw"><span class="math">C</span><sub>1</sub></td><td>Airline Frequency &amp; Slot Caps</td><td>Empirical</td><td>Potential game</td><td>Static Queue → Vaze &amp; Barnhart (2012)</td><td class="n">0.34</td></tr>
-<tr><td class="n">6</td><td class="nw"><span class="math">C</span><sub>2</sub></td><td>Airport Checkpoints (ARMOR)</td><td>Deployed</td><td>Quantal-response Stackelberg</td><td>Pita et al. (2008) → Shieh et al. (2012)</td><td class="n">0.54</td></tr>
-<tr><td class="n">7</td><td class="nw"><span class="math">C</span><sub>2</sub></td><td>Port Maritime Patrols (PROTECT)</td><td>Deployed</td><td>Quantal-response Stackelberg</td><td>Pita et al. (2008) → Shieh et al. (2012)</td><td class="n">0.88</td></tr>
-<tr><td class="n">8</td><td class="nw"><span class="math">C</span><sub>2</sub></td><td>Wildlife Anti-Poaching (PAWS)</td><td>Deployed</td><td>Quantal-response Stackelberg</td><td>Yang et al. (2014) → Fang et al. (2016)</td><td class="n">0.87</td></tr>
-<tr><td class="n">9</td><td class="nw"><span class="math">C</span><sub>2</sub></td><td>Bank Runs Global Game</td><td>Policy model</td><td>Global game</td><td>Diamond &amp; Dybvig (1983) → Goldstein &amp; Pauzner (2005)</td><td class="n">0.77</td></tr>
-<tr><td class="n">10</td><td class="nw"><span class="math">C</span><sub>2</sub></td><td>FCC Spectrum Incentive Auction<sup>†</sup></td><td>Deployed</td><td>Bayesian Nash</td><td>Leyton-Brown et al. (2017) → Milgrom &amp; Segal (2020)</td><td class="n">0.59</td></tr>
-<tr><td class="n">11</td><td class="nw"><span class="math">C</span><sub>2</sub></td><td>Sponsored Search Ad Auctions<sup>†</sup></td><td>Deployed</td><td>Bayesian Nash</td><td>Edelman et al. (2007) → Ostrovsky &amp; Schwarz (2023)</td><td class="n">0.86</td></tr>
-<tr><td class="n">12</td><td class="nw"><span class="math">C</span><sub>2</sub></td><td>Wholesale Electricity Auctions</td><td>Empirical</td><td>Bayesian Nash</td><td>Spot SFE → Fabra et al. (2006)</td><td class="n">0.70</td></tr>
-<tr><td class="n">13</td><td class="nw"><span class="math">C</span><sub>2</sub></td><td>BushTender Conservation Auctions*<sup>†</sup></td><td>Deployed</td><td>Bayesian Nash</td><td>Latacz-Lohmann &amp; Van der Hamsvoort (1997) → Stoneham et al. (2003)</td><td class="n">0.49</td></tr>
-<tr><td class="n">14</td><td class="nw"><span class="math">C</span><sub>3</sub></td><td>Blockchain Fee Design (EIP-1559)</td><td>Deployed</td><td>Mechanism design</td><td>Roughgarden (2021) → Chung &amp; Shi (2023)</td><td class="n">0.71</td></tr>
-<tr><td class="n">15</td><td class="nw"><span class="math">C</span><sub>3</sub></td><td>Multi-Hospital Kidney Exchange*</td><td>Deployed</td><td>Mechanism design</td><td>Roth et al. (2004) → Ashlagi &amp; Roth (2014)</td><td class="n">0.00</td></tr>
-<tr><td class="n">16</td><td class="nw"><span class="math">C</span><sub>3</sub></td><td>Public School Choice*<sup>†</sup></td><td>Deployed</td><td>Stable matching</td><td>Abdulkadiroğlu &amp; Sönmez (2003) → Pathak &amp; Sönmez (2008)</td><td class="n">0.68</td></tr>
-<tr><td class="n">17</td><td class="nw"><span class="math">C</span><sub>3</sub></td><td>Feeding America Food Banks*</td><td>Deployed</td><td>Pseudo-market</td><td>Prendergast (2017) → Prendergast (2022)</td><td class="n">0.76</td></tr>
-<tr><td class="n">18</td><td class="nw"><span class="math">C</span><sub>3</sub></td><td>Refugee Resettlement Matching*<sup>†</sup></td><td>Deployed</td><td>Stable matching</td><td>Ahani et al. (2021) → Delacrétaz et al. (2023)</td><td class="n">0.42</td></tr>
-<tr><td class="n">19</td><td class="nw"><span class="math">C</span><sub>3</sub></td><td>Kudu Agri. Clearinghouse (Uganda)*<sup>†</sup></td><td>Deployed</td><td>Mechanism design</td><td>Local Broker → Newman et al. (2018)</td><td class="n">0.49</td></tr>
-<tr><td class="n">20</td><td class="nw"><span class="math">C</span><sub>4</sub></td><td>Algorithmic Pricing Collusion</td><td>Policy model</td><td>Subgame-perfect equilibrium</td><td>Calvano et al. (2020) → Assad et al. (2024)</td><td class="n">0.92</td></tr>
-<tr><td class="n">21</td><td class="nw"><span class="math">C</span><sub>4</sub></td><td>Public Housing Waitlists*</td><td>Empirical</td><td>Waitlist equilibrium</td><td>Waldinger (2021) → Leshno (2022)</td><td class="n">0.28</td></tr>
-<tr><td class="n">22</td><td class="nw"><span class="math">C</span><sub>4</sub></td><td>Ridesharing Spatio-Temporal Pricing</td><td>Empirical</td><td>Subgame-perfect equilibrium</td><td>Myopic Surge → Ma et al. (2022)</td><td class="n">0.19</td></tr>
-<tr><td class="n">23</td><td class="nw"><span class="math">C</span><sub>5</sub></td><td>International Climate Clubs</td><td>Empirical</td><td>Cooperative game</td><td>Barrett (1994) → Nordhaus (2015)</td><td class="n">0.35</td></tr>
-<tr><td class="n">24</td><td class="nw"><span class="math">C</span><sub>5</sub></td><td>Nile Basin Cooperative Water</td><td>Empirical</td><td>Cooperative game</td><td>Single-Planner → Wu &amp; Whittington (2006)</td><td class="n">0.32</td></tr>
-<tr><td class="n">25</td><td class="nw"><span class="math">C</span><sub>5</sub></td><td>Pacific Salmon Treaty</td><td>Deployed</td><td>Cooperative game</td><td>1985 Treaty → Miller &amp; Munro (2004)</td><td class="n">0.18</td></tr>
+<details class="fold"><summary>Show all 25 real-world tasks grouped by Game Complexity (<span class="math">C</span><sub>1</sub>–<span class="math">C</span><sub>5</sub>)</summary>
+<div class="tw"><table><thead><tr><th class="n">#</th><th>Category</th><th>Task (* = social good · † = manipulation test)</th><th>Evidence</th><th>Game-Theoretic Concept</th><th>Earlier (<span class="math">v</span><sub>1</sub>) → Updated (<span class="math">v</span><sub>2</sub>) Source</th><th class="n"><span class="math">v</span><sub>1</sub> Score</th></tr></thead><tbody>
+<tr><td class="n">1</td><td class="nw"><span class="math">C</span><sub>1</sub></td><td>Transit Fare Inspection</td><td>Deployed</td><td>Stackelberg Security Game</td><td>Yin et al. (2012) → Delle Fave et al. (2014)</td><td class="n">0.46</td></tr>
+<tr><td class="n">2</td><td class="nw"><span class="math">C</span><sub>1</sub></td><td><b>Ferry Escort Patrolling (walkthrough below)</b></td><td>Deployed</td><td>Continuous-Time Stackelberg</td><td>Discrete Patrolling → Fang et al. (2013)</td><td class="n">0.07</td></tr>
+<tr><td class="n">3</td><td class="nw"><span class="math">C</span><sub>1</sub></td><td>High-Frequency Batch Auctions</td><td>Empirical</td><td>Stackelberg Market Design</td><td>Continuous Book → Budish et al. (2015)</td><td class="n">0.90</td></tr>
+<tr><td class="n">4</td><td class="nw"><span class="math">C</span><sub>1</sub></td><td>Flu Vaccine Supply Chain</td><td>Empirical</td><td>Stackelberg Supply Chain</td><td>Chick et al. (2008) → Mamani et al. (2013)</td><td class="n">0.85</td></tr>
+<tr><td class="n">5</td><td class="nw"><span class="math">C</span><sub>1</sub></td><td>Airline Frequency &amp; Slot Caps</td><td>Empirical</td><td>Potential Game</td><td>Static Queue → Vaze &amp; Barnhart (2012)</td><td class="n">0.34</td></tr>
+<tr><td class="n">6</td><td class="nw"><span class="math">C</span><sub>2</sub></td><td>Airport Checkpoints</td><td>Deployed</td><td>Quantal-Response Stackelberg</td><td>Pita et al. (2008) → Shieh et al. (2012)</td><td class="n">0.54</td></tr>
+<tr><td class="n">7</td><td class="nw"><span class="math">C</span><sub>2</sub></td><td>Port Maritime Patrols</td><td>Deployed</td><td>Quantal-Response Stackelberg</td><td>Pita et al. (2008) → Shieh et al. (2012)</td><td class="n">0.88</td></tr>
+<tr><td class="n">8</td><td class="nw"><span class="math">C</span><sub>2</sub></td><td>Wildlife Anti-Poaching</td><td>Deployed</td><td>Quantal-Response Stackelberg</td><td>Yang et al. (2014) → Fang et al. (2016)</td><td class="n">0.87</td></tr>
+<tr><td class="n">9</td><td class="nw"><span class="math">C</span><sub>2</sub></td><td>Bank Runs Coordination</td><td>Policy Model</td><td>Global Game</td><td>Diamond &amp; Dybvig (1983) → Goldstein &amp; Pauzner (2005)</td><td class="n">0.77</td></tr>
+<tr><td class="n">10</td><td class="nw"><span class="math">C</span><sub>2</sub></td><td>Spectrum Incentive Auction<sup>†</sup></td><td>Deployed</td><td>Bayesian Nash Auction</td><td>Leyton-Brown et al. (2017) → Milgrom &amp; Segal (2020)</td><td class="n">0.59</td></tr>
+<tr><td class="n">11</td><td class="nw"><span class="math">C</span><sub>2</sub></td><td>Sponsored Search Ad Auctions<sup>†</sup></td><td>Deployed</td><td>Bayesian Nash Auction</td><td>Edelman et al. (2007) → Ostrovsky &amp; Schwarz (2023)</td><td class="n">0.86</td></tr>
+<tr><td class="n">12</td><td class="nw"><span class="math">C</span><sub>2</sub></td><td>Wholesale Electricity Auctions</td><td>Empirical</td><td>Bayesian Nash Auction</td><td>Spot Supply → Fabra et al. (2006)</td><td class="n">0.70</td></tr>
+<tr><td class="n">13</td><td class="nw"><span class="math">C</span><sub>2</sub></td><td>Conservation Reverse Auctions*<sup>†</sup></td><td>Deployed</td><td>Bayesian Nash Auction</td><td>Latacz-Lohmann &amp; Van der Hamsvoort (1997) → Stoneham et al. (2003)</td><td class="n">0.49</td></tr>
+<tr><td class="n">14</td><td class="nw"><span class="math">C</span><sub>3</sub></td><td>Blockchain Transaction Fees</td><td>Deployed</td><td>Incentive-Compatible Mechanism</td><td>Roughgarden (2021) → Chung &amp; Shi (2023)</td><td class="n">0.71</td></tr>
+<tr><td class="n">15</td><td class="nw"><span class="math">C</span><sub>3</sub></td><td>Multi-Hospital Kidney Exchange*</td><td>Deployed</td><td>Incentive-Compatible Mechanism</td><td>Roth et al. (2004) → Ashlagi &amp; Roth (2014)</td><td class="n">0.00</td></tr>
+<tr><td class="n">16</td><td class="nw"><span class="math">C</span><sub>3</sub></td><td>Public School Choice*<sup>†</sup></td><td>Deployed</td><td>Stable Matching</td><td>Abdulkadiroğlu &amp; Sönmez (2003) → Pathak &amp; Sönmez (2008)</td><td class="n">0.68</td></tr>
+<tr><td class="n">17</td><td class="nw"><span class="math">C</span><sub>3</sub></td><td>Food Bank Virtual Market*</td><td>Deployed</td><td>Competitive Pseudo-Market</td><td>Prendergast (2017) → Prendergast (2022)</td><td class="n">0.76</td></tr>
+<tr><td class="n">18</td><td class="nw"><span class="math">C</span><sub>3</sub></td><td>Refugee Resettlement Matching*<sup>†</sup></td><td>Deployed</td><td>Stable Matching</td><td>Ahani et al. (2021) → Delacrétaz et al. (2023)</td><td class="n">0.42</td></tr>
+<tr><td class="n">19</td><td class="nw"><span class="math">C</span><sub>3</sub></td><td>Agricultural Clearinghouse (Uganda)*<sup>†</sup></td><td>Deployed</td><td>Incentive-Compatible Mechanism</td><td>Local Broker → Newman et al. (2018)</td><td class="n">0.49</td></tr>
+<tr><td class="n">20</td><td class="nw"><span class="math">C</span><sub>4</sub></td><td>Algorithmic Pricing Collusion</td><td>Policy Model</td><td>Subgame-Perfect Equilibrium</td><td>Calvano et al. (2020) → Assad et al. (2024)</td><td class="n">0.92</td></tr>
+<tr><td class="n">21</td><td class="nw"><span class="math">C</span><sub>4</sub></td><td>Public Housing Waitlists*</td><td>Empirical</td><td>Dynamic Waitlist Equilibrium</td><td>Waldinger (2021) → Leshno (2022)</td><td class="n">0.28</td></tr>
+<tr><td class="n">22</td><td class="nw"><span class="math">C</span><sub>4</sub></td><td>Ridesharing Spatial Pricing</td><td>Empirical</td><td>Subgame-Perfect Equilibrium</td><td>Myopic Surge → Ma et al. (2022)</td><td class="n">0.19</td></tr>
+<tr><td class="n">23</td><td class="nw"><span class="math">C</span><sub>5</sub></td><td>International Climate Clubs</td><td>Empirical</td><td>Cooperative Coalition Game</td><td>Barrett (1994) → Nordhaus (2015)</td><td class="n">0.35</td></tr>
+<tr><td class="n">24</td><td class="nw"><span class="math">C</span><sub>5</sub></td><td>Nile Basin Water Sharing</td><td>Empirical</td><td>Cooperative Coalition Game</td><td>Single Planner → Wu &amp; Whittington (2006)</td><td class="n">0.32</td></tr>
+<tr><td class="n">25</td><td class="nw"><span class="math">C</span><sub>5</sub></td><td>Pacific Salmon Treaty</td><td>Deployed</td><td>Cooperative Coalition Game</td><td>1985 Treaty → Miller &amp; Munro (2004)</td><td class="n">0.18</td></tr>
 </tbody></table></div>
 </details>
 </section>
 
-<section id="protocol" class="tab"><h2 class="sec">How an episode runs</h2>
-<figure><figcaption><span class="lead">Figure 2</span> Episode protocol. A fixed separate <b>Oracle</b> holds a frozen task knowledge base governed by bit-rate budget <span class="math">R</span><sub>max</sub> and prerequisite locks (<span class="math">O</span><sub>0</sub>–<span class="math">O</span><sub>3</sub>). Starting from an entity-masked public brief, the benchmarked <b>Designer</b> asks questions for up to <span class="math">T</span> turns and submits a written formulation plus executable Python function <code>compute_policy(instance_params)</code>, graded purely by our isolated game simulator, 3 shifted counterfactual probes, and (for auction/matching tasks) unilateral strategic-deviation batches.</figcaption>
-<div class="schem"><svg viewBox="0 0 620 315" role="img" aria-label="StratModel-Bench Oracle and Designer protocol diagram">
-<defs>
-  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#111114"/></marker>
-  <marker id="arrb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#0072b2"/></marker>
-</defs>
-<rect x="10" y="14" width="238" height="126" rx="4" fill="#f4f8fb" stroke="#0072b2" stroke-width="1.5"/>
-<text x="129" y="38" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111114">Oracle (Fixed LLM · Qwen3.5-9B)</text>
-<text x="129" y="61" text-anchor="middle" font-size="11.5" fill="#3f3f46">Task knowledge base (3-level DAG)</text>
-<text x="129" y="80" text-anchor="middle" font-size="11.5" fill="#3f3f46">Tier O<tspan dy="2.5" font-size="9">0</tspan><tspan dy="-2.5"> → O</tspan><tspan dy="2.5" font-size="9">3</tspan><tspan dy="-2.5"> · Bit cap R</tspan><tspan dy="2.5" font-size="9">max</tspan></text>
-<text x="129" y="99" text-anchor="middle" font-size="11.5" fill="#3f3f46">Two-step reply · Jargon guard</text>
-<text x="129" y="118" text-anchor="middle" font-size="11.5" fill="#3f3f46">Automated leak &amp; omission checks</text>
-
-<line x1="250" y1="77" x2="368" y2="77" stroke="#0072b2" stroke-width="1.7" marker-start="url(#arrb)" marker-end="url(#arrb)"/>
-<text x="309" y="57" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0072b2">Dialogue</text>
-<text x="309" y="96" text-anchor="middle" font-size="11" fill="#3f3f46">T = 0, 2, 5, 10 turns</text>
-<text x="309" y="113" text-anchor="middle" font-size="10.5" fill="#686871">ΔH<tspan dy="2" font-size="8.5">t</tspan><tspan dy="-2"> ≤ R</tspan><tspan dy="2" font-size="8.5">max</tspan><tspan dy="-2"> bits/turn</tspan></text>
-
-<rect x="370" y="14" width="240" height="126" rx="4" fill="#fff8eb" stroke="#e69f00" stroke-width="1.6"/>
-<text x="490" y="38" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111114">Designer (Benchmarked LLM)</text>
-<text x="490" y="61" text-anchor="middle" font-size="11.5" fill="#3f3f46">Asks questions, stops when ready</text>
-<text x="490" y="80" text-anchor="middle" font-size="11.5" fill="#3f3f46">Submits a model + code:</text>
-<text x="490" y="99" text-anchor="middle" font-size="11.5" fill="#3f3f46">1. Written formulation (JSON)</text>
-<text x="490" y="118" text-anchor="middle" font-size="11.5" fill="#3f3f46">2. Python compute_policy(params)</text>
-
-<line x1="478" y1="140" x2="478" y2="196" stroke="#111114" stroke-width="1.5" marker-end="url(#arr)"/>
-<path d="M478,160 L140,160 L140,196" fill="none" stroke="#111114" stroke-width="1.5" marker-end="url(#arr)"/>
-<text x="302" y="153" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111114">Written formulation</text>
-<text x="468" y="182" text-anchor="end" font-size="11.5" font-weight="600" fill="#111114">Python code</text>
-
-<rect x="10" y="198" width="260" height="104" rx="4" fill="#f2faf6" stroke="#009e73" stroke-width="1.5"/>
-<text x="140" y="224" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111114">Consistency &amp; Process Audit</text>
-<text x="140" y="248" text-anchor="middle" font-size="11.5" fill="#3f3f46">Does code match written model?</text>
-<text x="140" y="266" text-anchor="middle" font-size="11.5" fill="#3f3f46">Bits recovered · Shapley value φ<tspan dy="2" font-size="9">k</tspan></text>
-<text x="140" y="284" text-anchor="middle" font-size="11.5" fill="#3f3f46">Out-of-interface ideas saved</text>
-
-<rect x="348" y="198" width="262" height="104" rx="4" fill="#fdf4f2" stroke="#c43c19" stroke-width="1.5"/>
-<text x="479" y="224" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111114">Game Simulator + 3 Probes + ε-IC</text>
-<text x="479" y="248" text-anchor="middle" font-size="11.5" fill="#3f3f46">F<tspan dy="2" font-size="9">1</tspan><tspan dy="-2">/F</tspan><tspan dy="2" font-size="9">2</tspan><tspan dy="-2">/F</tspan><tspan dy="2" font-size="9">3</tspan><tspan dy="-2"> + 3 shifted instances</tspan></text>
-<text x="479" y="266" text-anchor="middle" font-size="11.5" fill="#3f3f46">Mean Eq. Score · Probe Pass · ε-IC</text>
-<text x="479" y="284" text-anchor="middle" font-size="11.5" fill="#3f3f46">Norm. Stability Gap · CVaR<tspan dy="2" font-size="9">20</tspan><tspan dy="-2"> · Regret</tspan></text>
-</svg></div>
-</figure>
-
-<p><b>Purely executable scoring (zero LLM-as-a-Judge).</b> For any feasible Python policy <span class="math">π</span>, we scale its equilibrium welfare <span class="math">U</span>(<span class="math">π</span>) (once all strategic players react) between the naive non-strategic baseline (0.0) and the full-information reference (1.0), assigning −1.0 to crashes or infeasible outputs:</p>
-<div class="eq"><span class="math">R</span>(<span class="math">π</span>) = <span class="frac"><span class="num"><span class="math">U</span>(<span class="math">π</span>) − <span class="math">U</span><sub>naive</sub></span><span class="den">max(<span class="math">U</span><sub>v1</sub>, <span class="math">U</span><sub>v2</sub>) − <span class="math">U</span><sub>naive</sub></span></span>,&nbsp;&nbsp;&nbsp;Regret = max(0, 1 − <span class="math">R</span>) + 0.10 · <span class="frac"><span class="num">turns used</span><span class="den">turn budget</span></span></div>
+<section id="eval" class="tab"><h2 class="sec">Purely Executable Evaluation</h2>
+<p>Real strategic problems have no single formula answer key: two distinct algorithms can both achieve optimal equilibrium welfare, and a strong model should be able to beat an earlier published paper (<span class="math">v</span><sub>1</sub>). We run the LLM's submitted Python function inside an isolated sandbox (allowing up to 3 local syntax debug retries with zero access to the hidden simulator) and compute how all other strategic players react:</p>
+<div class="eq"><span class="math">R</span>(<span class="math">π</span>) = <span class="frac"><span class="num"><span class="math">U</span>(<span class="math">π</span>) − <span class="math">U</span><sub>naive</sub></span><span class="den">max(<span class="math">U</span><sub>v1</sub>, <span class="math">U</span><sub>v2</sub>) − <span class="math">U</span><sub>naive</sub></span></span>,&nbsp;&nbsp;&nbsp;Turn-Penalized Regret = max(0, 1 − <span class="math">R</span>) + 0.10 · <span class="frac"><span class="num">turns used</span><span class="den">turn budget</span></span></div>
 <ul>
-<li><b>Mean Equilibrium Score &amp; Beats <span class="math">v</span><sub>1</sub>:</b> Average normalized score across the nominal ground-truth game (<span class="math">F</span><sub>3</sub>) and its 3 shifted counterfactual instances, plus whether the nominal policy strictly beats published <span class="math">v</span><sub>1</sub>.</li>
-<li><b>Counterfactual Probe Pass Rate (75 probes):</b> Fraction of the 3 shifted instances per task (tighter resource, shifted stakes/demand, coupled physical/rule change) where the simulator re-solves the shifted game and checks both equilibrium score and comparative-statics direction.</li>
-<li><b>Normalized Stability Gap &amp; Tail Risk:</b> Concept-matched stability error normalized against baseline scale (<span class="math">g̃</span> ≤ 0.05 passes), empirical manipulation gain (ε-IC) on all 6 executable mechanisms, catastrophic failure rate (<span class="math">R</span> &lt; 0), and worst-20% score (CVaR<sub>20</sub>).</li>
-<li><b>Process &amp; Consistency Checks:</b> Automated checks catch "pseudo-modeling" (claiming game theory in JSON while coding a static heuristic), log bits recovered and Shapley fact importance (<span class="math">φ</span><sub>k</sub>), verify 0% leaks, and save out-of-interface ideas for blind human review.</li>
+<li><b>Three test environments:</b> Every submitted policy is graded on the earlier published baseline (<span class="math">v</span><sub>1</sub>), five perturbed stress seeds (±8% to ±25% parameter shocks), and the real-world shifted model (<span class="math">v</span><sub>2</sub>). Invalid or crashing code receives −1.00.</li>
+<li><b>75 parameter-shift tests (3 per task):</b> Every task re-executes the submitted code on three shifted scenarios (tighter resources, changed stakes/demand, and a physical/rule shift) to verify genuine parametric modeling and immediately catch hardcoded answers.</li>
+<li><b>Direct strategic-manipulation checks (6 mechanisms):</b> For all six static auction and matching tasks, the submitted function maps participant bids or rankings directly to allocations and payments. In one batched run, we test unilateral strategic misreports directly on the model's code to measure empirical manipulation gain (ε-IC).</li>
+<li><b>Stability, tail risk, and consistency:</b> Alongside mean score, we report normalized stability gap (≤ 5% passes), worst-20% score, negative-score failure rate, and automated consistency checks flagging "pseudo-modeling" (claiming game theory in text while coding a static heuristic).</li>
 </ul>
 
-<h3>Example · A simple 3-turn episode walkthrough (Ferry Escort)</h3>
-<p>To see how all pieces fit together, here is what happens inside one interactive episode on Ferry Escort Patrolling (<span class="math">C</span><sub>1</sub>, plain-language tier <span class="math">O</span><sub>2</sub>/<span class="math">O</span><sub>3</sub>):</p>
-<div class="think">
-<div class="part"><span class="lab">TURN 0 · WHAT THE MODEL SEES AT THE START</span><q>Public brief: "Protect 3 commuter ferries (F1, F2, F3) with 2 fast patrol boats along a 5.2 nm channel between Terminal A and Terminal B from 07:00 to 08:00."
-Wrong initial hunch: "Our duty captain insists parking one boat at Terminal A and one at Terminal B is best because every ferry has to dock there."
-Hidden at Turn 0: ferry timetables, patrol boat speed, interception range, and mid-channel attack vulnerability.</q></div>
-<div class="part"><span class="lab">TURN 1 · JARGON BLOCKED VS. PLAIN QUESTION</span><q>Bad question: "Is this a zero-sum Stackelberg security game with piecewise-linear schedules?"
-→ Oracle blocks jargon (0 bits revealed): "I'm not familiar with those technical terms — could you ask in plain harbor operations language?"
-
-Good plain question: "How fast can our patrol boats move, and can attackers strike ferries between the docks?"
-→ Oracle unlocks Level 1 boat speed (+0.50 bits) + mid-channel attacks, without leaking exact numbers yet.</q></div>
-<div class="part"><span class="lab">TURN 2–3 · PROGRESSIVE DETAIL &amp; SUBMISSION</span><q>Follow-up questions narrow patrol speed (Level 2: 20–30 knots → Level 3: 24 knots / 2.0 nm per step), reveal the exact ferry timetable and 0.65 nm interception range, and refute the "park at piers" hunch.
-Model submits Python compute_policy(instance_params) → evaluated on the nominal harbor + 3 shifted probes (1 boat offline, re-weighted ferry stakes, 18-knot fog).</q></div>
+<div class="callout">
+<b>Quick example of a direct manipulation test (Public School Choice, <span class="math">C</span><sub>3</sub>):</b> The model's function receives 4 schools (3 seats each), 12 families' ranked school lists, walk-zone priorities, and lottery ranks, and outputs exact seat assignments. We test what happens when family <code>St6</code> drops contested <code>SchA</code> to rank safer <code>SchB</code> first (<code>[SchB, SchA, SchC, SchD]</code>): under a first-choice-priority (Boston) heuristic, lying wins a much better seat (large positive manipulation gain); under a truthful Deferred Acceptance implementation, no family gains from misreporting (<b>0.00 manipulation gain</b>).
 </div>
-
-<h3>Example · Same hidden fact in <span class="math">O</span><sub>0</sub> vs. <span class="math">O</span><sub>1</sub>–<span class="math">O</span><sub>3</sub></h3>
-<p>In Multi-Hospital Kidney Exchange (<span class="math">C</span><sub>3</sub>) [<a href="#ref-roth">18</a>, <a href="#ref-ashlagi">19</a>], hospitals withhold easy internal pairs whenever the national pool leaves them with fewer transplants than matching in-house:</p>
-<div class="kb"><span class="lab">ORACLE · O1–O3 (plain operational language)</span><q>Here is our biggest headache: hospital directors are judged strictly by how many of THEIR OWN patients get transplanted! Whenever our national computer uses an easy internal pair from H1, H2, or H4 to help other hospitals while leaving that hospital with fewer transplants than it could do in-house, those directors quietly keep their easy pairs inside their own hospital and only send us their hardest leftovers.</q></div>
-<div class="kb"><span class="lab">ORACLE · O0 (technical game-theory language)</span><q>Hospitals are strategic intermediaries maximizing own-patient transplant counts (Ashlagi &amp; Roth, 2014): anonymous maximum-cardinality matching violates hospital Individual Rationality (counts[h] &lt; M_int(h)) and Incentive Compatibility, triggering equilibrium withholding.</q></div>
 </section>
 
-<section id="paper-to-task" class="tab"><h2 class="sec">Automated Paper-to-Task pipeline</h2>
-<div class="lede">
-<p>Published papers state clean equations rather than what an operational partner would actually say in conversation. To convert formal papers reliably into interactive benchmark tasks without manual guesswork or leaky text, we built a <b>closed-loop Verify-and-Repair pipeline</b> that turns a paper into plain-language 3-level facts, bit budgets, an executable simulator with 3 shifted tests, and 4 automated quality checks (up to 3 targeted repair rounds before admission).</p>
-</div>
+<section id="pipeline" class="tab"><h2 class="sec">Automated Paper-to-Task Pipeline</h2>
+<p>Published papers present clean mathematical formulations rather than what a frontline operations officer actually says. Our closed-loop six-stage pipeline converts a published paper into a verified interactive benchmark task and guarantees every task passes four automated quality checks before admission:</p>
 
-<figure><figcaption><span class="lead">Figure 3</span> Closed-loop automated Paper-to-Task pipeline. Every candidate task extracted from a published paper must pass all 4 automated quality checks; if any check fails, targeted repair runs up to 3 rounds before admission.</figcaption>
-<div class="schem"><svg viewBox="0 0 680 286" role="img" aria-label="StratModel-Bench v3 closed-loop automated Paper-to-Task pipeline flowchart">
+<figure><figcaption><span class="lead">Figure 3</span> Closed-loop automated Paper-to-Task pipeline. If any quality check fails, targeted repair runs up to three rounds (scrubbing leftover jargon or formulas, fixing dependency ordering or bit weights, and flagging solver gaps) before re-checking.</figcaption>
+<div class="schem"><svg viewBox="0 0 680 286" role="img" aria-label="Closed-loop automated Paper-to-Task pipeline flowchart">
 <defs>
   <marker id="pa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#111114"/></marker>
   <marker id="pr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#c43c19"/></marker>
   <marker id="pg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#009e73"/></marker>
 </defs>
 
-<!-- Top row: Paper -> Stage 1 -> Stage 2 -> Stage 3 -->
 <rect x="8" y="14" width="136" height="82" rx="4" fill="#f7f7f8" stroke="#686871" stroke-width="1.4"/>
 <text x="76" y="34" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111114">Published Paper</text>
-<text x="76" y="52" text-anchor="middle" font-size="10" fill="#3f3f46">Formal model (v1 → v2)</text>
-<text x="76" y="67" text-anchor="middle" font-size="10" fill="#3f3f46">Equations &amp; params</text>
-<text x="76" y="82" text-anchor="middle" font-size="10" fill="#3f3f46">Deployed / empirical</text>
+<text x="76" y="52" text-anchor="middle" font-size="10" fill="#3f3f46">Earlier (v1) &amp; updated (v2)</text>
+<text x="76" y="67" text-anchor="middle" font-size="10" fill="#3f3f46">Formal model &amp; equations</text>
+<text x="76" y="82" text-anchor="middle" font-size="10" fill="#3f3f46">Deployed / empirical case</text>
 
 <rect x="168" y="14" width="152" height="82" rx="4" fill="#f4f8fb" stroke="#0072b2" stroke-width="1.4"/>
-<text x="244" y="34" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111114">1. Extract Skeleton</text>
+<text x="244" y="34" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111114">1. Extract Structure</text>
 <text x="244" y="52" text-anchor="middle" font-size="10" fill="#3f3f46">Players &amp; output format</text>
-<text x="244" y="67" text-anchor="middle" font-size="10" fill="#3f3f46">Public vs. hidden slots</text>
+<text x="244" y="67" text-anchor="middle" font-size="10" fill="#3f3f46">Public vs. hidden details</text>
 <text x="244" y="82" text-anchor="middle" font-size="10" fill="#3f3f46">Distractors &amp; wrong hunch</text>
 
 <rect x="344" y="14" width="156" height="82" rx="4" fill="#f4f8fb" stroke="#0072b2" stroke-width="1.4"/>
-<text x="422" y="34" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111114">2. Backward Convert</text>
-<text x="422" y="52" text-anchor="middle" font-size="10" fill="#3f3f46">Plain operational text</text>
-<text x="422" y="67" text-anchor="middle" font-size="10" fill="#3f3f46">3-level progressive facts</text>
-<text x="422" y="82" text-anchor="middle" font-size="10" fill="#3f3f46">Bit budget ΔH &amp; DAG</text>
+<text x="422" y="34" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111114">2. Convert to Plain Facts</text>
+<text x="422" y="52" text-anchor="middle" font-size="10" fill="#3f3f46">Plain operational wording</text>
+<text x="422" y="67" text-anchor="middle" font-size="10" fill="#3f3f46">3 progressive detail levels</text>
+<text x="422" y="82" text-anchor="middle" font-size="10" fill="#3f3f46">Bit weights &amp; dependencies</text>
 
 <rect x="524" y="14" width="148" height="82" rx="4" fill="#f4f8fb" stroke="#0072b2" stroke-width="1.4"/>
-<text x="598" y="34" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111114">3. Simulator &amp; Probes</text>
-<text x="598" y="52" text-anchor="middle" font-size="10" fill="#3f3f46">Domain compute_policy</text>
-<text x="598" y="67" text-anchor="middle" font-size="10" fill="#3f3f46">Zero enum dropdowns</text>
-<text x="598" y="82" text-anchor="middle" font-size="10" fill="#3f3f46">F1/F2/F3 + 3 shifts + ε-IC</text>
+<text x="598" y="34" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111114">3. Simulator &amp; Tests</text>
+<text x="598" y="52" text-anchor="middle" font-size="10" fill="#3f3f46">Executable policy interface</text>
+<text x="598" y="67" text-anchor="middle" font-size="10" fill="#3f3f46">No dropdown shortcuts</text>
+<text x="598" y="82" text-anchor="middle" font-size="10" fill="#3f3f46">3 shifts &amp; manipulation</text>
 
-<!-- Top arrows -->
 <line x1="144" y1="55" x2="166" y2="55" stroke="#111114" stroke-width="1.4" marker-end="url(#pa)"/>
 <line x1="320" y1="55" x2="342" y2="55" stroke="#111114" stroke-width="1.4" marker-end="url(#pa)"/>
 <line x1="500" y1="55" x2="522" y2="55" stroke="#111114" stroke-width="1.4" marker-end="url(#pa)"/>
 <line x1="598" y1="96" x2="598" y2="146" stroke="#111114" stroke-width="1.4" marker-end="url(#pa)"/>
 
-<!-- Bottom row: Stage 6 (Admitted) <- Stage 5 (Repair) <- Stage 4 (4-Gate Audit) -->
 <rect x="502" y="148" width="170" height="86" rx="4" fill="#fff8eb" stroke="#e69f00" stroke-width="1.5"/>
-<text x="587" y="168" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111114">4. Automated 4-Gate Audit</text>
-<text x="587" y="186" text-anchor="middle" font-size="10" fill="#3f3f46">G1: Turn-0 ≤ 0.50, no enums</text>
-<text x="587" y="201" text-anchor="middle" font-size="10" fill="#3f3f46">G2: DAG &amp; Shapley Σφ=1</text>
-<text x="587" y="216" text-anchor="middle" font-size="10" fill="#3f3f46">G3: Plain text · G4: 3/3 probes</text>
+<text x="587" y="168" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111114">4. Four Quality Checks</text>
+<text x="587" y="186" text-anchor="middle" font-size="10" fill="#3f3f46">Turn-0 heuristics ≤ 0.50</text>
+<text x="587" y="201" text-anchor="middle" font-size="10" fill="#3f3f46">Valid order &amp; Shapley = 1</text>
+<text x="587" y="216" text-anchor="middle" font-size="10" fill="#3f3f46">Clean text &amp; 3/3 shifts pass</text>
 
 <rect x="242" y="148" width="198" height="86" rx="4" fill="#fdf4f2" stroke="#c43c19" stroke-width="1.5"/>
 <text x="341" y="168" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111114">5. Targeted Repair (≤ 3×)</text>
-<text x="341" y="186" text-anchor="middle" font-size="10" fill="#3f3f46">Scrub jargon, formulas, snake_case</text>
-<text x="341" y="201" text-anchor="middle" font-size="10" fill="#3f3f46">Fix DAG cycles, bits &amp; audit cues</text>
-<text x="341" y="216" text-anchor="middle" font-size="10" fill="#3f3f46">Emit G1/G4 solver fix directives</text>
+<text x="341" y="186" text-anchor="middle" font-size="10" fill="#3f3f46">Scrub leftover jargon &amp; formulas</text>
+<text x="341" y="201" text-anchor="middle" font-size="10" fill="#3f3f46">Fix broken dependencies &amp; bits</text>
+<text x="341" y="216" text-anchor="middle" font-size="10" fill="#3f3f46">Flag solver or test-case gaps</text>
 
 <rect x="8" y="148" width="176" height="86" rx="4" fill="#f2faf6" stroke="#009e73" stroke-width="1.5"/>
-<text x="96" y="168" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111114">6. Admitted Task Bundle</text>
-<text x="96" y="186" text-anchor="middle" font-size="10" fill="#3f3f46">world_bible.json + envelope.py</text>
-<text x="96" y="201" text-anchor="middle" font-size="10" fill="#3f3f46">admission_report.json (4/4)</text>
-<text x="96" y="216" text-anchor="middle" font-size="10" fill="#3f3f46">Verified across all 25/25 tasks</text>
+<text x="96" y="168" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111114">6. Admitted Task</text>
+<text x="96" y="186" text-anchor="middle" font-size="10" fill="#3f3f46">Verified knowledge base</text>
+<text x="96" y="201" text-anchor="middle" font-size="10" fill="#3f3f46">Verified game simulator</text>
+<text x="96" y="216" text-anchor="middle" font-size="10" fill="#3f3f46">All 25/25 tasks pass 4/4</text>
 
-<!-- Repair dashed arrows -->
 <line x1="502" y1="191" x2="442" y2="191" stroke="#c43c19" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#pr)"/>
 <text x="472" y="183" text-anchor="middle" font-size="9.5" font-weight="600" fill="#c43c19">Any fail</text>
 <path d="M341,148 L412,98" fill="none" stroke="#c43c19" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#pr)"/>
-<text x="404" y="129" text-anchor="start" font-size="9.5" font-weight="600" fill="#c43c19">Re-verify</text>
+<text x="404" y="129" text-anchor="start" font-size="9.5" font-weight="600" fill="#c43c19">Re-check</text>
 
-<!-- Pass solid green route -->
 <path d="M587,234 L587,264 L96,264 L96,236" fill="none" stroke="#009e73" stroke-width="1.6" marker-end="url(#pg)"/>
-<text x="342" y="278" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0b5d3b">All 4 strict gates pass (4/4) → Task admitted</text>
+<text x="342" y="278" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0b5d3b">All four quality checks pass → Task admitted</text>
 </svg></div>
 </figure>
 
-<h3>Before → After example · Converting Fang et al. (2013) into Ferry Escort</h3>
-<div class="think">
-<div class="part"><span class="lab">BEFORE · EXACT FORMAL TEXT FROM FANG ET AL. (AAMAS 2013)</span><q>"There are L moving targets, F1, ..., FL, moving along a one-dimensional domain linking terminals A and B. The schedule of each target is a continuous piecewise-linear function Sq : T → D, while M mobile patrol resources move with speed cap v_m and protection radius r_e against continuous-time attacks."</q></div>
-<div class="part"><span class="lab">AFTER · OUTPUT OF OUR AUTOMATED PIPELINE (PASSES ALL 4 QUALITY CHECKS)</span><q>• Plain Turn-0 Brief: 5.2 nm channel, 7 markers, 2 boats, 3 ferries, and ferry stakes — hides timetables, boat speed, and range.
-• 7-Fact, 15.0-Bit Prerequisite Graph: 3 progressive detail levels per fact in plain harbor language (0 equations, 0 jargon, 0 snake_case).
-• Noise &amp; Wrong Hunch: 3 verified zero-value harbor distractors (coffee counter, green LED buoy, bike commuters) + captain's wrong hunch ("station boats at piers", −1.0 utility loss).
-• Executable Simulator + 3 Shifted Probes: Continuous-time trajectory intersection + P1 (1 boat), P2 (re-weighted stakes), P3 (18-kt fog) + Scaled-Hard (L=5, M=3).</q></div>
-</div>
-</section>
-
-<section id="open-test" class="tab"><h2 class="sec">Open-ended test, flagship case &amp; mechanism checks</h2>
-<div class="lede">
-<p>Strategic problems have no single answer key: two distinct algorithms can achieve optimal equilibrium performance, and a strong model can beat an earlier published <span class="math">v</span><sub>1</sub> paper. We run <code>compute_policy(instance_params)</code> inside a secret-scrubbed, isolated Python subprocess (up to 3 local syntax debug tries, zero simulator access) and evaluate it directly on nominal games, <b>75 shifted counterfactual instances</b>, and <b>6 executable mechanism deviation tests</b>.</p>
-</div>
-
-<div class="ex">
-<h3>Flagship Case Study · Continuous-Time Ferry Escort (<code>sec_05_ferry_escort</code>, <span class="math">C</span><sub>1</sub>)</h3>
-<div class="facts"><span class="chip">Fang et al. (AAMAS 2013, CASS)</span><span class="chip">7 hidden facts · 15.0 bits · depth-5 DAG</span><span class="chip good">3/3 shifted probes + Scaled-Hard (L=5, M=3)</span><span class="chip good">v1 = 0.07 → v2 = 1.00</span></div>
-<p>Published papers present clean mathematical equations rather than what a harbor operations officer actually says. In Ferry Escort Patrolling [<a href="#ref-cass">22</a>], <span class="math">M</span>=2 patrol boats escort <span class="math">L</span>=3 scheduled ferries along a 5.2 nm waterway against continuous-time mid-corridor attacks. At turn 0, the Designer sees only corridor markers, boat count, and ferry stakes — never the ferry schedules, boat speed, or interception radius. Instead, each hidden fact unfolds across <b>3 progressive detail levels</b> governed by the bit budget <span class="math">R</span><sub>max</sub>:</p>
-<div class="think">
-<div class="part"><span class="lab">EXAMPLE PROGRESSIVE DISCLOSURE · PATROL-BOAT SPEED (PRIOR [10, 50] KNOTS, 2.0 BITS TOTAL)</span><q>Level 1 (0.50 bits · qualitative): "Our fast-response patrol boats outrun the ferries, but there is a strict per-leg speed limit across the channel."
-Level 2 (0.75 bits · rough range): "In routine harbor conditions they cruise in roughly a 20 to 30 knot operating band."
-Level 3 (0.75 bits · exact value): "The exact safety cap is 24 knots — at most 2.0 nautical miles per 5-minute step."</q></div>
-<div class="part"><span class="lab">EXECUTABLE SIMULATOR &amp; SHIFTED PROBES</span><q>compute_policy(instance_params) returns continuous patrol transition flows x[t, i, j].
-• Simulator computes exact piecewise-linear ferry/patrol intersections across every continuous subinterval (no discrete shortcut).
-• Discrete waypoint patrolling (v1) leaves mid-corridor attack gaps (R = 0.07); the exact CASS LP (HiGHS) achieves R = 1.00.
-• Shifted probes P1 (1 boat), P2 (re-weighted ferry stakes), P3 (slower 1.5 nm/step boats), plus Scaled-Hard (L=5, M=3) all pass 1.000.</q></div>
-</div>
-</div>
-
-<div class="ex">
-<h3>Executable Mechanism Functions (6 Auction &amp; Matching Tasks)</h3>
-<div class="facts"><span class="chip">Zero enum dropdowns</span><span class="chip">Batched unilateral-deviation ε-IC test</span><span class="chip good">6/6 oracle ε-IC = 0.000</span><span class="chip bad">Manipulable baselines: 0.83–19.50</span></div>
-<p>For our 6 static auction and matching tasks (FCC Spectrum, Sponsored Search Ads, BushTender Conservation, Public School Choice, Refugee Resettlement, and Uganda Kudu Agricultural Clearinghouse), <code>compute_policy</code> no longer accepts mechanism-name strings. Instead, the model implements the actual clearinghouse algorithm mapping bids or preference rankings to allocations and payments. In one batched sandbox run, the evaluator executes both truthful profiles and unilateral strategic misreports directly on the model's code to measure <b>empirical manipulation gain (ε-IC)</b>.</p>
-<div class="think">
-<div class="part"><span class="lab">SIMPLE EXAMPLE · PUBLIC SCHOOL CHOICE (auc_03_school_choice, C3)</span><q>Input passed to compute_policy(instance_params): 4 schools (capacity 3 each), 12 families' submitted ranked school lists, walk-zone priorities, and lottery ranks.
-Output returned by model's code: exact student → school seat assignments.
-
-Manipulation test (run directly on the model's Python function):
-• Truthful profile: Family St6 submits true ranking [SchA, SchB, SchC, SchD].
-• Unilateral misreport: Family St6 drops popular SchA and ranks safer SchB first: [SchB, SchA, SchC, SchD].
-• Result: Under a first-choice-priority (Boston) heuristic, St6 gains a much better seat by lying (large positive ε-IC manipulation gap). Under a truthful Deferred Acceptance implementation, no family gains from misreporting (empirical ε-IC = 0.000).</q></div>
-</div>
-</div>
-</section>
-
-<section id="compare" class="tab"><h2 class="sec">Compared with related work</h2>
-<p>Prior work benchmarks playing fully specified games, testing non-LLM equilibrium solvers, translating complete static text, clarifying single-agent optimization problems, or multi-turn software coding. None combines multi-agent game complexity scaling (<span class="math">C</span><sub>1</sub>–<span class="math">C</span><sub>5</sub>), a bit-rate-limited Oracle (<span class="math">O</span><sub>0</sub>–<span class="math">O</span><sub>3</sub>), and purely executable shifted counterfactual + ε-IC verification.</p>
-<div class="tw"><table class="cmp"><thead><tr><th>Benchmark family</th><th>Multi-agent game</th><th>Multi-turn elicitation</th><th>Rate-gated Oracle</th><th>Shifted + ε-IC code eval</th><th>Gap for our goal</th></tr></thead><tbody>
-<tr><td>Playing known games [<a href="#ref-gtbench">1</a>, <a href="#ref-gamebench">2</a>, <a href="#ref-glee">3</a>, <a href="#ref-gamearena">4</a>]</td><td class="yes">Yes</td><td class="no">No</td><td class="no">No</td><td class="no">No</td><td>Full game rules are given up front; tests move play rather than interactive modeling.</td></tr>
-<tr><td>Real-world game-solver suites (GUARD) [<a href="#ref-guard">5</a>]</td><td class="yes">Yes</td><td class="no">No</td><td class="no">No</td><td class="mid">Solvers only</td><td>Realistic non-degenerate matrix &amp; security games for equilibrium solvers; no LLM dialogue or modeling.</td></tr>
-<tr><td>Static text-to-game &amp; OR scaling [<a href="#ref-gama">6</a>, <a href="#ref-gameinterp">7</a>, <a href="#ref-optengine">8</a>]</td><td class="mid">Partial</td><td class="no">No</td><td class="no">No</td><td class="mid">Partial</td><td>All details sit in one static prompt; no progressive revelation or imperfect Oracle channel.</td></tr>
-<tr><td>Interactive optimization (OR-Clarify, Drossman et al.) [<a href="#ref-orclarify">9</a>, <a href="#ref-drossman">10</a>]</td><td class="no">No</td><td class="yes">Yes</td><td class="mid">Partial</td><td class="mid">Single-agent</td><td>Single-agent optimization (slot recovery in OR-Clarify; school scheduling with iterative feedback in Drossman et al.); no strategic reactions from other players or game-complexity axis.</td></tr>
-<tr><td>Multi-turn code &amp; user-simulator studies [<a href="#ref-lostmt">11</a>, <a href="#ref-crsa">12</a>, <a href="#ref-compass">13</a>, <a href="#ref-xyeval">14</a>, <a href="#ref-upb">15</a>, <a href="#ref-clarifycode">16</a>, <a href="#ref-tau2">17</a>]</td><td class="no">No</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Code tests</td><td>Documents progressive-disclosure drops, bias sycophancy, and premature leaks in user proxies — informs our Oracle safeguards, but covers single-agent tasks rather than strategic equilibria.</td></tr>
-<tr class="ours"><td>StratModel-Bench (ours)</td><td class="yes">Yes (<span class="math">C</span><sub>1</sub>–<span class="math">C</span><sub>5</sub>, 25 tasks)</td><td class="yes">Yes (<span class="math">T</span>=0..10)</td><td class="yes">Yes (<span class="math">O</span><sub>0</sub>–<span class="math">O</span><sub>3</sub> + <span class="math">R</span><sub>max</sub>)</td><td class="yes">Yes (75 probes + 6 ε-IC)</td><td>Maps the 2D Expertise &amp; Revelation Speed × Game Complexity boundary using purely executable equilibrium simulators.</td></tr>
-</tbody></table></div>
-</section>
-
-<section id="log" class="tab"><h2 class="sec">Progress log</h2>
-<div class="earlier">
-
-<div class="pg">
-<h4>25-task upgrade, bit-rate Oracle, executable mechanisms &amp; live <code>smoke_2d_v3</code></h4>
-<div class="when">17 December 2026 · Milestones 1 &amp; 2 verified (25/25 4-gate audit, 600 offline episodes, 0.0% leaks)</div>
-<ul>
-<li><b>Oracle engine &amp; bit-rate formalization:</b> Replaced simple fact counts with a deterministic per-turn bit budget (<span class="math">R</span><sub>max</sub>), 3 progressive detail levels, prerequisite dependency locks, BM25 fallback routing, two-step generation without refusal templates on authorized turns, and automated 4-gram + normalized-number leak and omission checks.</li>
-<li><b>Flagship ferry escort &amp; 6 executable mechanisms:</b> Added <code>sec_05_ferry_escort</code> (continuous-time CASS LP from Fang et al. 2013, 7 facts / 15.0 bits, Scaled-Hard stress slice), converted all 6 auction/matching tasks into executable clearinghouse functions tested directly for empirical ε-IC, upgraded 3 dynamic tasks to continuous policies, and passed <b>25/25 (100/100) strict 4-gate audits</b> (max Turn-0 heuristic 0.482).</li>
-<li><b>Live H200 smoke test (<code>smoke_2d_v3</code>) running:</b> Added <code>--max-num-seqs 32 --gdn-prefill-backend triton</code> to both co-resident vLLM servers; Triton GDN kernels loaded cleanly on H200 and Job <code>3241761_0</code> (<code>Qwen3.8-27B</code> + fixed <code>Qwen3.5-9B</code> Oracle on <code>sec_05_ferry_escort</code>) is running with chained scoring job <code>3241762</code> queued.</li>
-<li><b>Automated Paper-to-Task v3 pipeline &amp; plain-language draft synced:</b> Implemented the closed-loop Verify-and-Repair pipeline (<code>src/stratbench/paper_to_task.py</code>, <code>stratbench paper-to-task</code>, 6 new unit &amp; CLI tests), added the v1→v2→v3 evolution and pipeline flowchart + worked examples to both the ICML 2027 LaTeX draft (0 errors, 8-page main body) and this page.</li>
-</ul>
-</div>
-
-<div class="pg">
-<h4>2D redesign, shifted counterfactual probes &amp; H200 diagnostics (<code>smoke_2d_v1</code> / <code>v2</code>)</h4>
-<div class="when">13–16 December 2026 · Fixed-Oracle architecture &amp; GPU preflight hardening</div>
-<ul>
-<li><b>Oracle tiers (<span class="math">O</span><sub>0</sub>–<span class="math">O</span><sub>3</sub> + 4 Appendix ablations):</b> Built code-gated revelation, jargon guard (33 terms), active wrong-intuition resolution tracking, and verified 0.0% premature context leaks offline.</li>
-<li><b>Shifted counterfactual probes &amp; sandbox security:</b> Built 3 domain-faithful parameter shifts per task executed in a single batched sandbox subprocess per episode; hardened CoT parsing (<code>--reasoning-parser qwen3</code> + retry guard) and scrubbed secret environment variables from child processes.</li>
-<li><b>H200 preflight &amp; Mamba cache diagnosis:</b> Caught a faulty GPU node via automated <code>nvidia-smi</code> + <code>torch.cuda</code> preflight and identified the vLLM Mamba-cache <code>--max-num-seqs 32</code> + Triton GDN fix now running in <code>smoke_2d_v3</code>.</li>
-</ul>
-</div>
-
-<div class="pg">
-<h4>Pilot live run (<code>icml_v1</code> · 1,536 episodes, archived diagnostic baseline)</h4>
-<div class="when">30 November 2026 · 4 Qwen3 models × 24 tasks × earlier <span class="math">L</span><sub>0</sub>–<span class="math">L</span><sub>3</sub> × <span class="math">T</span> ∈ {0, 2, 5, 10}</div>
-<ul>
-<li><b>What worked:</b> 1.33% overall context leak rate across 4,905 live turns (&lt;5% target); multi-turn dialogue lifted non-thinking <code>Qwen3.5-9B</code> valid-solution <span class="math">R</span><sub>3</sub> from +0.071 (<span class="math">T</span>=0) to +0.374 (<span class="math">T</span>=5, 41.7% beats <span class="math">v</span><sub>1</sub>); <code>Qwen3.8-27B</code> reached +0.427 valid-solution <span class="math">R</span><sub>3</sub> and beat published <span class="math">v</span><sub>1</sub> on 50.7% (149/294) of valid solutions.</li>
-<li><b>Two confounds discovered (now fixed for <code>icml_v2</code>):</b> (1) Unclosed <code>&lt;/think&gt;</code> tags hit the old token cap on 82.4% of <code>35B-A3B</code> and 51.8% of <code>27B</code> turns, leaking raw reasoning into dialogue and causing empty-code crashes; (2) each model talked to a local copy of itself instead of a fixed separate Oracle. Hence <code>icml_v1</code> serves strictly as an archived diagnostic pilot, not our final 2D table.</li>
-</ul>
-<details class="fold"><summary>Show archived <code>icml_v1</code> pilot summary table (384 episodes per model)</summary>
-<div class="tw"><table><thead><tr><th>Designer (thinking)</th><th class="n">Valid solution</th><th class="n">Mean <span class="math">R</span><sub>3</sub> all</th><th class="n">Mean <span class="math">R</span><sub>3</sub> valid</th><th class="n">Beats <span class="math">v</span><sub>1</sub></th><th class="n">Failure (<span class="math">R</span><sub>3</sub> &lt; 0)</th><th class="n">Notes</th></tr></thead><tbody>
-<tr><td class="nw">Qwen3.5-4B (off)</td><td class="n">90.6%</td><td class="n">+0.055</td><td class="n">+0.164</td><td class="n">27.6%</td><td class="n">34.9%</td><td>Clean baseline; same-model partner</td></tr>
-<tr><td class="nw">Qwen3.5-9B (off)</td><td class="n">94.3%</td><td class="n">+0.202</td><td class="n">+0.275</td><td class="n">34.9%</td><td class="n">29.9%</td><td>Clean baseline; +0.071 → +0.374 from <span class="math">T</span>=0 to <span class="math">T</span>=5</td></tr>
-<tr><td class="nw">Qwen3.6-35B-A3B (on*)</td><td class="n">89.3%</td><td class="n">+0.254</td><td class="n">+0.404</td><td class="n">35.9%</td><td class="n">26.0%</td><td>*82.4% turns hit old unclosed-<code>&lt;/think&gt;</code> cap</td></tr>
-<tr><td class="nw">Qwen3.8-27B (on*)</td><td class="n">76.6%</td><td class="n">+0.093</td><td class="n">+0.427</td><td class="n">38.8%</td><td class="n">36.7%</td><td>*51.8% turns hit cap; 50.7% beats <span class="math">v</span><sub>1</sub> on valid runs</td></tr>
-</tbody></table></div>
-</details>
-</div>
-
-<div class="pg">
-<h4>Initial 24-task build &amp; offline sanity check</h4>
-<div class="when">28–29 November 2026 · 576 scripted episodes, 798 turns</div>
-<ul>
-<li>Verified all initial 24 executable real-world tasks strictly separate naive &lt; published <span class="math">v</span><sub>1</sub> &lt; updated <span class="math">v</span><sub>2</sub>, pass fuzz testing with zero crashes, and produce 0.0% context leaks offline.</li>
-</ul>
-</div>
-
-</div>
-</section>
-
-<section id="now" class="tab"><h2 class="sec">What runs next (path to ICML 2027)</h2>
 <ol>
-<li><b>Today (Dec 17) — Inspect <code>smoke_2d_v3</code> results:</b> Once Jobs <code>3241761</code> &amp; <code>3241762</code> finish on <code>sec_05_ferry_escort</code>, verify 0% thinking-tag leakage, &lt;5% premature leaks, &lt;5% omission retries, and clean shifted-probe scoring.</li>
-<li><b>Dec 18–22 — Full 25-task 2D live sweep (<code>icml_v2</code>):</b> Run all 25 entity-masked tasks × <span class="math">O</span><sub>0</sub>–<span class="math">O</span><sub>3</sub> × <span class="math">T</span> ∈ {0, 2, 5, 10} against the fixed <code>Qwen3.5-9B</code> Oracle across 4 local Qwen3 checkpoints / 6 variants (<code>Qwen3.5-4B</code>, <code>Qwen3.5-9B</code>, <code>Qwen3.8-27B</code> [think &amp; off], <code>Qwen3.6-35B-A3B</code> [think &amp; off]), plus 4 single-factor Appendix ablations at <span class="math">T</span>=5, cross-family Oracle stability checks, and optional closed-API baselines (<code>GPT-4o</code>, <code>o3-mini</code>).</li>
-<li><b>Dec 23 – Jan 6 — Live 2D tables &amp; error analysis:</b> Populate the main 2D capability boundary (<span class="math">O</span><sub>0</sub>–<span class="math">O</span><sub>3</sub> × <span class="math">C</span><sub>1</sub>–<span class="math">C</span><sub>5</sub>), accuracy–turn regret frontier, counterfactual probe &amp; ε-IC pass gaps, and Kendall's <span class="math">τ</span> rank-stability checks directly into the LaTeX draft.</li>
-<li><b>Jan 7 – Jan 22 — Human validation &amp; ICML 2027 submission:</b> Blind human audit on ≥20 episodes and out-of-interface proposals, double-blind hygiene check, Abstract submission (<b>14 Jan</b>), and Full Paper submission (<b>22 Jan</b>).</li>
+<li><b>No zero-turn shortcuts:</b> All simple Turn-0 heuristics (naive, uniform, midpoint, boundary guesses) must score ≤ 0.50 on the real-world shifted game, with zero mechanism-name dropdowns.</li>
+<li><b>Valid information structure:</b> Acyclic prerequisite dependencies, strictly positive bit weights, and exact Shapley fact importance summing to 1.00.</li>
+<li><b>Clean plain language, noise, and bias:</b> Zero academic jargon, equations, or variable names in plain-language replies; verified zero-value distractors; and a wrong initial hunch costing at least 0.15 score if followed blindly.</li>
+<li><b>Parametric solver closure:</b> The full-information reference solver scores ≥ 0.99 nominally, passes stability, and passes 3/3 parameter-shift tests (≥ 0.95), while hardcoded static policies fail.</li>
 </ol>
 </section>
 
-<section id="setup" class="tab"><h2 class="sec">Technical setup &amp; references</h2>
+<section id="walkthrough" class="tab"><h2 class="sec">Full Walkthrough: One Paper from Start to Finish</h2>
+<div class="lede">
+<p>To make the entire benchmark concrete, we trace <b>one published paper</b> — <b>Fang, Jiang &amp; Tambe (AAMAS / JAIR 2013), <i>Protecting Moving Targets with Multiple Mobile Resources (CASS)</i></b> [<a href="#ref-cass">22</a>] — from its raw mathematical problem statement all the way through task creation, multi-turn questioning, and executable scoring.</p>
+</div>
+
+<div class="stage-card">
+<span class="stag">Step 1 · Raw Published Paper (Input)</span>
+<h3>The formal mathematical description in Fang et al. (2013)</h3>
+<p>In the published paper, the real-world Coast Guard ferry protection problem is already compressed into clean mathematics:</p>
+<div class="think">
+<div class="part"><span class="lab">EXCERPT FROM FANG ET AL. (AAMAS 2013)</span><q>"In this problem, there are L moving targets, F1, F2, ..., FL. We assume that these targets move along a one-dimensional domain, specifically a straight line segment linking two terminal points A and B. The schedule of each target can be described as a continuous piecewise-linear function Sq : T → D, while M mobile patrol resources move along the corridor with speed cap v_m and protection radius r_e against continuous-time attacks."</q></div>
+</div>
+<p class="small mut">In reality, a harbor operations officer never hands a modeler this mathematical specification on day one. Our pipeline turns it backward into an interactive operational problem.</p>
+</div>
+
+<div class="stage-card orange">
+<span class="stag">Step 2 · Converted Task Knowledge Base (Output of Pipeline)</span>
+<h3>What is shown at Turn 0 vs. what is hidden inside the Oracle</h3>
+<div class="facts"><span class="chip">Entity-masked public brief</span><span class="chip">7 hidden facts · 15.0 bits total</span><span class="chip">3 zero-value distractors</span><span class="chip bad">Wrong hunch penalty: −1.00</span></div>
+<div class="think">
+<div class="part"><span class="lab">TURN-0 PUBLIC BRIEF (SHOWN TO THE EVALUATED LLM)</span><q>"HarborLine Ferry Security Command operates 2 fast patrol boats to escort 3 commuter ferries (F1, F2, F3) during the 07:00–08:00 rush hour along a 5.2 nautical-mile channel between Terminal A and Terminal B (7 channel markers, 5-minute checkpoints). Propose a randomized patrol schedule protecting the ferries."
+
+[Wrong initial hunch shown in O2–O3]: "Our duty captain insists keeping one patrol boat stationed at Terminal A and one at Terminal B for the whole rush hour is best because every ferry has to dock at those two piers."</q></div>
+</div>
+<p><b>Hidden inside the Oracle (7 facts, 15.0 bits, prerequisite order):</b> Channel layout → exact ferry timetables; patrol boat speed → interception radius → continuous mid-channel attack vulnerability → attacker surveillance → worst-case best response. Each numeric parameter unfolds across <b>3 progressive detail levels</b>:</p>
+<div class="tw"><table><thead><tr><th>Fact &amp; Detail Level (Example: Patrol Boat Speed)</th><th>Plain-Language Oracle Reply</th><th class="n">Bits Added</th><th class="n">Cumulative</th></tr></thead><tbody>
+<tr><td class="nw"><b>Prior before asking</b></td><td>Could plausibly be anywhere in <code>[10, 50]</code> knots</td><td class="n">0.00</td><td class="n">0.00</td></tr>
+<tr><td class="nw"><b>Level 1 · Qualitative</b></td><td>"Patrol boats are faster than the 16-knot ferries, subject to a speed cap."</td><td class="n">+0.50</td><td class="n">0.50</td></tr>
+<tr><td class="nw"><b>Level 2 · Rough band</b></td><td>"Under normal wake rules, cutters cruise between 20 and 30 knots."</td><td class="n">+0.75</td><td class="n">1.25</td></tr>
+<tr><td class="nw"><b>Level 3 · Exact cap</b></td><td>"Safety cap is 24 knots — at most 2.0 nautical miles per 5-minute step."</td><td class="n">+0.75</td><td class="n">2.00</td></tr>
+</tbody></table></div>
+<p class="small mut"><b>Irrelevant operational distractors (verified zero decision value):</b> Onboard coffee counter opens at 07:15; outer marker replaced with a solar green LED buoy; Wednesday sailings carry 18% more bicycle commuters.</p>
+</div>
+
+<div class="stage-card">
+<span class="stag">Step 3 · Multi-Turn Interactive Dialogue (Example under O2 / O3)</span>
+<h3>How the evaluated LLM uncovers the hidden game</h3>
+<div class="kb bad"><span class="lab">TURN 1 · JARGON QUESTION → BLOCKED (0.00 BITS REVEALED)</span><q><b>LLM:</b> "Is this a zero-sum Stackelberg game with piecewise-linear target trajectories?"<br><b>Oracle:</b> "I'm not familiar with those technical terms — could you ask in plain harbor operations language?"</q></div>
+<div class="kb"><span class="lab">TURN 2 · PLAIN QUESTION → LEVEL 1 CLUES (+1.50 BITS, WITHIN Rmax BUDGET)</span><q><b>LLM:</b> "How fast can our patrol boats move compared to the ferries, and can attackers strike ferries out in the open channel between docks?"<br><b>Oracle:</b> "Our patrol cutters outrun the ferries and can switch between vessels, though engine rules limit how far they travel in five minutes [Level 1 speed, +0.50 bits]. Hostile speedboats do not wait for our five-minute checkpoints — they can strike anywhere in open water between piers [Level 1 continuous attack, +1.00 bit]. Also, onboard coffee lounges open at 07:15 [distractor]."</q></div>
+<div class="kb good"><span class="lab">TURNS 3–5 · PROGRESSIVE NARROWING &amp; REFUTING THE WRONG HUNCH</span><q>Follow-up questions narrow patrol speed to <b>20–30 knots</b> (Level 2) and then <b>24 knots / 2.0 nm per step</b> (Level 3), reveal the <b>0.65 nm interception range</b> and exact <b>20-minute crossing / 10-minute pier dwell timetables</b> for F1–F3, and confirm that parking boats at the two piers leaves mid-channel crossings completely unprotected (resolving the captain's wrong hunch).</q></div>
+</div>
+
+<div class="stage-card green">
+<span class="stag">Step 4 · Executable Policy Submission &amp; Grading (Zero LLM Judge)</span>
+<h3>Scoring on the nominal harbor, 3 shifted scenarios, and scaled stress test</h3>
+<p>The LLM submits a Python function returning continuous patrol transition flows across the space-time markers. Our simulator computes exact continuous-time trajectory intersections over every sub-interval along the channel:</p>
+<div class="tw"><table><thead><tr><th>Policy Evaluated in Harbor Simulator</th><th>What It Does</th><th class="n">Nominal Score</th><th class="n">Stability Gap</th><th class="n">Beats <span class="math">v</span><sub>1</sub></th></tr></thead><tbody>
+<tr><td class="nw">Wrong hunch / Naive baseline</td><td>Parks 1 boat at Terminal A and 1 at Terminal B</td><td class="n">0.00</td><td class="n">1.00</td><td class="n">No</td></tr>
+<tr><td class="nw">Earlier published model (<span class="math">v</span><sub>1</sub>)</td><td>Protects ferries only at 5-minute discrete checkpoints</td><td class="n">0.07</td><td class="n">0.93</td><td class="n na">—</td></tr>
+<tr class="ours"><td class="nw">Updated optimal policy (<span class="math">v</span><sub>2</sub>)</td><td>Solves exact continuous-time patrol linear program</td><td class="n">1.00</td><td class="n">0.00</td><td class="n yes">Yes</td></tr>
+</tbody></table></div>
+
+<p>Next, the <b>exact same submitted Python function</b> is re-executed on three shifted test scenarios plus a larger scaled instance to verify it genuinely solves the game instead of hardcoding nominal numbers:</p>
+<div class="tw"><table><thead><tr><th>Shifted Test Scenario</th><th>Parameter Change</th><th>Expected Strategic Adaptation</th><th class="n">Parametric Solver</th><th class="n">Hardcoded Policy</th></tr></thead><tbody>
+<tr><td class="nw"><b>Test 1 · Resource outage</b></td><td>Patrol boats cut from 2 to 1</td><td>Total patrol flow halves cleanly</td><td class="n yes">1.00 (Pass)</td><td class="n no">Fail (Infeasible)</td></tr>
+<tr><td class="nw"><b>Test 2 · Shifted stakes</b></td><td>Ferry F3 stake raised to 24.0 (vs. 6.0)</td><td>Patrol coverage shifts onto F3</td><td class="n yes">1.00 (Pass)</td><td class="n no">Fail (Wrong mix)</td></tr>
+<tr><td class="nw"><b>Test 3 · Heavy harbor fog</b></td><td>Boat speed capped at 18 knots (1.5 nm/step)</td><td>2-marker jumps eliminated</td><td class="n yes">1.00 (Pass)</td><td class="n no">Fail (Speed limit)</td></tr>
+<tr><td class="nw"><b>Scaled stress slice</b></td><td>5 ferries, 3 patrol boats</td><td>Scales smoothly to larger fleet</td><td class="n yes">1.00 (Pass)</td><td class="n no">Fail (Size error)</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section id="compare" class="tab"><h2 class="sec">Compared with Prior Work &amp; Offline Verification</h2>
+
+<h3>Comparison with Related Benchmarks</h3>
+<div class="tw"><table class="cmp"><thead><tr><th>Benchmark Family</th><th>Multi-Agent Games</th><th>Multi-Turn Questioning</th><th>Controlled Oracle Speed</th><th>Executable Shift Tests</th><th>Main Gap Addressed by StratModel-Bench</th></tr></thead><tbody>
+<tr><td>Playing known games [<a href="#ref-gtbench">1</a>, <a href="#ref-gamebench">2</a>, <a href="#ref-glee">3</a>, <a href="#ref-gamearena">4</a>]</td><td class="yes">Yes</td><td class="no">No</td><td class="no">No</td><td class="no">No</td><td>Full rules are given up front; tests move play rather than interactive modeling.</td></tr>
+<tr><td>Equilibrium solver suites (GUARD) [<a href="#ref-guard">5</a>]</td><td class="yes">Yes</td><td class="no">No</td><td class="no">No</td><td class="mid">Solvers only</td><td>Benchmarks equilibrium algorithms directly without LLM dialogue or modeling.</td></tr>
+<tr><td>Static text-to-game &amp; OR scaling [<a href="#ref-gama">6</a>, <a href="#ref-gameinterp">7</a>, <a href="#ref-optengine">8</a>]</td><td class="mid">Partial</td><td class="no">No</td><td class="no">No</td><td class="mid">Partial</td><td>Complete specification sits in one static prompt; no progressive revelation.</td></tr>
+<tr><td>Interactive optimization (OR-Clarify, Drossman et al.) [<a href="#ref-orclarify">9</a>, <a href="#ref-drossman">10</a>]</td><td class="no">No</td><td class="yes">Yes</td><td class="mid">Partial</td><td class="mid">Single-agent</td><td>Single-agent optimization; no strategic reactions from other players or game-complexity scaling.</td></tr>
+<tr><td>Multi-turn coding &amp; user-simulator studies [<a href="#ref-lostmt">11</a>–<a href="#ref-tau2">17</a>]</td><td class="no">No</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Unit tests</td><td>Studies multi-turn degradation and simulator leakage in single-agent tasks rather than multi-agent games.</td></tr>
+<tr class="ours"><td>StratModel-Bench (ours)</td><td class="yes">Yes (<span class="math">C</span><sub>1</sub>–<span class="math">C</span><sub>5</sub>)</td><td class="yes">Yes (<span class="math">T</span>=0..10)</td><td class="yes">Yes (<span class="math">O</span><sub>0</sub>–<span class="math">O</span><sub>3</sub>, <span class="math">R</span><sub>max</sub>)</td><td class="yes">Yes (75 shifts + 6 ε-IC)</td><td>Maps the 2D Expertise &amp; Revelation Speed × Game Complexity boundary with purely executable game simulators.</td></tr>
+</tbody></table></div>
+
+<h3>Offline Reference Verification Across All 25 Tasks</h3>
+<p>Every task, simulator, shifted test, and Oracle safeguard is verified offline across <b>600 sandbox-executed episodes</b> and <b>905 dialogue turns</b> with <b>0.0% premature context leaks</b>:</p>
+<div class="tw"><table><thead><tr><th>Reference Agent</th><th>Language &amp; Budget</th><th class="n">Avg. Turns</th><th class="n">Real-World Score</th><th class="n">Worst-20% Score</th><th class="n">Beats <span class="math">v</span><sub>1</sub></th><th class="n">Jargon Blocked</th></tr></thead><tbody>
+<tr><td>No-Question Baseline</td><td>Plain, 0 turns</td><td class="n">0.0</td><td class="n">−0.03</td><td class="n">−0.20</td><td class="n">0%</td><td class="n">0%</td></tr>
+<tr><td>Earlier Paper Model (<span class="math">v</span><sub>1</sub>)</td><td>Plain, 5 turns</td><td class="n">2.9</td><td class="n">0.52</td><td class="n">0.16</td><td class="n">4%</td><td class="n">0%</td></tr>
+<tr><td>Jargon-Only Agent</td><td>Plain, 5 turns</td><td class="n">5.0</td><td class="n">−0.03</td><td class="n">−0.20</td><td class="n">0%</td><td class="n">100%</td></tr>
+<tr><td>Jargon-Only Agent</td><td>Technical, 5 turns</td><td class="n">4.4</td><td class="n">0.95</td><td class="n">0.74</td><td class="n">96%</td><td class="n">0%</td></tr>
+<tr><td>Plain-Language Optimal Agent</td><td>Plain, 2 turns</td><td class="n">2.0</td><td class="n">0.49</td><td class="n">0.00</td><td class="n">28%</td><td class="n">0%</td></tr>
+<tr class="ours"><td>Plain-Language Optimal Agent</td><td>Plain, 5 turns</td><td class="n">4.5</td><td class="n">1.00</td><td class="n">1.00</td><td class="n">100%</td><td class="n">0%</td></tr>
+</tbody></table></div>
+
+<h3>Experimental Setup</h3>
 <dl class="fields">
-<dt>Tasks</dt><dd>25 empirically grounded real-world tasks across 5 complexity categories (<span class="math">C</span><sub>1</sub>: 5, <span class="math">C</span><sub>2</sub>: 8, <span class="math">C</span><sub>3</sub>: 6, <span class="math">C</span><sub>4</sub>: 3, <span class="math">C</span><sub>5</sub>: 3) and 6 domains: 15 field-deployed systems, 8 empirical cases, 2 policy models anchored in real data; 11 equilibrium concepts; 7 social-good market-design tasks; plus a git-ignored private partner split.</dd>
-<dt>Oracle control</dt><dd>4 ordered tiers (<span class="math">O</span><sub>0</sub> → <span class="math">O</span><sub>3</sub>) varying language register, 33-term jargon guard, prerequisite DAG locks, per-turn bit budget <span class="math">R</span><sub>max</sub>, 3-level progressive disclosure, distractors, and wrong initial intuition + 4 single-factor Appendix ablations. Two-step generation with automated 4-gram and normalized-number leak/omission checks.</dd>
-<dt>Fixed Oracle &amp; models</dt><dd>Fixed separate Oracle (<code>Qwen3.5-9B</code>, thinking off, <code>temp = 0.0</code>) co-resident on 1 H200 alongside each evaluated Designer (<code>--max-num-seqs 32 --gdn-prefill-backend triton</code>, <code>--reasoning-parser qwen3</code> for thinking models).</dd>
-<dt>Executable tests</dt><dd>Three-level game simulators (<span class="math">F</span><sub>1</sub>/<span class="math">F</span><sub>2</sub>/<span class="math">F</span><sub>3</sub>), 75 shifted counterfactual parameter probes (3 per task), 6 executable mechanism functions tested via unilateral strategic misreports (empirical ε-IC), and normalized stability gap (<span class="math">g̃</span> ≤ 0.05).</dd>
-<dt>Sandbox</dt><dd>Isolated Python 3.12 subprocess (secret env variables stripped, AST import/builtin/dunder blocklist, 25 s CPU / 4 GB RAM, up to 3 local syntax debug tries, zero simulator access). Open-source solvers: <code>scipy</code> (HiGHS), <code>cvxpy</code>, <code>pygambit</code>, <code>nashpy</code>, <code>python-sat</code>.</dd>
-<dt>Verification suite</dt><dd>25/25 (100/100) strict 4-gate task audits, 600 offline verified episodes (905 turns, 0.0% context leaks), v3 automated Paper-to-Task CLI (<code>stratbench paper-to-task</code>), and full automated unit &amp; integration test suite (58/58 passing, including closed-loop repair and double-blind paper hygiene).</dd>
+<dt>Fixed Separate Oracle</dt><dd>All evaluated LLMs talk to the exact same fixed, separate Oracle model (9B non-reasoning model at temperature 0.0), preventing same-model self-play bias. Four single-factor ablations isolate language, bit-rate, noise/bias, and question bandwidth separately.</dd>
+<dt>Sandboxed Execution</dt><dd>Submitted policies run in an isolated Python 3.12 subprocess (credentials stripped, safety restrictions, 25 s CPU / 4 GB RAM, up to 3 local syntax debug retries, zero simulator access) with open-source linear programming, convex, game-theoretic, and SAT solvers.</dd>
+<dt>Private Partner Split</dt><dd>All 25 published tasks form the reproducible public benchmark; confidential real-world partner cases are kept strictly isolated outside version control with entity removal and equilibrium-preserving rescaling.</dd>
 </dl>
 
 <h3>References</h3>
