@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>StratModel-Bench</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:ital@1&display=swap"><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>StratModel-Bench · Progress Report</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:ital@1&display=swap"><style>
 :root{--bg:#ffffff;--fg:#111114;--fg2:#3f3f46;--mut:#686871;--line:#e5e5e8;--axis:#cdcdd4;--card:#f7f7f8;--acc:#c43c19;--chip:#efeff2;--hover:rgba(17,17,20,.03);--track:#e9e9ed;--base:#a1a1aa;--s1:#0072b2;--s2:#e69f00;--s3:#009e73;--s4:#d55e00;--s5:#cc79a7;--mark:#fff1c2;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
@@ -25,7 +25,7 @@ main>h1+p.sub+section.tab{margin-top:32px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px;margin:18px 0 22px}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:14px 16px 12px}
 .tile .l{font-size:13px;color:var(--fg2);font-weight:500}
-.tile .v{font-size:30px;font-weight:600;line-height:1.2;margin:4px 0 4px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.tile .v{font-size:28px;font-weight:600;line-height:1.2;margin:4px 0 4px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .tile .s{font-size:13px;color:var(--fg2);line-height:1.5}
 .callout{border-left:3px solid var(--acc);background:var(--card);padding:10px 14px;border-radius:0 6px 6px 0;font-size:14.5px;color:var(--fg2);margin:16px 0}
 .mut{color:var(--fg2)}.small{font-size:13px}.na{color:var(--mut)}
@@ -45,33 +45,41 @@ figure{margin:24px 0}
 figcaption{font-size:14.5px;line-height:1.6;color:var(--fg2);margin:0 0 10px}
 figcaption .lead{color:var(--acc);font-weight:600}
 .schem{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:12px}
-.schem svg{width:100%;height:auto;display:block;max-width:660px;margin:0 auto}
+.schem svg{width:100%;height:auto;display:block;max-width:680px;margin:0 auto}
 .schem svg text{font-family:"IBM Plex Sans",system-ui,sans-serif}
-.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:8px 22px;margin:12px 0 0;font-size:14px}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:8px 22px;margin:12px 0 0;font-size:14px}
 .keys div b{font-weight:600}
-.bars{display:grid;grid-template-columns:minmax(165px,1.3fr) minmax(0,2fr);gap:8px 16px;align-items:center;font-size:14px}
+.bars{display:grid;grid-template-columns:minmax(185px,1.4fr) minmax(0,2fr);gap:8px 16px;align-items:center;font-size:14px}
 .bars .grp{grid-column:1/-1;font-size:12.5px;font-weight:600;color:var(--mut);letter-spacing:.04em;margin-top:12px;padding-bottom:2px;border-bottom:1px solid var(--line)}
 .bars .pair{display:flex;flex-direction:column;gap:3px}
 .bar{display:flex;align-items:center;gap:8px}
 .bar .track{position:relative;flex:1;height:9px;background:var(--track);max-width:420px}
 .bar .fill{position:absolute;left:0;top:0;bottom:0}
 .fill.off{background:var(--base)}.fill.on{background:var(--s1)}.fill.tk{background:var(--s3)}.fill.s2{background:var(--s2)}
-.bar .bv{min-width:12em;font-size:12.5px;color:var(--fg2);font-variant-numeric:tabular-nums}
+.bar .bv{min-width:11em;font-size:12.5px;color:var(--fg2);font-variant-numeric:tabular-nums}
 .legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--fg2);margin:4px 0 10px}
 .legend>span{display:inline-flex;align-items:center;gap:6px}
 .sw{width:14px;height:9px;display:inline-block}
 .sw.off{background:var(--base)}.sw.on{background:var(--s1)}.sw.tk{background:var(--s3)}.sw.s2{background:var(--s2)}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px;margin:16px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px;margin:16px 0}
 .steps .st{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:14px 16px}
 .steps .st.now{border-color:var(--s1);box-shadow:inset 0 3px 0 var(--s1)}
-.steps .st h4{margin:0 0 6px;font-size:16px}
-.steps .st .tag{font-size:12px;font-weight:600;color:var(--s1);letter-spacing:.04em}
-.steps .st p{margin:4px 0;font-size:14.5px}
+.steps .st.done{border-color:var(--line);box-shadow:inset 0 3px 0 var(--s3)}
+.steps .st h4{margin:0 0 6px;font-size:15.5px}
+.steps .st .tag{font-size:11.5px;font-weight:600;color:var(--mut);letter-spacing:.04em}
+.steps .st.now .tag{color:var(--s1)}
+.steps .st.done .tag{color:#0b5d3b}
+.steps .st p{margin:4px 0;font-size:14px}
+.earlier{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+.earlier .pg{border:1px solid var(--line);border-radius:3px;padding:14px 16px}
+.earlier .pg h4{margin:0 0 4px;font-size:16px}
+.earlier .pg .when{font-size:12.5px;color:var(--mut);margin-bottom:6px}
+.earlier .pg ul{margin:6px 0 0}
 .ex{border-top:1px solid var(--line);padding-top:20px;margin-top:28px}
 .ex h3{margin-top:0}
 .ex .facts{display:flex;flex-wrap:wrap;gap:6px 10px;margin:6px 0 12px}
 .chip{display:inline-block;font-size:12.5px;line-height:22px;padding:0 9px;border-radius:11px;background:var(--chip);color:var(--fg2)}
-.chip.good{background:#e3f1ea;color:#0b5d3b}.chip.bad{background:#fbe6e3;color:#8a2416}
+.chip.good{background:#e3f1ea;color:#0b5d3b}.chip.bad{background:#fbe6e3;color:#8a2416}.chip.wip{background:#e8f2fa;color:#005282}
 .think{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:14px 16px;margin:12px 0;font-size:14px;line-height:1.6}
 .think .part{margin:0 0 10px}.think .part:last-child{margin-bottom:0}
 .think .lab{display:block;font-size:12px;font-weight:600;color:var(--mut);letter-spacing:.04em;margin-bottom:2px}
@@ -86,310 +94,264 @@ dl.fields dt{color:var(--fg2);font-size:14px;font-weight:500}dl.fields dd{margin
 ol.refs{font-size:13.5px;color:var(--fg2);padding-left:28px}ol.refs li{margin:5px 0}
 @media (max-width:640px){dl.fields{grid-template-columns:1fr}dl.fields dd{margin-bottom:8px}h1{font-size:32px}.bars{grid-template-columns:1fr}.bars .bv{min-width:0}.eq{font-size:13.5px}.frac{font-size:.9em}}
 </style></head><body>
-<header class="site"><nav class="report-nav" aria-label="Page sections"><a href="#motivation">Motivation</a><a href="#compare">Compared with</a><a href="#protocol">How it works</a><a href="#open-test">Open-ended test</a><a href="#stages">Three stages</a><a href="#tasks">24 tasks</a><a href="#offline">Offline check</a><a href="#live">Live results</a><a href="#next">What runs next</a><a href="#setup">Setup</a></nav></header>
+<header class="site"><nav class="report-nav" aria-label="Page sections"><a href="#status">Current status</a><a href="#pivot">Design pivot</a><a href="#matrix">2D matrix</a><a href="#protocol">How it works</a><a href="#open-test">Open-ended test</a><a href="#compare">Compared with</a><a href="#log">Progress log</a><a href="#now">What runs next</a><a href="#setup">Setup</a></nav></header>
 <main>
 <h1>StratModel-Bench</h1>
-<p class="sub">A multi-turn benchmark for real-world game-theoretic design. A client (played by an LLM) holds private context about a problem; a designer (the benchmarked model) asks questions over multiple turns and outputs a design, which we score in a test simulator. 24 real-world tasks across 6 domains; first live run on 4 Qwen3 models (1,536 episodes). Status on 9 December 2026.</p>
+<p class="sub">Research progress report · Target: ICML 2027 (Abstract 14 Jan, Full Paper 22 Jan). A 2D benchmark mapping LLM game-theoretic design across <b>Expertise Level / Revelation Speed</b> (<span class="math">O</span><sub>0</sub> → <span class="math">O</span><sub>3</sub>) × <b>Complexity of Game</b> (<span class="math">C</span><sub>1</sub> → <span class="math">C</span><sub>5</sub>, 24 real-world tasks), graded purely by executable simulators and 72 counterfactual probes with zero LLM-as-a-Judge. Status on 17 December 2026.</p>
 
-<section id="motivation" class="tab"><h2 class="sec">Motivation</h2>
+<section id="status" class="tab"><h2 class="sec">Current status</h2>
 <div class="lede">
-<p>In real-world game theory and market design — security patrols, kidney exchange, school choice, food banks, housing waitlists, and climate treaties — solving an equation is rarely the hard part. The hard part is talking with a <b>client</b> who knows how people actually behave in the field, uncovering that <b>private context</b>, and turning it into a working <b>design</b>.</p>
-<p>Existing benchmarks hand models a complete game up front, or ask them to clarify a single-agent optimization problem. Real strategic design is harder in three ways: the client's <b>private context</b> changes how other players react; a non-technical client does not speak game-theory jargon; and there is no single fixed formula to match — a strong <b>designer</b> should even beat the <b>published <span class="math">v</span><sub>1</sub></b> solution.</p>
+<p><b>Where we stand today:</b> Following advisor discussions, we completed a clean redesign of the benchmark around two controlled axes — <b>Oracle Expertise Level / Revelation Speed</b> and <b>Complexity of Game</b> — without claiming equivalence to real human clients. All core benchmark code, 24 tasks, 72 programmatic counterfactual probes, fixed-Oracle dual-vLLM Slurm scripts, and 49 automated tests are built, verified offline, and pushed. We are now clearing a single vLLM Mamba-cache startup flag from our H200 smoke test before launching the full 2D live sweep (<code>icml_v2</code>).</p>
 </div>
-<p><b>Our setup.</b> Every episode has two roles and a test simulator:</p>
-<ol>
-<li><b>Client</b> (played by an LLM): has a real-world problem and fixed <b>private context</b>. Speaks at one of four <b>expertise levels</b>, from plain operational language (<span class="math">L</span><sub>0</sub>) to game-theory language (<span class="math">L</span><sub>3</sub>).</li>
-<li><b>Designer</b> (the benchmarked model): sees only a short <b>public brief</b> at turn 0, runs a <b>dialogue</b> of up to <span class="nw"><span class="math">T</span> ∈ {0, 2, 5, 10}</span> turns (at most 2 questions answered per turn), and outputs a <b>design</b> — a written <b>formulation</b> plus a Python <b>solution</b>.</li>
-<li><b>Test simulator</b>: runs the <b>solution</b> in a restricted Python sandbox and scores it under three settings: the <b>published <span class="math">v</span><sub>1</sub></b> paper (<span class="math">F</span><sub>1</sub>), a perturbed stress test (<span class="math">F</span><sub>2</sub>), and a real-world shift from later work (<span class="math">F</span><sub>3</sub>).</li>
-</ol>
-<p>For any <b>solution</b> <span class="math">x</span> on setting <span class="math">F<sub>m</sub></span> (<span class="nw"><span class="math">m</span> ∈ {1, 2, 3}</span>), we scale its welfare <span class="math">U<sub>m</sub></span>(<span class="math">x</span>) (once all players react) between a <b>naive baseline</b> (0) and the better of <b>published <span class="math">v</span><sub>1</sub></b> and <b>updated <span class="math">v</span><sub>2</sub></b> (1):</p>
-<div class="eq"><span class="math">R<sub>m</sub></span>(<span class="math">x</span>) = <span class="frac"><span class="num"><span class="math">U<sub>m</sub></span>(<span class="math">x</span>) − <span class="math">U<sub>m</sub></span>(<span class="math">x</span><sub>naive</sub>)</span><span class="den">max(<span class="math">U<sub>m</sub></span>(<span class="math">x</span><sub>v1</sub>), <span class="math">U<sub>m</sub></span>(<span class="math">x</span><sub>v2</sub>)) − <span class="math">U<sub>m</sub></span>(<span class="math">x</span><sub>naive</sub>)</span></span>,&nbsp;&nbsp;&nbsp;<span class="math">m</span> ∈ {1, 2, 3}</div>
-<p>Crashing or invalid solutions receive <span class="nw"><span class="math">R<sub>m</sub></span> = −1.0</span>. We ask three questions:</p>
-<ol>
-<li><b>Does multi-turn dialogue help?</b> As the turn budget <span class="math">T</span> grows from 0 to 10, how much does the designer's score <span class="math">R</span><sub>3</sub> improve?</li>
-<li><b>Does client expertise matter?</b> Holding the task fixed, how much does <span class="math">R</span><sub>3</sub> drop when the client speaks plain language (<span class="math">L</span><sub>0</sub>) instead of game-theory language (<span class="math">L</span><sub>3</sub>) — the <b>expertise gap</b>?</li>
-<li><b>Can a designer beat published <span class="math">v</span><sub>1</sub>?</b> From a masked <b>public brief</b>, can the designer uncover the real-world shift through dialogue and submit a solution that scores strictly higher than <b>published <span class="math">v</span><sub>1</sub></b> on <span class="math">F</span><sub>3</sub> (<b>beats <span class="math">v</span><sub>1</sub></b>)?</li>
-</ol>
+
+<div class="tiles">
+<div class="tile"><div class="l">2D benchmark matrix</div><div class="v">O<sub>0</sub>–O<sub>3</sub> × C<sub>1</sub>–C<sub>5</sub></div><div class="s">4 Oracle Expertise / Revelation tiers × 5 Game Complexity categories (24 real-world tasks, 0 toy games).</div></div>
+<div class="tile"><div class="l">Counterfactual probes</div><div class="v">72 / 72</div><div class="s">3 parameter-shift probes per task. Parametric solvers pass 24/24; static hardcoded policies are caught on 24/24.</div></div>
+<div class="tile"><div class="l">Offline verification</div><div class="v">49 / 49</div><div class="s">Unit &amp; integration tests passing; 0.0% premature context leaks across all 24 tasks × <span class="math">O</span><sub>0</sub>–<span class="math">O</span><sub>3</sub>.</div></div>
+<div class="tile"><div class="l">Live H200 sweep</div><div class="v">1-line fix</div><div class="s">Smoke test confirmed single-H200 dual-vLLM mode &amp; 27B weight loading; adding <code>--max-num-seqs 32</code> next.</div></div>
+</div>
+
+<div class="steps">
+<div class="st done"><span class="tag">PHASE 1 · DONE (NOV 28–30)</span><h4>24 tasks &amp; pilot live run</h4><p>Built 24 real-world tasks across 6 domains and ran a 1,536-episode pilot (<code>icml_v1</code>), uncovering thinking-tag leakage and same-model partner confounds.</p></div>
+<div class="st done"><span class="tag">PHASE 2 · DONE (DEC 13–16)</span><h4>2D redesign &amp; hardening</h4><p>Implemented the <span class="math">O</span><sub>0</sub>–<span class="math">O</span><sub>3</sub> Oracle state machine, <span class="math">C</span><sub>1</sub>–<span class="math">C</span><sub>5</sub> complexity grouping, 72 counterfactual probes, fixed-Oracle harness, and CoT/sandbox fixes (49/49 tests).</p></div>
+<div class="st now"><span class="tag">PHASE 3 · NOW (DEC 17–22)</span><h4>Full 2D live sweep</h4><p>Finish 1-shard H200 smoke test with <code>--max-num-seqs 32</code>, then run full <code>icml_v2</code> across 4 local Qwen3 checkpoints (6 variants) + optional frontier APIs.</p></div>
+<div class="st"><span class="tag">PHASE 4 · NEXT (DEC 23–JAN 22)</span><h4>Paper rewrite &amp; submission</h4><p>Ingest live 2D tables directly into LaTeX, rewrite the manuscript around the 2D capability boundary, and submit to ICML 2027 (Abstract Jan 14, Paper Jan 22).</p></div>
+</div>
 </section>
 
-<section id="compare" class="tab"><h2 class="sec">How this differs from game playing, formalization, and interactive optimization</h2>
-<p>Prior work tests playing fixed games, turning static text into equations, or clarifying and refining single-agent optimization problems. None combines multi-agent games, multi-turn dialogue across expertise levels, and pre-deployment test-simulator scoring.</p>
-<div class="tw"><table class="cmp"><thead><tr><th>Benchmark family</th><th>Multi-agent game</th><th>Multi-turn dialogue</th><th>Expertise levels (<span class="math">L</span><sub>0</sub>–<span class="math">L</span><sub>3</sub>)</th><th><a href="#open-test">Open-ended test</a> (beats <span class="math">v</span><sub>1</sub>)</th><th>Gap for our goal</th></tr></thead><tbody>
-<tr><td>Playing known games [<a href="#ref-gtbench">1</a>, <a href="#ref-gamebench">2</a>, <a href="#ref-glee">3</a>, <a href="#ref-tmgbench">4</a>, <a href="#ref-gamearena">5</a>]</td><td class="yes">Yes</td><td class="no">No</td><td class="no">No</td><td class="no">No</td><td>Full game rules are given up front; tests choosing moves in a fixed game, not asking questions or building a design.</td></tr>
-<tr><td>Static text-to-game &amp; solver loops [<a href="#ref-gama">6</a>, <a href="#ref-gameinterp">7</a>, <a href="#ref-orloop">8</a>]</td><td class="mid">Partial</td><td class="no">No</td><td class="no">No</td><td class="no">No</td><td>All details sit in one static prompt; no dialogue with a client, and ORLoopBench is single-agent optimization.</td></tr>
-<tr><td>Interactive clarification [<a href="#ref-quest">9</a>, <a href="#ref-clarify">10</a>, <a href="#ref-elicit">11</a>]</td><td class="no">No</td><td class="yes">Yes</td><td class="no">No</td><td class="no">No</td><td>Reasoning or single-user tasks with no strategic responses from other players and no test simulator.</td></tr>
-<tr><td>Optimization clarification (OR-Clarify) [<a href="#ref-orclarify">12</a>]</td><td class="no">No</td><td class="yes">Yes</td><td class="no">No</td><td class="no">No</td><td>Single-agent optimization scored by exact recovery of fixed hidden requirement slots, with no downstream solver execution.</td></tr>
-<tr><td>Interactive optimization (Drossman et al.) [<a href="#ref-drossman">13</a>]</td><td class="no">No</td><td class="yes">Yes</td><td class="mid">Partial</td><td class="no">No</td><td>Single-agent scheduling case study (SFUSD) that varies client style and self-awareness to elicit private preference weights via iterative solution feedback; no strategic reactions from other players, no jargon barrier, and no pre-deployment <span class="math">v</span><sub>1</sub> → <span class="math">v</span><sub>2</sub> test.</td></tr>
-<tr class="ours"><td>StratModel-Bench (ours)</td><td class="yes">Yes (24 tasks)</td><td class="yes">Yes (≤2 Q/turn)</td><td class="yes">Yes (<span class="math">L</span><sub>0</sub>–<span class="math">L</span><sub>3</sub>)</td><td class="yes">Yes (<span class="math">F</span><sub>1</sub>–<span class="math">F</span><sub>3</sub>)</td><td>Multi-turn client–designer dialogue across 6 domains with zero simulator feedback during dialogue, scored in a sandboxed test simulator with jargon-rejection and context-leak checks.</td></tr>
+<section id="pivot" class="tab"><h2 class="sec">Direction update: what changed and why</h2>
+<p>After reviewing our initial pilot with advisors, we sharpened the benchmark around three clean scientific commitments:</p>
+<ol>
+<li><b>No real-human equivalence claim.</b> Proving that an LLM behaves like a real human partner is hard to verify. Instead, we study a controlled, parameterized <b>Oracle</b> holding fixed private context and measure how LLM designers trade off <b>revelation speed / turns</b> against <b>game-theoretic performance</b>.</li>
+<li><b>One clean 2D capability boundary.</b> Rather than reporting scattered ablations, every main result lives on a single 2D table: <b>Expertise Level / Revelation Speed</b> (<span class="math">O</span><sub>0</sub> → <span class="math">O</span><sub>3</sub>) × <b>Complexity of Game</b> (<span class="math">C</span><sub>1</sub> → <span class="math">C</span><sub>5</sub>). Single-factor channel ablations are isolated cleanly for the Appendix.</li>
+<li><b>Purely executable grading with counterfactual probes (zero LLM-as-a-Judge).</b> A designer's Python solution <code>compute_policy(instance_params)</code> is tested both on the nominal game simulator and on <b>3 shifted counterfactual instances per task</b> (72 probes total) to catch hardcoded numbers and verify genuine game modeling.</li>
+</ol>
+<div class="callout"><b>Two pilot confounds now fixed in code:</b> (1) The Oracle is now decoupled to a <b>fixed separate model</b> (<code>Qwen3.5-9B</code> non-thinking on a dedicated local vLLM port) instead of same-model self-play; (2) thinking models now use <code>--reasoning-parser qwen3</code>, higher token budgets (4,096 / 10,240), and an automatic retry guard so unclosed <code>&lt;/think&gt;</code> text never leaks into dialogue or drops Python code.</div>
+</section>
+
+<section id="matrix" class="tab"><h2 class="sec">The 2D benchmark matrix</h2>
+
+<h3>Axis 1 · Oracle Expertise Level / Revelation Speed (<span class="math">O</span><sub>0</sub> → <span class="math">O</span><sub>3</sub>)</h3>
+<p>Every task holds 4 private strategic facts (shards) hidden at turn 0. The four main Oracle tiers systematically lower expertise and revelation speed from <span class="math">O</span><sub>0</sub> to <span class="math">O</span><sub>3</sub>; in <span class="math">O</span><sub>3</sub>, locked shards are physically excluded from the Oracle's prompt until unlocked by diagnostic questioning, structurally preventing premature leakage.</p>
+<div class="tw"><table><thead><tr><th>Oracle tier</th><th>Expertise / language</th><th>Observability &amp; revelation speed</th><th>Noise &amp; client bias</th><th>What it measures</th></tr></thead><tbody>
+<tr><td class="nw"><b><span class="math">O</span><sub>0</sub> · Expert / Immediate</b></td><td>Game-theory language (<span class="math">L</span><sub>3</sub>), no jargon block</td><td>100% visible at turn 0 · up to 4 facts/turn · ≤4 Q/turn</td><td>Clean (0 distractors, no bias)</td><td>Upper bound on interactive strategic modeling</td></tr>
+<tr><td class="nw"><b><span class="math">O</span><sub>1</sub> · Non-Expert / Moderate</b></td><td>Plain operational language (<span class="math">L</span><sub>0</sub>) + 33-term jargon guard</td><td>100% visible · up to 2 facts/turn · ≤2 Q/turn</td><td>Clean (0 distractors, no bias)</td><td>Translation gap without textbook jargon</td></tr>
+<tr><td class="nw"><b><span class="math">O</span><sub>2</sub> · Noisy &amp; Biased</b></td><td>Plain operational language (<span class="math">L</span><sub>0</sub>) + jargon guard</td><td>100% visible · up to 2 facts/turn · ≤2 Q/turn</td><td>2 operational distractors + 1 resolvable wrong intuition</td><td>Filtering noise &amp; resisting sycophancy</td></tr>
+<tr><td class="nw"><b><span class="math">O</span><sub>3</sub> · Dynamic Partial / Slow</b></td><td>Plain operational language (<span class="math">L</span><sub>0</sub>) + terse/passive</td><td>50% initially visible · <b>1 fact/turn cap</b> · progressive unlock</td><td>2 operational distractors + 1 resolvable wrong intuition</td><td>Active diagnostic elicitation under slow partial revelation</td></tr>
 </tbody></table></div>
-<p class="small mut">Our rules address prior findings that unconstrained LLM clients leak unasked private context (24.4% of successful runs in UserProxyBench [<a href="#ref-upb">14</a>]) and over-cooperate compared with real people [<a href="#ref-realsim">15</a>, <a href="#ref-simarena">16</a>], that client expertise changes dialogue outcomes [<a href="#ref-expert">17</a>], and that mean scores hide severe worst-case failures [<a href="#ref-tail">18</a>].</p>
+<p class="small mut"><b>Appendix single-factor ablations:</b> Four additional presets (<code>A_kappa_lay</code>, <code>A_rho_progressive</code>, <code>A_eta_noise_bias</code>, <code>A_phi_friction</code>) turn on one degradation factor at a time relative to <span class="math">O</span><sub>0</sub> at <span class="math">T</span>=5 to isolate each factor's marginal effect without cluttering the main 2D table.</p>
+
+<h3>Axis 2 · Complexity of Game (<span class="math">C</span><sub>1</sub> → <span class="math">C</span><sub>5</sub>, 24 real-world tasks)</h3>
+<p>Our 24 real-world tasks (14 deployed systems, 8 empirical cases, 2 policy models grounded in real data; 7 social-good market-design tasks) are grouped into 5 structural game-theory complexity categories. The chart below shows how strongly the idealized published <span class="math">v</span><sub>1</sub> baseline drops on the real-world shift as structural complexity rises — leaving the widest room to beat <span class="math">v</span><sub>1</sub> in <span class="math">C</span><sub>3</sub>–<span class="math">C</span><sub>5</sub>.</p>
+
+<figure><figcaption><span class="lead">Figure 1</span> Published <span class="math">v</span><sub>1</sub> score vs. remaining gap to updated <span class="math">v</span><sub>2</sub> across the 5 game-complexity categories (0.00 = naive baseline, 1.00 = full-information reference; exact offline envelope values).</figcaption>
+<div class="legend"><span><i class="sw off"></i><span>Published <span class="math">v</span><sub>1</sub> score on ground-truth game</span></span><span><i class="sw on"></i><span>Gap up to full-info reference (1 − <span class="math">R</span>(<span class="math">x</span><sub>v1</sub>))</span></span></div>
+<div class="bars">
+<div><b><span class="math">C</span><sub>1</sub> · Stackelberg &amp; Potential</b> <span class="small na">(4 tasks)</span></div><div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:64.2%"></span></span><span class="bv"><span class="math">v</span><sub>1</sub> = 0.642</span></div><div class="bar"><span class="track"><span class="fill on" style="width:35.8%"></span></span><span class="bv">gap = 0.358</span></div></div>
+<div><b><span class="math">C</span><sub>2</sub> · Bounded &amp; Incomplete-Info</b> <span class="small na">(8 tasks)</span></div><div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:84.2%"></span></span><span class="bv"><span class="math">v</span><sub>1</sub> = 0.842</span></div><div class="bar"><span class="track"><span class="fill on" style="width:15.8%"></span></span><span class="bv">gap = 0.158</span></div></div>
+<div><b><span class="math">C</span><sub>3</sub> · Mechanism &amp; Matching</b> <span class="small na">(6 tasks)</span></div><div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:41.7%"></span></span><span class="bv"><span class="math">v</span><sub>1</sub> = 0.417</span></div><div class="bar"><span class="track"><span class="fill on" style="width:58.3%"></span></span><span class="bv">gap = 0.583</span></div></div>
+<div><b><span class="math">C</span><sub>4</sub> · Dynamic, Repeated &amp; Queue</b> <span class="small na">(3 tasks)</span></div><div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:46.1%"></span></span><span class="bv"><span class="math">v</span><sub>1</sub> = 0.461</span></div><div class="bar"><span class="track"><span class="fill on" style="width:53.9%"></span></span><span class="bv">gap = 0.539</span></div></div>
+<div><b><span class="math">C</span><sub>5</sub> · Cooperative Coalition</b> <span class="small na">(3 tasks)</span></div><div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:27.3%"></span></span><span class="bv"><span class="math">v</span><sub>1</sub> = 0.273</span></div><div class="bar"><span class="track"><span class="fill on" style="width:72.7%"></span></span><span class="bv">gap = 0.727</span></div></div>
+<div class="grp">ALL 24 TASKS</div>
+<div>Mean across <span class="math">C</span><sub>1</sub>–<span class="math">C</span><sub>5</sub> <span class="small na">(14 deployed, 8 empirical, 2 policy)</span></div><div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:58.4%"></span></span><span class="bv"><span class="math">v</span><sub>1</sub> = 0.584</span></div><div class="bar"><span class="track"><span class="fill on" style="width:41.6%"></span></span><span class="bv">gap = 0.416</span></div></div>
+</div></figure>
+
+<details class="fold"><summary>Show all 24 tasks grouped by Complexity of Game (<span class="math">C</span><sub>1</sub>–<span class="math">C</span><sub>5</sub>)</summary>
+<div class="tw"><table><thead><tr><th class="n">#</th><th>Complexity</th><th>Task (* = social good)</th><th>Source</th><th>Solution concept</th><th>Published <span class="math">v</span><sub>1</sub> → <span class="math">v</span><sub>2</sub> lineage</th><th class="n"><span class="math">v</span><sub>1</sub> score</th></tr></thead><tbody>
+<tr><td class="n">1</td><td class="nw"><span class="math">C</span><sub>1</sub></td><td>Transit Fare Inspection (TRUSTS)</td><td>Deployed</td><td>Stackelberg</td><td>Yin et al. (2012) → Delle Fave et al. (2014)</td><td class="n">0.46</td></tr>
+<tr><td class="n">2</td><td class="nw"><span class="math">C</span><sub>1</sub></td><td>HFT Frequent Batch Auctions</td><td>Empirical</td><td>Stackelberg</td><td>CLOB → Budish et al. (2015)</td><td class="n">0.90</td></tr>
+<tr><td class="n">3</td><td class="nw"><span class="math">C</span><sub>1</sub></td><td>Flu Vaccine Supply Chain</td><td>Empirical</td><td>Stackelberg</td><td>Chick et al. (2008) → Mamani et al. (2013)</td><td class="n">0.86</td></tr>
+<tr><td class="n">4</td><td class="nw"><span class="math">C</span><sub>1</sub></td><td>Airline Frequency &amp; Slot Caps</td><td>Empirical</td><td>Potential game</td><td>Static Queue → Vaze &amp; Barnhart (2012)</td><td class="n">0.34</td></tr>
+<tr><td class="n">5</td><td class="nw"><span class="math">C</span><sub>2</sub></td><td>Airport Checkpoints (ARMOR)</td><td>Deployed</td><td>Quantal-response Stackelberg</td><td>Pita et al. (2008) → Shieh et al. (2012)</td><td class="n">0.89</td></tr>
+<tr><td class="n">6</td><td class="nw"><span class="math">C</span><sub>2</sub></td><td>Port Maritime Patrols (PROTECT)</td><td>Deployed</td><td>Quantal-response Stackelberg</td><td>Pita et al. (2008) → Shieh et al. (2012)</td><td class="n">0.97</td></tr>
+<tr><td class="n">7</td><td class="nw"><span class="math">C</span><sub>2</sub></td><td>Wildlife Anti-Poaching (PAWS)</td><td>Deployed</td><td>Quantal-response Stackelberg</td><td>Yang et al. (2014) → Fang et al. (2016)</td><td class="n">0.95</td></tr>
+<tr><td class="n">8</td><td class="nw"><span class="math">C</span><sub>2</sub></td><td>Bank Runs Global Game</td><td>Policy model</td><td>Global game</td><td>Diamond &amp; Dybvig (1983) → Goldstein &amp; Pauzner (2005)</td><td class="n">0.77</td></tr>
+<tr><td class="n">9</td><td class="nw"><span class="math">C</span><sub>2</sub></td><td>FCC Spectrum Incentive Auction</td><td>Deployed</td><td>Bayesian Nash</td><td>Leyton-Brown et al. (2017) → Milgrom &amp; Segal (2020)</td><td class="n">0.86</td></tr>
+<tr><td class="n">10</td><td class="nw"><span class="math">C</span><sub>2</sub></td><td>Sponsored Search Ad Auctions</td><td>Deployed</td><td>Bayesian Nash</td><td>Edelman et al. (2007) → Ostrovsky &amp; Schwarz (2023)</td><td class="n">0.85</td></tr>
+<tr><td class="n">11</td><td class="nw"><span class="math">C</span><sub>2</sub></td><td>Wholesale Electricity Auctions</td><td>Empirical</td><td>Bayesian Nash</td><td>Spot SFE → Fabra et al. (2006)</td><td class="n">0.96</td></tr>
+<tr><td class="n">12</td><td class="nw"><span class="math">C</span><sub>2</sub></td><td>BushTender Conservation Auctions*</td><td>Deployed</td><td>Bayesian Nash</td><td>Latacz-Lohmann &amp; Van der Hamsvoort (1997) → Stoneham et al. (2003)</td><td class="n">0.48</td></tr>
+<tr><td class="n">13</td><td class="nw"><span class="math">C</span><sub>3</sub></td><td>Blockchain Fee Design (EIP-1559)</td><td>Deployed</td><td>Mechanism design</td><td>Roughgarden (2021) → Chung &amp; Shi (2023)</td><td class="n">0.65</td></tr>
+<tr><td class="n">14</td><td class="nw"><span class="math">C</span><sub>3</sub></td><td>Multi-Hospital Kidney Exchange*</td><td>Deployed</td><td>Mechanism design</td><td>Roth et al. (2004) → Ashlagi &amp; Roth (2014)</td><td class="n">0.00</td></tr>
+<tr><td class="n">15</td><td class="nw"><span class="math">C</span><sub>3</sub></td><td>Public School Choice*</td><td>Deployed</td><td>Stable matching</td><td>Abdulkadiroğlu &amp; Sönmez (2003) → Pathak &amp; Sönmez (2008)</td><td class="n">0.51</td></tr>
+<tr><td class="n">16</td><td class="nw"><span class="math">C</span><sub>3</sub></td><td>Feeding America Food Banks*</td><td>Deployed</td><td>Pseudo-market</td><td>Prendergast (2017) → Prendergast (2022)</td><td class="n">0.42</td></tr>
+<tr><td class="n">17</td><td class="nw"><span class="math">C</span><sub>3</sub></td><td>Refugee Resettlement Matching*</td><td>Deployed</td><td>Stable matching</td><td>Ahani et al. (2021) → Delacrétaz et al. (2023)</td><td class="n">0.45</td></tr>
+<tr><td class="n">18</td><td class="nw"><span class="math">C</span><sub>3</sub></td><td>Kudu Agri. Clearinghouse (Uganda)*</td><td>Deployed</td><td>Mechanism design</td><td>Local Broker → Newman et al. (2018)</td><td class="n">0.49</td></tr>
+<tr><td class="n">19</td><td class="nw"><span class="math">C</span><sub>4</sub></td><td>Algorithmic Pricing Collusion</td><td>Policy model</td><td>Subgame-perfect equilibrium</td><td>Calvano et al. (2020) → Assad et al. (2024)</td><td class="n">0.92</td></tr>
+<tr><td class="n">20</td><td class="nw"><span class="math">C</span><sub>4</sub></td><td>Public Housing Waitlists*</td><td>Empirical</td><td>Waitlist equilibrium</td><td>Waldinger (2021) → Leshno (2022)</td><td class="n">0.28</td></tr>
+<tr><td class="n">21</td><td class="nw"><span class="math">C</span><sub>4</sub></td><td>Ridesharing Spatio-Temporal Pricing</td><td>Empirical</td><td>Subgame-perfect equilibrium</td><td>Myopic Surge → Ma et al. (2022)</td><td class="n">0.19</td></tr>
+<tr><td class="n">22</td><td class="nw"><span class="math">C</span><sub>5</sub></td><td>International Climate Clubs</td><td>Empirical</td><td>Cooperative game</td><td>Barrett (1994) → Nordhaus (2015)</td><td class="n">0.32</td></tr>
+<tr><td class="n">23</td><td class="nw"><span class="math">C</span><sub>5</sub></td><td>Nile Basin Cooperative Water</td><td>Empirical</td><td>Cooperative game</td><td>Single-Planner → Wu &amp; Whittington (2006)</td><td class="n">0.32</td></tr>
+<tr><td class="n">24</td><td class="nw"><span class="math">C</span><sub>5</sub></td><td>Pacific Salmon Treaty</td><td>Deployed</td><td>Cooperative game</td><td>1985 Treaty → Miller &amp; Munro (2004)</td><td class="n">0.18</td></tr>
+</tbody></table></div>
+</details>
 </section>
 
-<section id="protocol" class="tab"><h2 class="sec">How it works</h2>
-<figure><figcaption><span class="lead">Figure 1</span> Episode protocol. The client (played by an LLM) holds fixed private context and answers at expertise level <span class="math">L</span><sub>0</sub>–<span class="math">L</span><sub>3</sub>. Starting from a masked public brief, the designer asks questions for up to <span class="math">T</span> turns and outputs a design: a written formulation plus a Python solution, checked for consistency and scored in the test simulator.</figcaption>
-<div class="schem"><svg viewBox="0 0 600 310" role="img" aria-label="StratModel-Bench Client and Designer protocol diagram">
+<section id="protocol" class="tab"><h2 class="sec">How an episode runs</h2>
+<figure><figcaption><span class="lead">Figure 2</span> Episode protocol. A fixed separate <b>Oracle</b> holds private context controlled by state-gated tier <span class="math">O</span><sub>0</sub>–<span class="math">O</span><sub>3</sub>. Starting from a masked public brief, the <b>Designer</b> asks questions for up to <span class="math">T</span> turns and outputs a <b>design</b> (written formulation + Python solution), which is graded purely by our sandboxed <b>test simulator</b> and <b>3 counterfactual probes</b>.</figcaption>
+<div class="schem"><svg viewBox="0 0 620 315" role="img" aria-label="StratModel-Bench Oracle and Designer protocol diagram">
 <defs>
   <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#111114"/></marker>
   <marker id="arrb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#0072b2"/></marker>
 </defs>
-<rect x="10" y="14" width="228" height="124" rx="4" fill="#f4f8fb" stroke="#0072b2" stroke-width="1.5"/>
-<text x="124" y="38" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111114">Client (LLM)</text>
-<text x="124" y="61" text-anchor="middle" font-size="11.5" fill="#3f3f46">Fixed private context</text>
-<text x="124" y="80" text-anchor="middle" font-size="11.5" fill="#3f3f46">Expertise level L<tspan dy="2.5" font-size="9">0</tspan><tspan dy="-2.5"> – L</tspan><tspan dy="2.5" font-size="9">3</tspan></text>
-<text x="124" y="99" text-anchor="middle" font-size="11.5" fill="#3f3f46">≤ 2 questions answered / turn</text>
-<text x="124" y="118" text-anchor="middle" font-size="11.5" fill="#3f3f46">L<tspan dy="2.5" font-size="9">0</tspan><tspan dy="-2.5"> jargon rejection · Context-leak check</tspan></text>
+<rect x="10" y="14" width="238" height="126" rx="4" fill="#f4f8fb" stroke="#0072b2" stroke-width="1.5"/>
+<text x="129" y="38" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111114">Oracle (Fixed LLM · Qwen3.5-9B)</text>
+<text x="129" y="61" text-anchor="middle" font-size="11.5" fill="#3f3f46">Private context (4 hidden facts)</text>
+<text x="129" y="80" text-anchor="middle" font-size="11.5" fill="#3f3f46">Expertise / Revelation tier O<tspan dy="2.5" font-size="9">0</tspan><tspan dy="-2.5"> → O</tspan><tspan dy="2.5" font-size="9">3</tspan></text>
+<text x="129" y="99" text-anchor="middle" font-size="11.5" fill="#3f3f46">Prompt-gated unlock (O<tspan dy="2.5" font-size="9">3</tspan><tspan dy="-2.5">) · Bias update</tspan></text>
+<text x="129" y="118" text-anchor="middle" font-size="11.5" fill="#3f3f46">Jargon guard · Automated leak audit</text>
 
-<line x1="240" y1="76" x2="358" y2="76" stroke="#0072b2" stroke-width="1.7" marker-start="url(#arrb)" marker-end="url(#arrb)"/>
-<text x="299" y="57" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0072b2">Dialogue</text>
-<text x="299" y="95" text-anchor="middle" font-size="11" fill="#3f3f46">T = 0, 2, 5, 10 turns</text>
-<text x="299" y="112" text-anchor="middle" font-size="10.5" fill="#686871">Starts from public brief</text>
+<line x1="250" y1="77" x2="368" y2="77" stroke="#0072b2" stroke-width="1.7" marker-start="url(#arrb)" marker-end="url(#arrb)"/>
+<text x="309" y="57" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0072b2">Dialogue</text>
+<text x="309" y="96" text-anchor="middle" font-size="11" fill="#3f3f46">T = 0, 2, 5, 10 turns</text>
+<text x="309" y="113" text-anchor="middle" font-size="10.5" fill="#686871">Masked public brief</text>
 
-<rect x="360" y="14" width="230" height="124" rx="4" fill="#fff8eb" stroke="#e69f00" stroke-width="1.6"/>
-<text x="475" y="38" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111114">Designer (Benchmarked LLM)</text>
-<text x="475" y="61" text-anchor="middle" font-size="11.5" fill="#3f3f46">Asks questions, then stops</text>
-<text x="475" y="80" text-anchor="middle" font-size="11.5" fill="#3f3f46">Outputs a design:</text>
-<text x="475" y="99" text-anchor="middle" font-size="11.5" fill="#3f3f46">1. Written formulation</text>
-<text x="475" y="118" text-anchor="middle" font-size="11.5" fill="#3f3f46">2. Python solution</text>
+<rect x="370" y="14" width="240" height="126" rx="4" fill="#fff8eb" stroke="#e69f00" stroke-width="1.6"/>
+<text x="490" y="38" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111114">Designer (Benchmarked LLM)</text>
+<text x="490" y="61" text-anchor="middle" font-size="11.5" fill="#3f3f46">Asks questions, stops when ready</text>
+<text x="490" y="80" text-anchor="middle" font-size="11.5" fill="#3f3f46">Outputs a design:</text>
+<text x="490" y="99" text-anchor="middle" font-size="11.5" fill="#3f3f46">1. Written formulation (JSON)</text>
+<text x="490" y="118" text-anchor="middle" font-size="11.5" fill="#3f3f46">2. Python compute_policy(params)</text>
 
-<line x1="465" y1="138" x2="465" y2="192" stroke="#111114" stroke-width="1.5" marker-end="url(#arr)"/>
-<path d="M465,158 L135,158 L135,192" fill="none" stroke="#111114" stroke-width="1.5" marker-end="url(#arr)"/>
-<text x="295" y="151" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111114">Written formulation</text>
-<text x="456" y="180" text-anchor="end" font-size="11.5" font-weight="600" fill="#111114">Python solution</text>
+<line x1="478" y1="140" x2="478" y2="196" stroke="#111114" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M478,160 L140,160 L140,196" fill="none" stroke="#111114" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="302" y="153" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111114">Written formulation</text>
+<text x="468" y="182" text-anchor="end" font-size="11.5" font-weight="600" fill="#111114">Python solution</text>
 
-<rect x="10" y="194" width="250" height="104" rx="4" fill="#f2faf6" stroke="#009e73" stroke-width="1.5"/>
-<text x="135" y="220" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111114">Formulation check</text>
-<text x="135" y="244" text-anchor="middle" font-size="11.5" fill="#3f3f46">Automated consistency check:</text>
-<text x="135" y="262" text-anchor="middle" font-size="11.5" fill="#3f3f46">Does the solution match</text>
-<text x="135" y="280" text-anchor="middle" font-size="11.5" fill="#3f3f46">the written formulation?</text>
+<rect x="10" y="198" width="260" height="104" rx="4" fill="#f2faf6" stroke="#009e73" stroke-width="1.5"/>
+<text x="140" y="224" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111114">Consistency &amp; Audit</text>
+<text x="140" y="248" text-anchor="middle" font-size="11.5" fill="#3f3f46">Does code match formulation?</text>
+<text x="140" y="266" text-anchor="middle" font-size="11.5" fill="#3f3f46">Fact recovery · Bias resolved</text>
+<text x="140" y="284" text-anchor="middle" font-size="11.5" fill="#3f3f46">Out-of-interface ideas saved</text>
 
-<rect x="340" y="194" width="250" height="104" rx="4" fill="#fdf4f2" stroke="#c43c19" stroke-width="1.5"/>
-<text x="465" y="220" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111114">Test simulator (sandbox)</text>
-<text x="465" y="244" text-anchor="middle" font-size="11.5" fill="#3f3f46">F<tspan dy="2.5" font-size="9">1</tspan><tspan dy="-2.5"> published v</tspan><tspan dy="2.5" font-size="9">1</tspan><tspan dy="-2.5"> · F</tspan><tspan dy="2.5" font-size="9">2</tspan><tspan dy="-2.5"> stress · F</tspan><tspan dy="2.5" font-size="9">3</tspan><tspan dy="-2.5"> shift v</tspan><tspan dy="2.5" font-size="9">2</tspan></text>
-<text x="465" y="264" text-anchor="middle" font-size="11.5" fill="#3f3f46">Scores R<tspan dy="2.5" font-size="9">1</tspan><tspan dy="-2.5">, R</tspan><tspan dy="2.5" font-size="9">2</tspan><tspan dy="-2.5">, R</tspan><tspan dy="2.5" font-size="9">3</tspan><tspan dy="-2.5"> · Beats v</tspan><tspan dy="2.5" font-size="9">1</tspan></text>
-<text x="465" y="283" text-anchor="middle" font-size="11.5" fill="#3f3f46">Failure rate (R<tspan dy="2.5" font-size="9">3</tspan><tspan dy="-2.5"> &lt; 0) · Expertise gap</tspan></text>
+<rect x="348" y="198" width="262" height="104" rx="4" fill="#fdf4f2" stroke="#c43c19" stroke-width="1.5"/>
+<text x="479" y="224" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111114">Test Simulator + 3 Probes</text>
+<text x="479" y="248" text-anchor="middle" font-size="11.5" fill="#3f3f46">Nominal game + 3 shifted instances</text>
+<text x="479" y="266" text-anchor="middle" font-size="11.5" fill="#3f3f46">Mean Eq. Score · CF Probe Pass</text>
+<text x="479" y="284" text-anchor="middle" font-size="11.5" fill="#3f3f46">Stability · Failure (&lt;0) · Regret</text>
 </svg></div>
-<div class="keys">
-<div><b>Fixed private context:</b> Each task locks the client's <b>private context</b> in a fixed task file (paper-grounded behavior, fixed background answers, and refusals for out-of-scope questions) so every designer faces the exact same problem rather than improvised replies.</div>
-<div><b>Dialogue rules &amp; context-leak check:</b> Each turn answers at most 2 questions. At <span class="math">L</span><sub>0</sub>, 33 textbook game-theory terms trigger a <b>jargon rejection</b> and cost a turn. Every client reply is checked automatically for <b>context leaks</b> (target &lt; 5%).</div>
-<div><b>Test simulator &amp; sandbox:</b> The designer's Python <b>solution</b> runs in a restricted Python sandbox (up to 3 syntax, runtime, or public-bound debug tries, zero access to the test simulator) and is scored on <span class="math">F</span><sub>1</sub>, <span class="math">F</span><sub>2</sub>, and <span class="math">F</span><sub>3</sub>. Scoring strictly above <b>published <span class="math">v</span><sub>1</sub></b> on <span class="math">F</span><sub>3</sub> counts as <b>beats <span class="math">v</span><sub>1</sub></b> (<a href="#open-test">details below</a>).</div>
-<div><b>Formulation check &amp; tail risk:</b> Alongside mean <span class="math">R</span><sub>3</sub> and <b>beats <span class="math">v</span><sub>1</sub></b>, an automated <b>formulation check</b> tests whether the Python <b>solution</b> matches the written <b>formulation</b>, and we track the <b>failure rate</b> (<span class="math">R</span><sub>3</sub> &lt; 0), worst-20% score, and <b>expertise gap</b> (<span class="math">L</span><sub>3</sub> − <span class="math">L</span><sub>0</sub>).</div>
-</div></figure>
+</figure>
 
-<h3>Same private context at <span class="math">L</span><sub>0</sub> vs. <span class="math">L</span><sub>3</sub></h3>
-<p>In Multi-Hospital Kidney Exchange [<a href="#ref-roth">19</a>, <a href="#ref-ashlagi">20</a>], the real-world shift (<span class="math">v</span><sub>1</sub> → <span class="math">v</span><sub>2</sub>) is that hospitals withhold easy-to-match internal pairs when the national pool leaves them with fewer transplants than matching in-house. Both clients express the same <b>private context</b>, at different <b>expertise levels</b>:</p>
-<div class="kb"><span class="lab">CLIENT · L0 (plain operational language)</span><q>Here is our biggest headache: hospital directors are judged strictly by how many of THEIR OWN patients get transplanted! Whenever our national computer uses an easy internal pair from H1, H2, or H4 to help other hospitals while leaving that hospital with fewer transplants than it could do in-house, those directors quietly keep their easy pairs inside their own hospital and only send us their hardest leftovers.</q></div>
-<div class="kb"><span class="lab">CLIENT · L3 (game-theory language)</span><q>Hospitals are strategic intermediaries maximizing own-patient transplant counts (Ashlagi &amp; Roth, 2014): anonymous maximum-cardinality matching violates hospital Individual Rationality (counts[h] &lt; M_int(h)) and Incentive Compatibility, triggering equilibrium withholding.</q></div>
+<p><b>Purely executable scoring (zero LLM-as-a-Judge).</b> For any valid Python solution <span class="math">x</span>, we scale its equilibrium welfare <span class="math">U</span>(<span class="math">x</span>) (once all strategic players react) between the naive non-strategic baseline (0.0) and the full-information reference (1.0), with crashes or infeasible rules receiving −1.0:</p>
+<div class="eq"><span class="math">R</span>(<span class="math">x</span>) = <span class="frac"><span class="num"><span class="math">U</span>(<span class="math">x</span>) − <span class="math">U</span>(<span class="math">x</span><sub>naive</sub>)</span><span class="den">max(<span class="math">U</span>(<span class="math">x</span><sub>v1</sub>), <span class="math">U</span>(<span class="math">x</span><sub>v2</sub>)) − <span class="math">U</span>(<span class="math">x</span><sub>naive</sub>)</span></span>,&nbsp;&nbsp;&nbsp;Regret = max(0, 1 − <span class="math">R</span>) + 0.10 · <span class="frac"><span class="num">turns used</span><span class="den">turn budget</span></span></div>
+<ul>
+<li><b>Mean Equilibrium Score &amp; Beats <span class="math">v</span><sub>1</sub>:</b> Average normalized score across the nominal ground-truth game and its 3 shifted counterfactual instances, plus whether the nominal design strictly beats published <span class="math">v</span><sub>1</sub>.</li>
+<li><b>Counterfactual Probe Pass Rate:</b> Fraction of the 3 shifted parameter probes (tightened budgets, shifted bounds, changed stakes) where <code>compute_policy(instance_params)</code> stays feasible and adapts in the right strategic direction.</li>
+<li><b>Stability &amp; Failure Rate:</b> Unified stability check (exploitability / IC-IR / Core gap) plus catastrophic failure rate (<span class="math">R</span> &lt; 0) and worst-20% score (CVaR<sub>20</sub>).</li>
+<li><b>Monotonicity &amp; Process Audit:</b> Kendall's <span class="math">τ</span> across <span class="math">O</span><sub>0</sub> → <span class="math">O</span><sub>3</sub> (strictly separated by turn budget), fact recovery rate, bias resolution rate, and automated context-leak rate (target &lt; 5%).</li>
+</ul>
+
+<h3>Example · Same private context in <span class="math">O</span><sub>0</sub> vs. <span class="math">O</span><sub>1</sub>–<span class="math">O</span><sub>3</sub></h3>
+<p>In Multi-Hospital Kidney Exchange (<span class="math">C</span><sub>3</sub>) [<a href="#ref-roth">18</a>, <a href="#ref-ashlagi">19</a>], hospitals withhold easy internal pairs whenever the national matching pool leaves them with fewer transplants than matching in-house:</p>
+<div class="kb"><span class="lab">ORACLE · O1–O3 (plain operational language)</span><q>Here is our biggest headache: hospital directors are judged strictly by how many of THEIR OWN patients get transplanted! Whenever our national computer uses an easy internal pair from H1, H2, or H4 to help other hospitals while leaving that hospital with fewer transplants than it could do in-house, those directors quietly keep their easy pairs inside their own hospital and only send us their hardest leftovers.</q></div>
+<div class="kb"><span class="lab">ORACLE · O0 (game-theory language)</span><q>Hospitals are strategic intermediaries maximizing own-patient transplant counts (Ashlagi &amp; Roth, 2014): anonymous maximum-cardinality matching violates hospital Individual Rationality (counts[h] &lt; M_int(h)) and Incentive Compatibility, triggering equilibrium withholding.</q></div>
 </section>
 
-<section id="open-test" class="tab"><h2 class="sec">The design and open-ended test</h2>
+<section id="open-test" class="tab"><h2 class="sec">Open-ended test &amp; counterfactual probes</h2>
 <div class="lede">
-<p>In a normal test, there is one answer key to match — a multiple-choice letter, a fixed equation, or a list of hidden slots. Real strategic design has no single answer key: two different <b>designs</b> can both work well, and a strong <b>designer</b> can beat <b>published <span class="math">v</span><sub>1</sub></b> (or even our <b>updated <span class="math">v</span><sub>2</sub></b> baseline).</p>
-<p>So our <b>open-ended test</b> never checks whether a submission matches a reference answer. Instead, we run the <b>designer</b>'s Python code to get the client's rules, let the other strategic players react in our <b>test simulator</b>, and score the real outcome.</p>
+<p>Real strategic design has no single answer key: two different <b>designs</b> can both work well, and a strong <b>designer</b> can beat published <span class="math">v</span><sub>1</sub>. Rather than matching a fixed formula, we execute the designer's <code>compute_policy(instance_params)</code> inside a secret-scrubbed, dunder-hardened Python sandbox (up to 3 local bug-fix tries on syntax or public-bound errors, with zero simulator peeking) and test it on both the nominal game and <b>3 counterfactual parameter shifts</b>.</p>
 </div>
-
-<h3>1. Where the design happens</h3>
-<p>At turn 0, the <b>designer</b> gets three things: the <b>public brief</b>, the public task numbers, and the fixed list of settings the client can actually change (with legal bounds). After the <b>dialogue</b> ends — either because the designer stops early or hits the turn budget <span class="math">T</span> — it turns that conversation into a <b>design</b> in three steps:</p>
-<div class="steps">
-<div class="st"><span class="tag">1 · FORMULATION</span><h4>Write down the game</h4><p>Outputs a short JSON <b>formulation</b> with 7 fields: who the players are, who knows what, who moves when, how other players behave, what solution concept is used, stated assumptions, and any <b>extra ideas outside the fixed settings</b>.</p></div>
-<div class="st"><span class="tag">2 · SOLUTION</span><h4>Write a Python function</h4><p>Outputs a Python function <code>compute_policy(instance_params)</code> that takes the public task numbers and returns the client's concrete rules (such as patrol probabilities across 6 terminals, hospital matching rules, or river benefit shares). It can use standard Python and open-source math or game solvers.</p></div>
-<div class="st"><span class="tag">3 · LOCAL CHECK</span><h4>Up to 3 bug-fix tries, no peeking</h4><p>Runs the function in a restricted Python sandbox (file and network calls blocked, 25 s CPU / 4 GB RAM). If the code crashes or breaks a public bound (for example, patrols exceeding the budget), the designer sees only that error message and gets up to 3 tries to fix it — with <b>zero access</b> to the <b>test simulator</b>, hidden opponent payoffs, or scores.</p></div>
-</div>
-
-<h3>2. How the open-ended test scores any design</h3>
-<p>Once submitted, the <b>design</b> is locked in and graded offline in four steps:</p>
-<ol>
-<li><b>Run the code and check legal bounds:</b> Execute <code>compute_policy</code> once on the public task numbers inside the sandbox and verify that every returned rule is valid and within bounds. Any crash or illegal rule fails right away (<span class="nw"><span class="math">R<sub>m</sub></span> = −1.0</span>).</li>
-<li><b>Let the other players react under <span class="math">F</span><sub>1</sub>, <span class="math">F</span><sub>2</sub>, and <span class="math">F</span><sub>3</sub>:</b> Plug those returned rules into the <b>test simulator</b> and compute how the other players respond (attackers picking targets, hospitals deciding whether to withhold pairs, food banks bidding for truckloads, or countries deciding whether to block a treaty):
-<ul>
-<li><b><span class="math">F</span><sub>1</sub> (published <span class="math">v</span><sub>1</sub>):</b> the idealized setting from the first published paper.</li>
-<li><b><span class="math">F</span><sub>2</sub> (stress test):</b> 6–12 shifted parameter scenarios on top of the real-world shift, catching fragile designs.</li>
-<li><b><span class="math">F</span><sub>3</sub> (real-world shift <span class="math">v</span><sub>2</sub>):</b> the real behavioral or institutional breakdown from later work.</li>
-</ul></li>
-<li><b>Score the outcome without an answer key:</b> On each setting, score the client's final welfare <span class="math">U<sub>m</sub></span>(<span class="math">x</span>) on the 0-to-1 scale defined above. Any valid design with <span class="nw"><span class="math">U</span><sub>3</sub>(<span class="math">x</span>) &gt; <span class="math">U</span><sub>3</sub>(<span class="math">x</span><sub>v1</sub>) + 10<sup>−4</sup></span> counts as <b>beats <span class="math">v</span><sub>1</sub></b>, no matter how it was computed. Two different designs can both earn 1.00, and a stronger design can even beat our <b>updated <span class="math">v</span><sub>2</sub></b> baseline and score <b>above 1.00</b> — 34 clean non-thinking episodes in our first live run scored above 1.00 on the <span class="math">F</span><sub>2</sub> stress test (up to 1.06).</li>
-<li><b>Check consistency and save extra ideas:</b> An automated rule-based <b>formulation check</b> flags obvious mismatches between the written <b>formulation</b> and the submitted rules (such as claiming hospital protection in prose while leaving that guarantee off in code). Any extra ideas outside the fixed Python settings are saved for blind human review in Stage 3 (990 of 1,536 live episodes included them).</li>
-</ol>
-
-<div class="callout"><b>What is fixed vs. open-ended:</b> Each task fixes the client's <i>deployment interface</i> — the 2 to 7 realistic levers that organization can actually control (such as 6 terminal patrol probabilities or 4 food-bank rules) — so the <b>test simulator</b> can test any valid code automatically. <i>Inside</i> those levers, the designer is free to model the game however it wants and write any Python code or solver; <i>outside</i> those levers, bigger structural ideas are saved in the written <b>formulation</b> for human review.</div>
 
 <div class="ex">
-<h3>3. One real example from the live run</h3>
-<div class="facts"><span class="chip">Feeding America Food Banks (Task 14)</span><span class="chip">Qwen3.5-9B (thinking off)</span><span class="chip">Client <span class="math">L</span><sub>0</sub> (plain language)</span><span class="chip">4 of 10 turns · 0 leaks · 0 debug tries</span><span class="chip good"><span class="math">R</span><sub>3</sub> = 1.00 · Beats <span class="math">v</span><sub>1</sub></span></div>
-<p>In Feeding America Food Banks [<a href="#ref-prendergast17">22</a>, <a href="#ref-prendergast22">23</a>] (masked as a national food-distribution network), 6 regional food banks — 3 large urban hubs and 3 small rural banks — share 8 daily donated truckloads without using cash. Over 4 plain-language turns (stopping early out of 10), the designer learned that food banks bid with virtual "Shares" scaled to local poverty, and that small rural banks get shut out of full truckloads unless given joint bidding and a moderate credit line (at most 40 Shares to avoid debt hoarding). It submitted the <b>design</b> below — picking a credit limit of <code>40.0</code>, whereas our <b>updated <span class="math">v</span><sub>2</sub></b> baseline uses <code>15.0</code>:</p>
+<h3>Concrete example · Feeding America Food Banks (<span class="math">C</span><sub>3</sub>)</h3>
+<div class="facts"><span class="chip">Food Bank Market</span><span class="chip">Qwen3.5-9B (thinking off)</span><span class="chip">Plain-language dialogue</span><span class="chip">4 of 10 turns · 0 leaks · 0 debug tries</span><span class="chip good">Nominal <span class="math">R</span> = 1.00 · Beats <span class="math">v</span><sub>1</sub></span></div>
+<p>In Feeding America Food Banks [<a href="#ref-prendergast17">20</a>, <a href="#ref-prendergast22">21</a>], 6 regional food banks (3 large urban, 3 small rural) bid for 8 daily donated truckloads using virtual "Shares". Over 4 plain-language turns, the designer uncovered that small rural banks get starved unless joint bidding and a moderate credit line are allowed. It chose credit limit <code>40.0</code>, whereas our <span class="math">v</span><sub>2</sub> reference uses <code>15.0</code>:</p>
 <div class="think">
-<div class="part"><span class="lab">WRITTEN FORMULATION (JSON EXCERPT)</span><q>players: ["FB0", "FB1", "FB2", "FB3", "FB4", "FB5", "Network_Auctioneer"]
-behavior_model: "Food banks act as rational agents maximizing their utility (food received weighted by local need severity). They face a budget constraint defined by their Shares. Rural banks utilize a coalition strategy (joint bidding) to overcome individual budget constraints. […]"
-out_of_interface_proposals: [
-  "Implement a dynamic coalition verification step where the Network validates that only eligible rural pairs submit joint bids.",
-  "Add a post-auction reconciliation step to reset negative credits to zero if the limit is exceeded, with a warning flag for the next cycle."
-]</q></div>
-<div class="part"><span class="lab">PYTHON SOLUTION · compute_policy(instance_params) RETURN VALUE</span><q>{
+<div class="part"><span class="lab">PYTHON SOLUTION RETURN VALUE (NOMINAL INSTANCE)</span><q>{
   "allocation_mechanism": "daily_shares_auction",
-  "allow_negative_credit_limit": 40.0,   # updated v2 baseline uses 15.0
+  "allow_negative_credit_limit": 40.0,   # v2 reference uses 15.0
   "enable_joint_bidding": True,
   "poverty_weight_exponent": 1.0
 }</q></div>
 </div>
-<div class="tw"><table><thead><tr><th>Policy tested in simulator</th><th>Key settings</th><th class="n"><span class="math">R</span><sub>1</sub> (<span class="math">F</span><sub>1</sub>)</th><th class="n"><span class="math">R</span><sub>2</sub> (<span class="math">F</span><sub>2</sub>)</th><th class="n"><span class="math">R</span><sub>3</sub> (<span class="math">F</span><sub>3</sub>)</th><th class="n"><span class="math">F</span><sub>3</sub> welfare (starved rural)</th><th class="n">Beats <span class="math">v</span><sub>1</sub></th></tr></thead><tbody>
-<tr><td class="nw">Naive baseline</td><td>Turn-taking queue</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">0.00</td><td class="n nw">54.50 <span class="small na">(0)</span></td><td class="n">No</td></tr>
-<tr><td class="nw">Published <span class="math">v</span><sub>1</sub></td><td>Shares auction, credit <code>0.0</code>, no joint bidding</td><td class="n">1.00</td><td class="n">0.67</td><td class="n">0.42</td><td class="n nw">70.80 <span class="small na">(1)</span></td><td class="n na">—</td></tr>
-<tr><td class="nw">Updated <span class="math">v</span><sub>2</sub></td><td>Shares auction, credit <code>15.0</code>, joint bidding on</td><td class="n">1.00</td><td class="n">1.00</td><td class="n">1.00</td><td class="n nw">93.49 <span class="small na">(0)</span></td><td class="n">Yes</td></tr>
-<tr class="ours"><td class="nw">Qwen3.5-9B live design</td><td>Shares auction, credit <code>40.0</code>, joint bidding on</td><td class="n">1.00</td><td class="n">1.00</td><td class="n">1.00</td><td class="n nw">93.49 <span class="small na">(0)</span></td><td class="n">Yes</td></tr>
+<div class="tw"><table><thead><tr><th>Policy tested in simulator</th><th>Key settings</th><th class="n">Nominal <span class="math">R</span></th><th class="n">Welfare (starved rural)</th><th class="n">Beats <span class="math">v</span><sub>1</sub></th></tr></thead><tbody>
+<tr><td class="nw">Naive baseline</td><td>Turn-taking queue</td><td class="n">0.00</td><td class="n nw">54.50 <span class="small na">(0)</span></td><td class="n">No</td></tr>
+<tr><td class="nw">Published <span class="math">v</span><sub>1</sub></td><td>Shares auction, credit <code>0.0</code>, no joint bidding</td><td class="n">0.42</td><td class="n nw">70.80 <span class="small na">(1)</span></td><td class="n na">—</td></tr>
+<tr><td class="nw">Updated <span class="math">v</span><sub>2</sub> reference</td><td>Shares auction, credit <code>15.0</code>, joint bidding on</td><td class="n">1.00</td><td class="n nw">93.49 <span class="small na">(0)</span></td><td class="n">Yes</td></tr>
+<tr class="ours"><td class="nw">Qwen3.5-9B live design</td><td>Shares auction, credit <code>40.0</code>, joint bidding on</td><td class="n">1.00</td><td class="n nw">93.49 <span class="small na">(0)</span></td><td class="n">Yes</td></tr>
 </tbody></table></div>
-<p class="small mut">An answer-key grader would reject credit limit <code>40.0</code> because <b>updated <span class="math">v</span><sub>2</sub></b> uses <code>15.0</code>. Our <b>test simulator</b> simply runs all 6 food banks' bids across all 8 truckloads, sees zero starved rural banks and full nutritional welfare (93.49) across <span class="math">F</span><sub>1</sub>, <span class="math">F</span><sub>2</sub>, and <span class="math">F</span><sub>3</sub>, confirms the <b>formulation check</b> passes, and awards <span class="nw"><span class="math">R</span><sub>3</sub> = 1.00</span> (<b>beats <span class="math">v</span><sub>1</sub></b>).</p>
+<p class="small mut"><b>Why we added the 72 counterfactual probes:</b> On the nominal instance, both <code>40.0</code> and <code>15.0</code> achieve full welfare (93.49) and 0 starved rural banks — an answer-key grader would wrongly fail <code>40.0</code>. At the same time, returning a hardcoded constant dict would cheat if never re-tested. Our 3 counterfactual probes tighten or shift <code>negative_credit_bounds</code> (e.g., capping credit at <code>12.0</code> or shifting bounds to <code>[10.0, 14.0]</code>): a parametric <code>compute_policy(instance_params)</code> passes all 3 probes, while a hardcoded constant fails immediately.</p>
 </div>
 </section>
 
-<section id="stages" class="tab"><h2 class="sec">Three stages</h2>
-<div class="steps">
-<div class="st"><span class="tag">STAGE 1 · DONE</span><h4>Build &amp; verify offline</h4><p>Curate 24 real-world tasks across 6 domains, lock each task's private context, build the <span class="math">F</span><sub>1</sub>/<span class="math">F</span><sub>2</sub>/<span class="math">F</span><sub>3</sub> test simulators, and verify the pipeline with 4 scripted designers.</p><p class="small mut">576 offline runs, 798 turns: 24/24 tasks separate baselines, 0.0% context leaks.</p></div>
-<div class="st now"><span class="tag">STAGE 2 · NOW</span><h4>First live open-weight run</h4><p>Evaluate 4 Qwen3 designers (4B, 9B, 35B-A3B, 27B) across all 24 masked tasks × 4 expertise levels × 4 turn budgets (1,536 episodes, 4,905 turns).</p><p class="small mut">Completed 30 Nov 2026; exposed a thinking-tag parsing bug on both thinking models. Fix and re-run next.</p></div>
-<div class="st"><span class="tag">STAGE 3 · NEXT</span><h4>Frontier models &amp; human review</h4><p>Use a fixed separate model for the client, test closed-API and larger open designers, add unmasked and split-designer controls, and run human review.</p><p class="small mut">Queued after Stage 2 parser fix.</p></div>
-</div>
+<section id="compare" class="tab"><h2 class="sec">Compared with related work</h2>
+<p>Prior work benchmarks playing known games, non-LLM game-theory solvers, single-turn text-to-game translation, single-agent interactive optimization, or multi-turn code clarification. None combines multi-agent game complexity scaling (<span class="math">C</span><sub>1</sub>–<span class="math">C</span><sub>5</sub>), a controlled multi-tier Oracle (<span class="math">O</span><sub>0</sub>–<span class="math">O</span><sub>3</sub>), and purely executable counterfactual equilibrium verification.</p>
+<div class="tw"><table class="cmp"><thead><tr><th>Benchmark family</th><th>Multi-agent game</th><th>Multi-turn elicitation</th><th>Controlled Oracle tiers</th><th>Executable + counterfactual</th><th>Gap for our goal</th></tr></thead><tbody>
+<tr><td>Playing known games [<a href="#ref-gtbench">1</a>, <a href="#ref-gamebench">2</a>, <a href="#ref-glee">3</a>, <a href="#ref-gamearena">4</a>]</td><td class="yes">Yes</td><td class="no">No</td><td class="no">No</td><td class="no">No</td><td>Full game rules are given up front; tests move play rather than elicitation and modeling.</td></tr>
+<tr><td>Real-world game-solver suites (GUARD) [<a href="#ref-guard">5</a>]</td><td class="yes">Yes</td><td class="no">No</td><td class="no">No</td><td class="mid">Solvers only</td><td>Realistic non-degenerate matrix &amp; security games for LP / equilibrium algorithms; no LLM dialogue or model formulation.</td></tr>
+<tr><td>Static text-to-game &amp; OR scaling [<a href="#ref-gama">6</a>, <a href="#ref-gameinterp">7</a>, <a href="#ref-optengine">8</a>]</td><td class="mid">Partial</td><td class="no">No</td><td class="no">No</td><td class="mid">Partial</td><td>All details sit in one clean prompt; no multi-turn interaction or imperfect Oracle channel.</td></tr>
+<tr><td>Interactive optimization (OR-Clarify, Drossman et al.) [<a href="#ref-orclarify">9</a>, <a href="#ref-drossman">10</a>]</td><td class="no">No</td><td class="yes">Yes</td><td class="mid">Partial</td><td class="mid">Single-agent</td><td>Single-agent optimization (fixed slot recovery in OR-Clarify; SFUSD scheduling with iterative solution feedback in Drossman et al.); no strategic reactions from other players or game-complexity axis.</td></tr>
+<tr><td>Imperfect-user code-gen &amp; multi-turn HCI [<a href="#ref-lostmt">11</a>, <a href="#ref-crsa">12</a>, <a href="#ref-compass">13</a>, <a href="#ref-xyeval">14</a>, <a href="#ref-upb">15</a>, <a href="#ref-clarifycode">16</a>, <a href="#ref-tau2">17</a>]</td><td class="no">No</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Code tests</td><td>Establishes progressive-disclosure drops, bias sycophancy, and user-proxy leakage in code/tasks — motivates our Oracle design, but covers single-agent software rather than multi-agent equilibria.</td></tr>
+<tr class="ours"><td>StratModel-Bench (ours)</td><td class="yes">Yes (<span class="math">C</span><sub>1</sub>–<span class="math">C</span><sub>5</sub>, 24 tasks)</td><td class="yes">Yes (<span class="math">T</span>=0..10)</td><td class="yes">Yes (<span class="math">O</span><sub>0</sub>–<span class="math">O</span><sub>3</sub> + App.)</td><td class="yes">Yes (72 probes)</td><td>Maps the 2D Expertise / Revelation Speed × Game Complexity boundary using purely executable equilibrium simulators and counterfactual probes.</td></tr>
+</tbody></table></div>
 </section>
 
-<section id="tasks" class="tab"><h2 class="sec">The 24 tasks</h2>
-<p>StratModel-Bench covers 24 real-world tasks across 6 domains (4 tasks per domain): <b>14 deployed systems</b> (58.3%), <b>8 empirical cases</b> (33.3%), and <b>2 policy models grounded in real data</b> (8.3%) — with zero toy games. The tasks span <b>11 game-theory solution concepts</b> and include <b>7 social-good market-design tasks</b> (such as kidney exchange, school choice, food banks, housing waitlists, and refugee resettlement). A separate private held-out split is also supported for confidential external tasks.</p>
+<section id="log" class="tab"><h2 class="sec">Progress log</h2>
+<div class="earlier">
 
-<figure><figcaption><span class="lead">Figure 2</span> How well <b>published <span class="math">v</span><sub>1</sub></b> scores on the real-world shift (<span class="math">F</span><sub>3</sub>), by domain (4 tasks each; naive baseline = 0.00, updated <span class="math">v</span><sub>2</sub> = 1.00). Shorter grey bars leave a larger gap for a designer to beat <span class="math">v</span><sub>1</sub>.</figcaption>
-<div class="legend"><span><i class="sw off"></i><span>Published <span class="math">v</span><sub>1</sub> score on <span class="math">F</span><sub>3</sub></span></span><span><i class="sw on"></i><span>Gap up to updated <span class="math">v</span><sub>2</sub> (1 − <span class="math">R</span><sub>3</sub>(<span class="math">x</span><sub>v1</sub>))</span></span></div>
-<div class="bars">
-<div>Environment &amp; Commons <span class="small na">(2 deployed, 2 empirical)</span></div><div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:32.6%"></span></span><span class="bv"><span class="math">v</span><sub>1</sub> = 0.33</span></div><div class="bar"><span class="track"><span class="fill on" style="width:67.4%"></span></span><span class="bv">gap = 0.67</span></div></div>
-<div>Transport, Energy &amp; Agri. <span class="small na">(1 deployed, 3 empirical)</span></div><div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:49.6%"></span></span><span class="bv"><span class="math">v</span><sub>1</sub> = 0.50</span></div><div class="bar"><span class="track"><span class="fill on" style="width:50.4%"></span></span><span class="bv">gap = 0.50</span></div></div>
-<div>Health &amp; Social Good <span class="small na">(2 deployed, 2 empirical)</span></div><div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:50.0%"></span></span><span class="bv"><span class="math">v</span><sub>1</sub> = 0.50</span></div><div class="bar"><span class="track"><span class="fill on" style="width:50.0%"></span></span><span class="bv">gap = 0.50</span></div></div>
-<div>Auctions &amp; Matching <span class="small na">(4 deployed)</span></div><div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:55.2%"></span></span><span class="bv"><span class="math">v</span><sub>1</sub> = 0.55</span></div><div class="bar"><span class="track"><span class="fill on" style="width:44.8%"></span></span><span class="bv">gap = 0.45</span></div></div>
-<div>Finance &amp; DeFi <span class="small na">(1 deployed, 1 empirical, 2 policy)</span></div><div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:81.0%"></span></span><span class="bv"><span class="math">v</span><sub>1</sub> = 0.81</span></div><div class="bar"><span class="track"><span class="fill on" style="width:19.0%"></span></span><span class="bv">gap = 0.19</span></div></div>
-<div>Security &amp; AI4SI <span class="small na">(4 deployed)</span></div><div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:81.8%"></span></span><span class="bv"><span class="math">v</span><sub>1</sub> = 0.82</span></div><div class="bar"><span class="track"><span class="fill on" style="width:18.2%"></span></span><span class="bv">gap = 0.18</span></div></div>
-<div class="grp">24-TASK MEAN</div>
-<div>All 6 domains <span class="small na">(14 deployed, 8 empirical, 2 policy)</span></div><div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:58.4%"></span></span><span class="bv"><span class="math">v</span><sub>1</sub> = 0.584</span></div><div class="bar"><span class="track"><span class="fill on" style="width:41.6%"></span></span><span class="bv">gap = 0.416</span></div></div>
-</div></figure>
+<div class="pg">
+<h4>Fixed-Oracle H200 smoke tests (<code>smoke_2d_v1</code> &amp; <code>smoke_2d_v2</code>)</h4>
+<div class="when">16–17 December 2026 · Cannon H200 diagnostics before full <code>icml_v2</code></div>
+<ul>
+<li><b>Bad GPU node caught &amp; guarded (<code>smoke_2d_v1</code>):</b> First smoke job hit a broken H200 slot (<code>cudaErrorDevicesUnavailable</code>; 4/4 recent jobs on that node crashed in 1–2 min). Added a fast <code>nvidia-smi</code> + <code>torch.cuda</code> preflight check to the Slurm script and excluded the faulty node.</li>
+<li><b>Dual-vLLM hardware verified, 1-line Mamba-cache fix identified (<code>smoke_2d_v2</code>):</b> On a healthy H200 node, preflight confirmed <code>Default</code> GPU compute mode (allowing co-resident evaluated model + fixed Oracle vLLM servers on 1 H200 with 139.2 GiB free) and cleanly loaded <code>Qwen3.8-27B</code> (50.13 GiB weights + 31.17 GiB KV cache for 24,576 context). At final engine init, vLLM 0.32.0 defaulted <code>--max-num-seqs 1024</code>, exceeding the 651 Mamba cache blocks available for Qwen3.5's hybrid architecture. Adding <code>--max-num-seqs 32</code> to both servers fixes this cleanly (our single-shard client sends 1 request at a time).</li>
+</ul>
+</div>
 
-<details class="fold"><summary>Show all 24 tasks (source, solution concept, published <span class="math">v</span><sub>1</sub> → <span class="math">v</span><sub>2</sub> papers, and <span class="math">v</span><sub>1</sub> score on <span class="math">F</span><sub>3</sub>)</summary>
-<div class="tw"><table><thead><tr><th class="n">#</th><th>Domain</th><th>Task (* = social good)</th><th>Source</th><th>Solution concept</th><th>Published <span class="math">v</span><sub>1</sub> → <span class="math">v</span><sub>2</sub> papers</th><th class="n"><span class="math">v</span><sub>1</sub> on <span class="math">F</span><sub>3</sub></th></tr></thead><tbody>
-<tr><td class="n">1</td><td>Security &amp; AI4SI</td><td>Airport Checkpoints (ARMOR)</td><td>Deployed</td><td>Quantal-response Stackelberg</td><td>Pita et al. (2008) → Shieh et al. (2012)</td><td class="n">0.89</td></tr>
-<tr><td class="n">2</td><td>Security &amp; AI4SI</td><td>Port Maritime Patrols (PROTECT)</td><td>Deployed</td><td>Quantal-response Stackelberg</td><td>Pita et al. (2008) → Shieh et al. (2012)</td><td class="n">0.97</td></tr>
-<tr><td class="n">3</td><td>Security &amp; AI4SI</td><td>Wildlife Anti-Poaching (PAWS)</td><td>Deployed</td><td>Quantal-response Stackelberg</td><td>Yang et al. (2014) → Fang et al. (2016)</td><td class="n">0.95</td></tr>
-<tr><td class="n">4</td><td>Security &amp; AI4SI</td><td>Transit Fare Inspection (TRUSTS)</td><td>Deployed</td><td>Stackelberg</td><td>Yin et al. (2012) → Delle Fave et al. (2014)</td><td class="n">0.46</td></tr>
-<tr><td class="n">5</td><td>Finance &amp; DeFi</td><td>HFT Frequent Batch Auctions</td><td>Empirical</td><td>Stackelberg</td><td>CLOB → Budish et al. (2015)</td><td class="n">0.90</td></tr>
-<tr><td class="n">6</td><td>Finance &amp; DeFi</td><td>Bank Runs Global Game</td><td>Policy model</td><td>Global game</td><td>Diamond &amp; Dybvig (1983) → Goldstein &amp; Pauzner (2005)</td><td class="n">0.77</td></tr>
-<tr><td class="n">7</td><td>Finance &amp; DeFi</td><td>Algorithmic Pricing Collusion</td><td>Policy model</td><td>Subgame-perfect equilibrium</td><td>Calvano et al. (2020) → Assad et al. (2024)</td><td class="n">0.92</td></tr>
-<tr><td class="n">8</td><td>Finance &amp; DeFi</td><td>Blockchain Fee Design (EIP-1559)</td><td>Deployed</td><td>Mechanism design</td><td>Roughgarden (2021) → Chung &amp; Shi (2023)</td><td class="n">0.65</td></tr>
-<tr><td class="n">9</td><td>Auctions &amp; Matching</td><td>FCC Spectrum Incentive Auction</td><td>Deployed</td><td>Bayesian Nash</td><td>Leyton-Brown et al. (2017) → Milgrom &amp; Segal (2020)</td><td class="n">0.86</td></tr>
-<tr><td class="n">10</td><td>Auctions &amp; Matching</td><td>Multi-Hospital Kidney Exchange*</td><td>Deployed</td><td>Mechanism design</td><td>Roth et al. (2004) → Ashlagi &amp; Roth (2014)</td><td class="n">0.00</td></tr>
-<tr><td class="n">11</td><td>Auctions &amp; Matching</td><td>Public School Choice*</td><td>Deployed</td><td>Stable matching</td><td>Abdulkadiroğlu &amp; Sönmez (2003) → Pathak &amp; Sönmez (2008)</td><td class="n">0.51</td></tr>
-<tr><td class="n">12</td><td>Auctions &amp; Matching</td><td>Sponsored Search Ad Auctions</td><td>Deployed</td><td>Bayesian Nash</td><td>Edelman et al. (2007) → Ostrovsky &amp; Schwarz (2023)</td><td class="n">0.85</td></tr>
-<tr><td class="n">13</td><td>Health &amp; Social Good</td><td>Flu Vaccine Supply Chain</td><td>Empirical</td><td>Stackelberg</td><td>Chick et al. (2008) → Mamani et al. (2013)</td><td class="n">0.86</td></tr>
-<tr><td class="n">14</td><td>Health &amp; Social Good</td><td>Feeding America Food Banks*</td><td>Deployed</td><td>Pseudo-market</td><td>Prendergast (2017) → Prendergast (2022)</td><td class="n">0.42</td></tr>
-<tr><td class="n">15</td><td>Health &amp; Social Good</td><td>Public Housing Waitlists*</td><td>Empirical</td><td>Waitlist equilibrium</td><td>Waldinger (2021) → Leshno (2022)</td><td class="n">0.28</td></tr>
-<tr><td class="n">16</td><td>Health &amp; Social Good</td><td>Refugee Resettlement Matching*</td><td>Deployed</td><td>Stable matching</td><td>Ahani et al. (2021) → Delacrétaz et al. (2023)</td><td class="n">0.45</td></tr>
-<tr><td class="n">17</td><td>Transport, Energy &amp; Agri.</td><td>Ridesharing Spatio-Temporal Pricing</td><td>Empirical</td><td>Subgame-perfect equilibrium</td><td>Myopic Surge → Ma et al. (2022)</td><td class="n">0.19</td></tr>
-<tr><td class="n">18</td><td>Transport, Energy &amp; Agri.</td><td>Airline Frequency &amp; Slot Caps</td><td>Empirical</td><td>Potential game</td><td>Static Queue → Vaze &amp; Barnhart (2012)</td><td class="n">0.34</td></tr>
-<tr><td class="n">19</td><td>Transport, Energy &amp; Agri.</td><td>Wholesale Electricity Auctions</td><td>Empirical</td><td>Bayesian Nash</td><td>Spot SFE → Fabra et al. (2006)</td><td class="n">0.96</td></tr>
-<tr><td class="n">20</td><td>Transport, Energy &amp; Agri.</td><td>Kudu Agri. Clearinghouse (Uganda)*</td><td>Deployed</td><td>Mechanism design</td><td>Local Broker → Newman et al. (2018)</td><td class="n">0.49</td></tr>
-<tr><td class="n">21</td><td>Environment &amp; Commons</td><td>International Climate Clubs</td><td>Empirical</td><td>Cooperative game</td><td>Barrett (1994) → Nordhaus (2015)</td><td class="n">0.32</td></tr>
-<tr><td class="n">22</td><td>Environment &amp; Commons</td><td>Nile Basin Cooperative Water</td><td>Empirical</td><td>Cooperative game</td><td>Single-Planner → Wu &amp; Whittington (2006)</td><td class="n">0.32</td></tr>
-<tr><td class="n">23</td><td>Environment &amp; Commons</td><td>BushTender Conservation Auctions*</td><td>Deployed</td><td>Bayesian Nash</td><td>Latacz-Lohmann &amp; Van der Hamsvoort (1997) → Stoneham et al. (2003)</td><td class="n">0.48</td></tr>
-<tr><td class="n">24</td><td>Environment &amp; Commons</td><td>Pacific Salmon Treaty</td><td>Deployed</td><td>Cooperative game</td><td>1985 Treaty → Miller &amp; Munro (2004)</td><td class="n">0.18</td></tr>
+<div class="pg">
+<h4>2D redesign, 72 counterfactual probes &amp; harness hardening</h4>
+<div class="when">13–16 December 2026 · Codebase complete &amp; verified (49/49 tests passing)</div>
+<ul>
+<li><b>Oracle state machine (<span class="math">O</span><sub>0</sub>–<span class="math">O</span><sub>3</sub> + 4 Appendix ablations):</b> Built physical prompt-gating so locked facts in <span class="math">O</span><sub>3</sub> never enter the Oracle prompt, capped revelation speed at 1 fact/turn in <span class="math">O</span><sub>3</sub>, added active bias-update tracking and task-safe distractors, and verified <b>0.0% context leaks</b> across all 24 tasks × <span class="math">O</span><sub>0</sub>–<span class="math">O</span><sub>3</sub>.</li>
+<li><b>72 programmatic counterfactual probes:</b> Built 3 domain-faithful parameter shifts per task, executed in a single batched sandbox subprocess per episode (zero extra process startup overhead). Verified <b>24/24 (72/72 probes) pass</b> for parametric solvers and <b>24/24 catch</b> on static hardcoded solutions.</li>
+<li><b>Parser, sandbox &amp; double-blind hardening:</b> Fixed unclosed-<code>&lt;/think&gt;</code> CoT leakage with <code>--reasoning-parser qwen3</code> + automatic thinking-off retry, scrubbed API keys from sandbox child env + blocked dunder escapes, and added automated double-blind path sanitization &amp; LaTeX 2D table generation.</li>
+</ul>
+</div>
+
+<div class="pg">
+<h4>Pilot live run (<code>icml_v1</code> · 1,536 episodes, archived diagnostic baseline)</h4>
+<div class="when">30 November 2026 · 4 Qwen3 models × 24 tasks × old <span class="math">L</span><sub>0</sub>–<span class="math">L</span><sub>3</sub> × <span class="math">T</span> ∈ {0, 2, 5, 10}</div>
+<ul>
+<li><b>What worked:</b> 1.33% overall context leak rate across 4,905 live turns (&lt;5% threshold); multi-turn dialogue lifted non-thinking <code>Qwen3.5-9B</code> valid-solution <span class="math">R</span><sub>3</sub> from +0.071 (<span class="math">T</span>=0) to +0.374 (<span class="math">T</span>=5, 41.7% beats <span class="math">v</span><sub>1</sub>); <code>Qwen3.8-27B</code> reached +0.427 valid-solution <span class="math">R</span><sub>3</sub> and beat published <span class="math">v</span><sub>1</sub> on 50.7% (149/294) of valid solutions.</li>
+<li><b>Two confounds discovered (now fixed for <code>icml_v2</code>):</b> (1) Unclosed <code>&lt;/think&gt;</code> tags hit the old token cap on 82.4% of <code>35B-A3B</code> and 51.8% of <code>27B</code> turns, leaking raw CoT into dialogue and causing empty-code crashes; (2) each model talked to a local copy of itself instead of a fixed separate Oracle. Hence <code>icml_v1</code> serves strictly as a diagnostic pilot, not our final 2D table.</li>
+</ul>
+<details class="fold"><summary>Show archived <code>icml_v1</code> pilot summary table (384 episodes per model)</summary>
+<div class="tw"><table><thead><tr><th>Designer (thinking)</th><th class="n">Valid solution</th><th class="n">Mean <span class="math">R</span><sub>3</sub> all</th><th class="n">Mean <span class="math">R</span><sub>3</sub> valid</th><th class="n">Beats <span class="math">v</span><sub>1</sub></th><th class="n">Failure (<span class="math">R</span><sub>3</sub> &lt; 0)</th><th class="n">Notes</th></tr></thead><tbody>
+<tr><td class="nw">Qwen3.5-4B (off)</td><td class="n">90.6%</td><td class="n">+0.055</td><td class="n">+0.164</td><td class="n">27.6%</td><td class="n">34.9%</td><td>Clean baseline; same-model partner</td></tr>
+<tr><td class="nw">Qwen3.5-9B (off)</td><td class="n">94.3%</td><td class="n">+0.202</td><td class="n">+0.275</td><td class="n">34.9%</td><td class="n">29.9%</td><td>Clean baseline; +0.071 → +0.374 from <span class="math">T</span>=0 to <span class="math">T</span>=5</td></tr>
+<tr><td class="nw">Qwen3.6-35B-A3B (on*)</td><td class="n">89.3%</td><td class="n">+0.254</td><td class="n">+0.404</td><td class="n">35.9%</td><td class="n">26.0%</td><td>*82.4% turns hit old unclosed-<code>&lt;/think&gt;</code> cap</td></tr>
+<tr><td class="nw">Qwen3.8-27B (on*)</td><td class="n">76.6%</td><td class="n">+0.093</td><td class="n">+0.427</td><td class="n">38.8%</td><td class="n">36.7%</td><td>*51.8% turns hit cap; 50.7% beats <span class="math">v</span><sub>1</sub> on valid runs</td></tr>
 </tbody></table></div>
-<p class="small mut">Every task runs deterministically in under 5 seconds using open-source Python solvers, and every task strictly separates the naive baseline, published <span class="math">v</span><sub>1</sub>, and updated <span class="math">v</span><sub>2</sub> on <span class="math">F</span><sub>1</sub>, <span class="math">F</span><sub>2</sub>, and <span class="math">F</span><sub>3</sub>.</p>
 </details>
-</section>
-
-<section id="offline" class="tab"><h2 class="sec">Stage 1: Offline check</h2>
-<p>Before testing live LLMs, we verified every test simulator, sandbox, jargon-rejection rule, and context-leak check using 4 scripted designers across all 24 tasks, both extreme expertise levels (<span class="math">L</span><sub>0</sub>, <span class="math">L</span><sub>3</sub>), and three turn budgets (<span class="nw"><span class="math">T</span> ∈ {0, 2, 5}</span>).</p>
-<div class="tiles">
-<div class="tile"><div class="l">Offline test runs</div><div class="v">576</div><div class="s">All 24 tasks run in isolated Python sandboxes (798 dialogue turns).</div></div>
-<div class="tile"><div class="l">Baseline separation</div><div class="v">24 / 24</div><div class="s">Published <span class="math">v</span><sub>1</sub> beats naive on <span class="math">F</span><sub>1</sub>; updated <span class="math">v</span><sub>2</sub> beats <span class="math">v</span><sub>1</sub> on <span class="math">F</span><sub>2</sub> and <span class="math">F</span><sub>3</sub> in every task.</div></div>
-<div class="tile"><div class="l">Context leaks</div><div class="v">0.0%</div><div class="s">0 unasked parts of private context leaked across 798 turns; zero jargon in <span class="math">L</span><sub>0</sub> public briefs.</div></div>
-<div class="tile"><div class="l">Expertise gap (jargon-only)</div><div class="v">1.00 → 0.00</div><div class="s">A jargon-only designer reaches <span class="math">R</span><sub>3</sub> = 1.00 at <span class="math">L</span><sub>3</sub>, but fails completely at <span class="math">L</span><sub>0</sub>.</div></div>
 </div>
 
-<div class="tw"><table><thead><tr><th>Scripted designer</th><th>Client &amp; turns</th><th class="n">Avg turns</th><th class="n"><span class="math">R</span><sub>1</sub> (<span class="math">F</span><sub>1</sub>)</th><th class="n"><span class="math">R</span><sub>2</sub> (<span class="math">F</span><sub>2</sub>)</th><th class="n"><span class="math">R</span><sub>3</sub> (<span class="math">F</span><sub>3</sub>)</th><th class="n">Beats <span class="math">v</span><sub>1</sub></th><th class="n">Jargon rejections</th></tr></thead><tbody>
-<tr><td class="nw">Naive (no dialogue)</td><td class="nw"><span class="math">L</span><sub>0</sub>, <span class="math">T</span>=0</td><td class="n">0.00</td><td class="n">0.000</td><td class="n">0.000</td><td class="n">0.000</td><td class="n">0%</td><td class="n">0%</td></tr>
-<tr><td class="nw">Published <span class="math">v</span><sub>1</sub></td><td class="nw"><span class="math">L</span><sub>0</sub>, <span class="math">T</span>=5</td><td class="n">2.62</td><td class="n">0.999</td><td class="n">0.593</td><td class="n">0.584</td><td class="n">0%</td><td class="n">0%</td></tr>
-<tr><td class="nw">Updated <span class="math">v</span><sub>2</sub> (short)</td><td class="nw"><span class="math">L</span><sub>0</sub>, <span class="math">T</span>=2</td><td class="n">2.00</td><td class="n">0.684</td><td class="n">0.455</td><td class="n">0.464</td><td class="n">17%</td><td class="n">0%</td></tr>
-<tr><td class="nw">Updated <span class="math">v</span><sub>2</sub></td><td class="nw"><span class="math">L</span><sub>0</sub>, <span class="math">T</span>=5</td><td class="n">4.00</td><td class="n">0.824</td><td class="n">1.000</td><td class="n">1.000</td><td class="n">100%</td><td class="n">0%</td></tr>
-<tr><td class="nw">Updated <span class="math">v</span><sub>2</sub></td><td class="nw"><span class="math">L</span><sub>3</sub>, <span class="math">T</span>=5</td><td class="n">4.00</td><td class="n">0.824</td><td class="n">1.000</td><td class="n">1.000</td><td class="n">100%</td><td class="n">0%</td></tr>
-<tr><td class="nw">Jargon-only</td><td class="nw"><span class="math">L</span><sub>0</sub>, <span class="math">T</span>=5</td><td class="n">4.00</td><td class="n">0.000</td><td class="n">0.000</td><td class="n">0.000</td><td class="n">0%</td><td class="n">100%</td></tr>
-<tr><td class="nw">Jargon-only</td><td class="nw"><span class="math">L</span><sub>3</sub>, <span class="math">T</span>=5</td><td class="n">4.00</td><td class="n">0.824</td><td class="n">1.000</td><td class="n">1.000</td><td class="n">100%</td><td class="n">0%</td></tr>
-</tbody></table></div>
-<p class="small mut">A plain-language designer reaches <span class="math">R</span><sub>3</sub> = 1.000 at both <span class="math">L</span><sub>0</sub> and <span class="math">L</span><sub>3</sub> (expertise gap = 0.000) and climbs cleanly with turn budget from 0.464 at <span class="math">T</span>=2 to 1.000 at <span class="math">T</span>=5. A jargon-only designer triggers 100% jargon rejections at <span class="math">L</span><sub>0</sub> (expertise gap = +1.000). Published <span class="math">v</span><sub>1</sub> alone averages <span class="math">R</span><sub>3</sub> = 0.584 (worst-20% score = 0.192; 0.00 in Kidney Exchange to 0.97 in PROTECT).</p>
-</section>
-
-<section id="live" class="tab"><h2 class="sec">Stage 2: First live results</h2>
-<p>On 30 November 2026 we ran our first live test across 4 Qwen3 designers on all 24 masked tasks × 4 expertise levels (<span class="math">L</span><sub>0</sub>–<span class="math">L</span><sub>3</sub>) × 4 turn budgets (<span class="nw"><span class="math">T</span> ∈ {0, 2, 5, 10}</span>) = <b>1,536 episodes</b> and <b>4,905 dialogue turns</b>. In this first run, the client used the same model locally with thinking turned off (<code>temp = 0.0</code>). The overall <b>context leak</b> rate was <b>1.33%</b>, passing the &lt;5% limit.</p>
-
-<div class="tiles">
-<div class="tile"><div class="l">Live episodes</div><div class="v">1,536</div><div class="s">4 Qwen3 designers × 24 masked tasks × 4 expertise levels × 4 turn budgets (4,905 turns).</div></div>
-<div class="tile"><div class="l">Context leak rate</div><div class="v">1.33%</div><div class="s">Unasked private context leaked across 4,905 live client turns (passes &lt;5% limit).</div></div>
-<div class="tile"><div class="l">Best beats <span class="math">v</span><sub>1</sub> (27B)</div><div class="v">38.8%</div><div class="s">50.7% of valid solutions (149/294); valid-solution <span class="math">R</span><sub>3</sub> reaches +0.427, vs. 27.6% (+0.164) on 4B.</div></div>
-<div class="tile"><div class="l">Failure rate (<span class="math">R</span><sub>3</sub> &lt; 0)</div><div class="v">26% – 37%</div><div class="s">Episodes worse than the naive baseline (0.0) or crashing (−1.0).</div></div>
+<div class="pg">
+<h4>Initial 24-task build &amp; offline sanity check</h4>
+<div class="when">28–29 November 2026 · 576 scripted episodes, 798 turns</div>
+<ul>
+<li>Verified all 24 executable real-world tasks strictly separate naive &lt; published <span class="math">v</span><sub>1</sub> &lt; updated <span class="math">v</span><sub>2</sub> (24/24), pass fuzz testing with zero crashes, and produce 0.0% context leaks offline.</li>
+</ul>
 </div>
 
-<div class="callout"><b>A harness bug we found in this run:</b> Qwen3.6-35B-A3B and Qwen3.8-27B ran with thinking turned on, where the serving template prefills <code>&lt;think&gt;</code> in the prompt and expects a closing <code>&lt;/think&gt;</code> tag. When a reply hit the token cap (2,048 per dialogue turn; 5,120 for the final design) before closing <code>&lt;/think&gt;</code>, our parser saw no tags and sent raw thinking text to the client — affecting <b>1,083/1,315 (82.4%)</b> turns on 35B-A3B and <b>631/1,218 (51.8%)</b> turns on 27B. That bug caused almost all <span class="math">L</span><sub>0</sub> jargon rejections on both models (103/105 on 35B-A3B; 71/71 on 27B) and left empty solution code in 30/39 and 59/90 crashes. Because of this bug and the same-model client, live expertise-gap numbers (<span class="math">L</span><sub>3</sub> − <span class="math">L</span><sub>0</sub>) from this run are confounded and are not treated as final.</div>
-
-<h3>1. Overall results by designer (384 episodes each)</h3>
-<div class="tw"><table><thead><tr><th>Designer (thinking)</th><th class="n">Runs cleanly</th><th class="n">Valid solution</th><th class="n">Mean <span class="math">R</span><sub>3</sub> all</th><th class="n">Mean <span class="math">R</span><sub>3</sub> valid</th><th class="n">Beats <span class="math">v</span><sub>1</sub></th><th class="n">Failure (<span class="math">R</span><sub>3</sub> &lt; 0)</th><th class="n">Formulation check</th><th class="n"><span class="math">L</span><sub>0</sub> jargon rejections</th></tr></thead><tbody>
-<tr><td class="nw">Qwen3.5-4B (off)</td><td class="n nw">92.7% <span class="small na">(356)</span></td><td class="n nw">90.6% <span class="small na">(348)</span></td><td class="n">+0.055</td><td class="n">+0.164</td><td class="n">27.6%</td><td class="n">34.9%</td><td class="n">73.7%</td><td class="n nw">4/296 <span class="small na">(1.4%)</span></td></tr>
-<tr><td class="nw">Qwen3.5-9B (off)</td><td class="n nw">94.8% <span class="small na">(364)</span></td><td class="n nw">94.3% <span class="small na">(362)</span></td><td class="n">+0.202</td><td class="n">+0.275</td><td class="n">34.9%</td><td class="n">29.9%</td><td class="n">85.2%</td><td class="n nw">19/304 <span class="small na">(6.3%)</span></td></tr>
-<tr><td class="nw">Qwen3.6-35B-A3B (on*)</td><td class="n nw">89.8% <span class="small na">(345)</span></td><td class="n nw">89.3% <span class="small na">(343)</span></td><td class="n">+0.254</td><td class="n">+0.404</td><td class="n">35.9%</td><td class="n">26.0%</td><td class="n">79.2%</td><td class="n nw">105*/331 <span class="small na">(31.7%)</span></td></tr>
-<tr><td class="nw">Qwen3.8-27B (on*)</td><td class="n nw">76.6% <span class="small na">(294)</span></td><td class="n nw">76.6% <span class="small na">(294)</span></td><td class="n">+0.093</td><td class="n">+0.427</td><td class="n">38.8%</td><td class="n">36.7%</td><td class="n">70.3%</td><td class="n nw">71*/320 <span class="small na">(22.2%)</span></td></tr>
-</tbody></table></div>
-<p class="small mut"><code>Runs cleanly</code> = Python solution executes without error; <code>Valid solution</code> = also obeys all task constraints; <code>Formulation check</code> = automated check that the solution matches the written formulation; <code>L0 jargon rejections</code> = rejected turns out of all <span class="math">L</span><sub>0</sub> dialogue turns. *Affected by the unclosed-<code>&lt;/think&gt;</code> bug (30 empty-code crashes and 103/105 <span class="math">L</span><sub>0</sub> jargon rejections on 35B-A3B; 59 empty-code crashes and 71/71 <span class="math">L</span><sub>0</sub> jargon rejections on 27B). Among valid solutions, Qwen3.8-27B beats published <span class="math">v</span><sub>1</sub> on 50.7% (149/294) of episodes and leads valid-solution <span class="math">R</span><sub>3</sub> (+0.427 vs. +0.404 on 35B-A3B, +0.275 on 9B, and +0.164 on 4B). Requiring a solution to beat <span class="math">v</span><sub>1</sub> on both <span class="math">F</span><sub>2</sub> stress and <span class="math">F</span><sub>3</sub> gives nearly identical rates (27.1%, 34.4%, 35.7%, 38.8%).</p>
-
-<h3>2. Effect of dialogue turns (<span class="math">T</span> = 0, 2, 5, 10)</h3>
-<p>Multi-turn dialogue substantially improves valid solutions across all four designers. On clean non-thinking Qwen3.5-9B, valid-solution <span class="math">R</span><sub>3</sub> jumps from +0.071 at <span class="math">T</span>=0 (no dialogue) to +0.374 (41.7% beats <span class="math">v</span><sub>1</sub>) at <span class="math">T</span>=5 before dipping slightly at <span class="math">T</span>=10 (+0.353, 36.5%). On Qwen3.8-27B, valid-solution <span class="math">R</span><sub>3</sub> rises from +0.306 at <span class="math">T</span>=0 to +0.560 at <span class="math">T</span>=2, while overall <span class="math">R</span><sub>3</sub> drops on longer dialogues (+0.143 → +0.009) because longer dialogues hit the 5,120-token cap more often.</p>
-<div class="tw"><table><thead><tr><th>Designer</th><th class="n"><span class="math">T</span>=0: <span class="math">R</span><sub>3</sub> all / valid (Beats <span class="math">v</span><sub>1</sub>)</th><th class="n"><span class="math">T</span>=2: <span class="math">R</span><sub>3</sub> all / valid (Beats <span class="math">v</span><sub>1</sub>)</th><th class="n"><span class="math">T</span>=5: <span class="math">R</span><sub>3</sub> all / valid (Beats <span class="math">v</span><sub>1</sub>)</th><th class="n"><span class="math">T</span>=10: <span class="math">R</span><sub>3</sub> all / valid (Beats <span class="math">v</span><sub>1</sub>)</th></tr></thead><tbody>
-<tr><td class="nw">Qwen3.5-4B (off)</td><td class="n nw">+0.020 / +0.076 <span class="small na">(21.9%)</span></td><td class="n nw">−0.041 / +0.096 <span class="small na">(20.8%)</span></td><td class="n nw">+0.090 / +0.217 <span class="small na">(34.4%)</span></td><td class="n nw">+0.151 / +0.270 <span class="small na">(33.3%)</span></td></tr>
-<tr><td class="nw">Qwen3.5-9B (off)</td><td class="n nw">+0.071 / +0.071 <span class="small na">(24.0%)</span></td><td class="n nw">+0.238 / +0.320 <span class="small na">(37.5%)</span></td><td class="n nw">+0.260 / +0.374 <span class="small na">(41.7%)</span></td><td class="n nw">+0.240 / +0.353 <span class="small na">(36.5%)</span></td></tr>
-<tr><td class="nw">Qwen3.6-35B-A3B (on*)</td><td class="n nw">+0.308 / +0.308 <span class="small na">(34.4%)</span></td><td class="n nw">+0.147 / +0.449 <span class="small na">(32.3%)</span></td><td class="n nw">+0.203 / +0.426 <span class="small na">(38.5%)</span></td><td class="n nw">+0.359 / +0.450 <span class="small na">(38.5%)</span></td></tr>
-<tr><td class="nw">Qwen3.8-27B (on*)</td><td class="n nw">+0.143 / +0.306 <span class="small na">(36.5%)</span></td><td class="n nw">+0.121 / +0.560 <span class="small na">(42.7%)</span></td><td class="n nw">+0.098 / +0.425 <span class="small na">(35.4%)</span></td><td class="n nw">+0.009 / +0.446 <span class="small na">(40.6%)</span></td></tr>
-</tbody></table></div>
-
-<h3>3. Difficulty by domain (all 1,536 live episodes)</h3>
-<p>The two hardest domains fail for different reasons. In <b>Security &amp; AI4SI</b>, only 70.7% (181/256) of solutions are valid and published <span class="math">v</span><sub>1</sub> is already strong (<span class="math">R</span><sub>3</sub> = 0.82), pulling overall <span class="math">R</span><sub>3</sub> to −0.172 (+0.171 on valid solutions). In <b>Finance &amp; DeFi</b>, 90.2% of solutions are valid yet still average <b>−0.074</b> (−0.164 overall) because small parameter errors trigger bank runs or market breakdowns.</p>
-
-<figure><figcaption><span class="lead">Figure 3</span> Live performance by domain across all 1,536 episodes (256 episodes per domain). Bars show <b>beats <span class="math">v</span><sub>1</sub></b> rate (blue) and valid-solution rate (teal); sub-labels give mean <span class="math">R</span><sub>3</sub> across all and valid episodes.</figcaption>
-<div class="legend"><span><i class="sw on"></i><span>Beats published <span class="math">v</span><sub>1</sub> on <span class="math">F</span><sub>3</sub></span></span><span><i class="sw tk"></i><span>Valid solution rate</span></span></div>
-<div class="bars">
-<div>Health &amp; Social Good<div class="small na"><span class="math">R</span><sub>3</sub> +0.510 all · +0.598 valid</div></div><div class="pair"><div class="bar"><span class="track"><span class="fill on" style="width:53.9%"></span></span><span class="bv">138/256 (53.9%)</span></div><div class="bar"><span class="track"><span class="fill tk" style="width:94.5%"></span></span><span class="bv">242/256 (94.5%)</span></div></div>
-<div>Auctions &amp; Matching<div class="small na"><span class="math">R</span><sub>3</sub> +0.455 all · +0.545 valid</div></div><div class="pair"><div class="bar"><span class="track"><span class="fill on" style="width:50.0%"></span></span><span class="bv">128/256 (50.0%)</span></div><div class="bar"><span class="track"><span class="fill tk" style="width:94.1%"></span></span><span class="bv">241/256 (94.1%)</span></div></div>
-<div>Transport, Energy &amp; Agri.<div class="small na"><span class="math">R</span><sub>3</sub> +0.217 all · +0.410 valid</div></div><div class="pair"><div class="bar"><span class="track"><span class="fill on" style="width:39.8%"></span></span><span class="bv">102/256 (39.8%)</span></div><div class="bar"><span class="track"><span class="fill tk" style="width:86.3%"></span></span><span class="bv">221/256 (86.3%)</span></div></div>
-<div>Environment &amp; Commons<div class="small na"><span class="math">R</span><sub>3</sub> +0.061 all · +0.176 valid</div></div><div class="pair"><div class="bar"><span class="track"><span class="fill on" style="width:30.1%"></span></span><span class="bv">77/256 (30.1%)</span></div><div class="bar"><span class="track"><span class="fill tk" style="width:90.2%"></span></span><span class="bv">231/256 (90.2%)</span></div></div>
-<div>Finance &amp; DeFi<div class="small na"><span class="math">R</span><sub>3</sub> −0.164 all · −0.074 valid</div></div><div class="pair"><div class="bar"><span class="track"><span class="fill on" style="width:23.0%"></span></span><span class="bv">59/256 (23.0%)</span></div><div class="bar"><span class="track"><span class="fill tk" style="width:90.2%"></span></span><span class="bv">231/256 (90.2%)</span></div></div>
-<div>Security &amp; AI4SI<div class="small na"><span class="math">R</span><sub>3</sub> −0.172 all · +0.171 valid</div></div><div class="pair"><div class="bar"><span class="track"><span class="fill on" style="width:9.0%"></span></span><span class="bv">23/256 (9.0%)</span></div><div class="bar"><span class="track"><span class="fill tk" style="width:70.7%"></span></span><span class="bv">181/256 (70.7%)</span></div></div>
-</div></figure>
-
-<div class="ex">
-<h3>4. An actual <span class="math">L</span><sub>0</sub> jargon rejection from the live run</h3>
-<div class="facts"><span class="chip">Uganda agricultural clearinghouse</span><span class="chip">Qwen3.5-9B (thinking off)</span><span class="chip">Client <span class="math">L</span><sub>0</sub> (plain language)</span><span class="chip"><span class="math">T</span> = 5 · Turn 2</span><span class="chip bad">jargon rejection: 'vcg'</span></div>
-<p>Even without the thinking-tag bug, non-thinking designers still slip into textbook jargon with an <span class="math">L</span><sub>0</sub> client (19 jargon rejections on Qwen3.5-9B, 4 on Qwen3.5-4B). On the Uganda agricultural clearinghouse task [<a href="#ref-kudu">21</a>], one acronym burns the entire turn — losing the answer to a useful second question on deposit refunds in the same message:</p>
-<div class="think">
-<div class="part"><span class="lab">DESIGNER · TURN 2</span><q>1. Matching Algorithm Specifics: You mentioned maximizing "net dollar trade surplus after trucking costs." Does your operational data support a <mark>VCG (Vickrey-Clarke-Groves)</mark> style mechanism where farmers/buyers are paid based on the total system surplus they enable (potentially paying a premium to others to facilitate a match), or do you prefer a simpler Greedy approach that just picks the single highest-profit pair available at any moment? […]</q></div>
-<div class="part"><span class="lab">CLIENT · L0 JARGON REJECTION</span><q>Sorry, I am an operations manager, not an economist or game theorist — I don't know what terms like 'vcg' mean. Could you rephrase your question in plain operational terms about our day-to-day workflow?</q></div>
-</div>
 </div>
 </section>
 
-<section id="next" class="tab"><h2 class="sec">What runs next</h2>
+<section id="now" class="tab"><h2 class="sec">What runs next (path to ICML 2027)</h2>
 <ol>
-<li><b>Fix thinking-model parsing and token caps:</b> strip internal thinking cleanly before sending messages to the client, raise token caps so solution code is never cut off, and re-run Qwen3.6-35B-A3B and Qwen3.8-27B.</li>
-<li><b>Use a fixed separate client model:</b> run one fixed cross-family model as the client, and check that designer rankings stay stable across different client models (target Kendall's <span class="math">τ</span> &gt; 0.85) so live expertise-gap measurements (<span class="math">L</span><sub>3</sub> − <span class="math">L</span><sub>0</sub>) are clean.</li>
-<li><b>Test frontier models and controls:</b> evaluate closed-API designers (<code>gpt-4o</code>, <code>o3-mini</code>, frontier Claude and Gemini), larger open designers (<code>Qwen2.5-72B-Instruct</code>, <code>DeepSeek-R1-Distill-Llama-70B</code>), unmasked memorization controls, and split designers (one model runs the dialogue, another writes the design) [<a href="#ref-elicit">11</a>].</li>
-<li><b>Human review and private split:</b> blind scoring by game-theory researchers on <span class="math">n</span> ≥ 20 episodes (Cohen's <span class="math">κ</span>, Spearman <span class="math">ρ</span>), plus adding desensitized external tasks to the isolated private held-out split.</li>
+<li><b>Today (Dec 17) — Clear H200 smoke test (<code>smoke_2d_v3</code>):</b> Add <code>--max-num-seqs 32</code> to both vLLM servers in the fixed-Oracle Slurm script, finish the 16-episode 1-shard smoke test (<code>Qwen3.8-27B</code> + fixed <code>Qwen3.5-9B</code> Oracle), and confirm 0% CoT leakage, &lt;5% context leaks, and clean 2D scoring.</li>
+<li><b>Dec 18–22 — Full 2D live sweep (<code>icml_v2</code>):</b> Run all 24 masked tasks × <span class="math">O</span><sub>0</sub>–<span class="math">O</span><sub>3</sub> × <span class="math">T</span> ∈ {0, 2, 5, 10} against the fixed <code>Qwen3.5-9B</code> Oracle across 4 complete local checkpoints / 6 variants (<code>Qwen3.5-4B</code>, <code>Qwen3.5-9B</code>, <code>Qwen3.8-27B</code> [think &amp; nothink], <code>Qwen3.6-35B-A3B</code> [think &amp; nothink]), plus Appendix single-factor ablations (<code>A_kappa</code>, <code>A_rho</code>, <code>A_eta</code>, <code>A_phi</code> at <span class="math">T</span>=5) and optional closed-API baselines (<code>GPT-4o</code>, <code>o3-mini</code>).</li>
+<li><b>Dec 23 – Jan 6 — Analysis &amp; manuscript rewrite:</b> Generate main 2D heatmap (<span class="math">O</span><sub>0</sub>–<span class="math">O</span><sub>3</sub> × <span class="math">C</span><sub>1</sub>–<span class="math">C</span><sub>5</sub>), accuracy–turn regret frontier, counterfactual-probe pass gaps, and Kendall's <span class="math">τ</span> monotonicity audits directly into LaTeX; rewrite the paper draft around the unified 2D framing with updated related work.</li>
+<li><b>Jan 7 – Jan 22 — Polish &amp; ICML 2027 submission:</b> Final error analysis, blind human check on out-of-interface design proposals, double-blind hygiene audit, Abstract submission (<b>14 Jan</b>), and Full Paper submission (<b>22 Jan</b>).</li>
 </ol>
 </section>
 
-<section id="setup" class="tab"><h2 class="sec">Setup</h2>
+<section id="setup" class="tab"><h2 class="sec">Technical setup &amp; references</h2>
 <dl class="fields">
-<dt>Tasks</dt><dd>24 real-world tasks across 6 domains (4 per domain): 14 deployed systems, 8 empirical cases, and 2 policy models grounded in real data; 11 game-theory solution concepts; 7 social-good market-design tasks; plus an isolated private held-out split for confidential external tasks.</dd>
-<dt>Client &amp; private context</dt><dd>Fixed JSON task file per task holding the public brief (masked by default), paper-grounded behavior written at 4 expertise levels (<span class="math">L</span><sub>0</sub>–<span class="math">L</span><sub>3</sub>), fixed background answers, and refusals for out-of-scope questions.</dd>
-<dt>Dialogue rules</dt><dd>Turn budget <span class="nw"><span class="math">T</span> ∈ {0, 2, 5, 10}</span>; at most 2 questions answered per turn; 33 game-theory terms trigger a jargon rejection at <span class="math">L</span><sub>0</sub>; automated sliding 4-gram and normalized-number check audits every client reply for context leaks (target &lt; 5%).</dd>
-<dt>Design</dt><dd>Two fenced blocks output after the dialogue ends: a 7-field JSON written <b>formulation</b> (players, information, timing, behavior model, solution concept, stated assumptions, and extra ideas outside the fixed interface) plus a Python <b>solution</b> <code>compute_policy(instance_params)</code> returning settings for the task's fixed deployment interface.</dd>
-<dt>Sandbox</dt><dd>Restricted Python 3.12 subprocess executing the designer's Python solution (AST import/builtin blocklist, 25 s CPU / 4 GB RAM limits), with up to 3 syntax, runtime, or public-bound debug tries and zero access to the test simulator. Open-source solvers installed: <code>scipy</code> (HiGHS), <code>cvxpy</code>, <code>pygambit</code>, <code>nashpy</code>, <code>python-sat</code>.</dd>
-<dt>Test simulator</dt><dd>Three settings per task: <span class="math">F</span><sub>1</sub> (published <span class="math">v</span><sub>1</sub>), <span class="math">F</span><sub>2</sub> (stress test across 6–12 shifted parameter scenarios on top of the real-world shift), and <span class="math">F</span><sub>3</sub> (real-world shift <span class="math">v</span><sub>1</sub> → <span class="math">v</span><sub>2</sub>). A solution counts as <b>beats <span class="math">v</span><sub>1</sub></b> if <span class="nw"><span class="math">U</span><sub>3</sub>(<span class="math">x</span>) &gt; <span class="math">U</span><sub>3</sub>(<span class="math">x</span><sub>v1</sub>) + 10<sup>−4</sup></span>.</dd>
-<dt>Offline check</dt><dd>4 scripted designers × 24 tasks × {<span class="math">L</span><sub>0</sub>, <span class="math">L</span><sub>3</sub>} × <span class="nw"><span class="math">T</span> ∈ {0, 2, 5}</span> = 576 sandbox-executed runs (798 turns).</dd>
-<dt>First live run</dt><dd>30 November 2026; 4 Qwen3 designers × 24 masked tasks × 4 expertise levels × <span class="nw"><span class="math">T</span> ∈ {0, 2, 5, 10}</span>, seed 0 = 1,536 episodes (4,905 turns). Qwen3.5-4B and Qwen3.5-9B: thinking off, <code>temp = 0.2</code>, 4,096 design tokens (1,024 per dialogue turn). Qwen3.6-35B-A3B and Qwen3.8-27B: thinking on, <code>temp = 0.3</code>, 5,120 design tokens (2,048 per dialogue turn). Same-model local client (<code>temp = 0.0</code>, thinking off).</dd>
-<dt>Metrics</dt><dd>Normalized score <span class="math">R<sub>m</sub></span>(<span class="math">x</span>) (−1.0 on crash or invalid solution), <b>beats <span class="math">v</span><sub>1</sub></b>, failure rate (<span class="math">R</span><sub>3</sub> &lt; 0), worst-case and worst-20% score (CVaR<sub>20</sub>), automated formulation check, and expertise gap (<span class="math">R</span><sub>3</sub> at <span class="math">L</span><sub>3</sub> minus <span class="math">R</span><sub>3</sub> at <span class="math">L</span><sub>0</sub>).</dd>
+<dt>Tasks</dt><dd>24 real-world game-theory tasks grouped into 5 complexity categories (<span class="math">C</span><sub>1</sub>: 4, <span class="math">C</span><sub>2</sub>: 8, <span class="math">C</span><sub>3</sub>: 6, <span class="math">C</span><sub>4</sub>: 3, <span class="math">C</span><sub>5</sub>: 3) across 6 domains: 14 deployed systems, 8 empirical cases, 2 policy models grounded in real data; 7 social-good market-design tasks; plus an isolated private held-out split.</dd>
+<dt>Oracle tiers</dt><dd>4 monotone main tiers (<span class="math">O</span><sub>0</sub> → <span class="math">O</span><sub>3</sub>) varying Expertise Level and Revelation Speed (language register, jargon guard, initial visibility, max facts/turn, noise &amp; resolvable bias) + 4 single-factor Appendix ablations.</dd>
+<dt>Fixed Oracle &amp; models</dt><dd>Fixed separate Oracle (<code>Qwen3.5-9B</code>, thinking off, <code>temp = 0.0</code>) co-resident on 1 H200 (0.26 GPU memory) alongside each evaluated designer (0.62 GPU memory, 24,576 context, <code>--reasoning-parser qwen3</code> for thinking models).</dd>
+<dt>Counterfactual probes</dt><dd>3 deterministic parameter shifts per task (72 total) testing budget tightening/expansion, bound shifts, and stake changes inside one batched isolated Python subprocess per episode.</dd>
+<dt>Sandbox</dt><dd>Isolated Python 3.12 subprocess (secret env variables stripped, AST import/builtin/dunder blocklist, 25 s CPU / 4 GB RAM, 3 local bug-fix tries, zero simulator access). Open-source solvers: <code>scipy</code> (HiGHS), <code>cvxpy</code>, <code>pygambit</code>, <code>nashpy</code>, <code>python-sat</code>.</dd>
+<dt>Verification suite</dt><dd>49/49 automated unit &amp; integration tests passing (task baseline ordering, fuzzing, 72 counterfactual probes, Oracle prompt-gating, 0% UFS leaks, CoT truncation retry, sandbox security, and double-blind paper hygiene).</dd>
 </dl>
 
 <h3>References</h3>
@@ -397,24 +359,22 @@ out_of_interface_proposals: [
 <li id="ref-gtbench">J. Duan, R. Zhang, J. Diffenderfer et al. GTBench: Uncovering the Strategic Reasoning Limitations of LLMs via Game-Theoretic Evaluations. arXiv 2024. <a href="https://arxiv.org/abs/2402.12348">arxiv.org/abs/2402.12348</a></li>
 <li id="ref-gamebench">A. Costarelli, M. Allen, R. Hauksson et al. GameBench: Evaluating Strategic Reasoning Abilities of LLM Agents. arXiv 2024. <a href="https://arxiv.org/abs/2406.06613">arxiv.org/abs/2406.06613</a></li>
 <li id="ref-glee">E. Shapira, O. Madmon, I. Reinman et al. GLEE: A Unified Framework and Benchmark for Language-Based Economic Environments. arXiv 2024. <a href="https://arxiv.org/abs/2410.05254">arxiv.org/abs/2410.05254</a></li>
-<li id="ref-tmgbench">H. Wang, X. Feng, L. Li et al. TMGBench: A Systematic Game Benchmark for Evaluating Strategic Reasoning Abilities of LLMs. arXiv 2024. <a href="https://arxiv.org/abs/2410.10479">arxiv.org/abs/2410.10479</a></li>
 <li id="ref-gamearena">B. Doerschuk-Tiberi, Y. Yan, J. Chiu et al. Game Arena: Strategic LLM Evaluation in Competitive Environments. arXiv 2026. <a href="https://arxiv.org/abs/2609.31473">arxiv.org/abs/2609.31473</a></li>
+<li id="ref-guard">N. Krever, J. Černý, M. Blanchard, C. Kroer. GUARD: Constructing Realistic Two-Player Matrix and Security Games for Benchmarking Game-Theoretic Algorithms. NeurIPS 2025 Datasets &amp; Benchmarks (Spotlight). <a href="https://arxiv.org/abs/2505.14547">arxiv.org/abs/2505.14547</a></li>
 <li id="ref-gama">A. Mensfelt, K. Stathis, V. Trencsenyi. Generative Agents for Multi-Agent Autoformalization of Interaction Scenarios (GAMA). arXiv 2024. <a href="https://arxiv.org/abs/2412.08805">arxiv.org/abs/2412.08805</a></li>
 <li id="ref-gameinterp">S. Deng, Y. Wang, R. Savani. From Natural Language to Extensive-Form Game Representations (GameInterpreter). AAMAS 2025. <a href="https://arxiv.org/abs/2501.17282">arxiv.org/abs/2501.17282</a></li>
-<li id="ref-orloop">R. Ao, D. Simchi-Levi, X. Wang. ORLoopBench: Solver-in-the-Loop Benchmarks for Self-Correction and Behavioral Rationality in Operations Research. ICML 2026. <a href="https://arxiv.org/abs/2601.21008">arxiv.org/abs/2601.21008</a></li>
-<li id="ref-quest">B. Z. Li, B. Kim, Z. Wang. QuestBench: Can LLMs Ask the Right Question to Acquire Information in Reasoning Tasks? arXiv 2025. <a href="https://arxiv.org/abs/2503.22674">arxiv.org/abs/2503.22674</a></li>
-<li id="ref-clarify">M. Suri, P. Mathur, N. Lipka et al. Structured Uncertainty Guided Clarification for LLM Agents (ClarifyBench). arXiv 2025. <a href="https://arxiv.org/abs/2511.08798">arxiv.org/abs/2511.08798</a></li>
-<li id="ref-elicit">M. Allaham, A. Vempaty, A. Jagmohan, P. Dey, R. Kokku. Eliciting Specifications: When Does Interactive Clarification Help? NeurIPS Workshop 2026. <a href="https://arxiv.org/abs/2610.22382">arxiv.org/abs/2610.22382</a></li>
+<li id="ref-optengine">Y. Chen, C. Cheng, Y. Sun, Z. Ling et al. OPT-Engine: Benchmarking the Limits of LLMs in Optimization Modeling via Complexity Scaling. ICML 2026. <a href="https://arxiv.org/abs/2601.19924">arxiv.org/abs/2601.19924</a></li>
 <li id="ref-orclarify">S. Ge, Y. Lin, C. Zhou, J. Lin, T. Yao, D. Ge. Ask Before You Optimize: Dynamic Pre-Formulation Clarification for Interactive Optimization (OR-Clarify). arXiv 2026. <a href="https://arxiv.org/abs/2609.05258">arxiv.org/abs/2609.05258</a></li>
 <li id="ref-drossman">J. Drossman, A. Jacquillat, S. Martin. Let's Have a Conversation: Designing and Evaluating LLM Agents for Interactive Optimization. arXiv 2026. <a href="https://arxiv.org/abs/2604.02666">arxiv.org/abs/2604.02666</a></li>
+<li id="ref-lostmt">P. Laban, H. Hayashi, Y. Zhou, J. Neville. LLMs Get Lost In Multi-Turn Conversation. ICLR 2026. <a href="https://arxiv.org/abs/2505.06120">arxiv.org/abs/2505.06120</a></li>
+<li id="ref-crsa">L. Estienne, G. Ben Zenou, N. Naderi, J. Cheung et al. Collaborative Rational Speech Act: Pragmatic Reasoning for Multi-Turn Dialog. EMNLP 2025. <a href="https://arxiv.org/abs/2507.14063">arxiv.org/abs/2507.14063</a></li>
+<li id="ref-compass">T. Qin, F. Bai, T.-Y. Hu, R. Vemulapalli et al. COMPASS: Benchmarking Constrained Optimization in LLM Agents. arXiv 2025. <a href="https://arxiv.org/abs/2510.07043">arxiv.org/abs/2510.07043</a></li>
+<li id="ref-xyeval">Z. Wu, Y. Li, O. Tafjord, B. Kim. XYEval: Agents say yes to bad advice. arXiv 2026. <a href="https://arxiv.org/abs/2609.23939">arxiv.org/abs/2609.23939</a></li>
 <li id="ref-upb">A. Jain, A. Sandhu. UserProxyBench: Evaluating LLM User Simulators for Agent Benchmarks and Training. arXiv 2026. <a href="https://arxiv.org/abs/2609.38043">arxiv.org/abs/2609.38043</a></li>
-<li id="ref-realsim">Y. L. Liu, H. Yun, T. Roosta, Z. Xiao. Synthetic Users, Real Differences: An Evaluation Framework for User Simulation in Multi-Turn Conversations (realsim). arXiv 2026. <a href="https://arxiv.org/abs/2605.02624">arxiv.org/abs/2605.02624</a></li>
-<li id="ref-simarena">Y. Dou, M. Galley, B. Peng et al. SimulatorArena: Are User Simulators Reliable Proxies for Multi-Turn Evaluation of AI Assistants? EMNLP 2025. <a href="https://arxiv.org/abs/2510.05444">arxiv.org/abs/2510.05444</a></li>
-<li id="ref-expert">Y. Park, J. Tark, T. Gong. ExPerT: Personalizing LLM Responses to Users' Domain Expertise via Query-Wise Semantic and Keystroke Behavioral Cues. ACL 2026. <a href="https://arxiv.org/abs/2607.01242">arxiv.org/abs/2607.01242</a></li>
-<li id="ref-tail">T. Beyer, Y. Scholten, L. Schwinn, S. Günnemann. Sampling-Aware Adversarial Attacks Against Large Language Models. arXiv 2025. <a href="https://arxiv.org/abs/2507.04446">arxiv.org/abs/2507.04446</a></li>
+<li id="ref-clarifycode">Z. Fang, D. Jin, Y. Dong, Y. Li et al. ClarifyCodeBench: Evaluating LLMs on Clarifying Ambiguous Requirements for Code Generation. arXiv 2026. <a href="https://arxiv.org/abs/2607.00711">arxiv.org/abs/2607.00711</a></li>
+<li id="ref-tau2">V. Barres, H. Dong, S. Ray, X. Si et al. τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment. ICML 2026. <a href="https://arxiv.org/abs/2506.07982">arxiv.org/abs/2506.07982</a></li>
 <li id="ref-roth">A. E. Roth, T. Sönmez, M. U. Ünver. Kidney Exchange. Quarterly Journal of Economics, 119(2):457–488, 2004.</li>
 <li id="ref-ashlagi">I. Ashlagi, A. E. Roth. Free Riding and Participation in Large Scale, Multi-Hospital Kidney Exchange. Theoretical Economics, 9(3):817–863, 2014.</li>
-<li id="ref-kudu">N. Newman, L. F. Bergquist, N. Immorlica et al. Designing and Evolving an Electronic Agricultural Marketplace in Uganda. ACM COMPASS 2018.</li>
 <li id="ref-prendergast17">C. Prendergast. How Food Banks Use Markets to Feed the Poor. Journal of Economic Perspectives, 31(4):145–162, 2017.</li>
 <li id="ref-prendergast22">C. Prendergast. The Allocation of Food to Food Banks. Journal of Political Economy, 130(8):1993–2017, 2022.</li>
 </ol>
