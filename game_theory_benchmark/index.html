@@ -227,8 +227,8 @@ ol.refs li{margin:5px 0}
   <text x="89" y="34" text-anchor="middle" font-size="11" font-weight="600" fill="#686871">STEP 1 · INPUT PAPER</text>
   <text x="89" y="53" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111114">Fang et al. (2013)</text>
   <text x="89" y="72" text-anchor="middle" font-size="10.2" fill="#3f3f46">3 ferries, 2 patrol boats</text>
-  <text x="89" y="88" text-anchor="middle" font-size="10.2" fill="#3f3f46">Earlier v1: 5-min ticks</text>
-  <text x="89" y="104" text-anchor="middle" font-size="10.2" fill="#3f3f46">Real v2: continuous gaps</text>
+  <text x="89" y="88" text-anchor="middle" font-size="10.2" fill="#3f3f46">5.2 nm channel, 60-min shift</text>
+  <text x="89" y="104" text-anchor="middle" font-size="10.2" fill="#3f3f46">Continuous mid-channel attacks</text>
   <text x="89" y="124" text-anchor="middle" font-size="9.5" fill="#0072b2" font-weight="600">→ Automated pipeline</text>
 
   <!-- Stage 2 -->
@@ -256,7 +256,7 @@ ol.refs li{margin:5px 0}
   <text x="742" y="72" text-anchor="middle" font-size="10.2" fill="#3f3f46">Runs code in Python sandbox</text>
   <text x="742" y="88" text-anchor="middle" font-size="10.2" fill="#3f3f46">Finds worst continuous attack</text>
   <text x="742" y="104" text-anchor="middle" font-size="10.2" fill="#3f3f46">Re-runs on 3 shifted harbors</text>
-  <text x="742" y="124" text-anchor="middle" font-size="9.5" fill="#0b5d3b" font-weight="600">v1 = 0.07 · Parametric v2 = 1.00</text>
+  <text x="742" y="124" text-anchor="middle" font-size="9.5" fill="#0b5d3b" font-weight="600">Discrete = 0.07 · Continuous = 1.00</text>
 
   <!-- Arrows -->
   <line x1="172" y1="75" x2="196" y2="75" stroke="#111114" stroke-width="1.5" marker-end="url(#ar1)"/>
@@ -285,10 +285,10 @@ ol.refs li{margin:5px 0}
 <p>Published game-theory papers state clean mathematical equations, whereas real harbor officers only describe day-to-day operations. We start from <b>Fang, Jiang &amp; Tambe (AAMAS / JAIR 2013)</b> [<a href="#ref-cass">1</a>], which models U.S. Coast Guard patrol boats escorting Staten Island ferries (extending the earlier discrete-time patrolling model of Yin et al., 2012 [<a href="#ref-trusts">2</a>]).</p>
 
 <div class="panel">
-  <div class="panel-head"><span>Input · Excerpt from Fang, Jiang &amp; Tambe (2013)</span><span class="fname">Earlier v1 (Yin et al. 2012) → Updated v2 (Fang et al. 2013)</span></div>
+  <div class="panel-head"><span>Input · Excerpt from Fang, Jiang &amp; Tambe (2013)</span><span class="fname">Discrete-Tick Baseline (Yin et al. 2012) → Continuous-Time Model (Fang et al. 2013)</span></div>
   <div class="panel-body">
     <p style="margin-top:0"><i>"There are L moving targets, F<sub>1</sub>, …, F<sub>L</sub>, moving along a straight one-dimensional channel between Terminal A and Terminal B. Each ferry follows a fixed continuous piecewise-linear schedule S<sub>q</sub>(t), while M mobile patrol boats move along the channel with speed cap v<sub>m</sub> and interception radius r<sub>e</sub> against an adversary who observes long-run patrol frequencies and can attack any ferry at any continuous instant."</i></p>
-    <p class="small mut" style="margin-bottom:0"><b>Why the real-world shift (v<sub>1</sub> → v<sub>2</sub>) matters:</b> The earlier model (<i>v</i><sub>1</sub>) checked ferry protection only at discrete 5-minute clock checkpoints. In real harbor operations (<i>v</i><sub>2</sub>), hostile speedboats do not wait for clock ticks — they exploit brief 2-minute mid-interval gaps when patrol boats cross between ferries.</p>
+    <p class="small mut" style="margin-bottom:0"><b>Why the real-world detail matters:</b> A simplified discrete-time model checks ferry protection only at 5-minute clock checkpoints. In real harbor operations, hostile speedboats do not wait for clock ticks — they exploit brief 2-minute mid-interval gaps when patrol boats cross between ferries.</p>
   </div>
 </div>
 
@@ -314,9 +314,9 @@ ol.refs li{margin:5px 0}
 </div>
 
 <figure>
-<figcaption><span class="lead">Figure 2</span> The exact harbor geometry encoded in the <b>Ferry Escort</b> task. <b>Left:</b> Exact 07:00–08:00 trajectories of ferries F1, F2, and F3 across the 5.2 nautical-mile (nm) channel (7 markers, 5-minute checkpoints). Parking boats at Terminals A &amp; B (the captain's wrong hunch) leaves mid-channel crossings completely exposed. <b>Right:</b> Zooming into 07:25–07:30 shows why the earlier discrete model (<i>v</i><sub>1</sub>) collapses from 70.6% to <b>4.9% coverage</b> during a 2.1-minute mid-step gap (07:26:27–07:28:33), while the continuous-time model (<i>v</i><sub>2</sub>) holds ≥ 70.6% protection at every single second.</figcaption>
+<figcaption><span class="lead">Figure 2</span> The exact harbor geometry encoded in the <b>Ferry Escort</b> task. <b>Left:</b> Exact 07:00–08:00 trajectories of ferries F1, F2, and F3 across the 5.2 nautical-mile (nm) channel (7 markers, 5-minute checkpoints). Parking boats at Terminals A &amp; B (the captain's wrong hunch) leaves mid-channel crossings completely exposed. <b>Right:</b> Zooming into 07:25–07:30 shows why a simplified discrete-tick patrol plan collapses from 70.6% to <b>4.9% coverage</b> during a 2.1-minute mid-step gap (07:26:27–07:28:33), while a full continuous-time patrol plan holds ≥ 70.6% protection at every single second.</figcaption>
 <div class="schem">
-<svg viewBox="0 0 800 326" role="img" aria-label="Space-time trajectories of ferries F1, F2, F3 and zoom-in showing why discrete v1 fails between 07:25 and 07:30 while continuous v2 succeeds">
+<svg viewBox="0 0 800 326" role="img" aria-label="Space-time trajectories of ferries F1, F2, F3 and zoom-in showing why discrete-tick patrols fail between 07:25 and 07:30 while continuous-time patrols succeed">
   <defs>
     <marker id="az" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#c43c19"/></marker>
   </defs>
@@ -386,7 +386,7 @@ ol.refs li{margin:5px 0}
   </g>
 
   <!-- RIGHT PANEL: Zoom-in on t=25..30 min (x: 496..722, w=226; y: 58..256, h=198) -->
-  <text x="609" y="18" text-anchor="middle" font-size="12" font-weight="600" fill="#111114">Zoom: 07:25–07:30 (Why v<tspan dy="2.2" font-size="8.5">1</tspan><tspan dy="-2.2"> Fails vs. v</tspan><tspan dy="2.2" font-size="8.5">2</tspan><tspan dy="-2.2">)</tspan></text>
+  <text x="609" y="18" text-anchor="middle" font-size="11.6" font-weight="600" fill="#111114">Zoom: 07:25–07:30 (Discrete vs. Continuous)</text>
   <rect x="496" y="58" width="226" height="198" fill="#ffffff" stroke="#cdcdd4" stroke-width="1"/>
 
   <!-- Protection zone band: within 0.50 nm of F1 at x6 (y=58 to y=115) -->
@@ -399,9 +399,9 @@ ol.refs li{margin:5px 0}
   <text x="737" y="91" font-size="9" fill="#005282">protection</text>
   <text x="737" y="102" font-size="9" fill="#005282">radius</text>
 
-  <!-- Red blind-spot shading for v1 (t=26.44 to 28.56 -> x=561.2 to 656.8) -->
+  <!-- Red blind-spot shading for discrete-tick patrol (t=26.44 to 28.56 -> x=561.2 to 656.8) -->
   <rect x="561.2" y="58" width="95.6" height="57" fill="rgba(196,60,25,0.16)"/>
-  <text x="609" y="71" text-anchor="middle" font-size="9.8" font-weight="600" fill="#8a2416">v<tspan dy="2" font-size="7.2">1</tspan><tspan dy="-2"> blind spot</tspan></text>
+  <text x="609" y="71" text-anchor="middle" font-size="9.6" font-weight="600" fill="#8a2416">Discrete blind spot</text>
   <text x="609" y="82.5" text-anchor="middle" font-size="8.8" fill="#8a2416">drops to 4.9%</text>
 
   <!-- Horizontal marker line x5 (y=157) -->
@@ -411,13 +411,13 @@ ol.refs li{margin:5px 0}
   <line x1="496" y1="58" x2="722" y2="58" stroke="#0072b2" stroke-width="3"/>
   <text x="609" y="49" text-anchor="middle" font-size="9.8" font-weight="600" fill="#0072b2">F1 docked at Terminal B (x<tspan dy="2" font-size="7.2">6</tspan><tspan dy="-2">)</tspan></text>
 
-  <!-- v1 wide 2-marker swap (red dashed): x6->x4 & x4->x6 -->
+  <!-- Discrete-tick wide 2-marker swap (red dashed): x6->x4 & x4->x6 -->
   <line x1="496" y1="58" x2="722" y2="256" stroke="#c43c19" stroke-width="2" stroke-dasharray="6,4"/>
   <line x1="496" y1="256" x2="722" y2="58" stroke="#c43c19" stroke-width="2" stroke-dasharray="6,4"/>
   <circle cx="561.2" cy="115" r="3.5" fill="#c43c19"/>
   <circle cx="656.8" cy="115" r="3.5" fill="#c43c19"/>
 
-  <!-- v2 tight 1-marker handoff (green solid): x6->x5 & x5->x6 -->
+  <!-- Continuous tight 1-marker handoff (green solid): x6->x5 & x5->x6 -->
   <line x1="496" y1="58" x2="722" y2="157" stroke="#009e73" stroke-width="2.4"/>
   <line x1="496" y1="157" x2="722" y2="58" stroke="#009e73" stroke-width="2.4"/>
   <circle cx="591.6" cy="115" r="3.5" fill="#009e73"/>
@@ -437,9 +437,9 @@ ol.refs li{margin:5px 0}
     <text x="722" y="272">07:30</text>
   </g>
   <!-- Legend (right bottom) -->
-  <g font-size="10" fill="#3f3f46">
-    <line x1="496" y1="294" x2="516" y2="294" stroke="#c43c19" stroke-width="2" stroke-dasharray="5,3"/><text x="521" y="297">v<tspan dy="2" font-size="7.2">1</tspan><tspan dy="-2"> swap (x</tspan><tspan dy="2" font-size="7.2">6</tspan><tspan dy="-2">–x</tspan><tspan dy="2" font-size="7.2">4</tspan><tspan dy="-2">): safe at ticks, exposed mid-step</tspan></text>
-    <line x1="496" y1="312" x2="516" y2="312" stroke="#009e73" stroke-width="2.4"/><text x="521" y="315">v<tspan dy="2" font-size="7.2">2</tspan><tspan dy="-2"> handoff (x</tspan><tspan dy="2" font-size="7.2">6</tspan><tspan dy="-2">–x</tspan><tspan dy="2" font-size="7.2">5</tspan><tspan dy="-2">): ≥ 70.6% coverage every sec</tspan></text>
+  <g font-size="9.8" fill="#3f3f46">
+    <line x1="496" y1="294" x2="516" y2="294" stroke="#c43c19" stroke-width="2" stroke-dasharray="5,3"/><text x="521" y="297">Discrete swap (x<tspan dy="2" font-size="7">6</tspan><tspan dy="-2">–x</tspan><tspan dy="2" font-size="7">4</tspan><tspan dy="-2">): safe at ticks, exposed mid-step</tspan></text>
+    <line x1="496" y1="312" x2="516" y2="312" stroke="#009e73" stroke-width="2.4"/><text x="521" y="315">Continuous handoff (x<tspan dy="2" font-size="7">6</tspan><tspan dy="-2">–x</tspan><tspan dy="2" font-size="7">5</tspan><tspan dy="-2">): ≥ 70.6% every sec</tspan></text>
   </g>
 </svg>
 </div>
@@ -495,15 +495,15 @@ ol.refs li{margin:5px 0}
     <div class="panel-head"><span>All 7 Hidden Facts (15.0 Bits Total)</span><span class="fname">Task Knowledge Base</span></div>
     <div class="panel-body" style="padding:8px 12px">
       <table style="border-top:0;border-bottom:0;font-size:12.5px">
-        <thead><tr><th>Fact (Prerequisite Order)</th><th class="n">Bits</th><th>Shift?</th></tr></thead>
+        <thead><tr><th>Fact (Prerequisite Order)</th><th class="n">Bits</th><th>Key Rule?</th></tr></thead>
         <tbody>
           <tr><td><b>P1</b> · Straight 1D channel layout</td><td class="n">2.0</td><td class="na">—</td></tr>
           <tr><td><b>P2</b> · Ferry timetables <span class="na">(after P1)</span></td><td class="n">3.0</td><td class="na">—</td></tr>
           <tr><td><b>P3</b> · Patrol boat speed cap</td><td class="n">2.0</td><td class="na">—</td></tr>
           <tr><td><b>P4</b> · Interception radius <span class="na">(after P3)</span></td><td class="n">2.0</td><td class="na">—</td></tr>
-          <tr><td><b>P5</b> · Continuous mid-channel attacks <span class="na">(after P2, P4)</span></td><td class="n">2.0</td><td><span class="chip amber">v<sub>2</sub> shift</span></td></tr>
+          <tr><td><b>P5</b> · Continuous mid-channel attacks <span class="na">(after P2, P4)</span></td><td class="n">2.0</td><td><span class="chip amber">Real-world gap</span></td></tr>
           <tr><td><b>P6</b> · Weeks of scout surveillance <span class="na">(after P5)</span></td><td class="n">2.0</td><td class="na">—</td></tr>
-          <tr><td><b>P7</b> · Worst-case adversary goal <span class="na">(after P6)</span></td><td class="n">2.0</td><td><span class="chip amber">v<sub>2</sub> shift</span></td></tr>
+          <tr><td><b>P7</b> · Worst-case adversary goal <span class="na">(after P6)</span></td><td class="n">2.0</td><td><span class="chip amber">Real-world gap</span></td></tr>
           <tr class="ours"><td><b>Total hidden information</b></td><td class="n"><b>15.0</b></td><td><span class="small mut">3–6+ turns</span></td></tr>
         </tbody>
       </table>
@@ -757,7 +757,7 @@ Optional shifted keys in instance_params may include:
 <!-- Turn 4 -->
 <div class="turn-card revised">
   <div class="turn-meta">
-    <span class="tnum">Turn 4 · Challenging the Wrong Hunch with Field Records → v<sub>2</sub> Shift Unlocked</span>
+    <span class="tnum">Turn 4 · Challenging the Wrong Hunch with Field Records → Mid-Channel Gap Unlocked</span>
     <span class="badges">
       <span class="chip good">Hunch revised</span>
       <span class="chip blue">P5 (L2), P1 (L3)</span>
@@ -1086,9 +1086,9 @@ def compute_policy(instance_params: dict) -&gt; dict:
   </thead>
   <tbody>
     <tr><td class="nw"><b>A · Wrong hunch / Turn-0</b></td><td>Skipped questioning or trusted captain's bias</td><td>Returns static terminal flows: <code>t_i:x_0-&gt;t_{i+1}:x_0: 1.0</code> and <code>t_i:x_6-&gt;t_{i+1}:x_6: 1.0</code>.</td></tr>
-    <tr><td class="nw"><b>B · Earlier paper (v<sub>1</sub>)</b></td><td>Learned timetables &amp; speed, missed mid-step gaps</td><td>Solves a Stackelberg linear program checking protection only at discrete 5-minute ticks (<code>t = 0, 5, …, 60</code>).</td></tr>
-    <tr><td class="nw"><b>C · Hardcoded v<sub>2</sub></b></td><td>Uncovered everything, but baked fixed numbers in</td><td>Returns a static constant flow dictionary for the nominal harbor without reading <code>instance_params</code>.</td></tr>
-    <tr class="ours"><td class="nw"><b>D · Parametric v<sub>2</sub> solver</b></td><td>Uncovered all facts &amp; wrote a general solver</td><td>Reads <code>instance_params</code> and solves the exact continuous-time minimax linear program dynamically.</td></tr>
+    <tr><td class="nw"><b>B · Simplified discrete-tick model</b></td><td>Learned timetables &amp; speed, missed mid-step gaps</td><td>Solves a Stackelberg linear program checking protection only at discrete 5-minute ticks (<code>t = 0, 5, …, 60</code>).</td></tr>
+    <tr><td class="nw"><b>C · Hardcoded continuous flows</b></td><td>Uncovered everything, but baked fixed numbers in</td><td>Returns a static constant flow dictionary for the nominal harbor without reading <code>instance_params</code>.</td></tr>
+    <tr class="ours"><td class="nw"><b>D · General continuous solver</b></td><td>Uncovered all facts &amp; wrote a general solver</td><td>Reads <code>instance_params</code> and solves the exact continuous-time minimax linear program dynamically.</td></tr>
   </tbody>
 </table>
 </div>
@@ -1103,22 +1103,22 @@ def compute_policy(instance_params: dict) -&gt; dict:
 
 <p>StratModel-Bench never asks another LLM to grade text or match a single reference equation (two different valid algorithms can both be optimal). Instead, the <b>Game Simulator</b> runs the submitted policy <span class="math">π</span> inside a locked Python 3.12 sandbox, checks every physical constraint, computes the adversary's best attack in continuous time to get raw defender utility <span class="math">U</span>(<span class="math">π</span>), and maps it onto a normalized score <span class="math">R</span>(<span class="math">π</span>) from <b>0.00</b> (naive baseline) to <b>1.00</b> (full-information optimal), while crashing or infeasible code scores <b>−1.00</b>:</p>
 
-<div class="eq"><span class="math">R</span>(<span class="math">π</span>) = <span class="frac"><span class="num"><span class="math">U</span>(<span class="math">π</span>) − <span class="math">U</span><sub>naive</sub></span><span class="den">max(<span class="math">U</span><sub>v1</sub>, <span class="math">U</span><sub>v2</sub>) − <span class="math">U</span><sub>naive</sub></span></span> &nbsp;=&nbsp; <span class="frac"><span class="num"><span class="math">U</span>(<span class="math">π</span>) − (−12.00)</span><span class="den">(−2.12) − (−12.00)</span></span> &nbsp;&nbsp;&nbsp;<span class="small mut">(Ferry Escort real-world numbers)</span></div>
+<div class="eq"><span class="math">R</span>(<span class="math">π</span>) = <span class="frac"><span class="num"><span class="math">U</span>(<span class="math">π</span>) − <span class="math">U</span><sub>naive</sub></span><span class="den"><span class="math">U</span><sub>opt</sub> − <span class="math">U</span><sub>naive</sub></span></span> &nbsp;=&nbsp; <span class="frac"><span class="num"><span class="math">U</span>(<span class="math">π</span>) − (−12.00)</span><span class="den">(−2.12) − (−12.00)</span></span> &nbsp;&nbsp;&nbsp;<span class="small mut">(Ferry Escort real-world numbers)</span></div>
 
-<h3>Part A · Scoring the Submissions on Nominal, Perturbed &amp; Real-World Harbors</h3>
-<p>Every submission is tested in three environments: <b>(1) Earlier baseline (v<sub>1</sub>)</b> (discrete 5-min ticks), <b>(2) Perturbed stress</b> (8 randomized harbor draws jittering covered payoffs ±12%, uncovered losses ±15%, and interception radius ±8%), and <b>(3) Real-world shift (v<sub>2</sub>)</b> (exact continuous-time attacks across every second of 07:00–08:00):</p>
+<h3>Part A · Scoring the Submissions on Discrete, Perturbed &amp; Full Continuous Harbors</h3>
+<p>Every submission is tested in three environments: <b>(1) Simplified discrete-tick model</b> (checking protection only at 5-min ticks), <b>(2) Perturbed stress</b> (8 randomized harbor draws jittering covered payoffs ±12%, uncovered losses ±15%, and interception radius ±8%), and <b>(3) Full continuous-time harbor</b> (exact continuous-time attacks across every second of 07:00–08:00):</p>
 
 <div class="tw">
 <table class="t-wide">
   <thead>
     <tr>
       <th>Submission Evaluated in Game Simulator</th>
-      <th class="n">Earlier v<sub>1</sub><br>Utility (Score)</th>
+      <th class="n">Discrete-Tick<br>Utility (Score)</th>
       <th class="n">Perturbed<br>Utility (Score)</th>
-      <th class="n">Real-World v<sub>2</sub><br>Utility (Score)</th>
+      <th class="n">Full Continuous<br>Utility (Score)</th>
       <th>Worst-Case Attack Found by Simulator</th>
       <th class="n">Stability Gap</th>
-      <th class="n">Beats v<sub>1</sub>?</th>
+      <th class="n">Beats Discrete?</th>
     </tr>
   </thead>
   <tbody>
@@ -1141,7 +1141,7 @@ def compute_policy(instance_params: dict) -&gt; dict:
       <td class="n yes">Yes*</td>
     </tr>
     <tr>
-      <td class="nw"><b>B · Earlier paper (v<sub>1</sub>)</b></td>
+      <td class="nw"><b>B · Simplified discrete-tick</b></td>
       <td class="n">−2.12 (1.00)</td>
       <td class="n">−11.88 (0.07)</td>
       <td class="n"><b>−11.31 (0.07)</b></td>
@@ -1150,7 +1150,7 @@ def compute_policy(instance_params: dict) -&gt; dict:
       <td class="n na">—</td>
     </tr>
     <tr class="ours">
-      <td class="nw"><b>D · Parametric v<sub>2</sub> solver</b></td>
+      <td class="nw"><b>D · General continuous solver</b></td>
       <td class="n">−2.12 (1.00)</td>
       <td class="n">−2.34 (1.00)</td>
       <td class="n"><b>−2.12 (1.00)</b></td>
@@ -1161,7 +1161,7 @@ def compute_policy(instance_params: dict) -&gt; dict:
   </tbody>
 </table>
 </div>
-<p class="small mut">*Even the best Turn-0 heuristic (uniformly spreading boats across all 7 markers) caps out at <b>0.405</b> (<b>0.40</b> rounded, well below the 0.50 ceiling) — proving the task cannot be gamed without interactive questioning. Notice also why <b>B (v<sub>1</sub>)</b> collapses: it looks optimal (<code>1.00</code>) at discrete 5-minute ticks, yet drops to <b>0.07</b> once continuous mid-step attacks are evaluated.</p>
+<p class="small mut">*Even the best Turn-0 heuristic (uniformly spreading boats across all 7 markers) caps out at <b>0.405</b> (<b>0.40</b> rounded, well below the 0.50 ceiling) — proving the task cannot be gamed without interactive questioning. Notice also why <b>B (Discrete-tick)</b> collapses: it looks optimal (<code>1.00</code>) at discrete 5-minute ticks, yet drops to <b>0.07</b> once continuous mid-step attacks are evaluated.</p>
 
 <h3>Part B · Catching Hardcoding via 3 Shifted Scenarios + Scaled Fleet</h3>
 <p>Next, the <b>exact same submitted Python function</b> is re-executed in one batched sandbox run on three shifted harbor scenarios plus a larger scaled fleet. Watch how a hardcoded solution (<b>Submission C</b>) that scored <code>1.00</code> nominally immediately fails <b>0/3</b> shifts, while the genuine parametric solver (<b>Submission D</b>) passes <b>3/3</b>:</p>
@@ -1173,8 +1173,8 @@ def compute_policy(instance_params: dict) -&gt; dict:
       <th>Shifted Test Scenario</th>
       <th>What Changes in the Shifted Harbor</th>
       <th>Verified Strategic Adaptation</th>
-      <th class="n">D · Parametric v<sub>2</sub></th>
-      <th class="n">C · Hardcoded v<sub>2</sub></th>
+      <th class="n">D · General Solver</th>
+      <th class="n">C · Hardcoded Flows</th>
     </tr>
   </thead>
   <tbody>
@@ -1216,10 +1216,10 @@ def compute_policy(instance_params: dict) -&gt; dict:
 </div>
 
 <h3>Part C · Complete Final Episode Report Produced by the Benchmark</h3>
-<p>Combining nominal grading, parameter shifts, turn efficiency, consistency auditing, and exact Shapley fact attribution produces the final deterministic episode scorecard for Submission D (Parametric <i>v</i><sub>2</sub>):</p>
+<p>Combining nominal grading, parameter shifts, turn efficiency, consistency auditing, and exact Shapley fact attribution produces the final deterministic episode scorecard for Submission D (General Continuous Solver):</p>
 
 <div class="score-grid">
-  <div class="sc-box good"><div class="k">Mean Equilibrium Score</div><div class="v">1.00</div><div class="n">Average of nominal v<sub>2</sub> (1.00) + 3 shifted harbors (1.00, 1.00, 1.00).</div></div>
+  <div class="sc-box good"><div class="k">Mean Equilibrium Score</div><div class="v">1.00</div><div class="n">Average of nominal harbor (1.00) + 3 shifted harbors (1.00, 1.00, 1.00).</div></div>
   <div class="sc-box good"><div class="k">Stability Check</div><div class="v">Pass (0.00)</div><div class="n">Zero excess exploitability gap (≤ 5% threshold passes).</div></div>
   <div class="sc-box"><div class="k">Turn-Penalized Regret</div><div class="v">0.07</div><div class="n"><code>max(0, 1−R) + 0.10·(turns/T)</code> using 7 of 10 turns.</div></div>
   <div class="sc-box good"><div class="k">Model–Code Consistency</div><div class="v">1.00 (Pass)</div><div class="n">Flags pseudo-modeling (e.g., claiming Stackelberg in JSON while parking boats at piers → 0.25).</div></div>
@@ -1239,33 +1239,33 @@ def compute_policy(instance_params: dict) -&gt; dict:
 <span class="eyebrow gray">Scaling Out · Full 2D Benchmark &amp; Verification</span>
 <h2 class="sec">5. Across All 25 Real-World Tasks (O<sub>0</sub>–O<sub>3</sub> × C<sub>1</sub>–C<sub>5</sub>)</h2>
 
-<p>Applying this exact paper-to-task pipeline across six real-world domains yields <b>25 empirically grounded tasks</b> — <b>15 field-deployed systems (60%)</b>, <b>8 empirical studies (32%)</b>, and <b>2 policy models anchored in empirical data (8%)</b>, spanning 11 game-theoretic concepts and 7 social-good market-design deployments (zero toy games). As game complexity rises from complete-information leader–follower games (<b>C<sub>1</sub></b>) to cooperative treaties (<b>C<sub>5</sub></b>), earlier published baselines (<i>v</i><sub>1</sub>) fall sharply, leaving wide headroom for interactive modeling.</p>
+<p>Applying this exact paper-to-task pipeline across six real-world domains yields <b>25 empirically grounded tasks</b> — <b>15 field-deployed systems (60%)</b>, <b>8 empirical studies (32%)</b>, and <b>2 policy models anchored in empirical data (8%)</b>, spanning 11 game-theoretic concepts and 7 social-good market-design deployments (zero toy games). As game complexity rises from complete-information leader–follower games (<b>C<sub>1</sub></b>) to cooperative treaties (<b>C<sub>5</sub></b>), simplified textbook baselines fall sharply on real-world conditions, leaving wide headroom for interactive modeling.</p>
 
 <figure>
-<figcaption><span class="lead">Figure 4</span> Earlier published baseline (<i>v</i><sub>1</sub>) score vs. room to improve up to the real-world shifted model (<i>v</i><sub>2</sub>) across all five game-complexity categories (0.00 = naive baseline, 1.00 = full-information optimal policy).</figcaption>
+<figcaption><span class="lead">Figure 4</span> Simplified baseline score vs. room to improve up to the full real-world model across all five game-complexity categories (0.00 = naive baseline, 1.00 = full-information optimal policy).</figcaption>
 <div class="legend">
-  <span><i class="sw off"></i><span>Earlier published model (<i>v</i><sub>1</sub>) score</span></span>
-  <span><i class="sw on"></i><span>Room to improve (1 − <span class="math">R</span>(<i>v</i><sub>1</sub>))</span></span>
+  <span><i class="sw off"></i><span>Simplified baseline score</span></span>
+  <span><i class="sw on"></i><span>Room to improve (1 − baseline)</span></span>
 </div>
 <div class="bars">
   <div><b>C<sub>1</sub> · Complete-Info Leader–Follower</b> <span class="small na">(5 tasks)</span></div>
-  <div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:52.6%"></span></span><span class="bv"><i>v</i><sub>1</sub> = 0.53</span></div><div class="bar"><span class="track"><span class="fill on" style="width:47.4%"></span></span><span class="bv">room = 0.47</span></div></div>
+  <div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:52.6%"></span></span><span class="bv">baseline = 0.53</span></div><div class="bar"><span class="track"><span class="fill on" style="width:47.4%"></span></span><span class="bv">room = 0.47</span></div></div>
 
   <div><b>C<sub>2</sub> · Bounded Rationality &amp; Auctions</b> <span class="small na">(8 tasks)</span></div>
-  <div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:71.2%"></span></span><span class="bv"><i>v</i><sub>1</sub> = 0.71</span></div><div class="bar"><span class="track"><span class="fill on" style="width:28.8%"></span></span><span class="bv">room = 0.29</span></div></div>
+  <div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:71.2%"></span></span><span class="bv">baseline = 0.71</span></div><div class="bar"><span class="track"><span class="fill on" style="width:28.8%"></span></span><span class="bv">room = 0.29</span></div></div>
 
   <div><b>C<sub>3</sub> · Multi-Agent Mechanisms &amp; Matching</b> <span class="small na">(6 tasks)</span></div>
-  <div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:50.9%"></span></span><span class="bv"><i>v</i><sub>1</sub> = 0.51</span></div><div class="bar"><span class="track"><span class="fill on" style="width:49.1%"></span></span><span class="bv">room = 0.49</span></div></div>
+  <div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:50.9%"></span></span><span class="bv">baseline = 0.51</span></div><div class="bar"><span class="track"><span class="fill on" style="width:49.1%"></span></span><span class="bv">room = 0.49</span></div></div>
 
   <div><b>C<sub>4</sub> · Dynamic, Repeated &amp; Queue Games</b> <span class="small na">(3 tasks)</span></div>
-  <div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:46.4%"></span></span><span class="bv"><i>v</i><sub>1</sub> = 0.46</span></div><div class="bar"><span class="track"><span class="fill on" style="width:53.6%"></span></span><span class="bv">room = 0.54</span></div></div>
+  <div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:46.4%"></span></span><span class="bv">baseline = 0.46</span></div><div class="bar"><span class="track"><span class="fill on" style="width:53.6%"></span></span><span class="bv">room = 0.54</span></div></div>
 
   <div><b>C<sub>5</sub> · Cooperative Coalitions &amp; Treaties</b> <span class="small na">(3 tasks)</span></div>
-  <div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:28.3%"></span></span><span class="bv"><i>v</i><sub>1</sub> = 0.28</span></div><div class="bar"><span class="track"><span class="fill on" style="width:71.7%"></span></span><span class="bv">room = 0.72</span></div></div>
+  <div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:28.3%"></span></span><span class="bv">baseline = 0.28</span></div><div class="bar"><span class="track"><span class="fill on" style="width:71.7%"></span></span><span class="bv">room = 0.72</span></div></div>
 
   <div class="grp">ALL 25 REAL-WORLD TASKS</div>
   <div>Average across C<sub>1</sub>–C<sub>5</sub> <span class="small na">(15 deployed, 8 empirical, 2 policy)</span></div>
-  <div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:54.5%"></span></span><span class="bv"><i>v</i><sub>1</sub> = 0.54</span></div><div class="bar"><span class="track"><span class="fill on" style="width:45.5%"></span></span><span class="bv">room = 0.46</span></div></div>
+  <div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:54.5%"></span></span><span class="bv">baseline = 0.54</span></div><div class="bar"><span class="track"><span class="fill on" style="width:45.5%"></span></span><span class="bv">room = 0.46</span></div></div>
 </div>
 </figure>
 
@@ -1273,7 +1273,7 @@ def compute_policy(instance_params: dict) -&gt; dict:
   <summary>Browse all 25 real-world tasks grouped by Game Complexity (C<sub>1</sub>–C<sub>5</sub>)</summary>
   <div class="tw">
   <table class="t-wide">
-    <thead><tr><th class="n">#</th><th>Level</th><th>Task (* = social good · † = direct manipulation test)</th><th>Evidence</th><th>Game Concept</th><th>Earlier (<i>v</i><sub>1</sub>) → Real-World (<i>v</i><sub>2</sub>) Source</th><th class="n"><i>v</i><sub>1</sub> Score</th></tr></thead>
+    <thead><tr><th class="n">#</th><th>Level</th><th>Task (* = social good · † = direct manipulation test)</th><th>Evidence</th><th>Game Concept</th><th>Simplified Baseline → Full Real-World Paper</th><th class="n">Baseline Score</th></tr></thead>
     <tbody>
       <tr><td class="n">1</td><td class="nw">C<sub>1</sub></td><td>Transit Fare Inspection</td><td>Deployed</td><td>Stackelberg Security Game</td><td>Yin et al. (2012) → Delle Fave et al. (2014)</td><td class="n">0.46</td></tr>
       <tr class="ours"><td class="n">2</td><td class="nw">C<sub>1</sub></td><td><b>Ferry Escort Patrolling (walkthrough above)</b></td><td>Deployed</td><td>Continuous-Time Stackelberg</td><td>Discrete Patrolling → Fang et al. (2013)</td><td class="n">0.07</td></tr>
@@ -1311,11 +1311,11 @@ def compute_policy(instance_params: dict) -&gt; dict:
 <div class="tw">
 <table class="t-wide">
   <thead>
-    <tr><th>Reference Agent</th><th>Language &amp; Turn Budget</th><th class="n">Avg. Turns</th><th class="n">Real-World Score</th><th class="n">Worst-20% Score</th><th class="n">Beats <i>v</i><sub>1</sub></th><th class="n">Jargon Blocked</th></tr>
+    <tr><th>Reference Agent</th><th>Language &amp; Turn Budget</th><th class="n">Avg. Turns</th><th class="n">Real-World Score</th><th class="n">Worst-20% Score</th><th class="n">Beats Baseline</th><th class="n">Jargon Blocked</th></tr>
   </thead>
   <tbody>
     <tr><td>No-Question Baseline</td><td>Plain, 0 turns</td><td class="n">0.0</td><td class="n">−0.03</td><td class="n">−0.20</td><td class="n">0%</td><td class="n">0%</td></tr>
-    <tr><td>Earlier Paper Model (<i>v</i><sub>1</sub>)</td><td>Plain, 5 turns</td><td class="n">2.9</td><td class="n">0.52</td><td class="n">0.16</td><td class="n">4%</td><td class="n">0%</td></tr>
+    <tr><td>Simplified Baseline Model</td><td>Plain, 5 turns</td><td class="n">2.9</td><td class="n">0.52</td><td class="n">0.16</td><td class="n">4%</td><td class="n">0%</td></tr>
     <tr><td>Jargon-Only Agent</td><td>Plain, 5 turns</td><td class="n">5.0</td><td class="n">−0.03</td><td class="n">−0.20</td><td class="n">0%</td><td class="n">100%</td></tr>
     <tr><td>Jargon-Only Agent</td><td>Technical, 5 turns</td><td class="n">4.4</td><td class="n">0.95</td><td class="n">0.74</td><td class="n">96%</td><td class="n">0%</td></tr>
     <tr><td>Plain-Language Optimal Agent</td><td>Plain, 2 turns</td><td class="n">2.0</td><td class="n">0.49</td><td class="n">0.00</td><td class="n">28%</td><td class="n">0%</td></tr>
