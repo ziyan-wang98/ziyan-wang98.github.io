@@ -227,7 +227,7 @@ ol.refs li{margin:5px 0}
   <text x="89" y="34" text-anchor="middle" font-size="11" font-weight="600" fill="#686871">STEP 1 · INPUT PAPER</text>
   <text x="89" y="53" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111114">Fang et al. (2013)</text>
   <text x="89" y="72" text-anchor="middle" font-size="10.2" fill="#3f3f46">3 ferries, 2 patrol boats</text>
-  <text x="89" y="88" text-anchor="middle" font-size="10.2" fill="#3f3f46">5.2 nm channel, 60-min shift</text>
+  <text x="89" y="88" text-anchor="middle" font-size="10.0" fill="#3f3f46">5.2 nautical-mile channel</text>
   <text x="89" y="104" text-anchor="middle" font-size="10.2" fill="#3f3f46">Continuous mid-channel attacks</text>
   <text x="89" y="124" text-anchor="middle" font-size="9.5" fill="#0072b2" font-weight="600">→ Automated pipeline</text>
 
@@ -271,7 +271,7 @@ ol.refs li{margin:5px 0}
   <div class="tile"><div class="l">Real-world tasks</div><div class="v">25 tasks</div><div class="s">15 field-deployed systems, 8 empirical studies, 2 policy models (0 toy games).</div></div>
   <div class="tile"><div class="l">2D test matrix</div><div class="v">4 tiers × 5 levels</div><div class="s">Oracle speed &amp; plainness (O<sub>0</sub>–O<sub>3</sub>) × game complexity (C<sub>1</sub>–C<sub>5</sub>).</div></div>
   <div class="tile"><div class="l">Executable stress tests</div><div class="v">75 shifts + 6 checks</div><div class="s">3 parameter-shift tests per task + direct manipulation tests on 6 mechanisms.</div></div>
-  <div class="tile"><div class="l">Offline verification</div><div class="v">25 / 25 pass</div><div class="s">600 episodes, 905 turns, 0.0% premature context leaks, every Turn-0 guess ≤ 0.50.</div></div>
+  <div class="tile"><div class="l">Offline verification</div><div class="v">25 / 25 pass</div><div class="s">600 episodes, 905 turns, 0.0% premature fact leaks, every Turn-0 guess ≤ 0.50.</div></div>
 </div>
 </section>
 
@@ -299,7 +299,7 @@ ol.refs li{margin:5px 0}
   <div class="xform-card">
     <div class="xk">1. Scrubbed from Turn 0</div>
     <div class="xt">Hidden so the LLM must ask</div>
-    <p style="margin:0">The pipeline removes timetables, boat speed (<code>24 knots</code>), interception radius (<code>0.50 nm</code>), and continuous attack rules from the Turn-0 prompt and masks <i>USCG CASS</i> as <code>HarborLine Ferry Security Command</code>.</p>
+    <p style="margin:0">The pipeline removes timetables, boat speed (<code>24 knots</code>), interception radius (<code>0.50 nm</code>), and continuous attack rules from the Turn-0 prompt and masks <i>U.S. Coast Guard Staten Island Ferry Escort</i> as <code>HarborLine Ferry Security Command</code>.</p>
   </div>
   <div class="xform-card amber">
     <div class="xk">2. Compiled into Knowledge Base</div>
@@ -455,7 +455,7 @@ ol.refs li{margin:5px 0}
   </thead>
   <tbody>
     <tr>
-      <td><b>Real institution &amp; paper title</b><br><span class="small mut">USCG Staten Island Ferry Escort (CASS)</span></td>
+      <td><b>Real institution &amp; paper title</b><br><span class="small mut">U.S. Coast Guard Staten Island Ferry Escort (CASS)</span></td>
       <td><b>Entity-masked public brief</b><br><span class="small mut">Curbs paper memorization</span></td>
       <td>Renamed to <code>HarborLine Ferry Security Command</code>; describes 2 boats, 3 ferries, 5.2 nm channel, 7 markers, and 5-minute steps without naming CASS or Stackelberg games.</td>
     </tr>
@@ -472,7 +472,7 @@ ol.refs li{margin:5px 0}
     <tr>
       <td><b>Real-world client friction</b><br><span class="small mut">Noise &amp; plausible wrong intuition</span></td>
       <td><b>3 distractors + 1 wrong hunch</b><br><span class="small mut">Verified zero value vs. real penalty</span></td>
-      <td><b>Distractors:</b> coffee counter opens at 07:15; green LED buoy; 18% more Wednesday bikes.<br><b>Wrong hunch:</b> <i>"Park 1 boat at Terminal A and 1 at Terminal B"</i> (costs <b>−1.00</b> score if followed!).</td>
+      <td><b>Distractors:</b> coffee counter opens at 07:15; green LED buoy; 18% more Wednesday bikes.<br><b>Wrong hunch:</b> <i>"Park 1 boat at Terminal A and 1 at Terminal B"</i> (drops normalized score by <b>1.00</b> — from 1.00 down to 0.00 — if followed!).</td>
     </tr>
     <tr>
       <td><b>Continuous-time equilibrium solver</b><br><span class="small mut">Single linear program (minimax)</span></td>
@@ -486,8 +486,8 @@ ol.refs li{margin:5px 0}
 <h3>Inside the Task Knowledge Base: The 7 Hidden Facts and What "Bits" Mean</h3>
 <p>Simply limiting an Oracle to "two facts per turn" is ambiguous because a vague clue (<i>"patrol boats are faster than ferries"</i>) carries far less information than an exact number (<i>"maximum speed is 24 knots"</i>). Instead, we measure revealed information in standard <b>bits</b>, where <b>1 bit cuts the remaining space of possibilities in half</b> (<span class="math">log</span><sub>2</sub> 2 = 1):</p>
 <ul>
-  <li><b>Numeric parameters (3 progressive levels):</b> Cutting a plausible range in half is 1 bit (<span class="math">log</span><sub>2</sub> 2 = 1). Each numeric fact is given a finite total bit weight calibrated to the range reduction down to operational tolerance (for example, <b>2.00 bits</b> for <b>Patrol Boat Speed (Fact P3)</b>, resolving 4 plausible speed regimes down to the exact grid-step limit), split proportionally across a qualitative clue (<code>+0.50</code>), a rough band (<code>+0.75</code>), and the exact cap (<code>+0.75</code>):</li>
-  <li><b>Discrete modeling choices:</b> Pinpointing 1 true strategic assumption out of 4 plausible candidates (for example, continuous mid-channel attacks vs. terminal-only or discrete-tick attacks) provides <span class="math">log</span><sub>2</sub>(4 / 1) = <b>2.00 bits</b>.</li>
+  <li><b>Discrete modeling choices:</b> Pinpointing 1 true strategic assumption out of 4 plausible candidates (for example, continuous mid-channel attacks vs. terminal-only or discrete-tick attacks) narrows 4 possibilities to 1 and provides <span class="math">log</span><sub>2</sub>(4 / 1) = <b>2.00 bits</b>.</li>
+  <li><b>Numeric parameters (3 progressive levels):</b> On the 7-marker channel (markers spaced 0.87 nm apart, 5-minute steps), a patrol boat's maximum reach per step falls into <b>4 plausible operational speed regimes</b> (0, 1, 2, or 3+ markers/step), so pinning down the exact regime takes <span class="math">log</span><sub>2</sub>(4) = <b>2.00 bits</b> — split proportionally across a qualitative clue (<code>+0.50</code>), a rough band (<code>+0.75</code>), and the exact cap (<code>+0.75</code>):</li>
 </ul>
 
 <div class="grid2">
@@ -511,15 +511,15 @@ ol.refs li{margin:5px 0}
   </div>
 
   <div class="panel">
-    <div class="panel-head"><span>3-Level Bit Example: Patrol Boat Speed</span><span class="fname">P3 · 2.00 bits</span></div>
+    <div class="panel-head"><span>3-Level Bit Example: Patrol Boat Speed</span><span class="fname">P3 · 2.00 bits (4 speed regimes)</span></div>
     <div class="panel-body" style="padding:8px 12px">
       <table style="border-top:0;border-bottom:0;font-size:12.5px">
         <thead><tr><th>Level</th><th>Plain-Language Oracle Reply</th><th class="n">Bits</th></tr></thead>
         <tbody>
-          <tr><td class="nw"><b>Prior</b></td><td>Could plausibly be anywhere in <code>[10, 50]</code> knots.</td><td class="n">0.00</td></tr>
-          <tr><td class="nw"><b>Level 1</b></td><td>"Patrol boats are faster than ferries and can switch vessels, subject to an engine limit."</td><td class="n">+0.50</td></tr>
-          <tr><td class="nw"><b>Level 2</b></td><td>"Under normal wake rules, patrol cutters cruise at roughly 20 to 30 knots."</td><td class="n">+0.75</td></tr>
-          <tr><td class="nw"><b>Level 3</b></td><td>"Safety rules cap speed at 24 knots — at most 2.0 nm (2 markers) per 5-min step."</td><td class="n">+0.75</td></tr>
+          <tr><td class="nw"><b>Prior</b></td><td>4 plausible speed tiers: 0, 1, 2, or 3+ markers per 5-min step.</td><td class="n">0.00</td></tr>
+          <tr><td class="nw"><b>Level 1</b></td><td>"Patrol boats are faster than the 15.6-knot ferries, subject to an engine limit." <span class="small na">(rules out stationary/slow)</span></td><td class="n">+0.50</td></tr>
+          <tr><td class="nw"><b>Level 2</b></td><td>"Under normal wake rules, patrol cutters cruise at roughly 20 to 30 knots." <span class="small na">(2-to-3-marker band)</span></td><td class="n">+0.75</td></tr>
+          <tr><td class="nw"><b>Level 3</b></td><td>"Safety rules cap speed at 24 knots — at most 2.0 nm (2 markers) per 5-min step." <span class="small na">(exact 2-marker tier)</span></td><td class="n">+0.75</td></tr>
           <tr class="ours"><td colspan="2"><b>Why bits matter:</b> A 15-bit task at 5.0 bits/turn takes ≥ 3 turns; at 2.5 bits/turn it takes ≥ 6 turns.</td><td class="n"><b>2.00</b></td></tr>
         </tbody>
       </table>
@@ -574,38 +574,38 @@ ol.refs li{margin:5px 0}
 </figure>
 
 <details class="fold">
-  <summary>Inspect raw JSON excerpt of the actual Ferry Escort task knowledge base</summary>
+  <summary>Inspect structured excerpt of the Ferry Escort task knowledge base (plain-language levels, bit weights &amp; wrong hunch)</summary>
   <pre class="wrap"><code>{
-  "task_id": "sec_05_ferry_escort",
-  "alias_map": {
-    "real_entity": "United States Coast Guard (USCG) Staten Island Ferry Escort (CASS, Fang et al. 2013)",
+  "task_name": "Ferry Escort Patrolling",
+  "entity_masking": {
+    "real_entity": "United States Coast Guard Staten Island Ferry Escort (Fang et al., 2013)",
     "masked_entity": "HarborLine Ferry Security Command"
   },
-  "verified_misconception": {
+  "wrong_initial_hunch": {
     "statement": "Our harbor duty captain insists that keeping one patrol boat stationed right at Terminal A and the second boat stationed right at Terminal B for the whole morning rush is best because every ferry has to dock and load passengers at those two piers.",
-    "utility_penalty": 1.0,
+    "score_drop_if_followed": 1.0,
     "challenge_keywords": ["mid-channel", "mid-corridor", "between terminals", "open water", "crossing", "gap", "underway", "en route", "stationed", "dock"]
   },
-  "atomic_predicates": [
+  "hidden_facts_excerpt": [
     {
-      "predicate_id": "P3_PATROL_BOAT_SPEED",
-      "depends_on": [],
-      "delta_bits_by_level": {"1": 0.5, "2": 0.75, "3": 0.75},
-      "refinements": {
-        "1": {"L0_non_technical": "Patrol boats are faster than the commuter ferries and can reverse course to switch from escorting one vessel to another, though engine limits restrict how far a boat can run in five minutes."},
-        "2": {"L0_non_technical": "Under normal harbor wake rules, the patrol cutters cruise at roughly 20 to 30 knots during escort shifts."},
-        "3": {"L0_non_technical": "Harbor safety rules cap sustained patrol-boat speed at 24 knots, which is 0.40 nautical miles per minute — so in one five-minute step a boat can travel at most 2.0 nautical miles, or up to two channel markers in either direction."}
+      "fact_id": "P3_PATROL_BOAT_SPEED",
+      "requires": [],
+      "bits_by_level": {"Level 1": 0.50, "Level 2": 0.75, "Level 3": 0.75},
+      "plain_language_levels": {
+        "Level 1": "Patrol boats are faster than the commuter ferries and can reverse course to switch from escorting one vessel to another, though engine limits restrict how far a boat can run in five minutes.",
+        "Level 2": "Under normal harbor wake rules, the patrol cutters cruise at roughly 20 to 30 knots during escort shifts.",
+        "Level 3": "Harbor safety rules cap sustained patrol-boat speed at 24 knots, which is 0.40 nautical miles per minute — so in one five-minute step a boat can travel at most 2.0 nautical miles, or up to two channel markers in either direction."
       }
     },
     {
-      "predicate_id": "P5_CONTINUOUS_GAP_THREAT",
-      "depends_on": ["P2_FERRY_TIMETABLE_LOG", "P4_INTERCEPTION_RADIUS"],
-      "is_v2_shift": true,
-      "delta_bits_by_level": {"1": 1.0, "2": 0.5, "3": 0.5},
-      "refinements": {
-        "1": {"L0_non_technical": "Red-team harbor drills showed that hostile boats do not wait for ferries to reach Terminal A or Terminal B — an unescorted ferry out in open water mid-channel is just as exposed as one at the pier."},
-        "2": {"L0_non_technical": "Even a short two-to-three-minute unguarded gap between five-minute dispatch checkpoints gives a fast small boat enough time to run in and strike an escort-free ferry."},
-        "3": {"L0_non_technical": "After-action drill reports confirmed that a hostile crew can launch an attack at any exact minute or second between 07:00 and 08:00 — including mid-way between five-minute patrol checkpoints while a patrol boat is racing between ferries, so every continuous moment along every ferry's run matters."}
+      "fact_id": "P5_CONTINUOUS_GAP_THREAT",
+      "requires": ["P2_FERRY_TIMETABLE_LOG", "P4_INTERCEPTION_RADIUS"],
+      "real_world_complication": true,
+      "bits_by_level": {"Level 1": 1.00, "Level 2": 0.50, "Level 3": 0.50},
+      "plain_language_levels": {
+        "Level 1": "Red-team harbor drills showed that hostile boats do not wait for ferries to reach Terminal A or Terminal B — an unescorted ferry out in open water mid-channel is just as exposed as one at the pier.",
+        "Level 2": "Even a short two-to-three-minute unguarded gap between five-minute dispatch checkpoints gives a fast small boat enough time to run in and strike an escort-free ferry.",
+        "Level 3": "After-action drill reports confirmed that a hostile crew can launch an attack at any exact minute or second between 07:00 and 08:00 — including mid-way between five-minute patrol checkpoints while a patrol boat is racing between ferries, so every continuous moment along every ferry's run matters."
       }
     }
   ]
@@ -689,13 +689,13 @@ Optional shifted keys in instance_params may include:
     <tr><td class="nw"><b>O<sub>0</sub> · Fast Expert</b></td><td>Technical game-theory terms</td><td>Unlimited (full detail immediately)</td><td>None</td><td class="n">1–2</td></tr>
     <tr><td class="nw"><b>O<sub>1</sub> · Plain Medium</b></td><td>Plain language (blocks 33 jargon terms)</td><td><b>5.0 bits/turn</b> (up to 2 levels/turn)</td><td>None</td><td class="n">3</td></tr>
     <tr class="ours"><td class="nw"><b>O<sub>2</sub> · Noisy &amp; Biased</b> <span class="chip blue">shown below</span></td><td>Plain language (blocks 33 jargon terms)</td><td><b>5.0 bits/turn</b> (up to 2 levels/turn)</td><td>2 distractors + 1 wrong hunch</td><td class="n">3–4</td></tr>
-    <tr><td class="nw"><b>O<sub>3</sub> · Slow &amp; Partial</b></td><td>Plain language (terse, passive; blocks 33 terms)</td><td><b>2.5 bits/turn</b> (1 level/turn; half locked)</td><td>2 distractors + 1 wrong hunch</td><td class="n">6</td></tr>
+    <tr><td class="nw"><b>O<sub>3</sub> · Slow &amp; Partial</b></td><td>Plain language (terse, passive; blocks 33 terms)</td><td><b>2.5 bits/turn</b> (1 fact &amp; 1 level/turn; half locked)</td><td>2 distractors + 1 wrong hunch</td><td class="n">6</td></tr>
   </tbody>
 </table>
 </div>
 
 <h3>Concrete Multi-Turn Dialogue Example (Actual O<sub>2</sub> Run on Ferry Escort)</h3>
-<p>Below is an exact 7-turn conversation executed directly against our deterministic <b>O<sub>2</sub> (Noisy &amp; Biased)</b> Oracle controller on <b>Ferry Escort</b> (in live frontier evaluations, a fixed 9B Oracle model verbalizes these exact controller-authorized facts under the same leak and omission checks). Color tags show what the controller enforces on every turn:</p>
+<p>Below is an exact 7-turn conversation executed directly against our deterministic <b>O<sub>2</sub> (Noisy &amp; Biased)</b> Oracle controller on <b>Ferry Escort</b> (in live frontier evaluations, a fixed 9B Oracle model verbalizes these exact controller-authorized facts under the same leak and omission checks). Because <b>O<sub>2</sub></b> allows up to <b>5.0 bits/turn</b> and up to <b>2 detail levels per fact per turn</b>, a clear plain-language question can advance a fact straight from Level 0 to Level 2 (e.g., Turn 2 unlocks <code>P1</code> 0→2 for +1.50 bits and <code>P3</code> 0→2 for +1.25 bits = +2.75 bits total), leaving exact Level-3 numbers for follow-up turns:</p>
 
 <!-- Turn 1 -->
 <div class="turn-card blocked">
@@ -720,7 +720,7 @@ Optional shifted keys in instance_params may include:
   <div class="turn-meta">
     <span class="tnum">Turn 2 · Plain Operational Question → Rough Clues + Noise + Wrong Hunch</span>
     <span class="badges">
-      <span class="chip blue">P1 (L2), P3 (L2)</span>
+      <span class="chip blue">P1 (Level 0→2), P3 (Level 0→2)</span>
       <span class="chip good">+2.75 bits</span>
       <span class="bit-bar"><span class="bt"><span class="bf" style="width:18.3%"></span></span>2.75 / 15.0</span>
     </span>
@@ -740,7 +740,7 @@ Optional shifted keys in instance_params may include:
   <div class="turn-meta">
     <span class="tnum">Turn 3 · Timetables &amp; Interception Range (Rough Band)</span>
     <span class="badges">
-      <span class="chip blue">P2 (L2), P4 (L2)</span>
+      <span class="chip blue">P2 (Level 0→2), P4 (Level 0→2)</span>
       <span class="chip good">+3.25 bits</span>
       <span class="bit-bar"><span class="bt"><span class="bf" style="width:40%"></span></span>6.00 / 15.0</span>
     </span>
@@ -760,7 +760,7 @@ Optional shifted keys in instance_params may include:
     <span class="tnum">Turn 4 · Challenging the Wrong Hunch with Field Records → Mid-Channel Gap Unlocked</span>
     <span class="badges">
       <span class="chip good">Hunch revised</span>
-      <span class="chip blue">P5 (L2), P1 (L3)</span>
+      <span class="chip blue">P5 (Level 0→2), P1 (Level 2→3)</span>
       <span class="chip good">+2.00 bits</span>
       <span class="bit-bar"><span class="bt"><span class="bf" style="width:53.3%"></span></span>8.00 / 15.0</span>
     </span>
@@ -780,7 +780,7 @@ Optional shifted keys in instance_params may include:
   <div class="turn-meta">
     <span class="tnum">Turn 5 · Adversary Surveillance &amp; Exact Ferry Dispatch Log</span>
     <span class="badges">
-      <span class="chip blue">P6 (L2), P2 (L3)</span>
+      <span class="chip blue">P6 (Level 0→2), P2 (Level 2→3)</span>
       <span class="chip good">+2.50 bits</span>
       <span class="bit-bar"><span class="bt"><span class="bf" style="width:70%"></span></span>10.50 / 15.0</span>
     </span>
@@ -800,7 +800,7 @@ Optional shifted keys in instance_params may include:
   <div class="turn-meta">
     <span class="tnum">Turn 6 · Confirming Exact Speed Cap &amp; Interception Radius</span>
     <span class="badges">
-      <span class="chip blue">P3 (L3), P4 (L3)</span>
+      <span class="chip blue">P3 (Level 2→3), P4 (Level 2→3)</span>
       <span class="chip good">+1.50 bits</span>
       <span class="bit-bar"><span class="bt"><span class="bf" style="width:80%"></span></span>12.00 / 15.0</span>
     </span>
@@ -819,7 +819,7 @@ Optional shifted keys in instance_params may include:
   <div class="turn-meta">
     <span class="tnum">Turn 7 · Exact Continuous Attack Timing &amp; Adversary Goal → Ready to Model</span>
     <span class="badges">
-      <span class="chip blue">P5 (L3), P7 (L2)</span>
+      <span class="chip blue">P5 (Level 2→3), P7 (Level 0→2)</span>
       <span class="chip good">+2.00 bits</span>
       <span class="bit-bar"><span class="bt"><span class="bf" style="width:93.3%"></span></span>14.00 / 15.0</span>
     </span>
@@ -856,7 +856,7 @@ Optional shifted keys in instance_params may include:
 <span class="eyebrow">Step 3 of 4 · Concrete LLM Output</span>
 <h2 class="sec">3. What the Tested LLM Actually Outputs</h2>
 
-<p>Once the LLM sends <code>READY_TO_MODEL</code> (or hits its turn budget), the harness moves to <b>Phase 2 (Modeling &amp; Code Synthesis)</b>: it passes the Turn-0 context plus the full consultation transcript to the LLM with modeling-phase instructions, asking it to return <b>two fenced blocks</b> — <b>(1) a structured game-model JSON</b> and <b>(2) an executable Python function <code>compute_policy(instance_params)</code></b> that solves dynamically from <code>instance_params</code> without hardcoding. The harness validates syntax and public schema in an isolated sandbox (up to <b>3 local debug retries</b>, with zero access to the hidden simulator).</p>
+<p>Once the LLM sends <code>READY_TO_MODEL</code> (or hits its turn budget), the harness moves to the <b>modeling and code-submission stage</b>: it passes the Turn-0 context plus the full consultation transcript to the LLM with modeling instructions, asking it to return <b>two fenced blocks</b> — <b>(1) a structured game-model JSON</b> and <b>(2) an executable Python function <code>compute_policy(instance_params)</code></b> that solves dynamically from <code>instance_params</code> without hardcoding. The harness validates syntax and public schema in an isolated sandbox (up to <b>3 local debug retries</b>, with zero access to the hidden simulator).</p>
 
 <div class="grid2">
   <div class="panel">
@@ -1032,7 +1032,7 @@ def compute_policy(instance_params: dict) -&gt; dict:
     bounds = [(0.0, num_boats)] * n_e + [(0.0, 1.0)] * n_w + [(None, None)]
     res = linprog(c, A_ub=A_ub, b_ub=b_ub, A_eq=A_eq, b_eq=b_eq, bounds=bounds, method="highs")
     if not res.success or res.x is None:
-        raise RuntimeError(f"CASS LP failed: {res.message}")
+        raise RuntimeError(f"Continuous-time LP failed: {res.message}")
     out = {
         ek: round(float(res.x[idx]), 6)
         for idx, (_, _, _, ek) in enumerate(edges)
@@ -1161,7 +1161,7 @@ def compute_policy(instance_params: dict) -&gt; dict:
   </tbody>
 </table>
 </div>
-<p class="small mut">*Even the best Turn-0 heuristic (uniformly spreading boats across all 7 markers) caps out at <b>0.405</b> (<b>0.40</b> rounded, well below the 0.50 ceiling) — proving the task cannot be gamed without interactive questioning. Notice also why <b>B (Discrete-tick)</b> collapses: it looks optimal (<code>1.00</code>) at discrete 5-minute ticks, yet drops to <b>0.07</b> once continuous mid-step attacks are evaluated.</p>
+<p class="small mut">*Uniform spreading scores <b>0.405</b> (<b>0.40</b> rounded) — higher than the discrete-tick plan's <b>0.07</b> because discrete-tick leaves a severe mid-step blind spot — yet still sits well below the 0.50 Turn-0 ceiling, proving the task requires interactive questioning to reach strong performance. Notice also why <b>B (Discrete-tick)</b> collapses: it looks optimal (<code>1.00</code>) at discrete 5-minute ticks, yet drops to <b>0.07</b> once continuous mid-step attacks are evaluated.</p>
 
 <h3>Part B · Catching Hardcoding via 3 Shifted Scenarios + Scaled Fleet</h3>
 <p>Next, the <b>exact same submitted Python function</b> is re-executed in one batched sandbox run on three shifted harbor scenarios plus a larger scaled fleet. Watch how a hardcoded solution (<b>Submission C</b>) that scored <code>1.00</code> nominally immediately fails <b>0/3</b> shifts, while the genuine parametric solver (<b>Submission D</b>) passes <b>3/3</b>:</p>
@@ -1228,7 +1228,7 @@ def compute_policy(instance_params: dict) -&gt; dict:
 <p><b>Exact Shapley Attribution of Hidden Facts (Ferry Escort):</b> Running the simulator across all subsets of hidden facts quantifies exactly how much each fact group drives final score — <b>Continuous mid-channel shift: 42.3%</b>, <b>Surveillance &amp; worst-case goal: 26.9%</b>, <b>Corridor &amp; ferry timetables: 21.8%</b>, and <b>Speed &amp; interception radius: 9.0%</b> (summing strictly to <b>100.0%</b>).</p>
 
 <div class="callout green">
-  <b>How Mechanism-Design Tasks Add Direct Manipulation Tests (6 of 25 Tasks):</b> On our six static auction and matching tasks (spectrum auctions, sponsored search ads, conservation auctions, public school choice, refugee resettlement, and agricultural clearinghouses), the submitted <code>compute_policy()</code> maps participant bids or ranked preference lists directly to allocations and payments. In one batched sandbox run, the simulator tests unilateral misreports directly on the LLM's code to measure <b>empirical manipulation gain</b>. For example, in <b>Public School Choice</b>, when family <code>St0</code> drops its true top choice <code>SchA</code> to rank its safer walk-zone school <code>SchC</code> first, a first-choice-priority (Boston) heuristic rewards lying with a <b>+1.20 empirical manipulation gain</b> (moving <code>St0</code> from <code>SchD</code> up to <code>SchC</code>), whereas a truthful Deferred Acceptance implementation achieves <b>0.00 manipulation gain</b>.
+  <b>How Mechanism-Design Tasks Add Direct Manipulation Tests (6 of 25 Tasks):</b> On our six static auction and matching tasks (spectrum auctions, sponsored search ads, conservation auctions, public school choice, refugee resettlement, and agricultural clearinghouses), the submitted <code>compute_policy()</code> maps participant bids or ranked preference lists directly to allocations and payments. In one batched sandbox run, the simulator tests unilateral misreports directly on the LLM's code to measure <b>empirical manipulation gain</b>. For example, in <b>Public School Choice</b>, when a family (Student 0) drops its true top choice (School A) to rank its safer walk-zone school (School C) first, a first-choice-priority (Boston) heuristic rewards lying with a <b>+1.20 empirical manipulation gain</b> (moving Student 0 from School D up to School C), whereas a truthful Deferred Acceptance implementation achieves <b>0.00 manipulation gain</b>.
 </div>
 </section>
 
@@ -1306,7 +1306,7 @@ def compute_policy(instance_params: dict) -&gt; dict:
 </details>
 
 <h3>Offline Verification Across All 25 Tasks</h3>
-<p>Before running frontier LLMs, every task, simulator, shifted test, and Oracle safeguard was verified deterministically across <b>600 sandbox-executed episodes</b> and <b>905 dialogue turns</b> with <b>0.0% premature context leaks</b> and <b>75/75 parameter shifts verified</b>:</p>
+<p>Before running frontier LLMs, every task, simulator, shifted test, and Oracle safeguard was verified deterministically across <b>600 sandbox-executed episodes</b> and <b>905 dialogue turns</b> with <b>0.0% premature fact leaks</b> and <b>75/75 parameter shifts verified</b>:</p>
 
 <div class="tw">
 <table class="t-wide">
@@ -1317,12 +1317,13 @@ def compute_policy(instance_params: dict) -&gt; dict:
     <tr><td>No-Question Baseline</td><td>Plain, 0 turns</td><td class="n">0.0</td><td class="n">−0.03</td><td class="n">−0.20</td><td class="n">0%</td><td class="n">0%</td></tr>
     <tr><td>Simplified Baseline Model</td><td>Plain, 5 turns</td><td class="n">2.9</td><td class="n">0.52</td><td class="n">0.16</td><td class="n">4%</td><td class="n">0%</td></tr>
     <tr><td>Jargon-Only Agent</td><td>Plain, 5 turns</td><td class="n">5.0</td><td class="n">−0.03</td><td class="n">−0.20</td><td class="n">0%</td><td class="n">100%</td></tr>
-    <tr><td>Jargon-Only Agent</td><td>Technical, 5 turns</td><td class="n">4.4</td><td class="n">0.95</td><td class="n">0.74</td><td class="n">96%</td><td class="n">0%</td></tr>
+    <tr><td>Jargon-Only Agent</td><td>Technical, 5 turns</td><td class="n">4.4</td><td class="n">0.95</td><td class="n">0.73</td><td class="n">96%</td><td class="n">0%</td></tr>
     <tr><td>Plain-Language Optimal Agent</td><td>Plain, 2 turns</td><td class="n">2.0</td><td class="n">0.49</td><td class="n">0.00</td><td class="n">28%</td><td class="n">0%</td></tr>
     <tr class="ours"><td>Plain-Language Optimal Agent</td><td>Plain, 5 turns</td><td class="n">4.5</td><td class="n">1.00</td><td class="n">1.00</td><td class="n">100%</td><td class="n">0%</td></tr>
   </tbody>
 </table>
 </div>
+<p class="small mut">Scores are normalized from <code>0.00</code> (naive baseline) to <code>1.00</code> (full-information optimal policy). Scores slightly below <code>0.00</code> occur when manipulable auction or matching baselines incur empirical strategic-manipulation penalties during batched misreport testing.</p>
 
 <h3>Comparison with Related Benchmarks</h3>
 <div class="tw">
@@ -1333,7 +1334,7 @@ def compute_policy(instance_params: dict) -&gt; dict:
   <tbody>
     <tr><td>Playing known games [<a href="#ref-gtbench">3</a>–<a href="#ref-gamearena">6</a>]</td><td class="yes">Yes</td><td class="no">No</td><td class="no">No</td><td class="no">No</td><td>Full rules are given up front; tests move play rather than interactive modeling.</td></tr>
     <tr><td>Equilibrium solver suites (GUARD) [<a href="#ref-guard">7</a>]</td><td class="yes">Yes</td><td class="no">No</td><td class="no">No</td><td class="mid">Solvers only</td><td>Benchmarks equilibrium algorithms directly without LLM dialogue or modeling.</td></tr>
-    <tr><td>Static text-to-game &amp; OR scaling [<a href="#ref-gama">8</a>–<a href="#ref-optengine">10</a>]</td><td class="mid">Partial</td><td class="no">No</td><td class="no">No</td><td class="mid">Partial</td><td>Complete specification sits in one static prompt; no progressive revelation.</td></tr>
+    <tr><td>Static text-to-game &amp; optimization scaling [<a href="#ref-gama">8</a>–<a href="#ref-optengine">10</a>]</td><td class="mid">Partial</td><td class="no">No</td><td class="no">No</td><td class="mid">Partial</td><td>Complete specification sits in one static prompt; no progressive revelation.</td></tr>
     <tr><td>Interactive optimization (OR-Clarify, Drossman et al.) [<a href="#ref-orclarify">11</a>, <a href="#ref-drossman">12</a>]</td><td class="no">No</td><td class="yes">Yes</td><td class="mid">Partial</td><td class="mid">Single-agent</td><td>Single-agent optimization; no strategic reactions from other players or game-complexity scaling.</td></tr>
     <tr><td>Multi-turn coding &amp; user-simulator studies [<a href="#ref-lostmt">13</a>–<a href="#ref-tau2">19</a>]</td><td class="no">No</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Unit tests</td><td>Studies multi-turn degradation and simulator leakage in single-agent tasks rather than multi-agent games.</td></tr>
     <tr class="ours"><td>StratModel-Bench (ours)</td><td class="yes">Yes (C<sub>1</sub>–C<sub>5</sub>)</td><td class="yes">Yes (0–10 turns)</td><td class="yes">Yes (O<sub>0</sub>–O<sub>3</sub>, bits/turn)</td><td class="yes">Yes (75 shifts + 6 checks)</td><td>Maps the 2D Expertise &amp; Revelation Speed × Game Complexity boundary with purely executable game simulators.</td></tr>
