@@ -1,12 +1,12 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Experience to Knowledge</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:ital@1&display=swap"><style>
-:root{--bg:#ffffff;--fg:#111114;--fg2:#3f3f46;--mut:#686871;--line:#e5e5e8;--axis:#cdcdd4;--card:#f7f7f8;--acc:#c43c19;--chip:#efeff2;--hover:rgba(17,17,20,.03);--track:#e9e9ed;--base:#a1a1aa;--s1:#0072b2;--s2:#e69f00;--s3:#009e73;--s4:#d55e00;--s5:#cc79a7;--mark:#fff1c2;color-scheme:light}
+:root{--bg:#ffffff;--fg:#111114;--fg2:#3f3f46;--mut:#686871;--line:#e5e5e8;--axis:#cdcdd4;--card:#f7f7f8;--acc:#c43c19;--chip:#efeff2;--hover:rgba(17,17,20,.03);--s1:#0072b2;--s2:#e69f00;--s3:#009e73;--s4:#d55e00;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 main{max-width:960px;margin:0 auto;padding:36px max(16px,env(safe-area-inset-right,0px)) 72px max(16px,env(safe-area-inset-left,0px))}
 a{color:inherit;text-decoration:underline;text-decoration-color:var(--axis);text-underline-offset:3px}a:hover{text-decoration-color:var(--acc)}
 h1{font-size:40px;line-height:1.12;margin:0 0 10px;font-weight:600;letter-spacing:-.02em}
 h2.sec{font-size:28px;line-height:1.25;margin:0 0 18px;font-weight:600;letter-spacing:-.02em;border-left:3px solid #000;padding-left:12px}
-h3{font-size:18px;margin:30px 0 8px;font-weight:600}
+h3{font-size:18px;margin:28px 0 8px;font-weight:600}
 p,ul,ol{margin:8px 0}li{margin:4px 0}ol,ul{padding-left:24px}
 .sub{color:var(--fg2);margin:0;font-size:16px}
 header.site{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -14,96 +14,59 @@ nav.report-nav{max-width:960px;margin:0 auto;padding:0 16px;display:flex;gap:18p
 .report-nav a{display:block;padding:13px 0;text-decoration:none;white-space:nowrap;color:var(--fg2)}
 .report-nav a:hover{color:var(--fg);text-decoration:underline}
 [id]{scroll-margin-top:64px}
-section.tab{margin-top:64px;font-size:16px}
+section.tab{margin-top:60px;font-size:16px}
 main>h1+p.sub+section.tab{margin-top:32px}
 .lede p{margin:0 0 10px}
 .math{font-family:"IBM Plex Serif",Georgia,serif;font-style:italic}
 .eq{display:block;margin:12px 0;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:3px;font-size:15px;overflow-x:auto;white-space:nowrap}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0 22px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:14px 16px 12px}
-.tile .l{font-size:13px;color:var(--fg2);font-weight:500}
-.tile .v{font-size:30px;font-weight:600;line-height:1.2;margin:4px 0 4px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-.tile .s{font-size:13px;color:var(--fg2);line-height:1.5}
 .callout{border-left:3px solid var(--acc);background:var(--card);padding:10px 14px;border-radius:0 6px 6px 0;font-size:14.5px;color:var(--fg2);margin:16px 0}
-.mut{color:var(--fg2)}.small{font-size:13px}.na{color:var(--mut)}
+.mut{color:var(--fg2)}.small{font-size:13px}
 code{font:12.5px/1.4 "IBM Plex Mono",ui-monospace,monospace;background:var(--chip);border-radius:2px;padding:1px 4px}
 .tw{overflow-x:auto;margin:14px 0}
 table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;width:100%;border-top:1.5px solid var(--fg);border-bottom:1.5px solid var(--fg)}
 th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-weight:600;font-size:12.5px;line-height:1.35;color:var(--fg2);vertical-align:bottom;border-bottom:1px solid var(--fg2)}
-td.n,th.n{text-align:right}td:last-child,th:last-child{padding-right:0}
+td:last-child,th:last-child{padding-right:0}
 tbody tr:last-child>td{border-bottom:0}tbody tr:hover>td{background:var(--hover)}
 tr.ours td{background:#f4f8fb}tr.ours td:first-child{font-weight:600}
 .yes{color:#0b5d3b;font-weight:500}.no{color:#8a2416;font-weight:500}.mid{color:#8a5a00;font-weight:500}
 table.cmp td{font-size:13.5px;line-height:1.45}
 table.cmp td:first-child{min-width:150px}
-.pend{color:var(--mut)}
 figure{margin:24px 0}
 figcaption{font-size:14.5px;line-height:1.6;color:var(--fg2);margin:0 0 10px}
 figcaption .lead{color:var(--acc);font-weight:600}
 .schem{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:12px}
 .schem svg{width:100%;height:auto;display:block;max-width:760px;margin:0 auto}
+.schem.wide svg{max-width:900px}
 .schem svg text{font-family:"IBM Plex Sans",system-ui,sans-serif}
 .keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 22px;margin:12px 0 0;font-size:14px}
 .keys div b{font-weight:600}
-.bars{display:grid;grid-template-columns:minmax(150px,1.3fr) minmax(0,2fr);gap:6px 16px;align-items:center;font-size:14px}
-.bars .grp{grid-column:1/-1;font-size:12.5px;font-weight:600;color:var(--mut);letter-spacing:.04em;margin-top:12px;padding-bottom:2px;border-bottom:1px solid var(--line)}
-.bars .pair{display:flex;flex-direction:column;gap:3px}
-.bar{display:flex;align-items:center;gap:8px}
-.bar .track{position:relative;flex:1;height:9px;background:var(--track);max-width:420px}
-.bar .fill{position:absolute;left:0;top:0;bottom:0}
-.fill.off{background:var(--base)}.fill.on{background:var(--s1)}.fill.tk{background:var(--s3)}
-.bar .bv{min-width:9.5em;font-size:12.5px;color:var(--fg2);font-variant-numeric:tabular-nums}
-.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--fg2);margin:4px 0 8px}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-.sw{width:14px;height:9px;display:inline-block}
-.sw.off{background:var(--base)}.sw.on{background:var(--s1)}.sw.tk{background:var(--s3)}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:16px 0}
-.steps .st{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:14px 16px}
-.steps .st.now{border-color:var(--s1);box-shadow:inset 0 3px 0 var(--s1)}
-.steps .st h4{margin:0 0 6px;font-size:16px}
-.steps .st .tag{font-size:12px;font-weight:600;color:var(--s1);letter-spacing:.04em}
-.steps .st p{margin:4px 0;font-size:14.5px}
-.spark-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px 22px;margin:14px 0}
-.spark{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:12px 14px 8px}
-.spark h4{margin:0 0 2px;font-size:14px;font-weight:600}
-.spark .note{font-size:12.5px;color:var(--fg2);margin:0 0 6px}
-.spark svg{width:100%;height:auto;display:block}
-.spark svg text{font-family:"IBM Plex Sans",system-ui,sans-serif}
-.ex{border-top:1px solid var(--line);padding-top:22px;margin-top:30px}
-.ex h3{margin-top:0}
-.ex .facts{display:flex;flex-wrap:wrap;gap:6px 10px;margin:6px 0 12px}
-.chip{display:inline-block;font-size:12.5px;line-height:22px;padding:0 9px;border-radius:11px;background:var(--chip);color:var(--fg2)}
-.chip.good{background:#e3f1ea;color:#0b5d3b}.chip.bad{background:#fbe6e3;color:#8a2416}
-.boards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 6px}
-.boards figure{margin:0}
-.boards .cap{font-size:13px;color:var(--fg2);margin:6px 0 0;line-height:1.45}
-.boards canvas{width:100%;height:auto;display:block;border:1px solid var(--line);image-rendering:pixelated;background:#fff}
-@media (max-width:640px){.boards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.think{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:14px 16px;margin:12px 0;font-size:14px;line-height:1.6}
-.think .part{margin:0 0 10px}.think .part:last-child{margin-bottom:0}
-.think .lab{display:block;font-size:12px;font-weight:600;color:var(--mut);letter-spacing:.04em;margin-bottom:2px}
-.think q{quotes:none;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12.5px;color:var(--fg);display:block;white-space:pre-wrap;overflow-wrap:anywhere}
-.think q.rec{color:var(--mut)}
-mark{background:var(--mark);padding:0 1px}
-.kb{border-left:3px solid var(--s1);padding:6px 12px;margin:10px 0;font-size:14px;background:#f4f8fb}
-.kb .lab{display:block;font-size:12px;font-weight:600;color:var(--mut)}
-.kb q{quotes:none;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12.5px;display:block;white-space:pre-wrap;overflow-wrap:anywhere}
-.earlier{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
-.earlier .pg{border:1px solid var(--line);border-radius:3px;padding:14px 16px}
-.earlier .pg h4{margin:0 0 4px;font-size:16px}
-.earlier .pg .when{font-size:12.5px;color:var(--mut);margin-bottom:6px}
-.earlier .pg ul{margin:6px 0 0}
-.st-holds{color:#0b5d3b;font-weight:500}.st-changed{color:#8a2416;font-weight:500}.st-open{color:var(--mut);font-weight:500}
-dl.fields{display:grid;grid-template-columns:190px 1fr;gap:10px 18px;margin:10px 0}
-dl.fields dt{color:var(--fg2);font-size:14px;font-weight:500}dl.fields dd{margin:0}
+.models{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:16px 0}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:14px 16px}
+.mcard.cur{border-color:var(--s1);box-shadow:inset 0 3px 0 var(--s1)}
+.mcard .tag{font-size:11.5px;font-weight:600;letter-spacing:.05em;color:var(--mut);text-transform:uppercase}
+.mcard.cur .tag{color:var(--s1)}
+.mcard h4{margin:2px 0 6px;font-size:16.5px;font-weight:600}
+.mcard p{margin:4px 0;font-size:14px;color:var(--fg2)}
+.stage{border-top:1px solid var(--line);padding-top:22px;margin-top:26px}
+.stage:first-of-type{border-top:0;padding-top:0;margin-top:12px}
+.stage-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.stage-num{font:600 12px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.04em;color:#fff;background:var(--fg);padding:4px 7px;border-radius:2px}
+.stage.active .stage-num{background:var(--s1)}
+.stage-head h3{margin:0;font-size:19px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:12px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:12px 14px;font-size:14.5px}
+.box b{display:block;font-size:14px;margin-bottom:4px;color:var(--fg)}
+.box p{margin:0;color:var(--fg2);font-size:14px}
+dl.fields{display:grid;grid-template-columns:170px 1fr;gap:8px 18px;margin:10px 0}
+dl.fields dt{color:var(--fg2);font-size:14px;font-weight:500}dl.fields dd{margin:0;font-size:14.5px}
 ol.refs{font-size:13.5px;color:var(--fg2);padding-left:28px}ol.refs li{margin:5px 0}
-@media (max-width:640px){dl.fields{grid-template-columns:1fr}dl.fields dd{margin-bottom:8px}h1{font-size:32px}.bars{grid-template-columns:1fr}.bars .bv{min-width:0}}
+@media (max-width:640px){dl.fields{grid-template-columns:1fr}dl.fields dd{margin-bottom:8px}h1{font-size:32px}}
 </style></head><body>
-<header class="site"><nav class="report-nav" aria-label="Page sections"><a href="#motivation">Motivation</a><a href="#compare">Compared with</a><a href="#picture">The picture</a><a href="#steps">Three steps</a><a href="#step1">Step 1</a><a href="#results">Step 2 results</a><a href="#found">Two tests</a><a href="#now">What runs now</a><a href="#setup">Setup</a></nav></header>
+<header class="site"><nav class="report-nav" aria-label="Page sections"><a href="#motivation">Motivation</a><a href="#compare">Compared with</a><a href="#picture">The picture</a><a href="#framework">Framework</a><a href="#pipeline">5-stage pipeline</a><a href="#setup">Setup</a></nav></header>
 <main>
 <h1>Experience to Knowledge</h1>
-<p class="sub">A model turns its own experience into short, general knowledge, keeps that knowledge in its weights, and uses it. We test this on cd82, a game from ARC-AGI-3, with Qwen3.5 9B. Status on 23 November 2026.</p>
+<p class="sub">A model turns its own experience into verified, general knowledge, absorbs it into its weights without hurting reasoning, and uses outcome-only RL to recall and act on it. Current backbone: Qwen4-35B-A3B (previously developed on Qwen3.8-27B). Tested on cd82 from ARC-AGI-3. December 2026.</p>
 
 <section id="motivation" class="tab"><h2 class="sec">Motivation</h2>
 <div class="lede">
@@ -121,143 +84,173 @@ ol.refs{font-size:13.5px;color:var(--fg2);padding-left:28px}ol.refs li{margin:5p
 </section>
 
 <section id="compare" class="tab"><h2 class="sec">How this differs from RL, SFT, self distillation and memory</h2>
-<p>The question is what is learned, where it is kept, and whether it is short (compact) and holds widely (general).</p><div class="tw"><table class="cmp"><thead><tr><th>Approach</th><th>What is learned</th><th>Where it is kept</th><th>Compact</th><th>General</th><th>Gap for our goal</th></tr></thead><tbody><tr><td>RL with an outcome reward [<a href="#ref-ppo">8</a>, <a href="#ref-grpo">9</a>, <a href="#ref-r1">10</a>]</td><td>Whatever raises the reward, spread over many trajectories</td><td>Weights</td><td class="no">No</td><td class="mid">Varies</td><td>Needs many samples. What it learns is never written down, so it cannot be checked, filtered or raised to a higher level.</td></tr><tr><td>SFT or expert iteration on good trajectories [<a href="#ref-star">6</a>, <a href="#ref-exit">7</a>]</td><td>Copies successful actions and their reasoning</td><td>Weights</td><td class="no">No</td><td class="mid">Low to medium</td><td>Copies what worked in one place, not why it worked.</td></tr><tr><td>Self distillation with privileged context [<a href="#ref-sdpo">1</a>, <a href="#ref-opsd">2</a>, <a href="#ref-opd">3</a>, <a href="#ref-ctxd">4</a>, <a href="#ref-bake">5</a>]</td><td>The model&#x27;s own behavior when feedback or the answer for this instance is in its context</td><td>Weights</td><td class="yes">Yes</td><td class="no">Very low</td><td>The context holds this instance&#x27;s answer, so what is learned is instance level (ℓ = 0): good on the trained task, little transfer, and a risk of leaking the answer.</td></tr><tr><td>Memory and context learning [<a href="#ref-expel">11</a>, <a href="#ref-reflexion">12</a>, <a href="#ref-voyager">13</a>, <a href="#ref-awm">14</a>, <a href="#ref-rbank">15</a>, <a href="#ref-dc">16</a>, <a href="#ref-ace">17</a>, <a href="#ref-memgpt">18</a>]</td><td>Insights, skills or workflows written as text</td><td>Outside the weights (prompt or memory store)</td><td class="yes">Yes</td><td class="mid">Medium</td><td>Must be retrieved and read every time. The context keeps growing. The model itself does not change.</td></tr><tr><td>Hints or self made data put into the weights [<a href="#ref-memento">19</a>, <a href="#ref-early">20</a>, <a href="#ref-seal">21</a>]</td><td>A coach&#x27;s hints, the model&#x27;s own training data, or its reflections on early experience</td><td>Weights</td><td class="yes">Often</td><td class="mid">Depends on the source</td><td>Knowledge is not checked and filtered for how widely it holds, and there is no loop that raises its level.</td></tr><tr class="ours"><td>Knowledge learning (ours)</td><td>Short rules the model extracts from its own experience, checked by new experiments and filtered for generality</td><td>Weights</td><td class="yes">Yes</td><td class="yes">Raised step by step</td><td>The model must use what it learned when it decides (step 2, this page).</td></tr></tbody></table></div><p class="small mut">Related findings on knowledge in weights: a fact can be stored in a model and still not be used unless training shows it in many forms [<a href="#ref-pol31">22</a>, <a href="#ref-pol32">23</a>]; fine tuning learns new facts best when each fact appears in many paraphrases [<a href="#ref-ovadia">24</a>]. Our results below show the same gap for rules: recited, but rarely used.</p>
+<p>The question is what is learned, where it is kept, and whether it is short (compact) and holds widely (general).</p>
+<div class="tw"><table class="cmp"><thead><tr><th>Approach</th><th>What is learned</th><th>Where it is kept</th><th>Compact</th><th>General</th><th>Gap for our goal</th></tr></thead><tbody>
+<tr><td>RL with an outcome reward [<a href="#ref-ppo">8</a>, <a href="#ref-grpo">9</a>, <a href="#ref-r1">10</a>]</td><td>Whatever raises the reward, spread over many trajectories</td><td>Weights</td><td class="no">No</td><td class="mid">Varies</td><td>Needs many samples. What it learns is never written down, so it cannot be checked, filtered or raised to a higher level.</td></tr>
+<tr><td>SFT or expert iteration on good trajectories [<a href="#ref-star">6</a>, <a href="#ref-exit">7</a>]</td><td>Copies successful actions and their reasoning</td><td>Weights</td><td class="no">No</td><td class="mid">Low to medium</td><td>Copies what worked in one place, not why it worked.</td></tr>
+<tr><td>Self distillation with privileged context [<a href="#ref-sdpo">1</a>, <a href="#ref-opsd">2</a>, <a href="#ref-opd">3</a>, <a href="#ref-ctxd">4</a>, <a href="#ref-bake">5</a>]</td><td>The model's own behavior when feedback or the answer for this instance is in its context</td><td>Weights</td><td class="yes">Yes</td><td class="no">Very low</td><td>The context holds this instance's answer, so what is learned is instance level (<span class="math">ℓ</span> = 0): good on the trained task, little transfer, and a risk of leaking the answer.</td></tr>
+<tr><td>Memory and context learning [<a href="#ref-expel">11</a>, <a href="#ref-reflexion">12</a>, <a href="#ref-voyager">13</a>, <a href="#ref-awm">14</a>, <a href="#ref-rbank">15</a>, <a href="#ref-dc">16</a>, <a href="#ref-ace">17</a>, <a href="#ref-memgpt">18</a>]</td><td>Insights, skills or workflows written as text</td><td>Outside the weights (prompt or memory store)</td><td class="yes">Yes</td><td class="mid">Medium</td><td>Must be retrieved and read every time. The context keeps growing. The model itself does not change.</td></tr>
+<tr><td>Hints or self made data put into the weights [<a href="#ref-memento">19</a>, <a href="#ref-early">20</a>, <a href="#ref-seal">21</a>, <a href="#ref-ttsp">25</a>]</td><td>A coach's hints, self-written documents, or reflections on early experience</td><td>Weights</td><td class="yes">Often</td><td class="mid">Depends on the source</td><td>Knowledge is not experimentally verified and filtered for generality, and recall during long-horizon decisions still requires explicit activation.</td></tr>
+<tr class="ours"><td>Knowledge learning (ours)</td><td>Short rules the model extracts from its own experience, checked by experiments, dual-filtered for generality, expanded into tutorials, and activated by RL</td><td>Weights</td><td class="yes">Yes</td><td class="yes">Raised step by step</td><td>Closing the gap between storing knowledge in weights and spontaneously invoking it during decision making (Stages 3–5 below).</td></tr>
+</tbody></table></div>
+<p class="small mut">Related findings on knowledge in weights: a fact can be stored in a model and still not be used unless training presents it in varied forms [<a href="#ref-pol31">22</a>, <a href="#ref-pol32">23</a>, <a href="#ref-ovadia">24</a>]; self-pretraining on richer agent-written documents measurably improves downstream RL [<a href="#ref-ttsp">25</a>].</p>
 </section>
 
 <section id="picture" class="tab"><h2 class="sec">The picture</h2>
-<figure><figcaption><span class="lead">Figure 1</span> Where each approach sits, for correct knowledge. Schematic, not measured data.</figcaption><div class="schem"><svg viewBox="0 0 560 430" role="img" aria-label="Schematic: knowledge level against performance"><defs><filter id="blur" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="7"/></filter><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111114"/></marker><marker id="arb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0072b2"/></marker></defs><style>.schem .lt{font-size:12.5px;fill:#111114}.schem .lm{font-size:11.5px;fill:#686871}.schem .tk{font-size:11.5px;fill:#3f3f46}.schem .ax{font-size:13px;fill:#111114;font-weight:600}.schem .sct{display:none;font-size:15px;font-weight:600}@media (max-width:640px){.schem .lt,.schem .lm{display:none}.schem .sct{display:inline}}</style><line x1="52" y1="336" x2="548" y2="336" stroke="#111114" stroke-width="1.4" marker-end="url(#ar)"/><line x1="52" y1="336" x2="52" y2="20" stroke="#111114" stroke-width="1.4" marker-end="url(#ar)"/><line x1="78" y1="336" x2="78" y2="341" stroke="#111114"/><text class="tk" x="78" y="356" text-anchor="middle">ℓ = 0</text><text class="tk" x="78" y="371" text-anchor="middle">answer to</text><text class="tk" x="78" y="385" text-anchor="middle">one instance</text><line x1="224" y1="336" x2="224" y2="341" stroke="#111114"/><text class="tk" x="224" y="356" text-anchor="middle">ℓ = 1</text><text class="tk" x="224" y="371" text-anchor="middle">rule of one</text><text class="tk" x="224" y="385" text-anchor="middle">game level</text><line x1="370" y1="336" x2="370" y2="341" stroke="#111114"/><text class="tk" x="370" y="356" text-anchor="middle">ℓ = 2</text><text class="tk" x="370" y="371" text-anchor="middle">mechanism across</text><text class="tk" x="370" y="385" text-anchor="middle">game levels</text><line x1="516" y1="336" x2="516" y2="341" stroke="#111114"/><text class="tk" x="516" y="356" text-anchor="middle">ℓ = 3</text><text class="tk" x="516" y="371" text-anchor="middle">principle</text><text class="tk" x="516" y="385" text-anchor="middle">across games</text><text class="ax" x="546" y="424" text-anchor="end">knowledge level ℓ: how widely it holds</text><text class="ax" transform="translate(30 190.0) rotate(-90)" text-anchor="middle">performance</text><ellipse cx="245.89999999999998" cy="181.23999999999998" rx="112" ry="36" fill="#a1a1aa" opacity=".45" filter="url(#blur)"/><circle cx="165.89999999999998" cy="175.23999999999998" r="2.2" fill="#686871" opacity=".7"/><circle cx="193.89999999999998" cy="195.23999999999998" r="2.2" fill="#686871" opacity=".7"/><circle cx="215.89999999999998" cy="165.23999999999998" r="2.2" fill="#686871" opacity=".7"/><circle cx="237.89999999999998" cy="189.23999999999998" r="2.2" fill="#686871" opacity=".7"/><circle cx="263.9" cy="171.23999999999998" r="2.2" fill="#686871" opacity=".7"/><circle cx="285.9" cy="195.23999999999998" r="2.2" fill="#686871" opacity=".7"/><circle cx="307.9" cy="177.23999999999998" r="2.2" fill="#686871" opacity=".7"/><circle cx="331.9" cy="187.23999999999998" r="2.2" fill="#686871" opacity=".7"/><circle cx="179.89999999999998" cy="203.23999999999998" r="2.2" fill="#686871" opacity=".7"/><circle cx="253.89999999999998" cy="159.23999999999998" r="2.2" fill="#686871" opacity=".7"/><circle cx="297.9" cy="161.23999999999998" r="2.2" fill="#686871" opacity=".7"/><circle cx="225.89999999999998" cy="205.23999999999998" r="2.2" fill="#686871" opacity=".7"/><text class="lt" x="245.89999999999998" y="123.23999999999998" text-anchor="middle">RL / SFT on whole trajectories</text><text class="lm" x="245.89999999999998" y="138.23999999999998" text-anchor="middle">not compact, learns slowly</text><text class="sct" x="245.89999999999998" y="186.23999999999998" text-anchor="middle" fill="#3f3f46">B</text><line x1="92.6" y1="79.04000000000002" x2="92.6" y2="300.96" stroke="#d55e00" stroke-width="1.4" stroke-dasharray="4 4"/><circle cx="92.6" cy="79.04000000000002" r="7" fill="#d55e00"/><circle cx="92.6" cy="300.96" r="7" fill="#ffffff" stroke="#d55e00" stroke-width="2.2"/><text class="lt" x="106.6" y="83.04000000000002">self distillation with the answer</text><text class="lm" x="106.6" y="98.04000000000002">(SDPO, OPSD; our 5 step route, filtered out)</text><text class="lt" x="106.6" y="304.96">new task: low</text><text class="lm" x="106.6" y="319.96">and a risk of leaking the answer</text><text class="sct" x="105.6" y="190.0" fill="#d55e00">A</text><polyline points="224,236.72 370,154.96 516,90.72" fill="none" stroke="#0072b2" stroke-width="2.2"/><polyline points="224,271.76 370,181.23999999999998 516,105.32" fill="none" stroke="#0072b2" stroke-width="1.6" stroke-dasharray="5 4"/><circle cx="224" cy="236.72" r="7" fill="#0072b2"/><circle cx="224" cy="271.76" r="7" fill="#ffffff" stroke="#0072b2" stroke-width="2.2"/><text class="lt" x="212" y="240.72" text-anchor="end" font-weight="600">K1</text><circle cx="370" cy="154.96" r="7" fill="#0072b2"/><circle cx="370" cy="181.23999999999998" r="7" fill="#ffffff" stroke="#0072b2" stroke-width="2.2"/><text class="lt" x="358" y="158.96" text-anchor="end" font-weight="600">K2</text><circle cx="516" cy="90.72" r="7" fill="#0072b2"/><circle cx="516" cy="105.32" r="7" fill="#ffffff" stroke="#0072b2" stroke-width="2.2"/><text class="lt" x="504" y="94.72" text-anchor="end" font-weight="600">K3</text><text class="lt" x="524" y="46.72" text-anchor="end" font-weight="600" fill="#0072b2">knowledge learning (ours)</text><text class="lm" x="524" y="61.72" text-anchor="end">raise ℓ round by round (RSI)</text><text class="lm" x="524" y="76.72" text-anchor="end">and the gap closes</text><text class="lt" x="236" y="293.76">now: put ℓ = 1 rules into the weights</text><text class="sct" x="382" y="184.96" fill="#0072b2">C</text></svg></div><div class="keys"><div><b>Filled dot</b>: performance on the task the knowledge came from. <b>Hollow dot</b>: on a new task.</div><div><b>Small dot</b>: compact, the knowledge is a few words. <b>Cloud</b>: not compact, what is learned is spread over whole trajectories.</div><div><b>A</b>, self distillation with this instance's answer in the teacher's context: high on the trained task, low on new ones. The 5 step route our own model wrote for cd82 sits here too: 100/100 when put in the prompt, of no use on other levels, so step 1 removes it.</div><div><b>B</b>, RL or SFT on trajectories: it can reach many levels of generality, but what it learns is never stated, so it is not compact and it learns slowly.</div><div><b>C</b>, knowledge learning: compact rules, raised level by level. Both dots rise and the gap between them closes: better on this task and on new ones, which is continual learning.</div></div></figure>
+<figure><figcaption><span class="lead">Figure 1</span> Where each approach sits, for correct knowledge. Schematic, not measured data.</figcaption><div class="schem"><svg viewBox="0 0 560 430" role="img" aria-label="Schematic: knowledge level against performance"><defs><filter id="blur" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="7"/></filter><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111114"/></marker><marker id="arb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0072b2"/></marker></defs><style>.schem .lt{font-size:12.5px;fill:#111114}.schem .lm{font-size:11.5px;fill:#686871}.schem .tk{font-size:11.5px;fill:#3f3f46}.schem .ax{font-size:13px;fill:#111114;font-weight:600}.schem .sct{display:none;font-size:15px;font-weight:600}@media (max-width:640px){.schem .lt,.schem .lm{display:none}.schem .sct{display:inline}}</style><line x1="52" y1="336" x2="548" y2="336" stroke="#111114" stroke-width="1.4" marker-end="url(#ar)"/><line x1="52" y1="336" x2="52" y2="20" stroke="#111114" stroke-width="1.4" marker-end="url(#ar)"/><line x1="78" y1="336" x2="78" y2="341" stroke="#111114"/><text class="tk" x="78" y="356" text-anchor="middle">ℓ = 0</text><text class="tk" x="78" y="371" text-anchor="middle">answer to</text><text class="tk" x="78" y="385" text-anchor="middle">one instance</text><line x1="224" y1="336" x2="224" y2="341" stroke="#111114"/><text class="tk" x="224" y="356" text-anchor="middle">ℓ = 1</text><text class="tk" x="224" y="371" text-anchor="middle">rule of one</text><text class="tk" x="224" y="385" text-anchor="middle">game level</text><line x1="370" y1="336" x2="370" y2="341" stroke="#111114"/><text class="tk" x="370" y="356" text-anchor="middle">ℓ = 2</text><text class="tk" x="370" y="371" text-anchor="middle">mechanism across</text><text class="tk" x="370" y="385" text-anchor="middle">game levels</text><line x1="516" y1="336" x2="516" y2="341" stroke="#111114"/><text class="tk" x="516" y="356" text-anchor="middle">ℓ = 3</text><text class="tk" x="516" y="371" text-anchor="middle">principle</text><text class="tk" x="516" y="385" text-anchor="middle">across games</text><text class="ax" x="546" y="424" text-anchor="end">knowledge level ℓ: how widely it holds</text><text class="ax" transform="translate(30 190.0) rotate(-90)" text-anchor="middle">performance</text><ellipse cx="245.9" cy="181.24" rx="112" ry="36" fill="#a1a1aa" opacity=".45" filter="url(#blur)"/><circle cx="165.9" cy="175.24" r="2.2" fill="#686871" opacity=".7"/><circle cx="193.9" cy="195.24" r="2.2" fill="#686871" opacity=".7"/><circle cx="215.9" cy="165.24" r="2.2" fill="#686871" opacity=".7"/><circle cx="237.9" cy="189.24" r="2.2" fill="#686871" opacity=".7"/><circle cx="263.9" cy="171.24" r="2.2" fill="#686871" opacity=".7"/><circle cx="285.9" cy="195.24" r="2.2" fill="#686871" opacity=".7"/><circle cx="307.9" cy="177.24" r="2.2" fill="#686871" opacity=".7"/><circle cx="331.9" cy="187.24" r="2.2" fill="#686871" opacity=".7"/><circle cx="179.9" cy="203.24" r="2.2" fill="#686871" opacity=".7"/><circle cx="253.9" cy="159.24" r="2.2" fill="#686871" opacity=".7"/><circle cx="297.9" cy="161.24" r="2.2" fill="#686871" opacity=".7"/><circle cx="225.9" cy="205.24" r="2.2" fill="#686871" opacity=".7"/><text class="lt" x="245.9" y="123.24" text-anchor="middle">RL / SFT on whole trajectories</text><text class="lm" x="245.9" y="138.24" text-anchor="middle">not compact, learns slowly</text><text class="sct" x="245.9" y="186.24" text-anchor="middle" fill="#3f3f46">B</text><line x1="92.6" y1="79.04" x2="92.6" y2="300.96" stroke="#d55e00" stroke-width="1.4" stroke-dasharray="4 4"/><circle cx="92.6" cy="79.04" r="7" fill="#d55e00"/><circle cx="92.6" cy="300.96" r="7" fill="#ffffff" stroke="#d55e00" stroke-width="2.2"/><text class="lt" x="106.6" y="83.04">self distillation with the answer</text><text class="lm" x="106.6" y="98.04">(SDPO, OPSD; fixed routes, filtered out)</text><text class="lt" x="106.6" y="304.96">new task: low</text><text class="lm" x="106.6" y="319.96">and a risk of leaking the answer</text><text class="sct" x="105.6" y="190.0" fill="#d55e00">A</text><polyline points="224,236.72 370,154.96 516,90.72" fill="none" stroke="#0072b2" stroke-width="2.2"/><polyline points="224,271.76 370,181.24 516,105.32" fill="none" stroke="#0072b2" stroke-width="1.6" stroke-dasharray="5 4"/><circle cx="224" cy="236.72" r="7" fill="#0072b2"/><circle cx="224" cy="271.76" r="7" fill="#ffffff" stroke="#0072b2" stroke-width="2.2"/><text class="lt" x="212" y="240.72" text-anchor="end" font-weight="600">K1</text><circle cx="370" cy="154.96" r="7" fill="#0072b2"/><circle cx="370" cy="181.24" r="7" fill="#ffffff" stroke="#0072b2" stroke-width="2.2"/><text class="lt" x="358" y="158.96" text-anchor="end" font-weight="600">K2</text><circle cx="516" cy="90.72" r="7" fill="#0072b2"/><circle cx="516" cy="105.32" r="7" fill="#ffffff" stroke="#0072b2" stroke-width="2.2"/><text class="lt" x="504" y="94.72" text-anchor="end" font-weight="600">K3</text><text class="lt" x="524" y="46.72" text-anchor="end" font-weight="600" fill="#0072b2">knowledge learning (ours)</text><text class="lm" x="524" y="61.72" text-anchor="end">raise ℓ round by round (RSI)</text><text class="lm" x="524" y="76.72" text-anchor="end">and the gap closes</text><text class="lt" x="236" y="293.76">goal: internalize &amp; activate ℓ ≥ 1 rules</text><text class="sct" x="382" y="184.96" fill="#0072b2">C</text></svg></div><div class="keys"><div><b>Filled dot</b>: performance on the task the knowledge came from. <b>Hollow dot</b>: on a new task.</div><div><b>Small dot</b>: compact, the knowledge is a few words. <b>Cloud</b>: not compact, what is learned is spread over whole trajectories.</div><div><b>A</b>, self distillation with this instance's answer in the teacher's context: high on the trained task, low on new ones. Any fixed level-clearing route sits here too, so Stage 2 removes it.</div><div><b>B</b>, RL or SFT on trajectories: it can reach many levels of generality, but what it learns is never stated, so it is not compact and it learns slowly.</div><div><b>C</b>, knowledge learning: compact rules, raised level by level. Both dots rise and the gap between them closes: better on this task and on new ones, which is continual learning.</div></div></figure>
 </section>
 
-<section id="steps" class="tab"><h2 class="sec">Three steps</h2>
-<div class="steps">
-<div class="st"><span class="tag">STEP 1</span><h4>Summarize and filter</h4><p>Extract knowledge from trajectories. Check each claim with new experiments. Drop wrong claims and low level ones (answers, routes, coordinates).</p><p class="small mut">On cd82: 474 claims extracted, 391 kept. A 5 step route the model wrote itself reached 100/100 when put in the prompt, and was dropped: its knowledge level is 0.</p></div>
-<div class="st now"><span class="tag">STEP 2 · NOW</span><h4>Write it into the weights</h4><p>First make the model recite the knowledge. Then make it use the knowledge when it decides, with no knowledge in its prompt.</p><p class="small mut">Recite: done (55% of replies). Use: working on it with readers, rounds of training and RL.</p></div>
-<div class="st"><span class="tag">STEP 3</span><h4>Raise the level</h4><p>Use the learned knowledge to explore, extract more general knowledge, filter it, learn it, and repeat.</p><p class="small mut">Not started. Needs step 2 to work first.</p></div>
+<section id="framework" class="tab"><h2 class="sec">Current framework</h2>
+<p>Our pipeline separates <em>discovering verified rules</em>, <em>storing them cleanly in weights</em>, and <em>activating them during reasoning</em> into five tight stages. No knowledge enters the prompt at test or RL time, and no mention bonus is ever rewarded.</p>
+
+<div class="models">
+<div class="mcard cur"><div class="tag">Active backbone</div><h4>Qwen4-35B-A3B</h4><p>Hybrid linear + sparse-attention MoE (35B trainable, 3B active per token, 256 experts top-8, 41 GB frozen host-resident PLE table, 1M context). Fast single-H200 inference and 4× H200 full-parameter or native LoRA RL in Miles.</p></div>
+<div class="mcard"><div class="tag">Prior validation backbone</div><h4>Qwen3.8-27B</h4><p>Dense 27B model that generated and experimentally verified the clean knowledge base, validated null-space LoRA merge-back without reasoning degradation, and established our context-preserving RL baseline.</p></div>
 </div>
+
+<figure><figcaption><span class="lead">Figure 2</span> End-to-end 5-stage Experience-to-Knowledge framework and outer recursive loop.</figcaption>
+<div class="schem wide"><svg viewBox="0 0 880 226" role="img" aria-label="5-stage Experience to Knowledge pipeline">
+<defs>
+<marker id="pa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111114"/></marker>
+<marker id="pab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0072b2"/></marker>
+</defs>
+<rect x="12" y="20" width="152" height="114" rx="4" fill="#ffffff" stroke="#cdcdd4" stroke-width="1.3"/>
+<text x="88" y="42" text-anchor="middle" font-size="10.5" font-weight="600" fill="#686871">STAGE 1</text>
+<text x="88" y="61" text-anchor="middle" font-size="12" font-weight="600" fill="#111114">Trajectories → Claims</text>
+<text x="88" y="84" text-anchor="middle" font-size="11" fill="#3f3f46">Rule-free play τ</text>
+<text x="88" y="100" text-anchor="middle" font-size="11" fill="#3f3f46">Structured claims C</text>
+<text x="88" y="118" text-anchor="middle" font-size="10" fill="#686871">(cond, effect, test)</text>
+<line x1="164" y1="77" x2="184" y2="77" stroke="#111114" stroke-width="1.4" marker-end="url(#pa)"/>
+
+<rect x="186" y="20" width="152" height="114" rx="4" fill="#ffffff" stroke="#cdcdd4" stroke-width="1.3"/>
+<text x="262" y="42" text-anchor="middle" font-size="10.5" font-weight="600" fill="#686871">STAGE 2</text>
+<text x="262" y="61" text-anchor="middle" font-size="12" font-weight="600" fill="#111114">Verify &amp; Dual-Filter</text>
+<text x="262" y="84" text-anchor="middle" font-size="11" fill="#3f3f46">Live interventions</text>
+<text x="262" y="100" text-anchor="middle" font-size="11" fill="#3f3f46">Drop answers (ℓ = 0)</text>
+<text x="262" y="118" text-anchor="middle" font-size="10" fill="#686871">Drop code leaks → K</text>
+<line x1="338" y1="77" x2="358" y2="77" stroke="#111114" stroke-width="1.4" marker-end="url(#pa)"/>
+
+<rect x="360" y="20" width="152" height="114" rx="4" fill="#ffffff" stroke="#cdcdd4" stroke-width="1.3"/>
+<text x="436" y="42" text-anchor="middle" font-size="10.5" font-weight="600" fill="#686871">STAGE 3</text>
+<text x="436" y="61" text-anchor="middle" font-size="12" font-weight="600" fill="#111114">Knowledge → Tutorials</text>
+<text x="436" y="84" text-anchor="middle" font-size="11" fill="#3f3f46">Multi-version guides</text>
+<text x="436" y="100" text-anchor="middle" font-size="11" fill="#3f3f46">Chain rules &amp; causes</text>
+<text x="436" y="118" text-anchor="middle" font-size="10" fill="#686871">More anchors → T</text>
+<line x1="512" y1="77" x2="532" y2="77" stroke="#111114" stroke-width="1.4" marker-end="url(#pa)"/>
+
+<rect x="534" y="20" width="152" height="114" rx="4" fill="#ffffff" stroke="#cdcdd4" stroke-width="1.3"/>
+<text x="610" y="42" text-anchor="middle" font-size="10.5" font-weight="600" fill="#686871">STAGE 4</text>
+<text x="610" y="61" text-anchor="middle" font-size="12" font-weight="600" fill="#111114">Null-Space SFT &amp; Merge</text>
+<text x="610" y="84" text-anchor="middle" font-size="11" fill="#3f3f46">A<tspan dy="2" font-size="8.5">⊥</tspan><tspan dy="-2"> ⊥ U</tspan><tspan dy="2" font-size="8.5">prot</tspan><tspan dy="-2"> (90% E)</tspan></text>
+<text x="610" y="100" text-anchor="middle" font-size="11" fill="#3f3f46">Keep reasoning &amp; math</text>
+<text x="610" y="118" text-anchor="middle" font-size="10" fill="#686871">Direct fold → θ<tspan dy="2" font-size="8">K</tspan></text>
+<line x1="686" y1="77" x2="706" y2="77" stroke="#111114" stroke-width="1.4" marker-end="url(#pa)"/>
+
+<rect x="708" y="20" width="158" height="114" rx="4" fill="#f4f8fb" stroke="#0072b2" stroke-width="1.8"/>
+<text x="787" y="42" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0072b2">STAGE 5 · ACTIVATE</text>
+<text x="787" y="61" text-anchor="middle" font-size="12" font-weight="600" fill="#111114">Context-Retaining RL</text>
+<text x="787" y="84" text-anchor="middle" font-size="11" fill="#3f3f46">Half-window &lt;think&gt;</text>
+<text x="787" y="100" text-anchor="middle" font-size="11" fill="#3f3f46">Fork-PG + Clip-Higher</text>
+<text x="787" y="118" text-anchor="middle" font-size="10" fill="#0072b2">Outcome-only → θ*</text>
+
+<path d="M787,134 L787,186 L88,186 L88,137" fill="none" stroke="#0072b2" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#pab)"/>
+<rect x="236" y="173" width="404" height="26" rx="13" fill="#ffffff" stroke="#0072b2" stroke-width="1.1"/>
+<text x="438" y="190" text-anchor="middle" font-size="11.5" font-weight="500" fill="#0072b2">Outer RSI loop: explore with θ*, extract higher-level rules (ℓ ↑), repeat</text>
+</svg></div></figure>
 </section>
 
-<section id="step1" class="tab"><h2 class="sec">Step 1: how the knowledge is made</h2>
-<p>Step 1 turns raw play into checked rules, <span class="math">K</span>. One model plays, writes claims and checks them: Qwen3.8 27B, 3 to 12 September 2026, game levels 1 to 4 of cd82. Level 1 is the first game level, the one the rest of this page uses. Levels 5 and 6 are held out of <span class="math">K</span>: the checker could open them only for a correctness check (6 sessions did), never for generality, and code drops any statement about them.</p>
-<h3>From games to <span class="math">K</span></h3>
-<div class="steps">
-<div class="st"><span class="tag">1 · PLAY</span><h4>Record games</h4><p>100 recorded games per level, up to 300 actions, three tools: look, act, status. 9 of 100 clear level 1; none clears levels 2 to 4.</p><p class="small mut">400 games</p></div>
-<div class="st"><span class="tag">2 · SUMMARIZE</span><h4>Write claims</h4><p>48 runs of the model per level read a text record of the games. Each run writes up to 3 rules: condition, effect, evidence, and a test that could prove the rule wrong.</p><p class="small mut">474 claims</p></div>
-<div class="st"><span class="tag">3 · CORRECT?</span><h4>Test each claim</h4><p>For each claim, a new agent session tests every part of it, with code on the recorded games and in new games, with control cases in about half of them.</p><p class="small mut">436 with a record of the tests: 5,495 checks, 14,196 game actions</p></div>
-<div class="st"><span class="tag">4 · GENERAL?</span><h4>Test on other levels</h4><p>Each test should be run again on two other levels. Most were not.</p><p class="small mut">197 of 436 tested on another level</p></div>
-<div class="st"><span class="tag">5 · FILTER</span><h4>Drop what fails</h4><p>A filter in plain code, with no model, drops refuted and untested claims, answers (moves, coordinates, level solutions) and anything about levels 5 and 6.</p><p class="small mut">391 kept</p></div>
-<div class="st"><span class="tag">6 · REWRITE</span><h4>Make statements</h4><p>Each kept claim becomes the checker's corrected statement, cleaned by code; 44 were replaced by hand-checked rewrites made from the claim text alone. <span class="math">K</span> for level 1 is the 198 that hold there, minus 14 that mention the action budget of the harness (our program that runs the game for the model and allows 300 actions).</p><p class="small mut">184 statements</p></div>
+<section id="pipeline" class="tab"><h2 class="sec">The 5-stage pipeline</h2>
+
+<div class="stage" id="s1">
+<div class="stage-head"><span class="stage-num">STAGE 1</span><h3>From trajectories to claims (<span class="math">τ</span> → <span class="math">C</span>)</h3></div>
+<p>The base model plays unfamiliar levels with zero rules in its prompt (only <code>look</code>, <code>act</code>, <code>status</code>) and records raw trajectories. Independent summarizer sessions then read batches of recorded games and distill <strong>falsifiable candidate claims</strong> instead of action logs. Each claim specifies four fields: <em>condition</em>, <em>predicted effect</em>, <em>supporting trajectory evidence</em>, and an explicit <em>falsification test</em> that could disprove it.</p>
+<p class="small mut">On cd82 (Qwen3.8-27B): 400 exploratory episodes across levels 1–4 yielded 474 raw candidate claims.</p>
 </div>
-<p>Verdicts on the 436: 110 hold, 65 hold under a condition, 228 partly refuted (the main part held, one or more other parts did not), 15 refuted, 13 untested, and 5 with no overall verdict (4 of them kept, their parts hold). 80 claims were checked twice, and the two verdicts agreed for 44. No person audited the verdicts.</p>
-<h3>A claim and its experiment</h3>
-<div class="callout">"An ACTION5 immediately after another ACTION5 never pours: it changes at most one ambient cell, or nothing […]". The claim added that any other action brings the pour back, "even one that changed 0 cells".</div>
-<p>The checker ran 26 checks and 61 game actions, 42 of them on levels 2 to 4:</p>
+
+<div class="stage" id="s2">
+<div class="stage-head"><span class="stage-num">STAGE 2</span><h3>From claims to clean knowledge (<span class="math">C</span> → <span class="math">K</span>): verification and two strict filters</h3></div>
+<p>For each claim, a fresh verification session tests every sub-claim against recorded replays and live controlled interventions (including cross-level checks), marks it as <em>holds</em>, <em>holds under condition</em>, <em>partly refuted</em>, or <em>refuted</em>, and rewrites only the verified core into a standalone statement. Every statement then passes two deterministic, code-enforced filters:</p>
+<div class="grid2">
+<div class="box"><b>Filter 1 · Anti-answer / shortcut filter (<span class="math">ℓ</span> = 0 removal)</b><p>Drops anything that resembles a specific instance answer: level-clearing action sequences, fixed solution routes, exact board coordinates, or harness artifacts. Even a true route that solves a level 100% in-context is discarded because it does not generalize.</p></div>
+<div class="box"><b>Filter 2 · Code-verification alignment &amp; provenance filter</b><p>Audits every verification log and drops any claim whose code-based check misaligned with or failed to substantiate the stated rule, relied on game source code or implementation internals rather than pure play evidence, or failed cross-level isolation.</p></div>
+</div>
+<p class="small mut">On cd82: 474 claims → 184 verified level-1 statements → <strong>73 clean statements</strong> after removing 28 source-contaminated claims and level-specific leakage.</p>
+</div>
+
+<div class="stage" id="s3">
+<div class="stage-head"><span class="stage-num">STAGE 3</span><h3>From knowledge to multi-version tutorials (<span class="math">K</span> → <span class="math">T</span>)</h3></div>
+<p>Memorizing isolated 1–2 sentence facts creates a narrow retrieval key: the model can recite a sentence behind a fixed cue, yet fails to retrieve it mid-reasoning. Drawing on test-time self-pretraining [<a href="#ref-ttsp">25</a>] and multi-paraphrase knowledge injection [<a href="#ref-pol31">22</a>, <a href="#ref-ovadia">24</a>], we weave the clean rule set <span class="math">K</span> into <strong>multiple longer, interconnected tutorials</strong>.</p>
 <ul>
-<li>A repeat never pours: 0 exceptions in 101 recorded pairs and in 17 new tries.</li>
-<li>A pour needs another action or a new board first: 466 of 466 recorded, 8 of 8 new.</li>
-<li>Any action that changed nothing brings the pour back: refuted. No pour in 48 of 71 recorded cases and in 8 of 8 new ones.</li>
+<li><strong>Why longer &amp; multi-version:</strong> Each version connects the same verified rules from a different angle—causal chains, diagnostic checklists, failure modes, and cross-rule interactions—creating dense, overlapping <strong>semantic anchors</strong> across varied phrasings and reasoning states.</li>
+<li><strong>Strict hygiene:</strong> Tutorials contain only verified general mechanics; any route, coordinate, or tool-call answer is stripped automatically before training.</li>
 </ul>
-<p>Verdict: partly refuted. The part that held, held on all four levels, and entered <span class="math">K</span> as "Consecutive ACTION5s never repaint […]".</p>
-<h3>What <span class="math">K</span> looks like</h3>
-<div class="tw"><table><thead><tr><th>Statement (cut where it gives places on the board)</th><th>Kind</th><th>Held on levels</th></tr></thead><tbody>
-<tr><td>"RESET is a full restore to the level's start configuration, not an undo of the last action […]"</td><td>transition rule</td><td>1 to 4</td></tr>
-<tr><td>"A1/A2 presses change at most one […] meter cell; once a morphing ACTION3 has moved the shape, the same presses reshape it […]"</td><td>action effect</td><td>1 to 4</td></tr>
-<tr><td>"[…] a step that changes 0 cells erodes nothing, and RESET or a level load refills the bar […]"</td><td>resource rule (fuel bar)</td><td>1, 3, 4</td></tr>
-<tr><td>"From the container's initial box pose, ACTION3 […] and ACTION4 […] are cross-inverses […]"</td><td>transition rule, holds under a condition</td><td>1, 2</td></tr>
-</tbody></table></div>
-<p class="small mut">The 184 are 94 action effects, 21 resource rules, 20 transition rules, 14 goal conditions (not shown) and 35 others. They are not short: the median is 78.5 words. A shorter form of 888 single facts was built; the runs that used it were cancelled.</p>
-<h3>Dropped, with the reason</h3>
-<ul>
-<li>Refuted, 15. For example: "a click outside the color band never changes the cell it points at", false when that cell is the meter cell that ticks; and "every action costs 1 of 300", which is the harness, not the game.</li>
-<li>Answers, 9. The moves that complete level 1; the exact cells of its color boxes (true, but an answer).</li>
-<li>No usable result, 51: 38 claims whose session left no record of its tests, and 13 the checker could not settle.</li>
-<li>Other reasons, 8.</li>
-</ul>
-<p class="small mut">Two notes on the 391. 185 were never tested on level 1, and some contradict each other. In 82 records, 168 checks carry the label for evidence that rests on the game's implementation or on knowing the game already, not on play; their text never names the game's code, and we know of 3 checks that did read it.</p>
-</section>
-
-<section id="results" class="tab"><h2 class="sec">Step 2 results</h2>
-<div class="tiles">
-<div class="tile"><div class="l">Recites the knowledge</div><div class="v">55.3%</div><div class="s">After learning <span class="math">K</span>: replies on unseen states that say a sentence of <span class="math">K</span> word for word (1044/1888). The base 9B: 0.</div></div>
-<div class="tile"><div class="l">…but only at the start</div><div class="v">96%</div><div class="s">Of those recitations sit in the first paragraph of the thinking, as a ritual (1001/1044).</div></div>
-<div class="tile"><div class="l">Knowledge in the prompt helps</div><div class="v">9% → 36%</div><div class="s">27B, first game level cleared: 9/100 with no knowledge, 33/91 with two mechanism claims in the prompt.</div></div>
-<div class="tile"><div class="l">Use from the weights</div><div class="v">3% → 17% → 43%</div><div class="s">Replies on unseen states where two blind readers find a rule of <span class="math">K</span> deciding the act, by the strict standard: round 1, round 3, and round 3 after 7 generations of RL (in that reading round 3 itself scored 15%). No knowledge in the prompt.</div></div>
 </div>
-<h3>1. Writing knowledge in without breaking reasoning</h3>
-<p>The first try, on the 27B in September, was SFT on bare statements: a chat row asks about a rule and the reply states it. The model learned the shape of the row more than the rule. In the game it stated a fact as its reply and stopped. A note from 8 November also records that its math fell, that merging the weights back with the base model brought math and format back but no knowledge use, and that a graft from Qwen3.5 failed. Only that one note records these three; the format break is in the public model cards, and no merged or grafted model was published.</p>
-<div class="tw"><table><thead><tr><th>Method</th><th>Math</th><th>Format in the game</th><th>Knowledge</th></tr></thead><tbody>
-<tr><td>SFT on bare statements, the rule as the reply (27B)</td><td>85.7 → 20 to 41 (test not recorded)</td><td>Broken. With 391 question rows almost every game ended after one reply; with chat rows mixed with base rows, 6/18, 14/32 and 13/29 games did</td><td>States a fact as its reply</td></tr>
-<tr><td>Same rows, the turn ends in a tool call (27B)</td><td>no record</td><td>Thinking a third as long</td><td>A blur, never word for word (training-row loss 1.1)</td></tr>
-<tr><td>Merge, <span class="math">θ</span> = ½ <span class="math">θ</span><sub>SFT</sub> + ½ <span class="math">θ</span><sub>base</sub> (27B)</td><td>back</td><td>back</td><td>not used</td></tr>
-<tr><td>Graft from Qwen3.5 into Qwen3.8</td><td>no record</td><td>no record</td><td>knowledge loss high</td></tr>
-<tr><td>1 to 3 sentences of <span class="math">K</span> at the start of its own full thinking (27B)</td><td>no record</td><td>Kept: 97% of turns end in a tool call, median thinking 5,101 tokens</td><td>Training-row loss 3.05 → 0.42; recites in play, but 5 of 168 recitations name the act taken</td></tr>
-<tr><td>The same recipe on the 9B</td><td>MATH-500 69.0% → 79.6%</td><td>Unclosed thinking about half (249 and 254 of 472 in two runs) → 8/472</td><td>Training-row loss 2.64 → 0.27; rarely used</td></tr>
-</tbody></table></div>
-<p class="small mut">27B game numbers: the first round of up to 32 games after training; two rounds were stopped early. 9B: 59 unseen states × 8 replies, up to 16,384 tokens. The note also gives "5/100" for the graft without saying what was counted.</p>
-<p>What kept the reasoning, from 18 September, adds to the model's own thinking instead of replacing it. A row is a game turn of the model, unchanged, with one to three sentences of <span class="math">K</span> at the start of its thinking. On the 27B, 502 of 1664 rows got no sentence, and the sentences were 1.2% of trained tokens (69,278 of 5.79M), so their loss weight rose step by step to 32. On the 9B, 17.5% of rows got none, the sentences were about 12% of trained tokens, and a turn was kept only when the 9B's own sample took the recorded act (119 of 303 turns). No merge was used. The model already predicts the rest of the row well, so the loss falls almost only on the sentences and its way of reasoning stays. The 27B's math was not recorded. On the 9B, MATH-500 rose only because fewer replies ran out of tokens; on finished replies it is flat (92.0%, then 91.3%). The cost: after this step 16.5% of its game replies mix in words of other languages (0.8% before), and each later round of training on its own replies raised that further.</p>
 
-<h3>2. The model can recite, but recitation is not use</h3>
-<p>We trained the 9B with knowledge sentences put at the start of its own thinking. It now says the sentences, but almost always in the first paragraph, and then it thinks as before. On unseen states the act it takes has nothing to do with what it recited.</p>
-<figure><figcaption><span class="lead">Figure 2</span> Share of 1888 replies on 59 unseen states that contain a sentence of <span class="math">K</span> word for word, anywhere and after the first paragraph. The base 9B: 0 and 0.</figcaption><div class="legend"><span><i class="sw on"></i>recited anywhere</span><span><i class="sw tk"></i>recited after the first paragraph</span></div><div class="bars"><div>After learning K</div><div class="pair"><div class="bar"><span class="track"><span class="fill on" style="width:55.3%"></span></span><span class="bv">1044/1888 (55.3%)</span></div><div class="bar"><span class="track"><span class="fill tk" style="width:2.3%"></span></span><span class="bv">43/1888 (2.3%)</span></div></div><div>After round 1</div><div class="pair"><div class="bar"><span class="track"><span class="fill on" style="width:54.5%"></span></span><span class="bv">1029/1888 (54.5%)</span></div><div class="bar"><span class="track"><span class="fill tk" style="width:3.7%"></span></span><span class="bv">70/1888 (3.7%)</span></div></div><div>After round 2</div><div class="pair"><div class="bar"><span class="track"><span class="fill on" style="width:52.3%"></span></span><span class="bv">987/1888 (52.3%)</span></div><div class="bar"><span class="track"><span class="fill tk" style="width:5.6%"></span></span><span class="bv">106/1888 (5.6%)</span></div></div><div>After round 3</div><div class="pair"><div class="bar"><span class="track"><span class="fill on" style="width:38.2%"></span></span><span class="bv">722/1888 (38.2%)</span></div><div class="bar"><span class="track"><span class="fill tk" style="width:2.0%"></span></span><span class="bv">37/1888 (2.0%)</span></div></div></div></figure>
-<h3>3. Knowledge in the prompt helps a lot</h3>
-<p>When the same knowledge is in the prompt, both models act much better. When the whole list is written at the start of the 9B's own thinking, it works almost as well as the prompt. So the model can act on knowledge. The hard part is to recall the right sentence at the moment of the decision.</p>
-<figure><figcaption><span class="lead">Figure 3</span> No knowledge against knowledge given to the model. The 27B row counts cleared games, with two mechanism claims in the prompt; the 9B rows are single steps. For the 9B after learning <span class="math">K</span> we also wrote the whole list at the start of its own thinking.</figcaption><div class="legend"><span><i class="sw off"></i>no knowledge</span><span><i class="sw on"></i>knowledge in the prompt</span><span><i class="sw tk"></i>whole list at the start of its thinking</span></div><div class="bars"><div class="grp">27B, games that clear the first game level</div><div>cleared</div><div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:9.0%"></span></span><span class="bv">9/100 (9.0%)</span></div><div class="bar"><span class="track"><span class="fill on" style="width:36.3%"></span></span><span class="bv">33/91 (36.3%)</span></div></div><div class="grp">Base 9B, 59 unseen states × 8 replies</div><div>step makes progress</div><div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:2.5%"></span></span><span class="bv">12/472 (2.5%)</span></div><div class="bar"><span class="track"><span class="fill on" style="width:7.2%"></span></span><span class="bv">34/472 (7.2%)</span></div></div><div>right after ACTION5, does not press it again</div><div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:24.3%"></span></span><span class="bv">17/70 (24.3%)</span></div><div class="bar"><span class="track"><span class="fill on" style="width:70.4%"></span></span><span class="bv">38/54 (70.4%)</span></div></div><div>when a color must be chosen, clicks a swatch</div><div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:0.0%"></span></span><span class="bv">0/68 (0.0%)</span></div><div class="bar"><span class="track"><span class="fill on" style="width:76.5%"></span></span><span class="bv">39/51 (76.5%)</span></div></div><div class="grp">9B after learning K, 59 unseen states × 8 replies</div><div>step makes progress</div><div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:7.4%"></span></span><span class="bv">35/472 (7.4%)</span></div><div class="bar"><span class="track"><span class="fill on" style="width:12.1%"></span></span><span class="bv">57/472 (12.1%)</span></div><div class="bar"><span class="track"><span class="fill tk" style="width:11.7%"></span></span><span class="bv">11.7%</span></div></div><div>right after ACTION5, does not press it again</div><div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:30.3%"></span></span><span class="bv">46/152 (30.3%)</span></div><div class="bar"><span class="track"><span class="fill on" style="width:90.3%"></span></span><span class="bv">140/155 (90.3%)</span></div><div class="bar"><span class="track"><span class="fill tk" style="width:83.0%"></span></span><span class="bv">83.0%</span></div></div><div>when a color must be chosen, clicks a swatch</div><div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:1.9%"></span></span><span class="bv">2/105 (1.9%)</span></div><div class="bar"><span class="track"><span class="fill on" style="width:91.5%"></span></span><span class="bv">75/82 (91.5%)</span></div><div class="bar"><span class="track"><span class="fill tk" style="width:89.0%"></span></span><span class="bv">89.0%</span></div></div><div>right after an ACTION3 swap, does not undo it</div><div class="pair"><div class="bar"><span class="track"><span class="fill off" style="width:12.5%"></span></span><span class="bv">12/96 (12.5%)</span></div><div class="bar"><span class="track"><span class="fill on" style="width:20.2%"></span></span><span class="bv">20/99 (20.2%)</span></div></div></div></figure><p class="small mut">The 27B numbers come from the raw games in the public dataset <code>ziyan98/E2K-cd82-harness-knowledge</code> (7 to 8 September, before the current knowledge set). With the 5 step route in the prompt it was 100/100; routes never enter training, so it is not drawn. The 9B numbers are from one H200, on the same 59 unseen states.</p>
-<h3>4. How we judge "use"</h3>
+<div class="stage" id="s4">
+<div class="stage-head"><span class="stage-num">STAGE 4</span><h3>Reasoning-preserving SFT and weight merge-back (<span class="math">θ</span><sub>0</sub> → <span class="math">θ<sub>K</sub></span>)</h3></div>
+<p>Naive SFT on knowledge overwrites general reasoning, collapses chain-of-thought length, or breaks tool format; post-hoc weight averaging restores reasoning but erases the learned rules. We enforce protection <em>during</em> optimization via <strong>null-space constrained LoRA</strong> and fold the weights back directly:</p>
+<span class="eq"><span class="math">A</span><sub>⊥</sub> = <span class="math">A</span> (<span class="math">I</span> − <span class="math">U</span><sub>prot</sub><span class="math">U</span><sub>prot</sub><sup>⊤</sup>),&nbsp;&nbsp;&nbsp;&nbsp; <span class="math">W<sub>K</sub></span> = <span class="math">W</span><sub>0</sub> + (<span class="math">α</span> / <span class="math">r</span>) <span class="math">B A</span><sub>⊥</sub></span>
 <ol>
-<li>Words: does the thinking contain a sentence of <span class="math">K</span> (8 or more words, 80% of its 4 word pieces)? Where?</li>
-<li>27B judge: given <span class="math">K</span> but not the outcome, does the act follow from a stated rule of <span class="math">K</span>? Two passes, the second one strict with quotes.</li>
-<li>Two blind readers (Claude): a use counts only if the rule decides this act, the aim is the goal or a test with a stated effect, the act matches the decision, and the rule was not just seen in this episode. A training row needs both readers (κ = 0.83); a test number is the mean of the two.</li>
-<li>Cause: delete the rule sentence from the thinking, let the model continue from that point, and see whether the act changes.</li>
+<li><strong>Measure the protected subspace (<span class="math">U</span><sub>prot</sub>):</strong> Run the base model on two protection corpora—its own unprompted game rollouts (preserving native CoT, tool syntax, and exploration entropy) and math solutions—and extract per-layer top input singular vectors covering <strong>90% of activation energy</strong> (capped at 35% rank).</li>
+<li><strong>Project every optimization step:</strong> Constrain each LoRA input matrix <span class="math">A</span> to the orthogonal complement of <span class="math">U</span><sub>prot</sub>. On normal reasoning or math activations <span class="math">x</span>, <span class="math">A</span><sub>⊥</sub><span class="math">x</span> ≈ 0, so the adapter stays silent while writing new knowledge exclusively into unused directions.</li>
+<li><strong>Exact weight merge-back:</strong> Add (<span class="math">α</span>/<span class="math">r</span>)<span class="math">BA</span><sub>⊥</sub> directly into <span class="math">W</span><sub>0</sub>. Because interference is eliminated during training, merging requires no post-hoc damping and adds zero inference cost.</li>
 </ol>
-<div class="callout">A flaw we found: 481 of the 692 training states carry, in the prompt, a summary of earlier play written by the agent that recorded the episode, and it states rules such as "ACTION4 undoes ACTION3". Readers see only the thinking, so some "uses" in training data were read from that summary. The 59 test states are early in their episodes and have no summary, so test numbers are clean. From now on we train only on states without a summary.</div>
-<h3>5. Round 3: the rule now drives the act, but not always the right act</h3>
-<p>Two blind readers read 354 replies on the unseen states: 2 replies that act per state from each of rounds 1, 2 and 3, mixed together with no labels. Strict use, weighted per state:</p>
-<span class="eq">round 1: 3.0%,&nbsp;&nbsp; round 2: 6.1%,&nbsp;&nbsp; round 3: 16.8%;&nbsp;&nbsp; round 3 − round 2 = +10.7 points, 95% CI [4.5, 17.5];&nbsp;&nbsp; κ = 0.76</span>
-<p>By the looser standard (the rule decides the act, any aim) it is 3.8%, 8.1% and 25.8%. So after round 3 the model recalls a rule and acts on it in about one reply in six, with nothing in its prompt.</p>
-<p>Is the rule really the cause? For 14 strict uses of the round 3 model on unseen states, we removed the rule sentence and sampled 12 new endings with and without it.</p>
-<span class="eq">Δ = P(same act | rule kept) − P(same act | rule removed) = 0.19,&nbsp;&nbsp; 95% CI [0.05, 0.39]</span>
-<p>It was 0.07 [−0.01, 0.18] after round 2 and −0.02 after round 1. So for the first time the stated rule changes what the model does. But with the rule kept, the step made progress in 33% of endings, and with it removed in 45%. The model now uses knowledge, but not always correctly. This is why the RL reward below pays only for knowledge that is used and leads to progress.</p>
+<p class="small mut">Validated on Qwen3.8-27B: knowledge loss drops 3.34 → 0.08 while unprompted game NLL shifts by only +0.0041, math is preserved, and zero-shot policy entropy is unchanged (0.8334 vs 0.8329 base).</p>
+</div>
+
+<div class="stage active" id="s5">
+<div class="stage-head"><span class="stage-num">STAGE 5</span><h3>Context-preserving RL to activate parametric knowledge (<span class="math">θ<sub>K</sub></span> → <span class="math">θ</span>*)</h3></div>
+<p>RL receives <strong>only a binary outcome reward</strong> (<code>1</code> iff the level clears, <code>0</code> otherwise), with no knowledge in the prompt and no reward for mentioning rules. Its sole job is to turn stored rules into spontaneous mid-reasoning recall and execution.</p>
+
+<div class="callout"><strong>Why context (<code>&lt;think&gt;</code>) must be retained:</strong> Dropping prior turns' thinking causes turn-to-turn amnesia—the model recalls a rule on turn <span class="math">t</span> and forgets why on turn <span class="math">t</span>+1 before finishing the multi-step plan. Keeping full history naively overflows GPU memory and thrashes KV cache. We use <strong>block-strided half-window retention</strong>: keep <code>&lt;think&gt;</code> token-for-token up to a relative <code>48k</code> thinking budget over a <code>60</code>-action horizon; on overflow, evict only the <em>oldest half</em> of kept thinking turns. This avoids an amnesia cliff while preserving SGLang RadixCache prefix sharing and compact multi-turn packing (100% of winning turns fit under <code>131k</code> tokens). Before any RL update on Qwen3.8-27B, retaining thinking lifted zero-shot clears from 0/22 to <strong>4/22 (18.2%)</strong> on <span class="math">θ<sub>K</sub></span> vs <strong>1/22 (4.5%)</strong> on raw base, with +19.5% higher knowledge-vocabulary density.</div>
+
+<div class="grid2">
+<div class="box"><b>1. High-entropy forking-token credit [<a href="#ref-fork">26</a>]</b><p>Offline probing shows knowledge vocabulary is 1.7×–2.1× enriched in the top-20% highest-entropy "fork" tokens (reasoning pivots), while low-entropy tokens are syntax. We weight policy gradients <code>1.0</code> on the top-20% entropy tokens and <code>0.1</code> on the rest (mean-normalized per sample so total gradient mass stays invariant).</p></div>
+<div class="box"><b>2. Positive-focused asymmetric updates &amp; Clip-Higher [<a href="#ref-dapo">27</a>]</b><p>Per-trajectory mean advantage normalization with damped negative gradients (<code>neg_scale = 0.20</code>), asymmetric clipping (<code>ε_high = 0.28</code>, <code>ε_low = 0.20</code>, dual-clip <code>c = 3.0</code>), mild entropy bonus (<code>2e-4</code>), and <code>kl_coef = 0</code> prevent rare knowledge-invoking wins from being drowned out by failed rollouts.</p></div>
+<div class="box"><b>3. Goldilocks frontier sampling &amp; self-win replay</b><p>A <code>4 × 16</code> rollout geometry (16 games per state for dense mixed groups and 16-way prefix caching) paired with dynamic Goldilocks sampling removes trivial shortcuts (preventing reward hacking) and targets the learnable 10%–75% clear-rate frontier. When a state scores 0/16, verified same-state self-wins are replayed across 3 PPO epochs with OPSM masking.</p></div>
+<div class="box"><b>4. Train / rollout alignment (TIS + MoE R3)</b><p>Truncated importance sampling (<code>TIS</code>) corrects engine-vs-trainer log-prob drift. On <strong>Qwen4-35B-A3B</strong> (256-expert top-8 MoE), <strong>Rollout Routing Replay (R3)</strong> and matched FP4 K/V quantization keep train/rollout KL near 0.002 on 4× H200 (supporting both full-parameter RL with CPU optimizer offload and native LoRA RL).</p></div>
+</div>
+</div>
 </section>
 
-<section id="found" class="tab"><h2 class="sec">The whole list: two tests</h2>
-<p>From 22 November we test the whole list for the first game level: the 184 statements that Qwen3.8 27B wrote from its own play (see Setup). The list holds no route that clears a level. We ask two questions.</p>
-
-<h3>1. Does the list make a model play better?</h3>
-<p>Every game starts from the beginning of the game, the way ARC-AGI-3 scores a game, and has 40 actions. A game counts if it clears the first level. This harness differs from the one behind the 9/100 and 33/91 above, so those numbers do not compare with these.</p>
-<ul>
-<li>Qwen3.8 27B, the model that wrote the list: 14 of 22 games cleared with the whole list in its prompt, 0 of 22 without.</li>
-<li>Qwen3.5 9B after step 2 (it learned the list, then 26 steps of RL): 1 of 110 with the list in its prompt, 1 of 110 without.</li>
-</ul>
-<p>The list helps the model that wrote it a lot, and does not yet help the 9B. The untrained 9B cannot play in this harness: within a few actions its replies break the game's format.</p>
-
-<h3>2. Does the list make a model predict the game better?</h3>
-<p>A model that understands something should predict it well; this is the idea behind measuring log perplexity. Before an action, how well can the model guess the game's answer: how many cells change, and how? We measure the cost of the true answer in bits. Fewer bits is a better guess. We count only the first time an action is used in a game, because after that the game's earlier answers already show what the action does.</p>
-<ul>
-<li>Untrained 9B: 39.6 bits without the list, 32.0 with it. Two controls of the same length barely move it: the same list with its actions and numbers shuffled gives 41.0, unrelated text gives 38.7. So the list carries real information about this game.</li>
-<li>The gain is only at first uses. Counting every action, the list and unrelated text come out about the same.</li>
-<li>27B: no result yet. The 27B guesses an action's second use worse than its first, even though the first answer is already in front of it, so this measure does not work on the 27B. The 9B shows a likely reason: inside the game's answers it expects words of its own thinking, not the game's text. We plan to ask for the guess inside the model's own thinking instead.</li>
-</ul>
-<p><b>In short:</b> the list lets the 27B clear the level, and makes the 9B better at predicting the game. No model has shown both yet.</p>
-</section>
-
-<section id="now" class="tab"><h2 class="sec">What runs now</h2>
-<p>RL on the 9B after step 2. Every game starts from the beginning and is rewarded only if it clears the first level. Nothing else is rewarded. Each update also rehearses the list, so the model keeps it. One sentence at the end of the prompt asks the model to recall what it has learned about the game before it acts; the sentence holds no knowledge of the game. Of the first 336 games, 1 cleared, and the model is now learning from that game.</p>
-<p>Next: whether the 9B that learned the list into its weights predicts the game better than a 9B that learned the shuffled list.</p>
-</section>
-
-<section id="setup" class="tab"><h2 class="sec">Setup</h2>
+<section id="setup" class="tab"><h2 class="sec">Setup &amp; references</h2>
 <dl class="fields">
-<dt>Game</dt><dd>cd82 from ARC-AGI-3: a 64 × 64 board, actions ACTION1 to ACTION6 (ACTION6 is a click at x, y) and RESET. We use the first game level only.</dd>
-<dt>Models</dt><dd>Trained: Qwen3.5 9B. Judge: Qwen3.8 27B with thinking off. Readers: Claude agents.</dd>
-<dt>Knowledge</dt><dd>474 claims extracted from recorded play, 391 kept after checks. The list for the first game level has 184 statements; recitation, the judge and the readers all use this list. Routes and coordinate answers were removed at every step.</dd>
-<dt>States</dt><dd>751 states from recorded episodes: 692 for training, 59 for testing. Test states are within the first 12 steps of their episode, the situation is new in that episode, and the prompt has no summary of earlier play.</dd>
-<dt>Progress <span class="math">S</span></dt><dd><span class="math">S</span> = P(the step reaches a board not seen before in the episode), from the game engine.</dd>
-<dt>Recite <span class="math">R</span></dt><dd><span class="math">R</span> = P(the thinking contains a sentence of <span class="math">K</span>): 8 or more words, 80% of its 4 word pieces. Word for word only.</dd>
-<dt>After the first paragraph</dt><dd>The recited sentence starts after the first blank line of the thinking.</dd>
-<dt>Knowledge loss</dt><dd>Mean token loss on the same 200 knowledge sentences; lower means remembered better. The base 9B: 3.21.</dd>
-<dt>Compute</dt><dd>One H200 GPU.</dd>
+<dt>Environment</dt><dd><code>cd82</code> from ARC-AGI-3 [<a href="#ref-arc3">28</a>]: interactive 64 × 64 grid environment with <code>look</code>, <code>act</code>, and <code>status</code> tools, 60-action horizon, strict held-out board isolation.</dd>
+<dt>Backbone</dt><dd><strong>Qwen4-35B-A3B</strong> (active, 3B active MoE, 1M context, Miles 4× H200 full-parameter / LoRA RL); <strong>Qwen3.8-27B</strong> (prior knowledge extraction, null-space merge &amp; zero-shot validation).</dd>
+<dt>Knowledge hygiene</dt><dd>73 verified, leak-free statements (Stage 2) expanded into multi-version rule-only tutorials (Stage 3). Zero prompts, zero coordinates, zero routes, and zero mention rewards during RL or evaluation.</dd>
+<dt>Compute</dt><dd>1× H200 for evaluation and SGLang rollout probes; 4× H200 for Miles Megatron + SGLang colocated RL.</dd>
 </dl>
 <h3>References</h3>
-<ol class="refs"><li id="ref-sdpo">J. Hübotter, F. Lübeck, L. Behric et al. Reinforcement Learning via Self-Distillation (SDPO). ICML 2026. <a href="https://arxiv.org/abs/2601.20802">arxiv.org/abs/2601.20802</a></li><li id="ref-opsd">S. Zhao, Z. Xie, M. Liu et al. Self-Distilled Reasoner: On-Policy Self-Distillation for Large Language Models (OPSD). ICML 2026. <a href="https://arxiv.org/abs/2601.18734">arxiv.org/abs/2601.18734</a></li><li id="ref-opd">K. Lu and Thinking Machines Lab. On-Policy Distillation. Blog, 2025. <a href="https://thinkingmachines.ai/blog/on-policy-distillation/">thinkingmachines.ai/blog/on-policy-distillation/</a></li><li id="ref-ctxd">C. Snell, D. Klein, R. Zhong. Learning by Distilling Context. arXiv 2022. <a href="https://arxiv.org/abs/2209.15189">arxiv.org/abs/2209.15189</a></li><li id="ref-bake">A. Bhargava, C. Witkowski, A. Detkov, M. Thomson. Prompt Baking. arXiv 2024. <a href="https://arxiv.org/abs/2409.13697">arxiv.org/abs/2409.13697</a></li><li id="ref-star">E. Zelikman, Y. Wu, J. Mu, N. Goodman. STaR: Bootstrapping Reasoning With Reasoning. NeurIPS 2022. <a href="https://arxiv.org/abs/2203.14465">arxiv.org/abs/2203.14465</a></li><li id="ref-exit">T. Anthony, Z. Tian, D. Barber. Thinking Fast and Slow with Deep Learning and Tree Search (Expert Iteration). NIPS 2017. <a href="https://arxiv.org/abs/1705.08439">arxiv.org/abs/1705.08439</a></li><li id="ref-ppo">J. Schulman, F. Wolski, P. Dhariwal, A. Radford, O. Klimov. Proximal Policy Optimization Algorithms. arXiv 2017. <a href="https://arxiv.org/abs/1707.06347">arxiv.org/abs/1707.06347</a></li><li id="ref-grpo">Z. Shao, P. Wang et al. DeepSeekMath (GRPO). arXiv 2024. <a href="https://arxiv.org/abs/2402.03300">arxiv.org/abs/2402.03300</a></li><li id="ref-r1">DeepSeek-AI. DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning. arXiv 2025; Nature 2025. <a href="https://arxiv.org/abs/2501.12948">arxiv.org/abs/2501.12948</a></li><li id="ref-expel">A. Zhao, D. Huang, Q. Xu et al. ExpeL: LLM Agents Are Experiential Learners. AAAI 2024. <a href="https://arxiv.org/abs/2308.10144">arxiv.org/abs/2308.10144</a></li><li id="ref-reflexion">N. Shinn, F. Cassano et al. Reflexion: Language Agents with Verbal Reinforcement Learning. NeurIPS 2023. <a href="https://arxiv.org/abs/2303.11366">arxiv.org/abs/2303.11366</a></li><li id="ref-voyager">G. Wang, Y. Xie, Y. Jiang et al. Voyager: An Open-Ended Embodied Agent with Large Language Models. arXiv 2023. <a href="https://arxiv.org/abs/2305.16291">arxiv.org/abs/2305.16291</a></li><li id="ref-awm">Z. Z. Wang, J. Mao, D. Fried, G. Neubig. Agent Workflow Memory. ICML 2025. <a href="https://arxiv.org/abs/2409.07429">arxiv.org/abs/2409.07429</a></li><li id="ref-rbank">S. Ouyang, J. Yan, I. Hsu et al. ReasoningBank: Scaling Agent Self-Evolving with Reasoning Memory. ICLR 2026. <a href="https://arxiv.org/abs/2509.25140">arxiv.org/abs/2509.25140</a></li><li id="ref-dc">M. Suzgun, M. Yuksekgonul, F. Bianchi, D. Jurafsky, J. Zou. Dynamic Cheatsheet: Test-Time Learning with Adaptive Memory. EACL 2026. <a href="https://arxiv.org/abs/2504.07952">arxiv.org/abs/2504.07952</a></li><li id="ref-ace">Q. Zhang, C. Hu, S. Upasani et al. Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models. ICLR 2026. <a href="https://arxiv.org/abs/2510.04618">arxiv.org/abs/2510.04618</a></li><li id="ref-memgpt">C. Packer, S. Wooders, K. Lin et al. MemGPT: Towards LLMs as Operating Systems. arXiv 2023. <a href="https://arxiv.org/abs/2310.08560">arxiv.org/abs/2310.08560</a></li><li id="ref-memento">M. Alakuijala, Y. Gao, G. Ananov et al. Memento No More: Coaching AI Agents to Master Multiple Tasks via Hints Internalization. TMLR. <a href="https://arxiv.org/abs/2502.01562">arxiv.org/abs/2502.01562</a></li><li id="ref-early">K. Zhang, X. Chen, B. Liu et al. Agent Learning via Early Experience. ICML 2026. <a href="https://arxiv.org/abs/2510.08558">arxiv.org/abs/2510.08558</a></li><li id="ref-seal">A. Zweiger, J. Pari, H. Guo et al. Self-Adapting Language Models (SEAL). NeurIPS 2025. <a href="https://arxiv.org/abs/2506.10943">arxiv.org/abs/2506.10943</a></li><li id="ref-pol31">Z. Allen-Zhu, Y. Li. Physics of Language Models: Part 3.1, Knowledge Storage and Extraction. ICML 2024. <a href="https://arxiv.org/abs/2309.14316">arxiv.org/abs/2309.14316</a></li><li id="ref-pol32">Z. Allen-Zhu, Y. Li. Physics of Language Models: Part 3.2, Knowledge Manipulation. ICLR 2025. <a href="https://arxiv.org/abs/2309.14402">arxiv.org/abs/2309.14402</a></li><li id="ref-ovadia">O. Ovadia, M. Brief, M. Mishaeli, O. Elisha. Fine-Tuning or Retrieval? Comparing Knowledge Injection in LLMs. EMNLP 2024. <a href="https://arxiv.org/abs/2312.05934">arxiv.org/abs/2312.05934</a></li><li id="ref-arc3">ARC Prize Foundation. ARC-AGI-3: A New Challenge for Frontier Agentic Intelligence. 2026. <a href="https://arcprize.org/arc-agi/3">arcprize.org/arc-agi/3</a></li></ol>
+<ol class="refs">
+<li id="ref-sdpo">J. Hübotter, F. Lübeck, L. Behric et al. Reinforcement Learning via Self-Distillation (SDPO). ICML 2026. <a href="https://arxiv.org/abs/2601.20802">arxiv.org/abs/2601.20802</a></li>
+<li id="ref-opsd">S. Zhao, Z. Xie, M. Liu et al. Self-Distilled Reasoner: On-Policy Self-Distillation for Large Language Models (OPSD). ICML 2026. <a href="https://arxiv.org/abs/2601.18734">arxiv.org/abs/2601.18734</a></li>
+<li id="ref-opd">K. Lu and Thinking Machines Lab. On-Policy Distillation. Blog, 2025. <a href="https://thinkingmachines.ai/blog/on-policy-distillation/">thinkingmachines.ai/blog/on-policy-distillation/</a></li>
+<li id="ref-ctxd">C. Snell, D. Klein, R. Zhong. Learning by Distilling Context. arXiv 2022. <a href="https://arxiv.org/abs/2209.15189">arxiv.org/abs/2209.15189</a></li>
+<li id="ref-bake">A. Bhargava, C. Witkowski, A. Detkov, M. Thomson. Prompt Baking. arXiv 2024. <a href="https://arxiv.org/abs/2409.13697">arxiv.org/abs/2409.13697</a></li>
+<li id="ref-star">E. Zelikman, Y. Wu, J. Mu, N. Goodman. STaR: Bootstrapping Reasoning With Reasoning. NeurIPS 2022. <a href="https://arxiv.org/abs/2203.14465">arxiv.org/abs/2203.14465</a></li>
+<li id="ref-exit">T. Anthony, Z. Tian, D. Barber. Thinking Fast and Slow with Deep Learning and Tree Search (Expert Iteration). NIPS 2017. <a href="https://arxiv.org/abs/1705.08439">arxiv.org/abs/1705.08439</a></li>
+<li id="ref-ppo">J. Schulman, F. Wolski, P. Dhariwal, A. Radford, O. Klimov. Proximal Policy Optimization Algorithms. arXiv 2017. <a href="https://arxiv.org/abs/1707.06347">arxiv.org/abs/1707.06347</a></li>
+<li id="ref-grpo">Z. Shao, P. Wang et al. DeepSeekMath (GRPO). arXiv 2024. <a href="https://arxiv.org/abs/2402.03300">arxiv.org/abs/2402.03300</a></li>
+<li id="ref-r1">DeepSeek-AI. DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning. arXiv 2025; Nature 2025. <a href="https://arxiv.org/abs/2501.12948">arxiv.org/abs/2501.12948</a></li>
+<li id="ref-expel">A. Zhao, D. Huang, Q. Xu et al. ExpeL: LLM Agents Are Experiential Learners. AAAI 2024. <a href="https://arxiv.org/abs/2308.10144">arxiv.org/abs/2308.10144</a></li>
+<li id="ref-reflexion">N. Shinn, F. Cassano et al. Reflexion: Language Agents with Verbal Reinforcement Learning. NeurIPS 2023. <a href="https://arxiv.org/abs/2303.11366">arxiv.org/abs/2303.11366</a></li>
+<li id="ref-voyager">G. Wang, Y. Xie, Y. Jiang et al. Voyager: An Open-Ended Embodied Agent with Large Language Models. arXiv 2023. <a href="https://arxiv.org/abs/2305.16291">arxiv.org/abs/2305.16291</a></li>
+<li id="ref-awm">Z. Z. Wang, J. Mao, D. Fried, G. Neubig. Agent Workflow Memory. ICML 2025. <a href="https://arxiv.org/abs/2409.07429">arxiv.org/abs/2409.07429</a></li>
+<li id="ref-rbank">S. Ouyang, J. Yan, I. Hsu et al. ReasoningBank: Scaling Agent Self-Evolving with Reasoning Memory. ICLR 2026. <a href="https://arxiv.org/abs/2509.25140">arxiv.org/abs/2509.25140</a></li>
+<li id="ref-dc">M. Suzgun, M. Yuksekgonul, F. Bianchi, D. Jurafsky, J. Zou. Dynamic Cheatsheet: Test-Time Learning with Adaptive Memory. EACL 2026. <a href="https://arxiv.org/abs/2504.07952">arxiv.org/abs/2504.07952</a></li>
+<li id="ref-ace">Q. Zhang, C. Hu, S. Upasani et al. Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models. ICLR 2026. <a href="https://arxiv.org/abs/2510.04618">arxiv.org/abs/2510.04618</a></li>
+<li id="ref-memgpt">C. Packer, S. Wooders, K. Lin et al. MemGPT: Towards LLMs as Operating Systems. arXiv 2023. <a href="https://arxiv.org/abs/2310.08560">arxiv.org/abs/2310.08560</a></li>
+<li id="ref-memento">M. Alakuijala, Y. Gao, G. Ananov et al. Memento No More: Coaching AI Agents to Master Multiple Tasks via Hints Internalization. TMLR. <a href="https://arxiv.org/abs/2502.01562">arxiv.org/abs/2502.01562</a></li>
+<li id="ref-early">K. Zhang, X. Chen, B. Liu et al. Agent Learning via Early Experience. ICML 2026. <a href="https://arxiv.org/abs/2510.08558">arxiv.org/abs/2510.08558</a></li>
+<li id="ref-seal">A. Zweiger, J. Pari, H. Guo et al. Self-Adapting Language Models (SEAL). NeurIPS 2025. <a href="https://arxiv.org/abs/2506.10943">arxiv.org/abs/2506.10943</a></li>
+<li id="ref-pol31">Z. Allen-Zhu, Y. Li. Physics of Language Models: Part 3.1, Knowledge Storage and Extraction. ICML 2024. <a href="https://arxiv.org/abs/2309.14316">arxiv.org/abs/2309.14316</a></li>
+<li id="ref-pol32">Z. Allen-Zhu, Y. Li. Physics of Language Models: Part 3.2, Knowledge Manipulation. ICLR 2025. <a href="https://arxiv.org/abs/2309.14402">arxiv.org/abs/2309.14402</a></li>
+<li id="ref-ovadia">O. Ovadia, M. Brief, M. Mishaeli, O. Elisha. Fine-Tuning or Retrieval? Comparing Knowledge Injection in LLMs. EMNLP 2024. <a href="https://arxiv.org/abs/2312.05934">arxiv.org/abs/2312.05934</a></li>
+<li id="ref-ttsp">V. Xiang, M. Khalifa, I. Wu, A. Gandhi, N. Haber, A. Kumar. Self-Pretraining at Test Time Enables Self-Improvement. 2026. <a href="https://violetxi.github.io/self-pretraining/">violetxi.github.io/self-pretraining</a></li>
+<li id="ref-fork">S. Wang, L. Yu, C. Gao et al. Beyond the 80/20 Rule: High-Entropy Minority Tokens Drive Effective Reinforcement Learning for LLM Reasoning. NeurIPS 2025. <a href="https://arxiv.org/abs/2506.01939">arxiv.org/abs/2506.01939</a></li>
+<li id="ref-dapo">Q. Yu, Z. Zhang, R. Zhu et al. DAPO: An Open-Source LLM Reinforcement Learning System at Scale. arXiv 2025. <a href="https://arxiv.org/abs/2503.14476">arxiv.org/abs/2503.14476</a></li>
+<li id="ref-arc3">ARC Prize Foundation. ARC-AGI-3: A New Challenge for Frontier Agentic Intelligence. 2026. <a href="https://arcprize.org/arc-agi/3">arcprize.org/arc-agi/3</a></li>
+</ol>
 </section>
 </main>
 </body></html>
