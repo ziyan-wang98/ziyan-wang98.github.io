@@ -4,65 +4,135 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>StratModel-Bench · From papers to knowledge graphs</title>
-<meta name="description" content="We turn game theory papers into graphs of who decides what and what they know. See an example from Ferry Escort.">
-<style>
-:root { color-scheme: light; --ink: #18282f; --muted: #485b61; --rule: #d5dfe0; --accent: #a73c1e; --green: #136c62 }
-* { box-sizing: border-box }
-body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.55 system-ui, sans-serif }
-main { width: min(100% - 44px, 860px); margin: 0 auto; padding: clamp(30px, 7vh, 76px) 0 44px }
-header, figcaption, footer { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap }
-header { border-bottom: 1px solid var(--rule); padding-bottom: 17px; font-weight: 680; letter-spacing: -.025em }
-header span, .label { color: var(--muted); font: 600 12px/1.45 ui-monospace, monospace; letter-spacing: .07em; text-transform: uppercase }
-h1 { margin: 46px 0 16px; font: 500 clamp(38px, 5.2vw, 56px)/1.06 Georgia, serif; letter-spacing: -.042em; text-wrap: balance }
-p { max-width: 740px; margin: 0; color: var(--muted); font-size: clamp(17px, 2.3vw, 20px); text-wrap: pretty }
-figure { margin: 36px 0 30px; padding: clamp(18px, 4vw, 32px); border: 1px solid var(--rule); border-radius: 12px; background: #f7f9f8 }
-figcaption { font-size: 19px; font-weight: 650; letter-spacing: -.02em }
-a { color: var(--muted); font-size: 14px; font-weight: 450; letter-spacing: normal; text-underline-offset: 3px }
-a:hover { color: var(--accent) }
-.graph { display: grid; grid-template-columns: .75fr 2.15fr; align-items: stretch; gap: 14px 0; margin: 30px 0 6px }
-.actor, .value { display: grid; place-items: center; padding: 16px; border-radius: 7px; font-weight: 590; text-align: center }
-.actor { grid-row: span 3; align-self: stretch; background: var(--ink); color: white; font-size: 20px; padding-block: 23px }
-.edge { display: grid; grid-template-columns: minmax(126px, .58fr) 1fr; align-items: center }
-.link { display: flex; align-items: center; position: relative; color: var(--muted); font-size: 15px; gap: 8px; justify-content: center }
-.link::before, .link::after { content: ""; height: 1px; flex: 1; background: #809499 }
-.link i { position: absolute; right: 1px; border: solid #637e83; border-width: 1.5px 1.5px 0 0; width: 7px; height: 7px; transform: rotate(45deg) }
-
-.value { background: #e2f1ed; color: #125e55; line-height: 1.3; min-height: 68px }
-.output { background: #fae9df; color: var(--accent) }
-footer { justify-content: flex-start; font-size: 15px; color: var(--muted) }
-.label { color: var(--accent) }
-@media(max-width: 680px) {
-  main { width: min(100% - 32px, 520px) }
-  h1 { margin-top: 32px }
-  header { font-size: 15px }
-  header span { font-size: 10px }
-  figure { margin-top: 26px; padding: 18px 15px }
-  .graph { grid-template-columns: 1fr; margin-top: 22px; gap: 11px }
-  .actor { grid-row: auto; font-size: 17px; padding: 13px }
-  .edge { grid-template-columns: minmax(85px, .53fr) 1fr }
-  .link { font-size: 14px; gap: 6px; justify-content: flex-start }
-  .link::before { display: none }
-  .value { font-size: 15px; padding: 11px; min-height: 55px }
-  footer { display: grid; gap: 5px }
-}
-</style>
+<meta name="description" content="How StratModel-Bench turns a decision in a game theory paper into a knowledge graph. Trace a bank run example and explore eight graphs.">
+<title>StratModel-Bench · From a paper to a knowledge graph</title>
+<link rel="stylesheet" href="report.css">
+<script defer src="graphs.js"></script>
+<script defer src="explore.js"></script>
 </head>
 <body>
-<main>
-<header>StratModel-Bench <span>8 papers mapped</span></header>
-<h1>From papers to knowledge graphs</h1>
-<p>We focus on one decision per paper. A language model maps who decides and what they know, then checks each link against the text.</p>
-<figure>
-  <figcaption>Ferry Escort <a href="https://doi.org/10.1613/jair.4027">Fang, Jiang &amp; Tambe (2013) ↗</a></figcaption>
-  <div class="graph">
-    <div class="actor">The attacker</div>
-    <div class="edge"><span class="link">sees<i></i></span><span class="value">the ferry schedule</span></div>
-    <div class="edge"><span class="link">knows<i></i></span><span class="value">how likely each patrol plan is</span></div>
-    <div class="edge"><span class="link">chooses<i></i></span><span class="value output">a ferry and a time</span></div>
+<header class="mast">
+ <a class="brand" href="#top"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M6 16 23 6M6 16l17 10" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="6" cy="16" r="5" fill="currentColor"/><circle cx="23" cy="6" r="5" fill="#147663"/><circle cx="23" cy="26" r="5" fill="#bc512d"/></svg>StratModel-Bench</a>
+ <nav aria-label="Sections"><a href="#method">Framework</a><a href="#example">Worked example</a><a href="#graphs">Explore 8 graphs ↓</a></nav>
+</header>
+<main id="top">
+ <div class="intro">
+  <h1>From a paper to a knowledge graph</h1>
+  <p>Who makes a decision, and what do they know at that moment? We turn a game theory paper into a graph that separates <em>what the player sees</em> from <em>what the model uses</em>.</p>
+ </div>
+
+ <section id="method" aria-labelledby="how">
+  <h2 id="how"><span class="num">01</span>How the framework works</h2>
+  <ol class="steps">
+   <li>
+    <div class="stage">PDF · Python + pypdf</div>
+    <h3>Index the paper</h3>
+    <p>Split each page into numbered passages. Every link we draw must point back to at least one passage.</p>
+   </li>
+   <li>
+    <div class="stage">GPT-6.3 Astra · Pass 1</div>
+    <h3>Propose links</h3>
+    <p>Pick one player and one decision. Write each claim as <b>subject → relation → object</b>. Mark it before, at or after the choice.</p>
+   </li>
+   <li>
+    <div class="stage">GPT-6.3 Astra · Pass 2</div>
+    <h3>Check the evidence</h3>
+    <p>A fresh session reads the claim and nearby text without the first answer’s reasoning. It checks the player, timing and direction.</p>
+   </li>
+   <li>
+    <div class="stage">Python · JSON + GraphML</div>
+    <h3>Build the graph</h3>
+    <p>Turn each unique name into a node. Draw supported links as arrows. Keep uncertain and rejected claims in the review log.</p>
+   </li>
+  </ol>
+  <details class="rules">
+   <summary>What exactly goes into each model call?</summary>
+   <div class="rulebody calls">
+    <p><b>First call.</b> The model reads numbered text. We ask for one decision under one set of assumptions, around 9–15 candidate links and 1–4 source IDs per link. The same instructions apply to every paper.</p>
+    <p><b>Between calls.</b> Python checks that the IDs exist, the relation names are valid and the player has a choice in the graph. It shuffles the claims and pairs each with the cited text and adjacent passages.</p>
+    <p><b>Second call.</b> A new session of the same model labels each claim supported, uncertain or rejected. For example, a bidder might receive an offer now but learn the final payment later. Timing changes which facts count.</p>
+   </div>
+  </details>
+  <details class="rules">
+   <summary>How do we decide what a player knows?</summary>
+   <div class="rulebody">
+    <p>First confirm that this player makes this decision. Then look only at links for that player <strong>before</strong> the choice.</p>
+    <div class="ruleset">
+     <div><b>Count as prior information</b><code>ENDOWED · RECEIVES</code>The paper explicitly gives the player a fact or says they receive a signal.</div>
+     <div><b>Keep separate</b><code>DISPLAY · LOOKUP · EXCLUDES</code>A screen can show a fact, a player may be able to look it up, or the paper may rule out access. Each has its own label.</div>
+     <div><b>Describe the game</b><code>CHOOSES · PRECEDES · AFFECTS<br>REQUIRES · LAW · PAYOFF</code>These links record actions, order, dependencies, formulas and payoffs. They do not establish what a player saw.</div>
+    </div>
+    <p>If the evidence conflicts, we leave the fact out of the player’s information. An empty answer means the graph has insufficient evidence. We make no claim about a real person’s memory.</p>
+   </div>
+  </details>
+ </section>
+
+ <section id="example" aria-labelledby="example-title">
+  <h2 id="example-title"><span class="num">02</span>Worked example <span class="slash">/</span> Bank runs</h2>
+  <p class="lead">A depositor decides whether to withdraw early. Does the depositor know the true state of the economy?</p>
+  <div class="worked">
+   <div class="passage">
+    <div class="eyebrow">Source · PDF p. 8</div>
+    <blockquote>“at the beginning of period 1, each agent receives a <mark>private signal</mark> regarding the fundamentals of the economy.”</blockquote>
+    <div class="equation" aria-label="Private signal equals the economic state plus noise"><span><i>θᵢ</i>Signal</span><b>=</b><span><i>θ</i>True state</span><b>+</b><span><i>εᵢ</i>Noise</span></div>
+    <a class="cite" href="https://fnce.wharton.upenn.edu/profile/itayg/#:~:text=Demand%20Deposit%20Contracts%20and%20the%20Probability%20of%20Bank%20Runs">Goldstein &amp; Pauzner (2005) · Author’s copy ↗</a>
+   </div>
+   <div class="trace">
+    <div class="eyebrow">Three links from the paper</div>
+    <div class="triple"><b>Depositor</b><span>receives</span><b>Private signal</b></div>
+    <div class="triple"><b>Depositor</b><span>cannot see</span><b>True state</b></div>
+    <div class="triple"><b>Private signal</b><span>follows</span><b>θᵢ = θ + εᵢ</b></div>
+    <p>The equation uses the true state. The depositor sees only a noisy estimate.</p>
+    <a class="cite" id="bank-link" href="?paper=deposit#graphs">Open the bank run graph ↓</a>
+   </div>
   </div>
-</figure>
-<footer><span class="label">In development</span> User simulation, agent conversations and evaluation.</footer>
+  <details class="rules">
+   <summary>Trace one link from the PDF to the data file</summary>
+   <div class="rulebody trace-body">
+    <div><p>Passage <strong>8.6</strong> gives the recipient and timing. Passage <strong>8.12</strong> defines the signal. The second pass confirms both, so Python adds one <code>RECEIVES</code> arrow.</p><p>Each ID is a PDF page number followed by a passage number on that page. Labels here are translated into English.</p></div>
+    <pre aria-label="Example graph record">{
+  "s": "Patient depositor",
+  "r": "RECEIVES",
+  "o": "Private signal",
+  "when": "pre",
+  "ids": ["8.6", "8.12"],
+  "status": "yes"
+}</pre>
+   </div>
+  </details>
+ </section>
+
+ <section id="graphs" aria-labelledby="graph-title">
+  <h2 id="graph-title"><span class="num">03</span>Explore the knowledge graphs</h2>
+  <p class="lead">Each box represents a player, action, fact or rule. Select an arrow to see its source. Switch to <b>Decision only</b> to isolate the player’s choice and prior information.</p>
+  <div id="papers" role="group" aria-label="Select a paper"></div>
+  <div class="explorer">
+   <div class="context">
+    <div><h3 id="question"></h3><p id="scope"></p></div>
+    <a class="cite" id="source"></a>
+   </div>
+   <div class="bar">
+    <div class="switch" role="group" aria-label="Graph view"><button id="network" type="button">Full graph</button><button id="focus" type="button">Decision only</button></div>
+    <span id="count"></span>
+    <div class="zoom" role="group" aria-label="Graph zoom"><button id="out" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="in" aria-label="Zoom in">+</button></div>
+   </div>
+   <div id="canvas" tabindex="0" aria-label="Scrollable graph"></div>
+   <div class="legend"><span>Focal player</span><span>Prior information</span><span>Decision</span><span>Other nodes</span></div>
+   <div id="inspection" aria-live="polite" hidden></div>
+   <div id="reason"><b>Reading the graph</b><p id="guide"></p><div id="uncertain"></div></div>
+   <details id="audit">
+    <summary id="audit-title">View source passages for every link</summary>
+    <div class="tablewrap"><table>
+     <thead><tr><th>Subject</th><th>Relation</th><th>Object</th><th>Timing</th><th>PDF IDs</th><th>Review</th></tr></thead>
+     <tbody id="claims"></tbody>
+    </table></div>
+    <p class="note">IDs use page.passage in the indexed PDF. Timing is relative to the chosen decision. Only links marked “Kept” appear in the full graph.</p>
+   </details>
+  </div>
+  <p class="totals">Across eight papers, the model proposed <b>117 links</b>. The second pass kept <b>113</b>, flagged <b>3</b> as uncertain and rejected <b>1</b>. Human validation is still pending.</p>
+  <noscript>Enable JavaScript to explore the eight graphs.</noscript>
+ </section>
+ <footer><span>In development</span> User simulation, agent conversations and evaluation.</footer>
 </main>
 </body>
 </html>
