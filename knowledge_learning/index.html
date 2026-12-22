@@ -313,17 +313,17 @@ ol.refs{font-size:13.5px;color:var(--fg2);padding-left:28px}ol.refs li{margin:5p
 <td>156 dual-filtered rules</td>
 <td>151K tok (86 docs)</td>
 <td>Direct full-param SFT (6 ep, no merge-back)</td>
+<td><strong>13.27 / 13.58</strong></td>
+<td>0.5065 (Δ −0.0021) / <strong>58/60 (96.7%)</strong></td>
+<td>Eval queued</td>
 <td>Pending</td>
-<td>Pending</td>
-<td>Pending</td>
-<td>Pending</td>
-<td><span class="badge run">SFT queued</span></td>
+<td><span class="badge done">SFT verified</span> <span class="badge run">RL queued</span></td>
 </tr>
 </tbody></table></div>
 
 <p class="small mut">* Partial chunk results while remaining parallel evaluation chunks finish (4 rollouts per chunk, 22 rollouts total; 48k half-window <code>&lt;think&gt;</code> during eval, 32k half-window during 4× H200 full-parameter vanilla RL).<br>
 † Stage 4 v2 diagnostic: math-only null-space projection preserved held-out math NLL to <code>Δ = −7.2×10⁻⁵</code> and generative MATH pass@1 at <code>58/60 (96.7%, 60/60 closed)</code> while lowering recall PPL (<code>19.68 → 16.54</code> in-game, <code>20.75 → 13.82</code> asked-unseen), but 10 epochs of 100% open-<code>&lt;think&gt;</code> LoRA SFT induced unclosed Turn-1 game thinking (<code>0/8</code> closed, median <code>7,055w</code> vs <code>752w</code> base) and <code>+0.106</code> unprompted game NLL drift.<br>
-‡ Track 3b open-<code>&lt;think&gt;</code> diagnostic: direct full-parameter SFT (3 ep, no anti-EOS, no merge-back) achieved 2× deeper recall (<code>8.46</code> in-game / <code>9.22</code> asked-unseen PPL) with near-zero math NLL drift (<code>Δ = +0.0003</code>), yet 100% open-<code>&lt;think&gt;</code> prefixes with zero <code>&lt;/think&gt;</code> closers still caused <code>0/8</code> closed Turn-1 thinking (<code>7,027w</code>) and <code>9/60</code> unclosed MATH trajectories (<code>49/51 = 96.1%</code> pass when closed; <code>49/60 = 81.7%</code> overall). Track 3b-doc removes open-<code>&lt;think&gt;</code> prefixes in favor of pure closed-document pretraining (matching Track 2 and v1) before direct full-parameter SFT and vanilla RL.</p>
+‡ Track 3b open-<code>&lt;think&gt;</code> diagnostic: direct full-parameter SFT (3 ep, no anti-EOS, no merge-back) achieved deep recall (<code>8.46</code> in-game / <code>9.22</code> asked-unseen PPL) with near-zero math NLL drift (<code>Δ = +0.0003</code>), yet 100% open-<code>&lt;think&gt;</code> prefixes with zero <code>&lt;/think&gt;</code> closers still caused <code>0/8</code> closed Turn-1 thinking (<code>7,027w</code>) and <code>9/60</code> unclosed MATH trajectories (<code>49/51 = 96.1%</code> pass when closed; <code>49/60 = 81.7%</code> overall). Switching to pure closed-document pretraining (<strong>Track 3b-doc</strong>, 86 docs, 151K tok, 6 ep, zero merge-back) completely eliminated unclosed thinking (<code>8/8</code> closed Turn-1 with <code>100%</code> tool-call validity; <code>60/60</code> closed MATH at <code>58/60 = 96.7%</code>, <code>Δ = 0.0%</code>; math NLL <code>0.5065</code>) while reaching <code>13.27</code> in-game / <code>13.58</code> asked-unseen / <code>13.01</code> paraphrase-unseen recall PPL (vs <code>16.51 / 16.56</code> for LoRA merge-back and <code>19.68 / 20.75</code> for base).</p>
 
 <div class="grid2">
 <div class="box"><b>Simplified Architecture Ablation (1–2–3 → Direct SFT → Vanilla RL)</b><p>Because verified rules are absorbed inside rich multi-context tutorials rather than isolated snippets, we directly test dropping Stage 4 LoRA merge-back in favor of full-parameter SFT on 4× H200, followed by strictly vanilla full-parameter GRPO (keeping only half-window <code>&lt;think&gt;</code> context management, removing asymmetric clipping, Fork-PG, OPSM, KL loss, TIS, win replay, and Goldilocks sampling).</p></div>
