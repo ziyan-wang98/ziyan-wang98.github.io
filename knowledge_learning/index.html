@@ -236,7 +236,7 @@ ol.refs{font-size:13.5px;color:var(--fg2);padding-left:28px}ol.refs li{margin:5p
 <td>0.5085 / 58/60 (96.7%)</td>
 <td>3 / 22 (13.6%)</td>
 <td>Pending</td>
-<td><span class="badge run">Submitted</span></td>
+<td><span class="badge run">Smoke running</span></td>
 </tr>
 
 <tr class="grp"><td colspan="9">Track 2 · Pure 1–3–5 Unfiltered Baseline (TTSP-style, 472 raw Stage 1 claims, nested 1M ⊂ 3M ⊂ 5M)</td></tr>
@@ -298,20 +298,32 @@ ol.refs{font-size:13.5px;color:var(--fg2);padding-left:28px}ol.refs li{margin:5p
 <td><span class="badge flag">Gate diagnostic†</span></td>
 </tr>
 <tr class="ours">
-<td>Track 3b: Simplified 1–2–3–5 Ablation</td>
+<td>Track 3b (open-<code>&lt;think&gt;</code>): Direct SFT diag.</td>
 <td>156 dual-filtered rules</td>
 <td>165K tok</td>
 <td>Direct full-param SFT (3 ep, no merge-back)</td>
+<td><strong>8.46 / 9.22</strong></td>
+<td>0.5088 (Δ +0.0003) / 49/60 (81.7%)‡</td>
+<td>Gated‡</td>
+<td>Held‡</td>
+<td><span class="badge flag">Format diagnostic‡</span></td>
+</tr>
+<tr class="ours">
+<td>Track 3b-doc: Simplified 1–2–3–5</td>
+<td>156 dual-filtered rules</td>
+<td>151K tok (86 docs)</td>
+<td>Direct full-param SFT (6 ep, no merge-back)</td>
 <td>Pending</td>
 <td>Pending</td>
 <td>Pending</td>
 <td>Pending</td>
-<td><span class="badge run">SFT running</span></td>
+<td><span class="badge run">SFT queued</span></td>
 </tr>
 </tbody></table></div>
 
 <p class="small mut">* Partial chunk results while remaining parallel evaluation chunks finish (4 rollouts per chunk, 22 rollouts total; 48k half-window <code>&lt;think&gt;</code> during eval, 32k half-window during 4× H200 full-parameter vanilla RL).<br>
-† Stage 4 v2 diagnostic: math-only null-space projection preserved held-out math NLL to <code>Δ = −7.2×10⁻⁵</code> and lowered held-out recall PPL (<code>19.68 → 16.54</code> in-game, <code>20.75 → 13.82</code> asked-unseen), but 10 epochs of 100% open-<code>&lt;think&gt;</code> anti-EOS LoRA SFT on a small 165K-token corpus induced unclosed Turn-1 thinking (<code>0/8</code> closed within 8k tokens, median <code>7,055</code> words vs <code>752</code> base) and <code>+0.106</code> unprompted game NLL drift. Pre-RL gating caught this before burning RL compute, directly motivating our simpler 3-epoch direct full-parameter SFT ablation (Track 3b) and larger token-scale comparison (Track 2: 1M / 3M / 5M).</p>
+† Stage 4 v2 diagnostic: math-only null-space projection preserved held-out math NLL to <code>Δ = −7.2×10⁻⁵</code> and generative MATH pass@1 at <code>58/60 (96.7%, 60/60 closed)</code> while lowering recall PPL (<code>19.68 → 16.54</code> in-game, <code>20.75 → 13.82</code> asked-unseen), but 10 epochs of 100% open-<code>&lt;think&gt;</code> LoRA SFT induced unclosed Turn-1 game thinking (<code>0/8</code> closed, median <code>7,055w</code> vs <code>752w</code> base) and <code>+0.106</code> unprompted game NLL drift.<br>
+‡ Track 3b open-<code>&lt;think&gt;</code> diagnostic: direct full-parameter SFT (3 ep, no anti-EOS, no merge-back) achieved 2× deeper recall (<code>8.46</code> in-game / <code>9.22</code> asked-unseen PPL) with near-zero math NLL drift (<code>Δ = +0.0003</code>), yet 100% open-<code>&lt;think&gt;</code> prefixes with zero <code>&lt;/think&gt;</code> closers still caused <code>0/8</code> closed Turn-1 thinking (<code>7,027w</code>) and <code>9/60</code> unclosed MATH trajectories (<code>49/51 = 96.1%</code> pass when closed; <code>49/60 = 81.7%</code> overall). Track 3b-doc removes open-<code>&lt;think&gt;</code> prefixes in favor of pure closed-document pretraining (matching Track 2 and v1) before direct full-parameter SFT and vanilla RL.</p>
 
 <div class="grid2">
 <div class="box"><b>Simplified Architecture Ablation (1–2–3 → Direct SFT → Vanilla RL)</b><p>Because verified rules are absorbed inside rich multi-context tutorials rather than isolated snippets, we directly test dropping Stage 4 LoRA merge-back in favor of full-parameter SFT on 4× H200, followed by strictly vanilla full-parameter GRPO (keeping only half-window <code>&lt;think&gt;</code> context management, removing asymmetric clipping, Fork-PG, OPSM, KL loss, TIS, win replay, and Goldilocks sampling).</p></div>
