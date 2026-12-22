@@ -483,44 +483,127 @@ ol.refs li{margin:5px 0}
 </table>
 </div>
 
-<h3>Inside the Task Knowledge Base: The 7 Hidden Facts and What "Bits" Mean</h3>
-<p>Simply limiting an Oracle to "two facts per turn" is ambiguous because a vague clue (<i>"patrol boats are faster than ferries"</i>) carries far less information than an exact number (<i>"maximum speed is 24 knots"</i>). Instead, we measure revealed information in standard <b>bits</b>, where <b>1 bit cuts the remaining space of possibilities in half</b> (<span class="math">log</span><sub>2</sub> 2 = 1):</p>
-<ul>
-  <li><b>Discrete modeling choices:</b> Pinpointing 1 true strategic assumption out of 4 plausible candidates (for example, continuous mid-channel attacks vs. terminal-only or discrete-tick attacks) narrows 4 possibilities to 1 and provides <span class="math">log</span><sub>2</sub>(4 / 1) = <b>2.00 bits</b>.</li>
-  <li><b>Numeric parameters (3 progressive levels):</b> On the 7-marker channel (markers spaced 0.87 nm apart, 5-minute steps), a patrol boat's maximum reach per step falls into <b>4 plausible operational speed regimes</b> (0, 1, 2, or 3+ markers/step), so pinning down the exact regime takes <span class="math">log</span><sub>2</sub>(4) = <b>2.00 bits</b> — split proportionally across a qualitative clue (<code>+0.50</code>), a rough band (<code>+0.75</code>), and the exact cap (<code>+0.75</code>):</li>
-</ul>
+<h3>Where Does the Task Knowledge Graph Come From?</h3>
+<p>Every task's hidden context is stored as a small, paper-grounded <b>Knowledge Graph</b> (a prerequisite network of facts) built directly from the published paper in three simple steps:</p>
+<div class="grid3">
+  <div class="xform-card">
+    <div class="xk">Step A · Nodes (Hidden Facts)</div>
+    <div class="xt">Split the paper into atomic rules</div>
+    <p style="margin:0">Pull out every modeling rule that is <b>not</b> visible at Turn 0 — channel geometry, timetables, boat speed, interception range, continuous gaps, scout surveillance, and adversary goal. Each rule becomes one node (<code>P1</code>–<code>P7</code>).</p>
+  </div>
+  <div class="xform-card amber">
+    <div class="xk">Step B · Arrows (Must-Know-First Order)</div>
+    <div class="xt">Link what depends on what</div>
+    <p style="margin:0">Draw an arrow <code>A → B</code> whenever rule <code>B</code> only makes sense after you know rule <code>A</code>. For instance, mid-channel gaps (<code>P5</code>) depend on knowing ferry routes (<code>P2</code>) and boat reach (<code>P4</code>), so under slow Oracles (O<sub>3</sub>) the LLM cannot jump straight to <code>P5</code> first.</p>
+  </div>
+  <div class="xform-card green">
+    <div class="xk">Step C · Inside Each Node (3 Levels &amp; Bits)</div>
+    <div class="xt">Rough clue → ballpark → exact number</div>
+    <p style="margin:0">Rewrite each node's math into 3 plain-language zoom levels and measure how many possibilities each level rules out in <b>bits</b> (1 bit cuts remaining options in half). That lets the Oracle release the graph smoothly at <code>2.5–5.0 bits/turn</code> instead of dumping the whole paper at once.</p>
+  </div>
+</div>
+
+<figure>
+<figcaption><span class="lead">Figure 3</span> How the <b>Ferry Escort Knowledge Graph</b> is built from Fang et al. (2013): 7 hidden fact nodes (15.0 bits total) linked in logical prerequisite order, alongside separate noise and wrong-hunch cards that sit outside the true game rules.</figcaption>
+<div class="schem">
+<svg viewBox="0 0 850 250" role="img" aria-label="7-node prerequisite Knowledge Graph for Ferry Escort built from Fang et al. 2013">
+  <defs>
+    <marker id="kga" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#111114"/></marker>
+    <marker id="kgr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#009e73"/></marker>
+  </defs>
+
+  <!-- Stage column headers -->
+  <text x="86" y="18" text-anchor="middle" font-size="10.2" font-weight="600" fill="#686871">ROOT FACTS (ASK FIRST)</text>
+  <text x="264" y="18" text-anchor="middle" font-size="10.2" font-weight="600" fill="#686871">PHYSICAL MECHANICS</text>
+  <text x="454" y="18" text-anchor="middle" font-size="10.2" font-weight="600" fill="#8a5a00">KEY REAL-WORLD SHIFT</text>
+  <text x="634" y="18" text-anchor="middle" font-size="10.2" font-weight="600" fill="#686871">STRATEGIC INTERACTION</text>
+  <text x="778" y="18" text-anchor="middle" font-size="10.2" font-weight="600" fill="#8a5a00">ADVERSARY GOAL</text>
+
+  <!-- Branch 1: P1 -> P2 -->
+  <rect x="12" y="32" width="148" height="58" rx="4" fill="#f4f8fb" stroke="#0072b2" stroke-width="1.5"/>
+  <text x="86" y="51" text-anchor="middle" font-size="11" font-weight="600" fill="#005282">P1 · Channel Layout</text>
+  <text x="86" y="67" text-anchor="middle" font-size="9.6" fill="#3f3f46">1D 5.2 nm straight channel</text>
+  <text x="86" y="81" text-anchor="middle" font-size="9" font-weight="600" fill="#686871">3 levels · 2.0 bits</text>
+
+  <rect x="190" y="32" width="148" height="58" rx="4" fill="#f4f8fb" stroke="#0072b2" stroke-width="1.5"/>
+  <text x="264" y="51" text-anchor="middle" font-size="11" font-weight="600" fill="#005282">P2 · Ferry Timetables</text>
+  <text x="264" y="67" text-anchor="middle" font-size="9.6" fill="#3f3f46">15.6 kt · 20m run, 10m dock</text>
+  <text x="264" y="81" text-anchor="middle" font-size="9" font-weight="600" fill="#686871">3 levels · 3.0 bits</text>
+
+  <!-- Branch 2: P3 -> P4 -->
+  <rect x="12" y="114" width="148" height="58" rx="4" fill="#f4f8fb" stroke="#0072b2" stroke-width="1.5"/>
+  <text x="86" y="133" text-anchor="middle" font-size="11" font-weight="600" fill="#005282">P3 · Boat Speed Cap</text>
+  <text x="86" y="149" text-anchor="middle" font-size="9.6" fill="#3f3f46">Max 24 kt (≤ 2 markers/step)</text>
+  <text x="86" y="163" text-anchor="middle" font-size="9" font-weight="600" fill="#686871">3 levels · 2.0 bits</text>
+
+  <rect x="190" y="114" width="148" height="58" rx="4" fill="#f4f8fb" stroke="#0072b2" stroke-width="1.5"/>
+  <text x="264" y="133" text-anchor="middle" font-size="11" font-weight="600" fill="#005282">P4 · Interception Range</text>
+  <text x="264" y="149" text-anchor="middle" font-size="9.6" fill="#3f3f46">Protects within 0.50 nm</text>
+  <text x="264" y="163" text-anchor="middle" font-size="9" font-weight="600" fill="#686871">3 levels · 2.0 bits</text>
+
+  <!-- Merged spine: P5 -> P6 -> P7 -->
+  <rect x="374" y="72" width="160" height="62" rx="4" fill="#fff8eb" stroke="#e69f00" stroke-width="1.7"/>
+  <text x="454" y="92" text-anchor="middle" font-size="11" font-weight="600" fill="#8a5a00">P5 · Continuous Gaps</text>
+  <text x="454" y="108" text-anchor="middle" font-size="9.5" fill="#3f3f46">Attacks strike mid-channel</text>
+  <text x="454" y="123" text-anchor="middle" font-size="9" font-weight="600" fill="#8a5a00">between ticks · 2.0 bits</text>
+
+  <rect x="562" y="72" width="144" height="62" rx="4" fill="#f4f8fb" stroke="#0072b2" stroke-width="1.5"/>
+  <text x="634" y="92" text-anchor="middle" font-size="11" font-weight="600" fill="#005282">P6 · Surveillance</text>
+  <text x="634" y="108" text-anchor="middle" font-size="9.5" fill="#3f3f46">Scouts learn long-run</text>
+  <text x="634" y="123" text-anchor="middle" font-size="9" font-weight="600" fill="#686871">patrol odds · 2.0 bits</text>
+
+  <rect x="724" y="72" width="114" height="62" rx="4" fill="#fff8eb" stroke="#e69f00" stroke-width="1.7"/>
+  <text x="781" y="92" text-anchor="middle" font-size="10.8" font-weight="600" fill="#8a5a00">P7 · Worst-Case</text>
+  <text x="781" y="108" text-anchor="middle" font-size="9.5" fill="#3f3f46">Zero-sum minimax</text>
+  <text x="781" y="123" text-anchor="middle" font-size="9" font-weight="600" fill="#8a5a00">target · 2.0 bits</text>
+
+  <!-- Prerequisite arrows -->
+  <line x1="160" y1="61" x2="188" y2="61" stroke="#111114" stroke-width="1.5" marker-end="url(#kga)"/>
+  <line x1="160" y1="143" x2="188" y2="143" stroke="#111114" stroke-width="1.5" marker-end="url(#kga)"/>
+  <path d="M338,61 L356,61 L356,95 L372,95" fill="none" stroke="#111114" stroke-width="1.5" marker-end="url(#kga)"/>
+  <path d="M338,143 L356,143 L356,111 L372,111" fill="none" stroke="#111114" stroke-width="1.5" marker-end="url(#kga)"/>
+  <line x1="534" y1="103" x2="560" y2="103" stroke="#111114" stroke-width="1.5" marker-end="url(#kga)"/>
+  <line x1="706" y1="103" x2="722" y2="103" stroke="#111114" stroke-width="1.5" marker-end="url(#kga)"/>
+
+  <!-- Separate friction cards outside the true game graph -->
+  <rect x="12" y="192" width="326" height="46" rx="4" fill="#f7f7f8" stroke="#a1a1aa" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="24" y="211" font-size="10.2" font-weight="600" fill="#3f3f46">Outside the graph · 3 Zero-Value Distractors (0 bits)</text>
+  <text x="24" y="227" font-size="9.5" fill="#686871">Coffee counter opens 07:15 · Green LED buoy · 18% more Wednesday bikes</text>
+
+  <rect x="374" y="192" width="464" height="46" rx="4" fill="#fdf4f2" stroke="#c43c19" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <text x="386" y="211" font-size="10.2" font-weight="600" fill="#8a2416">Wrong Initial Hunch (O₂ / O₃) · Refuted once P5 is checked</text>
+  <text x="386" y="227" font-size="9.5" fill="#7a1f12">"Park 1 boat at Pier A and 1 at Pier B" → drops score 1.00 → 0.00 if unchallenged</text>
+
+  <!-- Link from P5 down to Wrong Hunch -->
+  <line x1="454" y1="134" x2="454" y2="190" stroke="#009e73" stroke-width="1.4" stroke-dasharray="3,2" marker-end="url(#kgr)"/>
+  <text x="462" y="166" font-size="9" font-weight="600" fill="#0b5d3b">Asking about P5 overturns hunch</text>
+</svg>
+</div>
+</figure>
 
 <div class="grid2">
   <div class="panel">
-    <div class="panel-head"><span>All 7 Hidden Facts (15.0 Bits Total)</span><span class="fname">Task Knowledge Base</span></div>
-    <div class="panel-body" style="padding:8px 12px">
-      <table style="border-top:0;border-bottom:0;font-size:12.5px">
-        <thead><tr><th>Fact (Prerequisite Order)</th><th class="n">Bits</th><th>Key Rule?</th></tr></thead>
-        <tbody>
-          <tr><td><b>P1</b> · Straight 1D channel layout</td><td class="n">2.0</td><td class="na">—</td></tr>
-          <tr><td><b>P2</b> · Ferry timetables <span class="na">(after P1)</span></td><td class="n">3.0</td><td class="na">—</td></tr>
-          <tr><td><b>P3</b> · Patrol boat speed cap</td><td class="n">2.0</td><td class="na">—</td></tr>
-          <tr><td><b>P4</b> · Interception radius <span class="na">(after P3)</span></td><td class="n">2.0</td><td class="na">—</td></tr>
-          <tr><td><b>P5</b> · Continuous mid-channel attacks <span class="na">(after P2, P4)</span></td><td class="n">2.0</td><td><span class="chip amber">Real-world gap</span></td></tr>
-          <tr><td><b>P6</b> · Weeks of scout surveillance <span class="na">(after P5)</span></td><td class="n">2.0</td><td class="na">—</td></tr>
-          <tr><td><b>P7</b> · Worst-case adversary goal <span class="na">(after P6)</span></td><td class="n">2.0</td><td><span class="chip amber">Real-world gap</span></td></tr>
-          <tr class="ours"><td><b>Total hidden information</b></td><td class="n"><b>15.0</b></td><td><span class="small mut">3–6+ turns</span></td></tr>
-        </tbody>
-      </table>
+    <div class="panel-head"><span>Why Bits Instead of "2 Facts per Turn"?</span><span class="fname">Simple intuition</span></div>
+    <div class="panel-body">
+      <p style="margin-top:0">A vague hint (<i>"boats are faster than ferries"</i>) gives far less away than an exact number (<i>"capped at 24 knots"</i>). Counting in <b>bits</b> solves that: <b>1 bit cuts the remaining possibilities in half</b> (<span class="math">log</span><sub>2</sub> 2 = 1).</p>
+      <ul style="margin-bottom:0">
+        <li>Pinning down 1 true assumption out of 4 candidates = <span class="math">log</span><sub>2</sub>(4) = <b>2.00 bits</b>.</li>
+        <li>A 15-bit graph revealed at <b>5.0 bits/turn</b> (O<sub>1</sub>/O<sub>2</sub>) takes at least <b>3 turns</b>; at <b>2.5 bits/turn</b> (O<sub>3</sub>) it takes at least <b>6 turns</b>.</li>
+      </ul>
     </div>
   </div>
 
   <div class="panel">
-    <div class="panel-head"><span>3-Level Bit Example: Patrol Boat Speed</span><span class="fname">P3 · 2.00 bits (4 speed regimes)</span></div>
+    <div class="panel-head"><span>Inside One Node: 3 Zoom Levels (P3 · Boat Speed)</span><span class="fname">2.00 bits across 4 speed tiers</span></div>
     <div class="panel-body" style="padding:8px 12px">
       <table style="border-top:0;border-bottom:0;font-size:12.5px">
         <thead><tr><th>Level</th><th>Plain-Language Oracle Reply</th><th class="n">Bits</th></tr></thead>
         <tbody>
-          <tr><td class="nw"><b>Prior</b></td><td>4 plausible speed tiers: 0, 1, 2, or 3+ markers per 5-min step.</td><td class="n">0.00</td></tr>
-          <tr><td class="nw"><b>Level 1</b></td><td>"Patrol boats are faster than the 15.6-knot ferries, subject to an engine limit." <span class="small na">(rules out stationary/slow)</span></td><td class="n">+0.50</td></tr>
-          <tr><td class="nw"><b>Level 2</b></td><td>"Under normal wake rules, patrol cutters cruise at roughly 20 to 30 knots." <span class="small na">(2-to-3-marker band)</span></td><td class="n">+0.75</td></tr>
-          <tr><td class="nw"><b>Level 3</b></td><td>"Safety rules cap speed at 24 knots — at most 2.0 nm (2 markers) per 5-min step." <span class="small na">(exact 2-marker tier)</span></td><td class="n">+0.75</td></tr>
-          <tr class="ours"><td colspan="2"><b>Why bits matter:</b> A 15-bit task at 5.0 bits/turn takes ≥ 3 turns; at 2.5 bits/turn it takes ≥ 6 turns.</td><td class="n"><b>2.00</b></td></tr>
+          <tr><td class="nw"><b>Prior</b></td><td>4 plausible tiers: 0, 1, 2, or 3+ markers per 5-min step.</td><td class="n">0.00</td></tr>
+          <tr><td class="nw"><b>Level 1</b></td><td>"Patrol boats are faster than ferries, subject to an engine limit."</td><td class="n">+0.50</td></tr>
+          <tr><td class="nw"><b>Level 2</b></td><td>"Under normal wake rules, patrol cutters cruise at roughly 20–30 knots."</td><td class="n">+0.75</td></tr>
+          <tr><td class="nw"><b>Level 3</b></td><td>"Safety rules cap speed at 24 knots — at most 2.0 nm (2 markers) per step."</td><td class="n">+0.75</td></tr>
+          <tr class="ours"><td colspan="2"><b>Total inside node P3</b> (7 nodes together = 15.0 bits)</td><td class="n"><b>2.00</b></td></tr>
         </tbody>
       </table>
     </div>
@@ -528,7 +611,7 @@ ol.refs li{margin:5px 0}
 </div>
 
 <figure>
-<figcaption><span class="lead">Figure 3</span> Closed-loop automated verification and repair before any task is admitted. On <b>Ferry Escort</b>, the best Turn-0 heuristic (uniformly spreading boats across all 7 markers) scores <b>0.405 ≤ 0.50</b>, Shapley fact weights sum to <b>1.000</b>, plain replies contain zero jargon or formulas, and the parametric solver scores <b>1.00</b> on the nominal harbor and passes <b>3/3</b> shifted tests.</figcaption>
+<figcaption><span class="lead">Figure 4</span> Closed-loop automated verification and repair before any task is admitted. On <b>Ferry Escort</b>, the best Turn-0 heuristic (uniformly spreading boats across all 7 markers) scores <b>0.405 ≤ 0.50</b>, Shapley fact weights sum to <b>1.000</b>, plain replies contain zero jargon or formulas, and the parametric solver scores <b>1.00</b> on the nominal harbor and passes <b>3/3</b> shifted tests.</figcaption>
 <div class="schem">
 <svg viewBox="0 0 790 170" role="img" aria-label="Closed-loop automated Paper-to-Task verification and repair pipeline">
   <defs>
@@ -1242,7 +1325,7 @@ def compute_policy(instance_params: dict) -&gt; dict:
 <p>Applying this exact paper-to-task pipeline across six real-world domains yields <b>25 empirically grounded tasks</b> — <b>15 field-deployed systems (60%)</b>, <b>8 empirical studies (32%)</b>, and <b>2 policy models anchored in empirical data (8%)</b>, spanning 11 game-theoretic concepts and 7 social-good market-design deployments (zero toy games). As game complexity rises from complete-information leader–follower games (<b>C<sub>1</sub></b>) to cooperative treaties (<b>C<sub>5</sub></b>), simplified textbook baselines fall sharply on real-world conditions, leaving wide headroom for interactive modeling.</p>
 
 <figure>
-<figcaption><span class="lead">Figure 4</span> Simplified baseline score vs. room to improve up to the full real-world model across all five game-complexity categories (0.00 = naive baseline, 1.00 = full-information optimal policy).</figcaption>
+<figcaption><span class="lead">Figure 5</span> Simplified baseline score vs. room to improve up to the full real-world model across all five game-complexity categories (0.00 = naive baseline, 1.00 = full-information optimal policy).</figcaption>
 <div class="legend">
   <span><i class="sw off"></i><span>Simplified baseline score</span></span>
   <span><i class="sw on"></i><span>Room to improve (1 − baseline)</span></span>
