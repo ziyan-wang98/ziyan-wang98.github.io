@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="396" height="1102" viewBox="0 0 396 1102" role="img" aria-labelledby="title desc" font-family="Arial,Helvetica,sans-serif"><title id="title">From a paper to a knowledge graph</title><desc id="desc">Python indexes the paper. GPT-6.3 Astra proposes links. Python pairs them with evidence. A fresh GPT session checks each claim. Python builds the graph. Ferry Escort illustrates all five stages.</desc>
+<rect x="0" y="0" width="396" height="1102" rx="0" fill="white" stroke="none"/>
+<rect x="0" y="0" width="396" height="42" rx="0" fill="#f7ede1" stroke="none"/>
+<text x="15" y="26" fill="#973f20" font-size="13" font-weight="700" font-family="Consolas,monospace" letter-spacing="1.25">FRAMEWORK  /  FERRY ESCORT</text>
+<rect x="10" y="54" width="376" height="42" rx="8" fill="#e8f5f0" stroke="none"/>
+<circle cx="30" cy="75" r="13" fill="#0b6959"/>
+<text x="30" y="80" fill="white" font-size="15" font-weight="700" text-anchor="middle">1</text>
+<text x="51" y="80" fill="#142f38" font-size="16" font-weight="700" >Index the paper</text>
+<text x="375" y="80" fill="#0b6959" font-size="13.4" font-weight="600" text-anchor="end">Python · pypdf</text>
+<text x="20" y="119" fill="#46616a" font-size="12" font-weight="700" font-family="Consolas,monospace" letter-spacing="1.25">INPUT</text>
+<text x="217" y="119" fill="#46616a" font-size="12" font-weight="700" font-family="Consolas,monospace" letter-spacing="1.25">OUTPUT</text>
+<text x="20" y="140" fill="#142f38" font-size="15.7" font-weight="600" >Research paper</text>
+<text x="20" y="159" fill="#46616a" font-size="15" font-weight="400" >PDF</text>
+<text x="217" y="140" fill="#142f38" font-size="15.7" font-weight="600" >Numbered passages</text>
+<text x="217" y="159" fill="#46616a" font-size="15" font-weight="400" >Page + passage ID</text>
+<path d="M165 143H200" stroke="#76908f" stroke-width="1.55" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M196 139l7 4-7 4" stroke="#76908f" stroke-width="1.3" fill="#76908f" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="10" y="171" width="376" height="61" rx="8" fill="#fcf7ef" stroke="none"/>
+<g transform="translate(26 185) scale(0.75)" fill="none" stroke="#973f20" stroke-width="2.05" stroke-linejoin="round" stroke-linecap="round"><path d="M5 2H24L35 13V42H5ZM24 2V13H35M11 20H29M11 26H29M11 32H24"/></g>
+<text x="76" y="196" fill="#973f20" font-size="16" font-weight="600" >52 pages → 1,164 passages</text>
+<text x="76" y="216" fill="#142f38" font-size="15" font-weight="400" >5.14 is passage 14 on page 5.</text>
+<path d="M198 236V257" stroke="#54727a" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M194 253l4 7 4-7" stroke="#54727a" stroke-width="1.4" fill="#54727a" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="10" y="264" width="376" height="42" rx="8" fill="#f1f0fc" stroke="none"/>
+<circle cx="30" cy="285" r="13" fill="#42458b"/>
+<text x="30" y="290" fill="white" font-size="15" font-weight="700" text-anchor="middle">2</text>
+<text x="51" y="290" fill="#142f38" font-size="16" font-weight="700" >Propose links</text>
+<text x="375" y="290" fill="#42458b" font-size="13.4" font-weight="600" text-anchor="end">GPT-6.3 Astra · Pass 1</text>
+<text x="20" y="329" fill="#46616a" font-size="12" font-weight="700" font-family="Consolas,monospace" letter-spacing="1.25">INPUT</text>
+<text x="217" y="329" fill="#46616a" font-size="12" font-weight="700" font-family="Consolas,monospace" letter-spacing="1.25">OUTPUT</text>
+<text x="20" y="350" fill="#142f38" font-size="15.7" font-weight="600" >Numbered</text>
+<text x="20" y="369" fill="#46616a" font-size="15" font-weight="400" >passages</text>
+<text x="217" y="350" fill="#142f38" font-size="15.7" font-weight="600" >One decision + links</text>
+<text x="217" y="369" fill="#46616a" font-size="15" font-weight="400" >Timing + citations</text>
+<path d="M165 353H200" stroke="#76908f" stroke-width="1.55" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M196 349l7 4-7 4" stroke="#76908f" stroke-width="1.3" fill="#76908f" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="10" y="381" width="376" height="61" rx="8" fill="#fcf7ef" stroke="none"/>
+<g transform="translate(26 395) scale(0.75)" fill="none" stroke="#973f20" stroke-width="2.05" stroke-linejoin="round" stroke-linecap="round"><rect x="1" y="15" width="13" height="13" rx="3"/><rect x="29" y="1" width="13" height="12" rx="3"/><rect x="29" y="30" width="13" height="12" rx="3"/><path d="M14 21H21V7H29M21 21V36H29"/></g>
+<text x="76" y="406" fill="#973f20" font-size="16" font-weight="600" >15 proposed links</text>
+<text x="76" y="426" fill="#142f38" font-size="15" font-weight="400" >The attacker sees the timetable.</text>
+<path d="M198 446V467" stroke="#54727a" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M194 463l4 7 4-7" stroke="#54727a" stroke-width="1.4" fill="#54727a" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="10" y="474" width="376" height="42" rx="8" fill="#e8f5f0" stroke="none"/>
+<circle cx="30" cy="495" r="13" fill="#0b6959"/>
+<text x="30" y="500" fill="white" font-size="15" font-weight="700" text-anchor="middle">3</text>
+<text x="51" y="500" fill="#142f38" font-size="16" font-weight="700" >Prepare the review</text>
+<text x="375" y="500" fill="#0b6959" font-size="13.4" font-weight="600" text-anchor="end">Python</text>
+<text x="20" y="539" fill="#46616a" font-size="12" font-weight="700" font-family="Consolas,monospace" letter-spacing="1.25">INPUT</text>
+<text x="217" y="539" fill="#46616a" font-size="12" font-weight="700" font-family="Consolas,monospace" letter-spacing="1.25">OUTPUT</text>
+<text x="20" y="560" fill="#142f38" font-size="15.7" font-weight="600" >Candidate links</text>
+<text x="20" y="579" fill="#46616a" font-size="15" font-weight="400" >+ indexed text</text>
+<text x="217" y="560" fill="#142f38" font-size="15.7" font-weight="600" >Shuffled claims</text>
+<text x="217" y="579" fill="#46616a" font-size="15" font-weight="400" >+ nearby passages</text>
+<path d="M165 563H200" stroke="#76908f" stroke-width="1.55" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M196 559l7 4-7 4" stroke="#76908f" stroke-width="1.3" fill="#76908f" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="10" y="591" width="376" height="61" rx="8" fill="#fcf7ef" stroke="none"/>
+<g transform="translate(26 605) scale(0.75)" fill="none" stroke="#973f20" stroke-width="2.05" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="3" width="35" height="25" rx="3"/><path d="M9 10H29M9 16H20M9 22H26M8 33H41V12M13 38H45V17"/></g>
+<text x="76" y="616" fill="#973f20" font-size="16" font-weight="600" >15 claims + 1 test claim</text>
+<text x="76" y="636" fill="#142f38" font-size="15" font-weight="400" >33 distinct source excerpts</text>
+<path d="M198 656V677" stroke="#54727a" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M194 673l4 7 4-7" stroke="#54727a" stroke-width="1.4" fill="#54727a" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="10" y="684" width="376" height="42" rx="8" fill="#f1f0fc" stroke="none"/>
+<circle cx="30" cy="705" r="13" fill="#42458b"/>
+<text x="30" y="710" fill="white" font-size="15" font-weight="700" text-anchor="middle">4</text>
+<text x="51" y="710" fill="#142f38" font-size="16" font-weight="700" >Review the evidence</text>
+<text x="375" y="710" fill="#42458b" font-size="13.4" font-weight="600" text-anchor="end">GPT-6.3 Astra · Pass 2</text>
+<text x="20" y="749" fill="#46616a" font-size="12" font-weight="700" font-family="Consolas,monospace" letter-spacing="1.25">INPUT</text>
+<text x="217" y="749" fill="#46616a" font-size="12" font-weight="700" font-family="Consolas,monospace" letter-spacing="1.25">OUTPUT</text>
+<text x="20" y="770" fill="#142f38" font-size="15.7" font-weight="600" >Shuffled claims</text>
+<text x="20" y="789" fill="#46616a" font-size="15" font-weight="400" >+ excerpts</text>
+<text x="217" y="770" fill="#142f38" font-size="15.7" font-weight="600" >Verdict and reason</text>
+<text x="217" y="789" fill="#46616a" font-size="15" font-weight="400" >for each claim</text>
+<path d="M165 773H200" stroke="#76908f" stroke-width="1.55" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M196 769l7 4-7 4" stroke="#76908f" stroke-width="1.3" fill="#76908f" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="10" y="801" width="376" height="61" rx="8" fill="#fcf7ef" stroke="none"/>
+<g transform="translate(26 815) scale(0.75)" fill="none" stroke="#973f20" stroke-width="2.05" stroke-linejoin="round" stroke-linecap="round"><circle cx="18" cy="18" r="15"/><path d="M29 29L42 42M10 18L16 24L26 12"/></g>
+<text x="76" y="826" fill="#973f20" font-size="16" font-weight="600" >14 supported · 1 uncertain</text>
+<text x="76" y="846" fill="#142f38" font-size="15" font-weight="400" >The test claim is rejected.</text>
+<path d="M198 866V887" stroke="#54727a" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M194 883l4 7 4-7" stroke="#54727a" stroke-width="1.4" fill="#54727a" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="10" y="894" width="376" height="42" rx="8" fill="#e8f5f0" stroke="none"/>
+<circle cx="30" cy="915" r="13" fill="#0b6959"/>
+<text x="30" y="920" fill="white" font-size="15" font-weight="700" text-anchor="middle">5</text>
+<text x="51" y="920" fill="#142f38" font-size="16" font-weight="700" >Build the graph</text>
+<text x="375" y="920" fill="#0b6959" font-size="13.4" font-weight="600" text-anchor="end">Python</text>
+<text x="20" y="959" fill="#46616a" font-size="12" font-weight="700" font-family="Consolas,monospace" letter-spacing="1.25">INPUT</text>
+<text x="217" y="959" fill="#46616a" font-size="12" font-weight="700" font-family="Consolas,monospace" letter-spacing="1.25">OUTPUT</text>
+<text x="20" y="980" fill="#142f38" font-size="15.7" font-weight="600" >Original claims</text>
+<text x="20" y="999" fill="#46616a" font-size="15" font-weight="400" >+ verdicts</text>
+<text x="217" y="980" fill="#142f38" font-size="15.7" font-weight="600" >GraphML · kept links</text>
+<text x="217" y="999" fill="#46616a" font-size="15" font-weight="400" >JSON · review log</text>
+<path d="M165 983H200" stroke="#76908f" stroke-width="1.55" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M196 979l7 4-7 4" stroke="#76908f" stroke-width="1.3" fill="#76908f" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="10" y="1011" width="376" height="61" rx="8" fill="#fcf7ef" stroke="none"/>
+<g transform="translate(26 1025) scale(0.75)" fill="none" stroke="#973f20" stroke-width="2.05" stroke-linejoin="round" stroke-linecap="round"><path d="M8 21L22 6L37 21L22 36L8 21M22 6V36"/><g fill="#fffaf3"><circle cx="8" cy="21" r="5"/><circle cx="22" cy="6" r="5"/><circle cx="37" cy="21" r="5"/><circle cx="22" cy="36" r="5"/></g></g>
+<text x="76" y="1036" fill="#973f20" font-size="16" font-weight="600" >13 nodes · 14 links</text>
+<text x="76" y="1056" fill="#142f38" font-size="15" font-weight="400" >2 facts seen before the choice</text>
+</svg>

@@ -24,18 +24,16 @@ h1{font-size:clamp(40px,5vw,62px);line-height:1.1;letter-spacing:-.047em}
 .intro em{font-style:normal;color:var(--green);font-weight:600}
 section{scroll-margin-top:22px;margin-bottom:48px}
 h2{font-size:clamp(26px,3.3vw,34px);letter-spacing:-.033em;line-height:1.22;gap:12px}
-.num,.stage,.eyebrow,footer span{font:650 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.065em}
+.num,.eyebrow,footer span{font:650 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.065em}
 .num{align-self:center;letter-spacing:.08em;color:var(--rust);border-top:2px solid;padding-top:2px}
 .slash{color:#adc0bd;font-size:.85em}
 .lead{font-size:17px;color:var(--soft);margin:12px 0 20px;text-wrap:pretty}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:22px;padding:0;list-style:none;background:var(--paper);border:1px solid var(--line);border-radius:10px}
-.steps li{padding:22px 20px 24px 23px;position:relative}
-.steps li+li{border-left:1px solid var(--line)}
-.steps li+li:before{content:"→";font-size:15px;line-height:22px;color:var(--green);position:absolute;left:-12px;top:47px;background:white;border:1px solid var(--line);text-align:center;width:22px;border-radius:50%}
-.stage{color:var(--green);letter-spacing:.02em;text-transform:none;margin-bottom:12px}
 h3{font-size:18px;line-height:1.32;letter-spacing:-.023em;font-weight:650}
-.steps p{margin-top:7px;font-size:15px;color:var(--soft);text-wrap:pretty}
-.steps b{font-weight:580;color:var(--ink)}
+.pipeline img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
+.pipeline figcaption,.pipeline figcaption span:last-child{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:5px 18px}
+.pipeline figcaption{padding:12px 0 16px;color:var(--soft);font-size:14px;border-bottom:1px solid var(--line)}
+.pipeline a{color:var(--green)}
+@media screen and (max-width:899px){.pipeline{max-width:480px;margin:auto}}
 details{font-size:15px}
 summary{cursor:pointer;list-style:none;color:var(--green);font-weight:590;padding:15px 0;display:flex;align-items:center;gap:9px}
 summary::-webkit-details-marker{display:none}
@@ -72,6 +70,31 @@ mark{background:#ffe2a7;color:inherit;padding:0 2px}
 .triple span:after{position:absolute;bottom:-3.5px;right:1px;content:"";width:6px;height:6px;transform:rotate(45deg);border:solid #77918e;border-width:1px 1px 0 0}
 .trace p{color:var(--soft);font-size:15px;margin-top:15px}
 #bank-link{display:inline-block;margin-top:10px}
+.ferry{font-size:15px;color:var(--soft)}
+.ferry p{text-wrap:pretty}
+.ferry h3{color:var(--green);margin-bottom:14px}
+.ferry h3.gpt{color:#464593}
+.ferry blockquote,.ferry b,.ferry strong{color:var(--ink)}
+.ferry .passage a{display:inline-block;margin-top:8px}
+.ferry .triple{margin:24px 0}
+.ferry .triple span{font-family:var(--mono)}
+.ferry .triple b:first-child{color:white;background:var(--ink)}
+.packet,.judgments,.outcome{padding:25px 30px;border-top:1px solid var(--line)}
+.packet{border-right:1px solid var(--line)}
+.excerpts{margin:15px 0;font-size:14px}
+.excerpts div{display:flex;gap:12px;padding:6px 10px;align-items:baseline}
+.excerpts div:nth-child(2){background:#fff3d8;border-radius:4px;color:#643817}
+.excerpts code{color:inherit}
+.judgments dl{display:grid;grid-template-columns:auto 1fr;gap:14px 18px;margin:16px 0 0}
+.judgments dt{font-size:13px;font-weight:650;color:var(--green);padding-top:1px}
+.judgments dt:nth-of-type(2){color:#845410}
+.judgments dt:nth-of-type(3){color:var(--rust)}
+.judgments dd{margin:0}
+.judgments b{font-weight:600}
+.outcome{grid-column:1/-1;display:flex;align-items:center;gap:34px;background:#f0f8f5}
+.outcome h3{margin-bottom:7px}
+#ferry-link{flex-shrink:0;color:var(--green);font-size:14px;font-weight:600}
+.bank .rules{border:0}
 .trace-body{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:28px}
 .trace-body p+p{margin-top:14px}
 pre{background:var(--paper);padding:12px 18px;margin:0;overflow:auto;line-height:1.45;border-radius:8px;font-size:14px}
@@ -124,12 +147,10 @@ tr.skipped td{background:#fcf4ef;color:#8b3f22}
 footer{border-top:1px solid var(--line);gap:13px;font-size:15px;color:var(--soft);padding:22px 0 35px}
 footer span{color:var(--rust)}
 @media(max-width:960px){
- .steps{grid-template-columns:1fr 1fr}
- .steps li:nth-child(3){border-left:0}
- .steps li:nth-child(n+3){border-top:1px solid var(--line)}
- .steps li:nth-child(3):before{display:none}
  .worked{grid-template-columns:1fr 1.1fr}
- .passage,.trace{padding:21px 18px}
+ .passage,.trace,.packet,.judgments,.outcome{padding:21px 18px}
+ .outcome{display:block}
+ #ferry-link{display:inline-block;margin-top:12px}
  .triple b{font-size:14px}
  .ruleset{grid-template-columns:1fr}
  .context{display:block}
@@ -143,14 +164,17 @@ footer span{color:var(--rust)}
  h1{font-size:clamp(35px,8.8vw,46px)}
  .intro p,.lead{font-size:16px}
  h2{font-size:24px;gap:8px;flex-wrap:wrap}
+ #example-title{flex-wrap:nowrap;align-items:baseline}
+ #example-title .num{align-self:baseline}
  section{margin-bottom:35px}
- .steps,.worked,.trace-body{grid-template-columns:1fr}
- .steps li{padding:16px 18px 19px 23px}
- .steps li+li{border:0;border-top:1px solid var(--line)}
- .steps li+li:before{display:none}
- .stage{margin-bottom:4px}
- .steps p{margin-top:4px}
+ .worked,.trace-body{grid-template-columns:1fr}
  .passage{border:0;border-bottom:1px solid var(--line)}
+ .packet{border-right:0}
+ .judgments dl{display:block}
+ .judgments dt{margin-top:12px}
+ .judgments br{display:none}
+ .ferry .triple{margin:15px 0}
+ .pipeline figcaption{font-size:13px}
  .equation{gap:15px}
  .trace-body{gap:12px}
  pre{font-size:12px;padding:12px}
@@ -169,5 +193,5 @@ footer span{color:var(--rust)}
  footer{display:block}
  footer span{display:block;margin-bottom:6px}
 }
-@media(max-width:385px){.bar{padding:10px}.zoom button,.switch button{padding:6px}.trace,.passage{padding:16px 11px}.triple span{font-size:11px}}
-@media print{nav,.zoom,.switch,#papers{display:none}#canvas{overflow:visible;max-height:none}#canvas svg{width:100%!important}section,.worked{break-inside:avoid}}
+@media(max-width:385px){.bar{padding:10px}.zoom button,.switch button{padding:6px}.trace,.passage,.packet,.judgments,.outcome{padding:16px 11px}.triple span{font-size:11px}}
+@media print{.pipeline{break-inside:avoid}.pipeline figcaption span:last-child,nav,.zoom,.switch,#papers{display:none}#canvas{overflow:visible;max-height:none}#canvas svg{width:100%!important}section,.worked{break-inside:avoid}}

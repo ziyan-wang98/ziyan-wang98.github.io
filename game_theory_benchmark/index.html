@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="How StratModel-Bench turns a decision in a game theory paper into a knowledge graph. Trace a bank run example and explore eight graphs.">
+<meta name="description" content="How StratModel-Bench turns a decision in a game theory paper into a knowledge graph. Follow Ferry Escort from a PDF to a graph and explore eight graphs.">
 <title>StratModel-Bench · From a paper to a knowledge graph</title>
 <link rel="stylesheet" href="report.css">
 <script defer src="graphs.js"></script>
@@ -13,7 +13,7 @@
 <body>
 <header class="mast">
  <a class="brand" href="#top"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M6 16 23 6M6 16l17 10" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="6" cy="16" r="5" fill="currentColor"/><circle cx="23" cy="6" r="5" fill="#147663"/><circle cx="23" cy="26" r="5" fill="#bc512d"/></svg>StratModel-Bench</a>
- <nav aria-label="Sections"><a href="#method">Framework</a><a href="#example">Worked example</a><a href="#graphs">Explore 8 graphs ↓</a></nav>
+ <nav aria-label="Sections"><a href="#method">Framework</a><a href="#example">Ferry Escort</a><a href="#graphs">Explore 8 graphs ↓</a></nav>
 </header>
 <main id="top">
  <div class="intro">
@@ -23,34 +23,23 @@
 
  <section id="method" aria-labelledby="how">
   <h2 id="how"><span class="num">01</span>How the framework works</h2>
-  <ol class="steps">
-   <li>
-    <div class="stage">PDF · Python + pypdf</div>
-    <h3>Index the paper</h3>
-    <p>Split each page into numbered passages. Every link we draw must point back to at least one passage.</p>
-   </li>
-   <li>
-    <div class="stage">GPT-6.3 Astra · Pass 1</div>
-    <h3>Propose links</h3>
-    <p>Pick one player and one decision. Write each claim as <b>subject → relation → object</b>. Mark it before, at or after the choice.</p>
-   </li>
-   <li>
-    <div class="stage">GPT-6.3 Astra · Pass 2</div>
-    <h3>Check the evidence</h3>
-    <p>A fresh session reads the claim and nearby text without the first answer’s reasoning. It checks the player, timing and direction.</p>
-   </li>
-   <li>
-    <div class="stage">Python · JSON + GraphML</div>
-    <h3>Build the graph</h3>
-    <p>Turn each unique name into a node. Draw supported links as arrows. Keep uncertain and rejected claims in the review log.</p>
-   </li>
-  </ol>
+  <p class="lead">Python numbers the passages, prepares the evidence and builds the graph. GPT-6.3 Astra proposes links from the paper. A fresh session of the same model checks the evidence for each link.</p>
+  <figure class="pipeline">
+   <picture>
+    <source media="screen and (max-width: 899px)" srcset="framework-mobile.svg" width="396" height="1102">
+    <img src="framework.svg" width="1180" height="654" alt="Five steps from PDF to graph. Python indexes the PDF. GPT proposes links with timing and citations. Python shuffles claims with their evidence. A fresh GPT session reviews each claim. Python saves the supported links in GraphML and the review log in JSON. The Ferry Escort example below follows every step.">
+   </picture>
+   <figcaption>
+    <span>Figure 1 · From a paper to a knowledge graph</span>
+    <span><a href="framework.svg" target="_blank" rel="noopener">Full size ↗</a><a href="framework.svg" download="StratModel-Bench-framework.svg">Download SVG ↓</a></span>
+   </figcaption>
+  </figure>
   <details class="rules">
    <summary>What exactly goes into each model call?</summary>
    <div class="rulebody calls">
-    <p><b>First call.</b> The model reads numbered text. We ask for one decision under one set of assumptions, around 9–15 candidate links and 1–4 source IDs per link. The same instructions apply to every paper.</p>
-    <p><b>Between calls.</b> Python checks that the IDs exist, the relation names are valid and the player has a choice in the graph. It shuffles the claims and pairs each with the cited text and adjacent passages.</p>
-    <p><b>Second call.</b> A new session of the same model labels each claim supported, uncertain or rejected. For example, a bidder might receive an offer now but learn the final payment later. Timing changes which facts count.</p>
+    <p><b>First call.</b> GPT reads the numbered passages and picks a player and a decision. For each proposed link it gives the subject, relation, object, timing and 1–4 passage IDs. We ask for about 9–15 links. The same instructions apply to every paper.</p>
+    <p><b>Between calls.</b> Python checks that the IDs exist, the relation names are valid and the player has a choice in the graph. It removes the first model’s explanations, shuffles the claims and pairs each with the cited text and adjacent passages.</p>
+    <p><b>Second call.</b> A new session of the same model labels each claim supported, uncertain or rejected. It checks who knows or does what, in which direction and at what time. Python turns each distinct name into a node and each supported claim into a directed arrow. It saves all original claims and verdicts for review.</p>
    </div>
   </details>
   <details class="rules">
@@ -68,7 +57,64 @@
  </section>
 
  <section id="example" aria-labelledby="example-title">
-  <h2 id="example-title"><span class="num">02</span>Worked example <span class="slash">/</span> Bank runs</h2>
+  <h2 id="example-title"><span class="num">02</span><span>Ferry Escort <span class="slash">/</span> From one sentence to one arrow</span></h2>
+  <p class="lead">The attacker chooses which ferry to attack and when. What can they see before they choose?</p>
+  <div class="worked ferry">
+   <div class="passage">
+    <h3 class="eyebrow">1 · Python indexes the PDF</h3>
+    <blockquote>“The attacker conducts surveillance of the defender’s mixed strategy and the <mark>targets’ schedules</mark>”</blockquote>
+    <p>Python labels this passage <code>5.14</code>, the 14th passage on PDF page 5.</p>
+    <a class="cite" href="https://www.jair.org/index.php/jair/article/download/10846/25884#page=5">Fang, Jiang &amp; Tambe (2013) · §2.3 ↗</a>
+   </div>
+   <div class="trace">
+    <h3 class="eyebrow gpt">2 · GPT proposes a link</h3>
+    <div class="triple"><b>Attacker</b><span>RECEIVES</span><b>Ferry timetable</b></div>
+    <p>The targets are ferries. GPT records who sees their schedules (<code>RECEIVES</code>). The sentence goes on to say the attacker then chooses a target and time, so GPT tags the link <code>pre</code> (before the choice) and cites <code>5.14</code>.</p>
+   </div>
+   <div class="packet">
+    <h3 class="eyebrow">3 · Python prepares the evidence</h3>
+    <p>Python checks the citation and includes one passage on each side. It hides GPT’s explanation and shuffles the claims.</p>
+    <div class="excerpts" aria-label="Review excerpts in plain English">
+     <div><code>5.13</code><span>A mixed strategy gives each patrol plan a probability.</span></div>
+     <div><code>5.14</code><span>The attacker sees the probabilities and timetable.</span></div>
+     <div><code>5.15</code><span>The attacker chooses a ferry and a time.</span></div>
+    </div>
+    <p>To test the reviewer, Python mixes one deliberately false claim into the 15 proposals.</p>
+   </div>
+   <div class="judgments">
+    <h3 class="eyebrow gpt">4 · GPT checks the claims</h3>
+    <p>A fresh session reviews 16 claims. Here are three of its decisions.</p>
+    <dl>
+     <dt>Kept</dt><dd><b>The attacker sees the timetable.</b> The paper explicitly gives this information before the choice.</dd>
+     <dt>Uncertain</dt><dd><b>The attacker knows the reward for success.</b> Passage 5.18 calls the reward function known, but leaves open who knows it.</dd>
+     <dt>Rejected <br>test claim</dt><dd><b>The attacker sees the actual patrol route.</b> Seeing the odds of each route does not reveal which one was drawn.</dd>
+    </dl>
+   </div>
+   <div class="outcome">
+    <div>
+     <h3 class="eyebrow">5 · Python builds the graph</h3>
+     <p>Python draws 14 supported links between 13 nodes. Two arrows labeled “observes” point from the attacker to <strong>the timetable</strong> and <strong>the patrol probabilities</strong>.</p>
+    </div>
+    <a id="ferry-link" href="?paper=ferry&amp;edge=4#graphs">See the timetable arrow in the graph ↓</a>
+   </div>
+  </div>
+  <details class="rules">
+   <summary>What does Python save for the timetable link?</summary>
+   <div class="rulebody trace-body">
+    <div><p>The graph file (GraphML) connects the attacker to the timetable. The review log (JSON) keeps the original 15 claims, their citations and the reviewer’s verdicts. The extra test claim stays out of both files.</p>
+    <p>This excerpt shows the subject, relation, object, timing, source and verdict with the labels translated into English.</p></div>
+    <pre aria-label="Ferry timetable record, selected fields">{
+  "s": "Attacker",
+  "r": "RECEIVES",
+  "o": "Ferry timetable",
+  "when": "pre",
+  "ids": ["5.14"],
+  "status": "yes"
+}</pre>
+   </div>
+  </details>
+  <details class="rules bank">
+   <summary>Another example · What does a bank depositor know?</summary>
   <p class="lead">A depositor decides whether to withdraw early. Does the depositor know the true state of the economy?</p>
   <div class="worked">
    <div class="passage">
@@ -100,6 +146,7 @@
 }</pre>
    </div>
   </details>
+  </details>
  </section>
 
  <section id="graphs" aria-labelledby="graph-title">
@@ -129,7 +176,7 @@
     <p class="note">IDs use page.passage in the indexed PDF. Timing is relative to the chosen decision. Only links marked “Kept” appear in the full graph.</p>
    </details>
   </div>
-  <p class="totals">Across eight papers, the model proposed <b>117 links</b>. The second pass kept <b>113</b>, flagged <b>3</b> as uncertain and rejected <b>1</b>. Human validation is still pending.</p>
+  <p class="totals">Across eight papers, excluding test claims, the model proposed <b>117 links</b>. The second pass kept <b>113</b>, flagged <b>3</b> as uncertain and rejected <b>1</b>. Human validation is still pending.</p>
   <noscript>Enable JavaScript to explore the eight graphs.</noscript>
  </section>
  <footer><span>In development</span> User simulation, agent conversations and evaluation.</footer>

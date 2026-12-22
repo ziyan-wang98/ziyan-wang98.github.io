@@ -7,7 +7,7 @@ const colors = {
 const xml = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const statusName={yes:'Kept',qualify:'Uncertain',no:'Rejected'};
 const momentName={pre:'Before',at:'At choice',post:'After',unclear:'Unclear'};
-let selected='ferry', focused=matchMedia('(max-width:720px)').matches, scale=1, nativeWidth=0;
+let pinned=null, selected='ferry', focused=matchMedia('(max-width:720px)').matches, scale=1, nativeWidth=0;
 const accepted = g => g.edges.filter(e=>e.status==='yes');
 function prior(g){
   const rows=accepted(g).filter(e=>e.s===g.actor && e.when==='pre');
@@ -69,6 +69,7 @@ function pdfLink(g,id){
 function inspect(g,e,element){
   const panel=$('inspection'),was=element.classList.contains('selected');
   for(const group of $('canvas').querySelectorAll('[data-link]'))group.classList.remove('selected');
+  pinned=was?null:e.num;
   panel.hidden=was;
   if(was)return;
   element.classList.add('selected');
@@ -86,6 +87,7 @@ function render(){
     el.onclick=()=>inspect(g,g.edges[Number(el.dataset.link)-1],el);
     el.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();el.onclick()}};
   }
+  if(pinned)canvas.querySelector('[data-link="'+pinned+'"]')?.onclick();
   const ratio=canvas.clientWidth/nativeWidth;
   zoom(focused?Math.min(1.1,ratio):Math.min(1.2,Math.max(.92,ratio),665/(h+32)));
   canvas.scrollTop=0;canvas.scrollLeft=0;
@@ -123,6 +125,7 @@ for(const [key,g] of Object.entries(examples)){
  const btn=document.createElement('button');
  btn.type='button';btn.textContent=g.title;btn.dataset.key=key;
  btn.onclick=()=>{
+   pinned=null;
    openPaper(key);
    if(/^https?:$/.test(location.protocol))history.replaceState(null,'','?paper='+key+'#graphs');
  };
@@ -135,5 +138,10 @@ $('out').onclick=()=>zoom(scale/1.25);
 $('fit').onclick=()=>zoom(Math.min(1.25,$('canvas').clientWidth/nativeWidth,$('canvas').clientHeight/($('canvas').firstElementChild.viewBox.baseVal.height)));
 let width=0;
 new ResizeObserver(entries=>{const w=entries[0].contentRect.width;if(w&&width!==w){width=w;render()}}).observe($('canvas'));
-const requested=new URLSearchParams(location.search).get('paper');
+const params=new URLSearchParams(location.search);
+const requested=params.get('paper');
+if(Object.hasOwn(examples,requested)){
+  const id=Number(params.get('edge'));
+  pinned=accepted(examples[requested]).find(e=>e.num===id)?.num??null;
+}
 openPaper(Object.hasOwn(examples,requested)?requested:'ferry');
