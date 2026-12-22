@@ -30,6 +30,11 @@ td:last-child,th:last-child{padding-right:0}
 tbody tr:last-child>td{border-bottom:0}tbody tr:hover>td{background:var(--hover)}
 tr.ours td{background:#f4f8fb}tr.ours td:first-child{font-weight:600}
 .yes{color:#0b5d3b;font-weight:500}.no{color:#8a2416;font-weight:500}.mid{color:#8a5a00;font-weight:500}
+.badge{display:inline-block;font:500 11px/1.2 "IBM Plex Mono",ui-monospace,monospace;padding:2px 6px;border-radius:2px;white-space:nowrap}
+.badge.done{background:#e7f5ee;color:#0b5d3b}.badge.run{background:#eef4fa;color:#005a8d}.badge.part{background:#fdf3df;color:#8a5a00}.badge.flag{background:#fcebe8;color:#8a2416}
+table.res td,table.res th{font-size:13px;line-height:1.4;padding:8px 10px 8px 0}
+table.res td:first-child{min-width:155px;font-weight:500}
+table.res tr.grp td{background:var(--card);font-weight:600;font-size:12px;letter-spacing:.03em;text-transform:uppercase;color:var(--fg2);padding:6px 10px 6px 6px}
 table.cmp td{font-size:13.5px;line-height:1.45}
 table.cmp td:first-child{min-width:150px}
 figure{margin:24px 0}
@@ -63,7 +68,7 @@ dl.fields dt{color:var(--fg2);font-size:14px;font-weight:500}dl.fields dd{margin
 ol.refs{font-size:13.5px;color:var(--fg2);padding-left:28px}ol.refs li{margin:5px 0}
 @media (max-width:640px){dl.fields{grid-template-columns:1fr}dl.fields dd{margin-bottom:8px}h1{font-size:32px}}
 </style></head><body>
-<header class="site"><nav class="report-nav" aria-label="Page sections"><a href="#motivation">Motivation</a><a href="#compare">Compared with</a><a href="#picture">The picture</a><a href="#framework">Framework</a><a href="#pipeline">5-stage pipeline</a><a href="#setup">Setup</a></nav></header>
+<header class="site"><nav class="report-nav" aria-label="Page sections"><a href="#motivation">Motivation</a><a href="#compare">Compared with</a><a href="#picture">The picture</a><a href="#framework">Framework</a><a href="#results">Results</a><a href="#pipeline">Pipeline</a><a href="#setup">Setup</a></nav></header>
 <main>
 <h1>Experience to Knowledge</h1>
 <p class="sub">A model turns its own experience into verified, general knowledge, absorbs it into its weights without hurting reasoning, and uses outcome-only RL to recall and act on it. Current backbone: Qwen4-35B-A3B (previously developed on Qwen3.8-27B). Tested on cd82 from ARC-AGI-3. December 2026.</p>
@@ -159,6 +164,161 @@ ol.refs{font-size:13.5px;color:var(--fg2);padding-left:28px}ol.refs li{margin:5p
 </svg></div></figure>
 </section>
 
+<section id="results" class="tab"><h2 class="sec">Paper results summary</h2>
+<p>Controlled comparison on <code>cd82</code> (ARC-AGI-3, 60-action horizon, half-window <code>&lt;think&gt;</code> retention, strictly zero knowledge in prompts and binary outcome-only reward during RL and evaluation). Our core claim is that verified, generality-filtered knowledge lets a lightweight tutorial + SFT + vanilla RL pipeline match or outperform multi-million-token unfiltered self-pretraining.</p>
+
+<div class="tw"><table class="res">
+<thead><tr>
+<th>Track / Method</th>
+<th>Claims &amp; Stage 2 Filter</th>
+<th>Tutorial Scale</th>
+<th>Weight Injection (Stage 4)</th>
+<th>Held-Out Recall PPL (In-Game / Asked)</th>
+<th>Math Preservation (NLL / pass@1)</th>
+<th>Zero-Shot Clear Rate</th>
+<th>Post-RL Clear Rate</th>
+<th>Status</th>
+</tr></thead>
+<tbody>
+<tr class="grp"><td colspan="9">Reference controls &amp; prior backbone</td></tr>
+<tr>
+<td>Qwen3.8-27B Raw Base</td>
+<td>None</td>
+<td>—</td>
+<td>None</td>
+<td>—</td>
+<td>Base ref</td>
+<td>1 / 22 (4.5%)</td>
+<td>—</td>
+<td><span class="badge done">Verified</span></td>
+</tr>
+<tr>
+<td>Qwen3.8-27B Stage 4 Merged (<span class="math">θ<sub>K</sub></span>)</td>
+<td>73 verified clean rules</td>
+<td>Multi-version</td>
+<td>Null-space LoRA merge</td>
+<td>Loss 3.34 → 0.08</td>
+<td>Preserved (game Δ +0.0041)</td>
+<td>4 / 22 (18.2%)</td>
+<td>—</td>
+<td><span class="badge done">Verified</span></td>
+</tr>
+<tr>
+<td>Qwen4-35B-A3B Raw Base</td>
+<td>None</td>
+<td>—</td>
+<td>None</td>
+<td>19.68 / 20.75</td>
+<td>0.5085 / running</td>
+<td>1 / 4 (25.0%)*</td>
+<td>—</td>
+<td><span class="badge part">1/6 chunks*</span></td>
+</tr>
+<tr>
+<td>Qwen4-35B-A3B In-Context Upper Bound</td>
+<td>73 verified clean rules (in prompt)</td>
+<td>—</td>
+<td>Prompted upper bound</td>
+<td>—</td>
+<td>—</td>
+<td><strong>21 / 22 (95.5%)</strong></td>
+<td>—</td>
+<td><span class="badge done">Verified</span></td>
+</tr>
+
+<tr class="grp"><td colspan="9">Track 1 · Pure Vanilla Full-Parameter RL Baseline (Qwen4-35B-A3B)</td></tr>
+<tr>
+<td>Track 1: Pure Vanilla RL</td>
+<td>None (raw base weights)</td>
+<td>—</td>
+<td>None (direct 4× H200 full-param RL)</td>
+<td>19.68 / 20.75 (init)</td>
+<td>0.5085 / running</td>
+<td>1 / 4 (25.0%)*</td>
+<td>Pending</td>
+<td><span class="badge run">Submitted</span></td>
+</tr>
+
+<tr class="grp"><td colspan="9">Track 2 · Pure 1–3–5 Unfiltered Baseline (TTSP-style, 472 raw Stage 1 claims, nested 1M ⊂ 3M ⊂ 5M)</td></tr>
+<tr>
+<td>Track 2 (1M tokens)</td>
+<td>472 raw pre-verification claims (no filter)</td>
+<td>1.0M tok</td>
+<td>Direct full-param SFT (no merge-back)</td>
+<td>Pending</td>
+<td>Pending</td>
+<td>Pending</td>
+<td>Pending</td>
+<td><span class="badge run">Synth queued</span></td>
+</tr>
+<tr>
+<td>Track 2 (3M tokens)</td>
+<td>472 raw pre-verification claims (no filter)</td>
+<td>3.0M tok</td>
+<td>Direct full-param SFT (no merge-back)</td>
+<td>Pending</td>
+<td>Pending</td>
+<td>Pending</td>
+<td>Pending</td>
+<td><span class="badge run">Synth queued</span></td>
+</tr>
+<tr>
+<td>Track 2 (5M tokens)</td>
+<td>472 raw pre-verification claims (no filter)</td>
+<td>5.0M tok</td>
+<td>Direct full-param SFT (no merge-back)</td>
+<td>Pending</td>
+<td>Pending</td>
+<td>Pending</td>
+<td>Pending</td>
+<td><span class="badge run">Synth queued</span></td>
+</tr>
+
+<tr class="grp"><td colspan="9">Track 3 · Experience-to-Knowledge (Ours, Qwen4-35B-A3B)</td></tr>
+<tr class="ours">
+<td>Track 3a (v1): Full 1–2–3–4–5</td>
+<td>73 verified clean rules</td>
+<td>8 versions</td>
+<td>Game+math null-space LoRA merge</td>
+<td>Eval queued</td>
+<td>Eval queued</td>
+<td>3 / 8 (37.5%)*</td>
+<td>Pending</td>
+<td><span class="badge run">Prep + RL</span></td>
+</tr>
+<tr class="ours">
+<td>Track 3a (v2): Full 1–2–3–4–5 (open-<code>&lt;think&gt;</code>)</td>
+<td>156 dual-filtered rules</td>
+<td>165K tok</td>
+<td>Math-only null-space LoRA + Fisher-10 (10 ep)</td>
+<td>16.54 / 13.82</td>
+<td>0.5085 (Δ −7.2×10⁻⁵) / queued</td>
+<td>Gated†</td>
+<td>Held†</td>
+<td><span class="badge flag">Gate diagnostic†</span></td>
+</tr>
+<tr class="ours">
+<td>Track 3b: Simplified 1–2–3–5 Ablation</td>
+<td>156 dual-filtered rules</td>
+<td>165K tok</td>
+<td>Direct full-param SFT (3 ep, no merge-back)</td>
+<td>Pending</td>
+<td>Pending</td>
+<td>Pending</td>
+<td>Pending</td>
+<td><span class="badge run">Submitted</span></td>
+</tr>
+</tbody></table></div>
+
+<p class="small mut">* Partial chunk results while remaining parallel evaluation chunks finish (4 rollouts per chunk, 22 rollouts total; 48k half-window <code>&lt;think&gt;</code> during eval, 32k half-window during 4× H200 full-parameter vanilla RL).<br>
+† Stage 4 v2 diagnostic: math-only null-space projection preserved held-out math NLL to <code>Δ = −7.2×10⁻⁵</code> and lowered held-out recall PPL (<code>19.68 → 16.54</code> in-game, <code>20.75 → 13.82</code> asked-unseen), but 10 epochs of 100% open-<code>&lt;think&gt;</code> anti-EOS LoRA SFT on a small 165K-token corpus induced unclosed Turn-1 thinking (<code>0/8</code> closed within 8k tokens, median <code>7,055</code> words vs <code>752</code> base) and <code>+0.106</code> unprompted game NLL drift. Pre-RL gating caught this before burning RL compute, directly motivating our simpler 3-epoch direct full-parameter SFT ablation (Track 3b) and larger token-scale comparison (Track 2: 1M / 3M / 5M).</p>
+
+<div class="grid2">
+<div class="box"><b>Simplified Architecture Ablation (1–2–3 → Direct SFT → Vanilla RL)</b><p>Because verified rules are absorbed inside rich multi-context tutorials rather than isolated snippets, we directly test dropping Stage 4 LoRA merge-back in favor of full-parameter SFT on 4× H200, followed by strictly vanilla full-parameter GRPO (keeping only half-window <code>&lt;think&gt;</code> context management, removing asymmetric clipping, Fork-PG, OPSM, KL loss, TIS, win replay, and Goldilocks sampling).</p></div>
+<div class="box"><b>Upcoming Research Direction · Cross-Context Mutual Information (MI) Filter</b><p>To replace manual code and anti-answer Stage 2 heuristics with a principled criterion, we are developing a cross-context MI estimator inspired by SDPO: derive candidate claims <span class="math">Y</span> from one subset of trajectories <span class="math">C</span><sub>1</sub>, then evaluate the log-probability shift of <span class="math">Y</span> under a disjoint matched trajectory set <span class="math">C</span><sub>2</sub>. Claims satisfying <span class="math">|Δ log p(Y | C<sub>1</sub>, C<sub>2</sub>)| ≤ ε</span> persist across contexts and capture general mechanisms rather than instance-level shortcuts.</p></div>
+</div>
+</section>
+
 <section id="pipeline" class="tab"><h2 class="sec">The 5-stage pipeline</h2>
 
 <div class="stage" id="s1">
@@ -195,20 +355,20 @@ ol.refs{font-size:13.5px;color:var(--fg2);padding-left:28px}ol.refs li{margin:5p
 <li><strong>Project every optimization step:</strong> Constrain each LoRA input matrix <span class="math">A</span> to the orthogonal complement of <span class="math">U</span><sub>prot</sub>. On normal reasoning or math activations <span class="math">x</span>, <span class="math">A</span><sub>⊥</sub><span class="math">x</span> ≈ 0, so the adapter stays silent while writing new knowledge exclusively into unused directions.</li>
 <li><strong>Exact weight merge-back:</strong> Add (<span class="math">α</span>/<span class="math">r</span>)<span class="math">BA</span><sub>⊥</sub> directly into <span class="math">W</span><sub>0</sub>. Because interference is eliminated during training, merging requires no post-hoc damping and adds zero inference cost.</li>
 </ol>
-<p class="small mut">Validated on Qwen3.8-27B: knowledge loss drops 3.34 → 0.08 while unprompted game NLL shifts by only +0.0041, math is preserved, and zero-shot policy entropy is unchanged (0.8334 vs 0.8329 base).</p>
+<p class="small mut">Active simplification ablation (Track 3b): testing whether direct full-parameter SFT on rich multi-context tutorials achieves comparable knowledge absorption and math preservation without LoRA null-space merge-back, while keeping Stage 4 null-space merge-back as our full-pipeline comparison (Track 3a).</p>
 </div>
 
 <div class="stage active" id="s5">
-<div class="stage-head"><span class="stage-num">STAGE 5</span><h3>Context-preserving RL to activate parametric knowledge (<span class="math">θ<sub>K</sub></span> → <span class="math">θ</span>*)</h3></div>
+<div class="stage-head"><span class="stage-num">STAGE 5</span><h3>Context-preserving full-parameter RL (<span class="math">θ<sub>K</sub></span> → <span class="math">θ</span>*)</h3></div>
 <p>RL receives <strong>only a binary outcome reward</strong> (<code>1</code> iff the level clears, <code>0</code> otherwise), with no knowledge in the prompt and no reward for mentioning rules. Its sole job is to turn stored rules into spontaneous mid-reasoning recall and execution.</p>
 
-<div class="callout"><strong>Why context (<code>&lt;think&gt;</code>) must be retained:</strong> Dropping prior turns' thinking causes turn-to-turn amnesia—the model recalls a rule on turn <span class="math">t</span> and forgets why on turn <span class="math">t</span>+1 before finishing the multi-step plan. Keeping full history naively overflows GPU memory and thrashes KV cache. We use <strong>block-strided half-window retention</strong>: keep <code>&lt;think&gt;</code> token-for-token up to a relative <code>48k</code> thinking budget over a <code>60</code>-action horizon; on overflow, evict only the <em>oldest half</em> of kept thinking turns. This avoids an amnesia cliff while preserving SGLang RadixCache prefix sharing and compact multi-turn packing (100% of winning turns fit under <code>131k</code> tokens). Before any RL update on Qwen3.8-27B, retaining thinking lifted zero-shot clears from 0/22 to <strong>4/22 (18.2%)</strong> on <span class="math">θ<sub>K</sub></span> vs <strong>1/22 (4.5%)</strong> on raw base, with +19.5% higher knowledge-vocabulary density.</div>
+<div class="callout"><strong>Controlled Vanilla RL Protocol (4× H200 full-parameter):</strong> To isolate the contribution of internalized knowledge cleanly, our primary Qwen4-35B-A3B comparison runs <strong>pure vanilla full-parameter GRPO</strong>—retaining <strong>only</strong> half-window <code>&lt;think&gt;</code> context management (<code>32k</code> thinking budget during RL, <code>48k</code> during evaluation, <code>60</code>-action horizon) plus mandatory MoE rollout routing replay (R3), while stripping away Fork-PG, asymmetric Clip-Higher, OPSM, KL regularization, TIS, win replay, and Goldilocks sampling.</div>
+
+<div class="callout"><strong>Why context (<code>&lt;think&gt;</code>) must be retained:</strong> Dropping prior turns' thinking causes turn-to-turn amnesia—the model recalls a rule on turn <span class="math">t</span> and forgets why on turn <span class="math">t</span>+1 before finishing the multi-step plan. Keeping full history naively overflows GPU memory and thrashes KV cache. We use <strong>block-strided half-window retention</strong>: keep <code>&lt;think&gt;</code> token-for-token up to the thinking budget; on overflow, evict only the <em>oldest half</em> of kept thinking turns. Before any RL update on Qwen3.8-27B, retaining thinking lifted zero-shot clears from 0/22 to <strong>4/22 (18.2%)</strong> on <span class="math">θ<sub>K</sub></span> vs <strong>1/22 (4.5%)</strong> on raw base.</div>
 
 <div class="grid2">
-<div class="box"><b>1. High-entropy forking-token credit [<a href="#ref-fork">26</a>]</b><p>Offline probing shows knowledge vocabulary is 1.7×–2.1× enriched in the top-20% highest-entropy "fork" tokens (reasoning pivots), while low-entropy tokens are syntax. We weight policy gradients <code>1.0</code> on the top-20% entropy tokens and <code>0.1</code> on the rest (mean-normalized per sample so total gradient mass stays invariant).</p></div>
-<div class="box"><b>2. Positive-focused asymmetric updates &amp; Clip-Higher [<a href="#ref-dapo">27</a>]</b><p>Per-trajectory mean advantage normalization with damped negative gradients (<code>neg_scale = 0.20</code>), asymmetric clipping (<code>ε_high = 0.28</code>, <code>ε_low = 0.20</code>, dual-clip <code>c = 3.0</code>), mild entropy bonus (<code>2e-4</code>), and <code>kl_coef = 0</code> prevent rare knowledge-invoking wins from being drowned out by failed rollouts.</p></div>
-<div class="box"><b>3. Goldilocks frontier sampling &amp; self-win replay</b><p>A <code>4 × 16</code> rollout geometry (16 games per state for dense mixed groups and 16-way prefix caching) paired with dynamic Goldilocks sampling removes trivial shortcuts (preventing reward hacking) and targets the learnable 10%–75% clear-rate frontier. When a state scores 0/16, verified same-state self-wins are replayed across 3 PPO epochs with OPSM masking.</p></div>
-<div class="box"><b>4. Train / rollout alignment (TIS + MoE R3)</b><p>Truncated importance sampling (<code>TIS</code>) corrects engine-vs-trainer log-prob drift. On <strong>Qwen4-35B-A3B</strong> (256-expert top-8 MoE), <strong>Rollout Routing Replay (R3)</strong> and matched FP4 K/V quantization keep train/rollout KL near 0.002 on 4× H200 (supporting both full-parameter RL with CPU optimizer offload and native LoRA RL).</p></div>
+<div class="box"><b>Core RL setup (all Qwen4 tracks)</b><p>Full-parameter 4× H200 training (no LoRA), symmetric GRPO clipping (<code>ε = 0.2</code>), 1 PPO epoch per batch, uniform state sampling, <code>4 × 16</code> rollout geometry, <code>lr = 1e-6</code>, and MoE Rollout Routing Replay (R3) for 256-expert train/rollout alignment.</p></div>
+<div class="box"><b>Optional advanced RL extensions (ablated off in main table)</b><p>High-entropy forking-token credit [<a href="#ref-fork">26</a>], asymmetric Clip-Higher [<a href="#ref-dapo">27</a>], Goldilocks frontier sampling, and self-win replay remain available as separate RL-side ablations once the clean vanilla baselines are established.</p></div>
 </div>
 </div>
 </section>
@@ -217,8 +377,8 @@ ol.refs{font-size:13.5px;color:var(--fg2);padding-left:28px}ol.refs li{margin:5p
 <dl class="fields">
 <dt>Environment</dt><dd><code>cd82</code> from ARC-AGI-3 [<a href="#ref-arc3">28</a>]: interactive 64 × 64 grid environment with <code>look</code>, <code>act</code>, and <code>status</code> tools, 60-action horizon, strict held-out board isolation.</dd>
 <dt>Backbone</dt><dd><strong>Qwen4-35B-A3B</strong> (active, 3B active MoE, 1M context, Miles 4× H200 full-parameter / LoRA RL); <strong>Qwen3.8-27B</strong> (prior knowledge extraction, null-space merge &amp; zero-shot validation).</dd>
-<dt>Knowledge hygiene</dt><dd>73 verified, leak-free statements (Stage 2) expanded into multi-version rule-only tutorials (Stage 3). Zero prompts, zero coordinates, zero routes, and zero mention rewards during RL or evaluation.</dd>
-<dt>Compute</dt><dd>1× H200 for evaluation and SGLang rollout probes; 4× H200 for Miles Megatron + SGLang colocated RL.</dd>
+<dt>Knowledge hygiene</dt><dd>Filtered general statements (73 in v1; 156 dual-filtered in v2) expanded into rule-only tutorials, contrasted against 472 unfiltered pre-verification Stage 1 claims (nested 1M / 3M / 5M tutorials). Zero prompts, zero coordinates, zero routes, and zero mention rewards during RL or evaluation.</dd>
+<dt>Compute</dt><dd>1× H200 for evaluation and parallel tutorial synthesis; 4× H200 for full-parameter direct SFT and colocated vanilla RL.</dd>
 </dl>
 <h3>References</h3>
 <ol class="refs">
