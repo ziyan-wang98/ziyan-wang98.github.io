@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-23T22:45:37Z",
+  "updated_utc": "2026-12-23T22:50:00Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
@@ -14,7 +14,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "1:13:31",
+        "elapsed": "1:17:54",
         "purpose": "Flagship 151K filtered -> 200-step Vanilla Full-Param RL"
       },
       {
@@ -4765,15 +4765,15 @@
       "n_steps": 1,
       "latest": {
         "step": 0,
-        "time_utc": "2026-12-23T22:16:55Z",
+        "time_utc": "2026-12-23T22:49:27Z",
         "clear_rate": 0.0,
         "cleared": 0,
         "finished": 16,
         "groups_mixed": 0,
         "groups": 2,
-        "mean_acts": 26.56,
-        "play_min": 29.19,
-        "tok_per_sec": 1360.4,
+        "mean_acts": 27.75,
+        "play_min": 32.22,
+        "tok_per_sec": 1499.2,
         "rows": 0,
         "longest_row": 0,
         "know_game_rate": null,
@@ -4788,15 +4788,15 @@
       "points": [
         {
           "step": 0,
-          "time_utc": "2026-12-23T22:16:55Z",
+          "time_utc": "2026-12-23T22:49:27Z",
           "clear_rate": 0.0,
           "cleared": 0,
           "finished": 16,
           "groups_mixed": 0,
           "groups": 2,
-          "mean_acts": 26.56,
-          "play_min": 29.19,
-          "tok_per_sec": 1360.4,
+          "mean_acts": 27.75,
+          "play_min": 32.22,
+          "tok_per_sec": 1499.2,
           "rows": 0,
           "longest_row": 0,
           "know_game_rate": null,
