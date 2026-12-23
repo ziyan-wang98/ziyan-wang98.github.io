@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-23T13:14:53Z",
+  "updated_utc": "2026-12-23T13:19:57Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
@@ -14,7 +14,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "1:05:16",
+        "elapsed": "1:10:20",
         "purpose": "Flagship 151K filtered -> 200-step Vanilla Full-Param RL"
       },
       {
@@ -40,7 +40,7 @@
         "name": "A100 Probe",
         "pool": "2x A100 Requeue",
         "state": "QUEUED",
-        "status_detail": "Queued (awaiting GPUs)",
+        "status_detail": "Queued (priority)",
         "elapsed": "0:00",
         "purpose": "2x A100-80GB backend compatibility probe"
       },
@@ -49,7 +49,7 @@
         "name": "Blackwell Probe",
         "pool": "1x Blackwell Requeue",
         "state": "QUEUED",
-        "status_detail": "Queued (awaiting GPUs)",
+        "status_detail": "Queued (priority)",
         "elapsed": "0:00",
         "purpose": "1x Blackwell-96GB backend compatibility probe"
       },
@@ -58,7 +58,7 @@
         "name": "Track 2 (1M) SFT",
         "pool": "4x H200 Requeue",
         "state": "QUEUED",
-        "status_detail": "Queued (awaiting GPUs)",
+        "status_detail": "Queued (priority)",
         "elapsed": "0:00",
         "purpose": "1.0M unfiltered closed-doc Direct Full-Param SFT"
       },
@@ -67,7 +67,7 @@
         "name": "Track 2 (3M) SFT",
         "pool": "4x H200 Requeue",
         "state": "QUEUED",
-        "status_detail": "Queued (awaiting GPUs)",
+        "status_detail": "Queued (priority)",
         "elapsed": "0:00",
         "purpose": "3.0M unfiltered closed-doc Direct Full-Param SFT"
       },
@@ -3785,6 +3785,60 @@
     }
   ],
   "rl_curves": [
+    {
+      "id": "track3b-doc-rl",
+      "label": "Track 3b-doc (Ours 151K) RL",
+      "color": "#0072b2",
+      "dashed": false,
+      "kind": "main",
+      "n_steps": 1,
+      "latest": {
+        "step": 0,
+        "time_utc": "2026-12-23T13:18:21Z",
+        "clear_rate": 0.1667,
+        "cleared": 5,
+        "finished": 32,
+        "groups_mixed": 3,
+        "groups": 4,
+        "mean_acts": 40.41,
+        "play_min": 61.43,
+        "tok_per_sec": 1943.3,
+        "rows": 175,
+        "longest_row": 73664,
+        "know_game_rate": null,
+        "know_reply_rate": null,
+        "median_think_words": null,
+        "reciting_ge1": null,
+        "pg_loss": null,
+        "entropy": null,
+        "grad_norm": null,
+        "kl": null
+      },
+      "points": [
+        {
+          "step": 0,
+          "time_utc": "2026-12-23T13:18:21Z",
+          "clear_rate": 0.1667,
+          "cleared": 5,
+          "finished": 32,
+          "groups_mixed": 3,
+          "groups": 4,
+          "mean_acts": 40.41,
+          "play_min": 61.43,
+          "tok_per_sec": 1943.3,
+          "rows": 175,
+          "longest_row": 73664,
+          "know_game_rate": null,
+          "know_reply_rate": null,
+          "median_think_words": null,
+          "reciting_ge1": null,
+          "pg_loss": null,
+          "entropy": null,
+          "grad_norm": null,
+          "kl": null
+        }
+      ]
+    },
     {
       "id": "smoke10",
       "label": "Smoke Check (smk10, Track 3b-doc TP=2 SP 72k)",
