@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-23T11:59:48Z",
+  "updated_utc": "2026-12-23T12:04:52Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
@@ -14,7 +14,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "57:24",
+        "elapsed": "1:02:28",
         "purpose": "1-step prod Track 3b-doc RL (TP=2 SP, 72k cap, acts=60)"
       },
       {
@@ -3794,6 +3794,82 @@
     }
   ],
   "rl_curves": [
+    {
+      "id": "smoke10",
+      "label": "Smoke Check (smk10, Track 3b-doc TP=2 SP 72k)",
+      "color": "#111114",
+      "dashed": true,
+      "kind": "smoke",
+      "n_steps": 2,
+      "latest": {
+        "step": 1,
+        "time_utc": "",
+        "clear_rate": null,
+        "cleared": 0,
+        "finished": 0,
+        "groups_mixed": 0,
+        "groups": 0,
+        "mean_acts": null,
+        "play_min": null,
+        "tok_per_sec": null,
+        "rows": 0,
+        "longest_row": 0,
+        "know_game_rate": null,
+        "know_reply_rate": null,
+        "median_think_words": null,
+        "reciting_ge1": null,
+        "pg_loss": null,
+        "entropy": null,
+        "grad_norm": null,
+        "kl": null
+      },
+      "points": [
+        {
+          "step": 0,
+          "time_utc": "2026-12-23T12:03:14Z",
+          "clear_rate": 0.129,
+          "cleared": 4,
+          "finished": 32,
+          "groups_mixed": 4,
+          "groups": 4,
+          "mean_acts": 37.22,
+          "play_min": 52.74,
+          "tok_per_sec": 2207.8,
+          "rows": 240,
+          "longest_row": 73702,
+          "know_game_rate": 0.4688,
+          "know_reply_rate": 0.0149,
+          "median_think_words": 1800.0,
+          "reciting_ge1": 0,
+          "pg_loss": null,
+          "entropy": null,
+          "grad_norm": null,
+          "kl": null
+        },
+        {
+          "step": 1,
+          "time_utc": "",
+          "clear_rate": null,
+          "cleared": 0,
+          "finished": 0,
+          "groups_mixed": 0,
+          "groups": 0,
+          "mean_acts": null,
+          "play_min": null,
+          "tok_per_sec": null,
+          "rows": 0,
+          "longest_row": 0,
+          "know_game_rate": null,
+          "know_reply_rate": null,
+          "median_think_words": null,
+          "reciting_ge1": null,
+          "pg_loss": null,
+          "entropy": null,
+          "grad_norm": null,
+          "kl": null
+        }
+      ]
+    },
     {
       "id": "smoke9",
       "label": "Smoke Check (smk9, 4x8 acts=60 56k cap)",
