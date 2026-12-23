@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-23T05:44:44Z",
+  "updated_utc": "2026-12-23T05:46:41Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
-    "running": 1,
-    "queued": 17,
-    "total": 18,
+    "running": 0,
+    "queued": 19,
+    "total": 19,
     "jobs": [
       {
         "job_id": "4539094",
         "name": "Infra Smoke (smk8)",
         "pool": "Dedicated 4x H200",
-        "state": "RUNNING",
-        "status_detail": "Running",
-        "elapsed": "1:06:43",
+        "state": "QUEUED",
+        "status_detail": "Queued",
+        "elapsed": "0:00",
         "purpose": "2-step 4x4 Vanilla RL verification (acts=40, 56k cap)"
       },
       {
@@ -47,6 +47,15 @@
       {
         "job_id": "4545135",
         "name": "e2k-q4-sft-s22-all",
+        "pool": "Dedicated 4x H200",
+        "state": "QUEUED",
+        "status_detail": "Queued (after smoke)",
+        "elapsed": "0:00",
+        "purpose": "E2K Qwen4-35B-A3B job"
+      },
+      {
+        "job_id": "4555097",
+        "name": "e2k-q4-t1-smk9",
         "pool": "Dedicated 4x H200",
         "state": "QUEUED",
         "status_detail": "Queued (after smoke)",
