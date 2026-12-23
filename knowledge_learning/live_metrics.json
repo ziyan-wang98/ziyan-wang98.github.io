@@ -1,40 +1,13 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-23T22:50:00Z",
+  "updated_utc": "2026-12-23T22:55:18Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
-    "running": 1,
-    "queued": 8,
-    "total": 9,
+    "running": 0,
+    "queued": 5,
+    "total": 5,
     "jobs": [
-      {
-        "job_id": "4718968",
-        "name": "Track 3b-doc RL",
-        "pool": "Dedicated 4x H200",
-        "state": "RUNNING",
-        "status_detail": "Running",
-        "elapsed": "1:17:54",
-        "purpose": "Flagship 151K filtered -> 200-step Vanilla Full-Param RL"
-      },
-      {
-        "job_id": "4718976",
-        "name": "Track 2 (5M) RL",
-        "pool": "Dedicated 4x H200",
-        "state": "QUEUED",
-        "status_detail": "Queued (after smoke)",
-        "elapsed": "0:00",
-        "purpose": "5M unfiltered SFT -> 200-step Vanilla Full-Param RL"
-      },
-      {
-        "job_id": "4719002",
-        "name": "Track 3a (v1) RL",
-        "pool": "Dedicated 4x H200",
-        "state": "QUEUED",
-        "status_detail": "Queued (after smoke)",
-        "elapsed": "0:00",
-        "purpose": "Null-space LoRA merge -> 200-step Vanilla Full-Param RL"
-      },
       {
         "job_id": "4283234",
         "name": "A100 Probe",
@@ -70,15 +43,6 @@
         "status_detail": "Queued (priority)",
         "elapsed": "0:00",
         "purpose": "E2K Qwen4-35B-A3B job"
-      },
-      {
-        "job_id": "4719014",
-        "name": "Track 1 (Raw) RL",
-        "pool": "4x H200 Requeue",
-        "state": "QUEUED",
-        "status_detail": "Queued",
-        "elapsed": "0:00",
-        "purpose": "Raw Qwen4-35B-A3B -> 200-step Vanilla Full-Param RL"
       },
       {
         "job_id": "4732921",
