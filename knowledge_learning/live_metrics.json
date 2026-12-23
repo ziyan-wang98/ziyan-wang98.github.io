@@ -1,13 +1,40 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-23T22:55:18Z",
+  "updated_utc": "2026-12-23T22:57:21Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
-    "running": 0,
-    "queued": 5,
-    "total": 5,
+    "running": 1,
+    "queued": 8,
+    "total": 9,
     "jobs": [
+      {
+        "job_id": "4739360",
+        "name": "Track 3b-doc RL",
+        "pool": "Dedicated 4x H200",
+        "state": "RUNNING",
+        "status_detail": "Running",
+        "elapsed": "0:05",
+        "purpose": "Flagship 151K filtered -> 200-step Vanilla Full-Param RL"
+      },
+      {
+        "job_id": "4739361",
+        "name": "Track 2 (5M) RL",
+        "pool": "Dedicated 4x H200",
+        "state": "QUEUED",
+        "status_detail": "Queued (after smoke)",
+        "elapsed": "0:00",
+        "purpose": "5M unfiltered SFT -> 200-step Vanilla Full-Param RL"
+      },
+      {
+        "job_id": "4739374",
+        "name": "Track 3a (v1) RL",
+        "pool": "Dedicated 4x H200",
+        "state": "QUEUED",
+        "status_detail": "Queued (after smoke)",
+        "elapsed": "0:00",
+        "purpose": "Null-space LoRA merge -> 200-step Vanilla Full-Param RL"
+      },
       {
         "job_id": "4283234",
         "name": "A100 Probe",
@@ -52,6 +79,15 @@
         "status_detail": "Queued (priority)",
         "elapsed": "0:00",
         "purpose": "E2K Qwen4-35B-A3B job"
+      },
+      {
+        "job_id": "4739378",
+        "name": "Track 1 (Raw) RL",
+        "pool": "4x H200 Requeue",
+        "state": "QUEUED",
+        "status_detail": "Queued",
+        "elapsed": "0:00",
+        "purpose": "Raw Qwen4-35B-A3B -> 200-step Vanilla Full-Param RL"
       }
     ]
   },
@@ -4720,60 +4756,6 @@
     }
   ],
   "rl_curves": [
-    {
-      "id": "track3b-doc-rl",
-      "label": "Track 3b-doc (Ours 151K) RL",
-      "color": "#0072b2",
-      "dashed": false,
-      "kind": "main",
-      "n_steps": 1,
-      "latest": {
-        "step": 0,
-        "time_utc": "2026-12-23T22:49:27Z",
-        "clear_rate": 0.0,
-        "cleared": 0,
-        "finished": 16,
-        "groups_mixed": 0,
-        "groups": 2,
-        "mean_acts": 27.75,
-        "play_min": 32.22,
-        "tok_per_sec": 1499.2,
-        "rows": 0,
-        "longest_row": 0,
-        "know_game_rate": null,
-        "know_reply_rate": null,
-        "median_think_words": null,
-        "reciting_ge1": null,
-        "pg_loss": null,
-        "entropy": null,
-        "grad_norm": null,
-        "kl": null
-      },
-      "points": [
-        {
-          "step": 0,
-          "time_utc": "2026-12-23T22:49:27Z",
-          "clear_rate": 0.0,
-          "cleared": 0,
-          "finished": 16,
-          "groups_mixed": 0,
-          "groups": 2,
-          "mean_acts": 27.75,
-          "play_min": 32.22,
-          "tok_per_sec": 1499.2,
-          "rows": 0,
-          "longest_row": 0,
-          "know_game_rate": null,
-          "know_reply_rate": null,
-          "median_think_words": null,
-          "reciting_ge1": null,
-          "pg_loss": null,
-          "entropy": null,
-          "grad_norm": null,
-          "kl": null
-        }
-      ]
-    },
     {
       "id": "smoke10",
       "label": "Smoke Check (smk10, Track 3b-doc TP=2 SP 72k)",
