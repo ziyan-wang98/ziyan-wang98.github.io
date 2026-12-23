@@ -1,13 +1,22 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-23T17:09:59Z",
+  "updated_utc": "2026-12-23T17:15:07Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
-    "running": 0,
+    "running": 1,
     "queued": 8,
-    "total": 8,
+    "total": 9,
     "jobs": [
+      {
+        "job_id": "4664532",
+        "name": "e2k-q4-effort-swp",
+        "pool": "Dedicated 4x H200",
+        "state": "RUNNING",
+        "status_detail": "Running",
+        "elapsed": "2:16",
+        "purpose": "E2K Qwen4-35B-A3B job"
+      },
       {
         "job_id": "4629057",
         "name": "Track 3b-doc RL",
