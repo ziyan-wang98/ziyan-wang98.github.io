@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-23T14:54:58Z",
+  "updated_utc": "2026-12-23T15:00:34Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
     "running": 1,
-    "queued": 11,
-    "total": 12,
+    "queued": 12,
+    "total": 13,
     "jobs": [
       {
         "job_id": "4629032",
@@ -14,7 +14,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "9:37",
+        "elapsed": "15:13",
         "purpose": "E2K Qwen4-35B-A3B job"
       },
       {
@@ -49,7 +49,7 @@
         "name": "A100 Probe",
         "pool": "2x A100 Requeue",
         "state": "QUEUED",
-        "status_detail": "Queued (awaiting GPUs)",
+        "status_detail": "Queued (priority)",
         "elapsed": "0:00",
         "purpose": "2x A100-80GB backend compatibility probe"
       },
@@ -58,7 +58,7 @@
         "name": "Blackwell Probe",
         "pool": "1x Blackwell Requeue",
         "state": "QUEUED",
-        "status_detail": "Queued (awaiting GPUs)",
+        "status_detail": "Queued (priority)",
         "elapsed": "0:00",
         "purpose": "1x Blackwell-96GB backend compatibility probe"
       },
@@ -67,7 +67,7 @@
         "name": "Track 2 (1M) SFT",
         "pool": "4x H200 Requeue",
         "state": "QUEUED",
-        "status_detail": "Queued (awaiting GPUs)",
+        "status_detail": "Queued (priority)",
         "elapsed": "0:00",
         "purpose": "1.0M unfiltered closed-doc Direct Full-Param SFT"
       },
@@ -76,7 +76,7 @@
         "name": "Track 2 (3M) SFT",
         "pool": "4x H200 Requeue",
         "state": "QUEUED",
-        "status_detail": "Queued (awaiting GPUs)",
+        "status_detail": "Queued (priority)",
         "elapsed": "0:00",
         "purpose": "3.0M unfiltered closed-doc Direct Full-Param SFT"
       },
@@ -110,6 +110,15 @@
       {
         "job_id": "4638185",
         "name": "e2k-q4-mi-real",
+        "pool": "4x H200 Requeue",
+        "state": "QUEUED",
+        "status_detail": "Queued (priority)",
+        "elapsed": "0:00",
+        "purpose": "E2K Qwen4-35B-A3B job"
+      },
+      {
+        "job_id": "4643099",
+        "name": "e2k-q4-t3bd-low",
         "pool": "4x H200 Requeue",
         "state": "QUEUED",
         "status_detail": "Queued (awaiting GPUs)",
