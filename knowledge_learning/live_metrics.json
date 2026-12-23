@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-23T16:30:40Z",
+  "updated_utc": "2026-12-23T16:35:05Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
     "running": 1,
-    "queued": 10,
-    "total": 11,
+    "queued": 8,
+    "total": 9,
     "jobs": [
       {
         "job_id": "4655268",
@@ -14,7 +14,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "16:05",
+        "elapsed": "20:30",
         "purpose": "E2K Qwen4-35B-A3B job"
       },
       {
@@ -63,24 +63,6 @@
         "purpose": "1x Blackwell-96GB backend compatibility probe"
       },
       {
-        "job_id": "4524018",
-        "name": "Track 2 (1M) SFT",
-        "pool": "4x H200 Requeue",
-        "state": "QUEUED",
-        "status_detail": "Queued (awaiting GPUs)",
-        "elapsed": "0:00",
-        "purpose": "1.0M unfiltered closed-doc Direct Full-Param SFT"
-      },
-      {
-        "job_id": "4524019",
-        "name": "Track 2 (3M) SFT",
-        "pool": "4x H200 Requeue",
-        "state": "QUEUED",
-        "status_detail": "Queued (awaiting GPUs)",
-        "elapsed": "0:00",
-        "purpose": "3.0M unfiltered closed-doc Direct Full-Param SFT"
-      },
-      {
         "job_id": "4629105",
         "name": "Track 1 (Raw) RL",
         "pool": "4x H200 Requeue",
@@ -90,22 +72,22 @@
         "purpose": "Raw Qwen4-35B-A3B -> 200-step Vanilla Full-Param RL"
       },
       {
-        "job_id": "4629122",
-        "name": "Track 2 (1M) RL",
+        "job_id": "4659872",
+        "name": "Track 2 (1M) SFT",
         "pool": "4x H200 Requeue",
         "state": "QUEUED",
-        "status_detail": "Queued",
+        "status_detail": "Queued (priority)",
         "elapsed": "0:00",
-        "purpose": "1M unfiltered SFT -> 200-step Vanilla Full-Param RL"
+        "purpose": "1.0M unfiltered closed-doc Direct Full-Param SFT"
       },
       {
-        "job_id": "4629134",
-        "name": "Track 2 (3M) RL",
+        "job_id": "4659874",
+        "name": "Track 2 (3M) SFT",
         "pool": "4x H200 Requeue",
         "state": "QUEUED",
-        "status_detail": "Queued",
+        "status_detail": "Queued (priority)",
         "elapsed": "0:00",
-        "purpose": "3M unfiltered SFT -> 200-step Vanilla Full-Param RL"
+        "purpose": "3.0M unfiltered closed-doc Direct Full-Param SFT"
       }
     ]
   },
