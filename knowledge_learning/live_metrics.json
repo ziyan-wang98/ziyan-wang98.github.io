@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-23T05:14:47Z",
+  "updated_utc": "2026-12-23T05:19:45Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
@@ -14,7 +14,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "36:46",
+        "elapsed": "41:44",
         "purpose": "2-step 4x4 Vanilla RL verification (acts=40, 56k cap)"
       },
       {
@@ -3633,6 +3633,60 @@
     }
   ],
   "rl_curves": [
+    {
+      "id": "smoke8",
+      "label": "Smoke Check (smk8, 56k cap)",
+      "color": "#4f4f5c",
+      "dashed": true,
+      "kind": "smoke",
+      "n_steps": 1,
+      "latest": {
+        "step": 0,
+        "time_utc": "2026-12-23T05:15:25Z",
+        "clear_rate": 0.0,
+        "cleared": 0,
+        "finished": 16,
+        "groups_mixed": 0,
+        "groups": 4,
+        "mean_acts": 32.25,
+        "play_min": 30.23,
+        "tok_per_sec": 1562.3,
+        "rows": 0,
+        "longest_row": 0,
+        "know_game_rate": null,
+        "know_reply_rate": null,
+        "median_think_words": null,
+        "reciting_ge1": null,
+        "pg_loss": null,
+        "entropy": null,
+        "grad_norm": null,
+        "kl": null
+      },
+      "points": [
+        {
+          "step": 0,
+          "time_utc": "2026-12-23T05:15:25Z",
+          "clear_rate": 0.0,
+          "cleared": 0,
+          "finished": 16,
+          "groups_mixed": 0,
+          "groups": 4,
+          "mean_acts": 32.25,
+          "play_min": 30.23,
+          "tok_per_sec": 1562.3,
+          "rows": 0,
+          "longest_row": 0,
+          "know_game_rate": null,
+          "know_reply_rate": null,
+          "median_think_words": null,
+          "reciting_ge1": null,
+          "pg_loss": null,
+          "entropy": null,
+          "grad_norm": null,
+          "kl": null
+        }
+      ]
+    },
     {
       "id": "smoke7",
       "label": "Smoke Check (smk7, Raw Base)",
