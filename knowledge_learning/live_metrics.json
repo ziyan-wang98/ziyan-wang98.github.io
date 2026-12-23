@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-23T15:55:09Z",
+  "updated_utc": "2026-12-23T15:59:47Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
     "running": 1,
-    "queued": 13,
-    "total": 14,
+    "queued": 11,
+    "total": 12,
     "jobs": [
       {
-        "job_id": "4629032",
-        "name": "e2k-q4-t3bd-kt0",
+        "job_id": "4643673",
+        "name": "e2k-q4-mi-seas",
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "1:09:48",
+        "elapsed": "3:34",
         "purpose": "E2K Qwen4-35B-A3B job"
       },
       {
@@ -43,15 +43,6 @@
         "status_detail": "Queued (after smoke)",
         "elapsed": "0:00",
         "purpose": "Null-space LoRA merge -> 200-step Vanilla Full-Param RL"
-      },
-      {
-        "job_id": "4643673",
-        "name": "e2k-q4-mi-seas",
-        "pool": "Dedicated 4x H200",
-        "state": "QUEUED",
-        "status_detail": "Queued (after smoke)",
-        "elapsed": "0:00",
-        "purpose": "E2K Qwen4-35B-A3B job"
       },
       {
         "job_id": "4643674",
@@ -124,15 +115,6 @@
         "status_detail": "Queued",
         "elapsed": "0:00",
         "purpose": "3M unfiltered SFT -> 200-step Vanilla Full-Param RL"
-      },
-      {
-        "job_id": "4638185",
-        "name": "e2k-q4-mi-real",
-        "pool": "4x H200 Requeue",
-        "state": "QUEUED",
-        "status_detail": "Queued (awaiting GPUs)",
-        "elapsed": "0:00",
-        "purpose": "E2K Qwen4-35B-A3B job"
       }
     ]
   },
