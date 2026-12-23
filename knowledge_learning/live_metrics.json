@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-23T11:24:49Z",
+  "updated_utc": "2026-12-23T11:29:47Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
@@ -14,7 +14,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "22:25",
+        "elapsed": "27:23",
         "purpose": "1-step prod Track 3b-doc RL (TP=2 SP, 72k cap, acts=60)"
       },
       {
