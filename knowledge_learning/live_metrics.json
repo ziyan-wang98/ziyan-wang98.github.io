@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-23T09:41:47Z",
+  "updated_utc": "2026-12-23T09:44:50Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
@@ -14,7 +14,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "51:39",
+        "elapsed": "54:42",
         "purpose": "1-step prod 4x8 Vanilla RL verification (acts=60, 56k cap)"
       },
       {
@@ -3588,6 +3588,60 @@
     }
   ],
   "rl_curves": [
+    {
+      "id": "smoke9",
+      "label": "Smoke Check (smk9, 4x8 acts=60 56k cap)",
+      "color": "#2f2f38",
+      "dashed": true,
+      "kind": "smoke",
+      "n_steps": 1,
+      "latest": {
+        "step": 0,
+        "time_utc": "2026-12-23T09:42:30Z",
+        "clear_rate": 0.0968,
+        "cleared": 3,
+        "finished": 32,
+        "groups_mixed": 2,
+        "groups": 4,
+        "mean_acts": 50.31,
+        "play_min": 44.6,
+        "tok_per_sec": 2669.1,
+        "rows": 81,
+        "longest_row": 57190,
+        "know_game_rate": 0.0625,
+        "know_reply_rate": 0.0011,
+        "median_think_words": 1411.0,
+        "reciting_ge1": 0,
+        "pg_loss": null,
+        "entropy": null,
+        "grad_norm": null,
+        "kl": null
+      },
+      "points": [
+        {
+          "step": 0,
+          "time_utc": "2026-12-23T09:42:30Z",
+          "clear_rate": 0.0968,
+          "cleared": 3,
+          "finished": 32,
+          "groups_mixed": 2,
+          "groups": 4,
+          "mean_acts": 50.31,
+          "play_min": 44.6,
+          "tok_per_sec": 2669.1,
+          "rows": 81,
+          "longest_row": 57190,
+          "know_game_rate": 0.0625,
+          "know_reply_rate": 0.0011,
+          "median_think_words": 1411.0,
+          "reciting_ge1": 0,
+          "pg_loss": null,
+          "entropy": null,
+          "grad_norm": null,
+          "kl": null
+        }
+      ]
+    },
     {
       "id": "smoke8",
       "label": "Smoke Check (smk8, 56k cap)",
