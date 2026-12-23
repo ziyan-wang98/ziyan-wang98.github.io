@@ -1,29 +1,20 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-23T16:09:55Z",
+  "updated_utc": "2026-12-23T16:15:58Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
-    "running": 2,
+    "running": 1,
     "queued": 10,
-    "total": 12,
+    "total": 11,
     "jobs": [
       {
-        "job_id": "4653602",
-        "name": "e2k-q4-mi-seas",
+        "job_id": "4655268",
+        "name": "e2k-q4-effort-swp",
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "3:12",
-        "purpose": "E2K Qwen4-35B-A3B job"
-      },
-      {
-        "job_id": "4653597",
-        "name": "e2k-q4-mi-rq",
-        "pool": "4x H200 Requeue",
-        "state": "RUNNING",
-        "status_detail": "Running",
-        "elapsed": "1:21",
+        "elapsed": "1:23",
         "purpose": "E2K Qwen4-35B-A3B job"
       },
       {
