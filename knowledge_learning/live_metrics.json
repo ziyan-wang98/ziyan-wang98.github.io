@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-23T05:00:23Z",
+  "updated_utc": "2026-12-23T05:01:55Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
     "running": 1,
-    "queued": 16,
-    "total": 17,
+    "queued": 17,
+    "total": 18,
     "jobs": [
       {
         "job_id": "4539094",
@@ -14,7 +14,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "22:22",
+        "elapsed": "23:54",
         "purpose": "2-step 4x4 Vanilla RL verification (acts=40, 56k cap)"
       },
       {
@@ -43,6 +43,15 @@
         "status_detail": "Queued (after smoke)",
         "elapsed": "0:00",
         "purpose": "5M unfiltered SFT -> 200-step Vanilla Full-Param RL"
+      },
+      {
+        "job_id": "4545135",
+        "name": "e2k-q4-sft-s22-all",
+        "pool": "Dedicated 4x H200",
+        "state": "QUEUED",
+        "status_detail": "Queued (after smoke)",
+        "elapsed": "0:00",
+        "purpose": "E2K Qwen4-35B-A3B job"
       },
       {
         "job_id": "4283234",
