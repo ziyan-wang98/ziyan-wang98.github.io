@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-23T19:59:56Z",
+  "updated_utc": "2026-12-23T20:05:17Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
     "running": 1,
-    "queued": 7,
-    "total": 8,
+    "queued": 8,
+    "total": 9,
     "jobs": [
       {
         "job_id": "4664532",
@@ -14,7 +14,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "2:47:05",
+        "elapsed": "2:52:26",
         "purpose": "E2K Qwen4-35B-A3B job"
       },
       {
@@ -79,6 +79,15 @@
         "status_detail": "Queued (priority)",
         "elapsed": "0:00",
         "purpose": "3.0M unfiltered closed-doc Direct Full-Param SFT"
+      },
+      {
+        "job_id": "4697653",
+        "name": "Track 2 (1M) SFT",
+        "pool": "4x H200 Requeue",
+        "state": "QUEUED",
+        "status_detail": "Queued (priority)",
+        "elapsed": "0:00",
+        "purpose": "1.0M unfiltered closed-doc Direct Full-Param SFT"
       }
     ]
   },
