@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-23T04:29:49Z",
+  "updated_utc": "2026-12-23T04:34:45Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
@@ -14,7 +14,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "47:38",
+        "elapsed": "52:34",
         "purpose": "2-step 4x4 Vanilla RL verification (acts=60, 73k cap)"
       },
       {
@@ -3624,6 +3624,60 @@
     }
   ],
   "rl_curves": [
+    {
+      "id": "smoke7",
+      "label": "Smoke Check (smk7, Raw Base)",
+      "color": "#686871",
+      "dashed": true,
+      "kind": "smoke",
+      "n_steps": 1,
+      "latest": {
+        "step": 0,
+        "time_utc": "2026-12-23T04:32:32Z",
+        "clear_rate": 0.0667,
+        "cleared": 1,
+        "finished": 16,
+        "groups_mixed": 1,
+        "groups": 4,
+        "mean_acts": 52.81,
+        "play_min": 42.78,
+        "tok_per_sec": 1457.8,
+        "rows": 26,
+        "longest_row": 73420,
+        "know_game_rate": 0.0625,
+        "know_reply_rate": 0.002,
+        "median_think_words": 1356.0,
+        "reciting_ge1": 0,
+        "pg_loss": null,
+        "entropy": null,
+        "grad_norm": null,
+        "kl": null
+      },
+      "points": [
+        {
+          "step": 0,
+          "time_utc": "2026-12-23T04:32:32Z",
+          "clear_rate": 0.0667,
+          "cleared": 1,
+          "finished": 16,
+          "groups_mixed": 1,
+          "groups": 4,
+          "mean_acts": 52.81,
+          "play_min": 42.78,
+          "tok_per_sec": 1457.8,
+          "rows": 26,
+          "longest_row": 73420,
+          "know_game_rate": 0.0625,
+          "know_reply_rate": 0.002,
+          "median_think_words": 1356.0,
+          "reciting_ge1": 0,
+          "pg_loss": null,
+          "entropy": null,
+          "grad_norm": null,
+          "kl": null
+        }
+      ]
+    },
     {
       "id": "smoke6",
       "label": "Smoke Check (smk6, Raw Base)",
