@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-23T08:09:59Z",
+  "updated_utc": "2026-12-23T08:14:09Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
     "running": 1,
-    "queued": 15,
-    "total": 16,
+    "queued": 13,
+    "total": 14,
     "jobs": [
       {
         "job_id": "4545135",
@@ -14,7 +14,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "2:22:37",
+        "elapsed": "2:26:47",
         "purpose": "E2K Qwen4-35B-A3B job"
       },
       {
@@ -81,15 +81,6 @@
         "purpose": "Zero-shot start22 remaining chunks (1x H200)"
       },
       {
-        "job_id": "4524017",
-        "name": "Track 2 (5M) Eval",
-        "pool": "1x H200 Requeue",
-        "state": "QUEUED",
-        "status_detail": "Queued (awaiting GPUs)",
-        "elapsed": "0:00",
-        "purpose": "Zero-shot start22 evaluation (1x H200)"
-      },
-      {
         "job_id": "4524018",
         "name": "Track 2 (1M) SFT",
         "pool": "4x H200 Requeue",
@@ -115,15 +106,6 @@
         "status_detail": "Queued (awaiting GPUs)",
         "elapsed": "0:00",
         "purpose": "Zero-shot start22 remaining chunks (2x H100 TP=2)"
-      },
-      {
-        "job_id": "4524571",
-        "name": "Track 2 (5M) Eval",
-        "pool": "2x H100 Requeue",
-        "state": "QUEUED",
-        "status_detail": "Queued (awaiting GPUs)",
-        "elapsed": "0:00",
-        "purpose": "Zero-shot start22 evaluation (2x H100 TP=2)"
       },
       {
         "job_id": "4539100",
