@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-23T09:54:52Z",
+  "updated_utc": "2026-12-23T09:57:33Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
     "running": 1,
-    "queued": 5,
-    "total": 6,
+    "queued": 12,
+    "total": 13,
     "jobs": [
       {
         "job_id": "4586690",
@@ -14,7 +14,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "8:31",
+        "elapsed": "11:12",
         "purpose": "20K verbatim 156 filtered rules Direct Full-Param SFT (30 steps)"
       },
       {
@@ -25,6 +25,42 @@
         "status_detail": "Queued (after smoke)",
         "elapsed": "0:00",
         "purpose": "4x H200 parallel zero-shot start22 + knowledge audit"
+      },
+      {
+        "job_id": "4592990",
+        "name": "Infra Smoke (smk10)",
+        "pool": "Dedicated 4x H200",
+        "state": "QUEUED",
+        "status_detail": "Queued (after smoke)",
+        "elapsed": "0:00",
+        "purpose": "1-step prod Track 3b-doc RL (TP=2 SP, 72k cap, acts=60)"
+      },
+      {
+        "job_id": "4592994",
+        "name": "Track 3b-doc RL",
+        "pool": "Dedicated 4x H200",
+        "state": "QUEUED",
+        "status_detail": "Queued (after smoke)",
+        "elapsed": "0:00",
+        "purpose": "Flagship 151K filtered -> 200-step Vanilla Full-Param RL"
+      },
+      {
+        "job_id": "4592999",
+        "name": "Track 2 (5M) RL",
+        "pool": "Dedicated 4x H200",
+        "state": "QUEUED",
+        "status_detail": "Queued (after smoke)",
+        "elapsed": "0:00",
+        "purpose": "5M unfiltered SFT -> 200-step Vanilla Full-Param RL"
+      },
+      {
+        "job_id": "4593004",
+        "name": "Track 3a (v1) RL",
+        "pool": "Dedicated 4x H200",
+        "state": "QUEUED",
+        "status_detail": "Queued (after smoke)",
+        "elapsed": "0:00",
+        "purpose": "Null-space LoRA merge -> 200-step Vanilla Full-Param RL"
       },
       {
         "job_id": "4283234",
@@ -61,6 +97,33 @@
         "status_detail": "Queued (awaiting GPUs)",
         "elapsed": "0:00",
         "purpose": "3.0M unfiltered closed-doc Direct Full-Param SFT"
+      },
+      {
+        "job_id": "4593010",
+        "name": "Track 1 (Raw) RL",
+        "pool": "4x H200 Requeue",
+        "state": "QUEUED",
+        "status_detail": "Queued (after smoke)",
+        "elapsed": "0:00",
+        "purpose": "Raw Qwen4-35B-A3B -> 200-step Vanilla Full-Param RL"
+      },
+      {
+        "job_id": "4593015",
+        "name": "Track 2 (1M) RL",
+        "pool": "4x H200 Requeue",
+        "state": "QUEUED",
+        "status_detail": "Queued (after smoke)",
+        "elapsed": "0:00",
+        "purpose": "1M unfiltered SFT -> 200-step Vanilla Full-Param RL"
+      },
+      {
+        "job_id": "4593018",
+        "name": "Track 2 (3M) RL",
+        "pool": "4x H200 Requeue",
+        "state": "QUEUED",
+        "status_detail": "Queued (after smoke)",
+        "elapsed": "0:00",
+        "purpose": "3M unfiltered SFT -> 200-step Vanilla Full-Param RL"
       }
     ]
   },
