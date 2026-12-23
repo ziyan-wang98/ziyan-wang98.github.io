@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-23T10:29:50Z",
+  "updated_utc": "2026-12-23T10:34:53Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
@@ -14,7 +14,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "13:11",
+        "elapsed": "18:14",
         "purpose": "4x H200 parallel zero-shot start22 + knowledge audit"
       },
       {
