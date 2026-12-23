@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-23T05:19:45Z",
+  "updated_utc": "2026-12-23T05:24:46Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
@@ -14,7 +14,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "41:44",
+        "elapsed": "46:45",
         "purpose": "2-step 4x4 Vanilla RL verification (acts=40, 56k cap)"
       },
       {
