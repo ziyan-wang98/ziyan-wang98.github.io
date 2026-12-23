@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-23T05:39:43Z",
+  "updated_utc": "2026-12-23T05:44:44Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
@@ -14,7 +14,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "1:01:42",
+        "elapsed": "1:06:43",
         "purpose": "2-step 4x4 Vanilla RL verification (acts=40, 56k cap)"
       },
       {
@@ -3642,15 +3642,15 @@
       "n_steps": 1,
       "latest": {
         "step": 0,
-        "time_utc": "2026-12-23T05:15:25Z",
+        "time_utc": "2026-12-23T05:43:37Z",
         "clear_rate": 0.0,
         "cleared": 0,
         "finished": 16,
         "groups_mixed": 0,
         "groups": 4,
-        "mean_acts": 32.25,
-        "play_min": 30.23,
-        "tok_per_sec": 1562.3,
+        "mean_acts": 32.0,
+        "play_min": 27.88,
+        "tok_per_sec": 1737.8,
         "rows": 0,
         "longest_row": 0,
         "know_game_rate": null,
@@ -3665,15 +3665,15 @@
       "points": [
         {
           "step": 0,
-          "time_utc": "2026-12-23T05:15:25Z",
+          "time_utc": "2026-12-23T05:43:37Z",
           "clear_rate": 0.0,
           "cleared": 0,
           "finished": 16,
           "groups_mixed": 0,
           "groups": 4,
-          "mean_acts": 32.25,
-          "play_min": 30.23,
-          "tok_per_sec": 1562.3,
+          "mean_acts": 32.0,
+          "play_min": 27.88,
+          "tok_per_sec": 1737.8,
           "rows": 0,
           "longest_row": 0,
           "know_game_rate": null,
