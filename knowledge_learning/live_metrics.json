@@ -1,29 +1,20 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-23T10:59:49Z",
+  "updated_utc": "2026-12-23T11:04:47Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
     "running": 1,
-    "queued": 11,
-    "total": 12,
+    "queued": 10,
+    "total": 11,
     "jobs": [
-      {
-        "job_id": "4586707",
-        "name": "Track 3b-rawlist Eval",
-        "pool": "Dedicated 4x H200",
-        "state": "RUNNING",
-        "status_detail": "Running",
-        "elapsed": "43:10",
-        "purpose": "4x H200 parallel zero-shot start22 + knowledge audit"
-      },
       {
         "job_id": "4592990",
         "name": "Infra Smoke (smk10)",
         "pool": "Dedicated 4x H200",
-        "state": "QUEUED",
-        "status_detail": "Queued (after smoke)",
-        "elapsed": "0:00",
+        "state": "RUNNING",
+        "status_detail": "Running",
+        "elapsed": "2:23",
         "purpose": "1-step prod Track 3b-doc RL (TP=2 SP, 72k cap, acts=60)"
       },
       {
