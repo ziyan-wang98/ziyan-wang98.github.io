@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-23T09:39:48Z",
+  "updated_utc": "2026-12-23T09:41:47Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
@@ -10,12 +10,12 @@
     "jobs": [
       {
         "job_id": "4555097",
-        "name": "e2k-q4-t1-smk9",
+        "name": "Infra Smoke (smk9)",
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "49:40",
-        "purpose": "E2K Qwen4-35B-A3B job"
+        "elapsed": "51:39",
+        "purpose": "1-step prod 4x8 Vanilla RL verification (acts=60, 56k cap)"
       },
       {
         "job_id": "4539095",
@@ -46,21 +46,21 @@
       },
       {
         "job_id": "4586690",
-        "name": "e2k-q4-t3b-rawsft",
+        "name": "Track 3b-rawlist SFT",
         "pool": "Dedicated 4x H200",
         "state": "QUEUED",
         "status_detail": "Queued (after smoke)",
         "elapsed": "0:00",
-        "purpose": "E2K Qwen4-35B-A3B job"
+        "purpose": "20K verbatim 156 filtered rules Direct Full-Param SFT (30 steps)"
       },
       {
         "job_id": "4586707",
-        "name": "e2k-q4-t3b-raws22",
+        "name": "Track 3b-rawlist Eval",
         "pool": "Dedicated 4x H200",
         "state": "QUEUED",
         "status_detail": "Queued (after smoke)",
         "elapsed": "0:00",
-        "purpose": "E2K Qwen4-35B-A3B job"
+        "purpose": "4x H200 parallel zero-shot start22 + knowledge audit"
       },
       {
         "job_id": "4283234",
