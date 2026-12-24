@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-24T01:35:31Z",
+  "updated_utc": "2026-12-24T01:40:08Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
@@ -14,7 +14,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "28:17",
+        "elapsed": "32:54",
         "purpose": "Flagship 151K filtered -> 200-step Vanilla Full-Param RL"
       },
       {
@@ -4765,6 +4765,60 @@
     }
   ],
   "rl_curves": [
+    {
+      "id": "track3b-doc-rl",
+      "label": "Track 3b-doc (Ours 151K) RL",
+      "color": "#0072b2",
+      "dashed": false,
+      "kind": "main",
+      "n_steps": 1,
+      "latest": {
+        "step": 0,
+        "time_utc": "2026-12-24T01:37:56Z",
+        "clear_rate": 0.1875,
+        "cleared": 3,
+        "finished": 16,
+        "groups_mixed": 2,
+        "groups": 2,
+        "mean_acts": 33.88,
+        "play_min": 23.54,
+        "tok_per_sec": 2012.3,
+        "rows": 46,
+        "longest_row": 49111,
+        "know_game_rate": null,
+        "know_reply_rate": null,
+        "median_think_words": null,
+        "reciting_ge1": null,
+        "pg_loss": null,
+        "entropy": null,
+        "grad_norm": null,
+        "kl": null
+      },
+      "points": [
+        {
+          "step": 0,
+          "time_utc": "2026-12-24T01:37:56Z",
+          "clear_rate": 0.1875,
+          "cleared": 3,
+          "finished": 16,
+          "groups_mixed": 2,
+          "groups": 2,
+          "mean_acts": 33.88,
+          "play_min": 23.54,
+          "tok_per_sec": 2012.3,
+          "rows": 46,
+          "longest_row": 49111,
+          "know_game_rate": null,
+          "know_reply_rate": null,
+          "median_think_words": null,
+          "reciting_ge1": null,
+          "pg_loss": null,
+          "entropy": null,
+          "grad_norm": null,
+          "kl": null
+        }
+      ]
+    },
     {
       "id": "smoke10",
       "label": "Smoke Check (smk10, Track 3b-doc TP=2 SP 72k)",
