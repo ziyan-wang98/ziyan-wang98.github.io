@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-24T13:00:26Z",
+  "updated_utc": "2026-12-24T13:04:57Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
     "running": 1,
-    "queued": 3,
-    "total": 4,
+    "queued": 2,
+    "total": 3,
     "jobs": [
       {
         "job_id": "4749514",
@@ -14,17 +14,8 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "26:57",
+        "elapsed": "31:28",
         "purpose": "MTP-ON vs MTP-OFF exact parity check on Track 3b-doc start22"
-      },
-      {
-        "job_id": "4865498",
-        "name": "Track 3b-doc RL",
-        "pool": "Dedicated 4x H200",
-        "state": "QUEUED",
-        "status_detail": "Queued",
-        "elapsed": "0:00",
-        "purpose": "Flagship 151K filtered -> 200-step Vanilla Full-Param RL"
       },
       {
         "job_id": "4283234",
