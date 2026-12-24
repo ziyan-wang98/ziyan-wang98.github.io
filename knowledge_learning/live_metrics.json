@@ -1,29 +1,20 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-24T13:50:10Z",
+  "updated_utc": "2026-12-24T13:56:14Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
     "running": 1,
-    "queued": 1,
-    "total": 2,
+    "queued": 0,
+    "total": 1,
     "jobs": [
-      {
-        "job_id": "4749514",
-        "name": "MTP Eval Validation",
-        "pool": "Dedicated 4x H200",
-        "state": "RUNNING",
-        "status_detail": "Running",
-        "elapsed": "1:16:41",
-        "purpose": "MTP-ON vs MTP-OFF exact parity check on Track 3b-doc start22"
-      },
       {
         "job_id": "4823290",
         "name": "Track 2 (1M) Eval",
-        "pool": "4x H200 Requeue",
-        "state": "QUEUED",
-        "status_detail": "Queued (priority)",
-        "elapsed": "0:00",
+        "pool": "Dedicated 4x H200",
+        "state": "RUNNING",
+        "status_detail": "Running",
+        "elapsed": "3:34",
         "purpose": "Zero-shot start22 evaluation (2x H200, high, top_p=1.0)"
       }
     ]
