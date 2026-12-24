@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-24T07:20:09Z",
+  "updated_utc": "2026-12-24T07:25:16Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
@@ -14,16 +14,16 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "17:56",
+        "elapsed": "23:03",
         "purpose": "Clean low + xhigh start22 eval at top_p=1.0 on Track 3b-doc"
       },
       {
-        "job_id": "4857804",
+        "job_id": "4858976",
         "name": "e2k-q4-repro95k",
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "4:06",
+        "elapsed": "0:40",
         "purpose": "E2K Qwen4-35B-A3B job"
       },
       {
