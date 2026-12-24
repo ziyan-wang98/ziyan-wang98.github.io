@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-24T22:15:34Z",
+  "updated_utc": "2026-12-24T23:18:32Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
-    "running": 0,
-    "queued": 1,
+    "running": 1,
+    "queued": 0,
     "total": 1,
     "jobs": [
       {
-        "job_id": "4978563",
-        "name": "e2k-q4-t3bd-t06-rq",
-        "pool": "4x H200 Requeue",
-        "state": "QUEUED",
-        "status_detail": "Queued (priority)",
-        "elapsed": "0:00",
+        "job_id": "4988058",
+        "name": "e2k-q4-b1diag",
+        "pool": "Dedicated 4x H200",
+        "state": "RUNNING",
+        "status_detail": "Running",
+        "elapsed": "0:05",
         "purpose": "E2K Qwen4-35B-A3B job"
       }
     ]
