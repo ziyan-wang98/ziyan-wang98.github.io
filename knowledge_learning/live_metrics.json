@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-24T05:45:52Z",
+  "updated_utc": "2026-12-24T05:49:55Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
@@ -9,16 +9,16 @@
     "total": 10,
     "jobs": [
       {
-        "job_id": "4846159",
+        "job_id": "4847105",
         "name": "Track 3b-doc RL",
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "0:18",
+        "elapsed": "1:13",
         "purpose": "Flagship 151K filtered -> 200-step Vanilla Full-Param RL"
       },
       {
-        "job_id": "4846161",
+        "job_id": "4847123",
         "name": "Track 2 (5M) RL",
         "pool": "Dedicated 4x H200",
         "state": "QUEUED",
@@ -27,7 +27,7 @@
         "purpose": "5M unfiltered SFT -> 200-step Vanilla Full-Param RL"
       },
       {
-        "job_id": "4846162",
+        "job_id": "4847140",
         "name": "Track 3a (v1) RL",
         "pool": "Dedicated 4x H200",
         "state": "QUEUED",
@@ -90,7 +90,7 @@
         "purpose": "Zero-shot start22 evaluation (2x H200, high, top_p=1.0)"
       },
       {
-        "job_id": "4846163",
+        "job_id": "4847157",
         "name": "Track 1 (Raw) RL",
         "pool": "4x H200 Requeue",
         "state": "QUEUED",
