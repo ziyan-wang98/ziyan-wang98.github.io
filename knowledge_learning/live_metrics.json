@@ -1,13 +1,22 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-24T06:49:45Z",
+  "updated_utc": "2026-12-24T07:05:32Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
-    "running": 0,
-    "queued": 7,
+    "running": 1,
+    "queued": 6,
     "total": 7,
     "jobs": [
+      {
+        "job_id": "4705534",
+        "name": "Effort Sweep (p=1.0)",
+        "pool": "Dedicated 4x H200",
+        "state": "RUNNING",
+        "status_detail": "Running",
+        "elapsed": "3:19",
+        "purpose": "Clean low + xhigh start22 eval at top_p=1.0 on Track 3b-doc"
+      },
       {
         "job_id": "4283234",
         "name": "A100 Probe",
@@ -25,15 +34,6 @@
         "status_detail": "Queued (awaiting GPUs)",
         "elapsed": "0:00",
         "purpose": "1x Blackwell-96GB backend compatibility probe"
-      },
-      {
-        "job_id": "4705534",
-        "name": "Effort Sweep (p=1.0)",
-        "pool": "4x H200 Requeue",
-        "state": "QUEUED",
-        "status_detail": "Queued (priority)",
-        "elapsed": "0:00",
-        "purpose": "Clean low + xhigh start22 eval at top_p=1.0 on Track 3b-doc"
       },
       {
         "job_id": "4732921",
