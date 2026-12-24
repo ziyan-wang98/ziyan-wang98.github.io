@@ -1,20 +1,29 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-24T03:03:09Z",
+  "updated_utc": "2026-12-24T03:04:59Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
-    "running": 1,
-    "queued": 9,
+    "running": 2,
+    "queued": 8,
     "total": 10,
     "jobs": [
+      {
+        "job_id": "4697653",
+        "name": "Track 2 (1M) SFT",
+        "pool": "Dedicated 4x H200",
+        "state": "RUNNING",
+        "status_detail": "Running",
+        "elapsed": "1:29",
+        "purpose": "1.0M unfiltered closed-doc Direct Full-Param SFT"
+      },
       {
         "job_id": "4768672",
         "name": "Track 3b-doc RL",
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "1:55:55",
+        "elapsed": "1:57:45",
         "purpose": "Flagship 151K filtered -> 200-step Vanilla Full-Param RL"
       },
       {
@@ -52,15 +61,6 @@
         "status_detail": "Queued (awaiting GPUs)",
         "elapsed": "0:00",
         "purpose": "1x Blackwell-96GB backend compatibility probe"
-      },
-      {
-        "job_id": "4697653",
-        "name": "Track 2 (1M) SFT",
-        "pool": "4x H200 Requeue",
-        "state": "QUEUED",
-        "status_detail": "Queued (priority)",
-        "elapsed": "0:00",
-        "purpose": "1.0M unfiltered closed-doc Direct Full-Param SFT"
       },
       {
         "job_id": "4705534",
