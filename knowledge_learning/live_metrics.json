@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-24T14:25:00Z",
+  "updated_utc": "2026-12-24T14:29:55Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
@@ -14,7 +14,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "32:20",
+        "elapsed": "37:15",
         "purpose": "Zero-shot start22 evaluation (2x H200, high, top_p=1.0)"
       },
       {
@@ -23,7 +23,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "9:53",
+        "elapsed": "14:48",
         "purpose": "E2K Qwen4-35B-A3B job"
       }
     ]
