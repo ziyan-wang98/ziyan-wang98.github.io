@@ -249,9 +249,11 @@ table.qtab td,table.qtab th{font-size:12.5px;padding:6px 10px 6px 0}
   </div>
   <div class="chart-card" style="margin:0">
     <div class="chart-head">
-      <h3>Knowledge Activation (%)</h3>
+      <h3>Knowledge Activation</h3>
       <div class="seg">
-        <button class="btn-sm on" data-rl-know="know_game_rate" type="button">Games</button>
+        <button class="btn-sm on" data-rl-know="list_words_per_1k" type="button">Words/1k</button>
+        <button class="btn-sm" data-rl-know="share6" type="button">6-gram</button>
+        <button class="btn-sm" data-rl-know="know_game_rate" type="button">Games</button>
         <button class="btn-sm" data-rl-know="know_reply_rate" type="button">Replies</button>
       </div>
     </div>
@@ -576,7 +578,7 @@ table.qtab td,table.qtab th{font-size:12.5px;padding:6px 10px 6px 0}
     sftHidden: new Set(),
     rlHidden: new Set(),
     showSmoke: true,
-    rlKnow: "know_game_rate",
+    rlKnow: "list_words_per_1k",
     rlOpt: "pg_loss",
     rlEff: "tok_per_sec"
   };
@@ -819,7 +821,7 @@ table.qtab td,table.qtab th{font-size:12.5px;padding:6px 10px 6px 0}
       emptyText: "Waiting for first RL rollout step…"
     });
     renderChart("rl-know-chart", mkRl(state.rlKnow, p => p.median_think_words ? ` · med ${p.median_think_words}w` : ""), {
-      w: 440, h: 220, yPct: true, yZero: true, xLabel: "RL update step",
+      w: 440, h: 220, yPct: state.rlKnow !== "list_words_per_1k", yZero: true, xLabel: "RL update step",
       emptyText: "Waiting for offline knowledge audit (know.jsonl)…"
     });
     renderChart("rl-opt-chart", mkRl(state.rlOpt), {
