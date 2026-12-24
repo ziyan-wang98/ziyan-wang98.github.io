@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-24T10:10:05Z",
+  "updated_utc": "2026-12-24T10:15:03Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
-    "running": 2,
-    "queued": 8,
+    "running": 3,
+    "queued": 7,
     "total": 10,
     "jobs": [
       {
@@ -14,8 +14,17 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "3:07:52",
+        "elapsed": "3:12:50",
         "purpose": "Clean low + xhigh start22 eval at top_p=1.0 on Track 3b-doc"
+      },
+      {
+        "job_id": "4732921",
+        "name": "Track 2 (3M) Eval",
+        "pool": "Dedicated 4x H200",
+        "state": "RUNNING",
+        "status_detail": "Running",
+        "elapsed": "3:37",
+        "purpose": "Zero-shot start22 evaluation (2x H200, high, top_p=1.0)"
       },
       {
         "job_id": "4865498",
@@ -23,7 +32,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "2:05:05",
+        "elapsed": "2:10:03",
         "purpose": "Flagship 151K filtered -> 200-step Vanilla Full-Param RL"
       },
       {
@@ -61,15 +70,6 @@
         "status_detail": "Queued (awaiting GPUs)",
         "elapsed": "0:00",
         "purpose": "1x Blackwell-96GB backend compatibility probe"
-      },
-      {
-        "job_id": "4732921",
-        "name": "Track 2 (3M) Eval",
-        "pool": "4x H200 Requeue",
-        "state": "QUEUED",
-        "status_detail": "Queued (priority)",
-        "elapsed": "0:00",
-        "purpose": "Zero-shot start22 evaluation (2x H200, high, top_p=1.0)"
       },
       {
         "job_id": "4749514",
