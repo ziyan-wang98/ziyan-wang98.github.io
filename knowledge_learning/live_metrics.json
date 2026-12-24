@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-24T13:40:23Z",
+  "updated_utc": "2026-12-24T13:45:08Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
-    "running": 3,
+    "running": 2,
     "queued": 1,
-    "total": 4,
+    "total": 3,
     "jobs": [
       {
         "job_id": "4749514",
@@ -14,17 +14,8 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "1:06:54",
+        "elapsed": "1:11:39",
         "purpose": "MTP-ON vs MTP-OFF exact parity check on Track 3b-doc start22"
-      },
-      {
-        "job_id": "4910649",
-        "name": "e2k-q4-vlm-prb",
-        "pool": "Dedicated 4x H200",
-        "state": "RUNNING",
-        "status_detail": "Running",
-        "elapsed": "26:19",
-        "purpose": "E2K Qwen4-35B-A3B job"
       },
       {
         "job_id": "4283234",
@@ -32,7 +23,7 @@
         "pool": "2x A100 Requeue",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "8:41",
+        "elapsed": "13:26",
         "purpose": "2x A100-80GB backend compatibility probe"
       },
       {
