@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-24T11:14:56Z",
+  "updated_utc": "2026-12-24T11:20:03Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
-    "running": 2,
-    "queued": 7,
+    "running": 3,
+    "queued": 6,
     "total": 9,
     "jobs": [
       {
@@ -14,7 +14,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "1:03:30",
+        "elapsed": "1:08:37",
         "purpose": "Zero-shot start22 evaluation (2x H200, high, top_p=1.0)"
       },
       {
@@ -23,8 +23,17 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "3:09:56",
+        "elapsed": "3:15:03",
         "purpose": "Flagship 151K filtered -> 200-step Vanilla Full-Param RL"
+      },
+      {
+        "job_id": "4283236",
+        "name": "Blackwell Probe",
+        "pool": "1x Blackwell Requeue",
+        "state": "RUNNING",
+        "status_detail": "Running",
+        "elapsed": "2:27",
+        "purpose": "1x Blackwell-96GB backend compatibility probe"
       },
       {
         "job_id": "4865578",
@@ -52,15 +61,6 @@
         "status_detail": "Queued (awaiting GPUs)",
         "elapsed": "0:00",
         "purpose": "2x A100-80GB backend compatibility probe"
-      },
-      {
-        "job_id": "4283236",
-        "name": "Blackwell Probe",
-        "pool": "1x Blackwell Requeue",
-        "state": "QUEUED",
-        "status_detail": "Queued (awaiting GPUs)",
-        "elapsed": "0:00",
-        "purpose": "1x Blackwell-96GB backend compatibility probe"
       },
       {
         "job_id": "4749514",
