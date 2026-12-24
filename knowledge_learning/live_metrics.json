@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-24T13:04:57Z",
+  "updated_utc": "2026-12-24T13:10:27Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
@@ -14,7 +14,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "31:28",
+        "elapsed": "36:58",
         "purpose": "MTP-ON vs MTP-OFF exact parity check on Track 3b-doc start22"
       },
       {
