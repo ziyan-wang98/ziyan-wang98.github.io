@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-24T10:32:40Z",
+  "updated_utc": "2026-12-24T10:40:15Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
@@ -14,7 +14,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "3:30:27",
+        "elapsed": "3:38:02",
         "purpose": "Clean low + xhigh start22 eval at top_p=1.0 on Track 3b-doc"
       },
       {
@@ -23,7 +23,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "21:14",
+        "elapsed": "28:49",
         "purpose": "Zero-shot start22 evaluation (2x H200, high, top_p=1.0)"
       },
       {
@@ -32,7 +32,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "2:27:40",
+        "elapsed": "2:35:15",
         "purpose": "Flagship 151K filtered -> 200-step Vanilla Full-Param RL"
       },
       {
@@ -5135,16 +5135,16 @@
         "tok_per_sec": 3782.3,
         "rows": 146,
         "longest_row": 89319,
-        "know_game_rate": null,
-        "know_reply_rate": null,
-        "list_words_per_1k": null,
-        "share6": null,
-        "median_think_words": null,
-        "reciting_ge1": null,
-        "pg_loss": null,
-        "entropy": null,
-        "grad_norm": null,
-        "kl": null
+        "know_game_rate": 0.3125,
+        "know_reply_rate": 0.0082,
+        "list_words_per_1k": 55.19,
+        "share6": 0.0273,
+        "median_think_words": 1693.0,
+        "reciting_ge1": 0,
+        "pg_loss": 0.0,
+        "entropy": 0.1858,
+        "grad_norm": 0.0219,
+        "kl": 0.00193
       },
       "points": [
         {
@@ -5184,16 +5184,16 @@
           "tok_per_sec": 3782.3,
           "rows": 146,
           "longest_row": 89319,
-          "know_game_rate": null,
-          "know_reply_rate": null,
-          "list_words_per_1k": null,
-          "share6": null,
-          "median_think_words": null,
-          "reciting_ge1": null,
-          "pg_loss": null,
-          "entropy": null,
-          "grad_norm": null,
-          "kl": null
+          "know_game_rate": 0.3125,
+          "know_reply_rate": 0.0082,
+          "list_words_per_1k": 55.19,
+          "share6": 0.0273,
+          "median_think_words": 1693.0,
+          "reciting_ge1": 0,
+          "pg_loss": 0.0,
+          "entropy": 0.1858,
+          "grad_norm": 0.0219,
+          "kl": 0.00193
         }
       ]
     },
