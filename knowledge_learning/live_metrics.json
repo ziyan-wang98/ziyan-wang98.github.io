@@ -1,29 +1,20 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-24T04:15:02Z",
+  "updated_utc": "2026-12-24T04:20:00Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
-    "running": 2,
+    "running": 1,
     "queued": 9,
-    "total": 11,
+    "total": 10,
     "jobs": [
-      {
-        "job_id": "4697653",
-        "name": "Track 2 (1M) SFT",
-        "pool": "Dedicated 4x H200",
-        "state": "RUNNING",
-        "status_detail": "Running",
-        "elapsed": "1:11:32",
-        "purpose": "1.0M unfiltered closed-doc Direct Full-Param SFT"
-      },
       {
         "job_id": "4768672",
         "name": "Track 3b-doc RL",
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "3:07:48",
+        "elapsed": "3:12:46",
         "purpose": "Flagship 151K filtered -> 200-step Vanilla Full-Param RL"
       },
       {
