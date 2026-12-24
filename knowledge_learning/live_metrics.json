@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-24T04:04:57Z",
+  "updated_utc": "2026-12-24T04:09:56Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
@@ -14,7 +14,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "1:01:27",
+        "elapsed": "1:06:26",
         "purpose": "1.0M unfiltered closed-doc Direct Full-Param SFT"
       },
       {
@@ -23,7 +23,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "2:57:43",
+        "elapsed": "3:02:42",
         "purpose": "Flagship 151K filtered -> 200-step Vanilla Full-Param RL"
       },
       {
@@ -5121,30 +5121,30 @@
       "color": "#0072b2",
       "dashed": false,
       "kind": "main",
-      "n_steps": 5,
+      "n_steps": 6,
       "latest": {
-        "step": 4,
-        "time_utc": "2026-12-24T03:38:11Z",
-        "clear_rate": 0.125,
-        "cleared": 2,
+        "step": 5,
+        "time_utc": "2026-12-24T04:05:38Z",
+        "clear_rate": 0.0,
+        "cleared": 0,
         "finished": 16,
-        "groups_mixed": 1,
+        "groups_mixed": 0,
         "groups": 2,
-        "mean_acts": 35.06,
-        "play_min": 18.48,
-        "tok_per_sec": 2429.7,
-        "rows": 21,
-        "longest_row": 49118,
-        "know_game_rate": 0.375,
-        "know_reply_rate": 0.0092,
-        "list_words_per_1k": 53.61,
-        "share6": 0.0253,
-        "median_think_words": 1507.0,
-        "reciting_ge1": 0,
-        "pg_loss": -0.0,
-        "entropy": 0.2269,
-        "grad_norm": 0.0672,
-        "kl": 0.00164
+        "mean_acts": 34.0,
+        "play_min": 23.33,
+        "tok_per_sec": 2084.4,
+        "rows": 0,
+        "longest_row": 0,
+        "know_game_rate": null,
+        "know_reply_rate": null,
+        "list_words_per_1k": null,
+        "share6": null,
+        "median_think_words": null,
+        "reciting_ge1": null,
+        "pg_loss": null,
+        "entropy": null,
+        "grad_norm": null,
+        "kl": null
       },
       "points": [
         {
@@ -5266,6 +5266,30 @@
           "entropy": 0.2269,
           "grad_norm": 0.0672,
           "kl": 0.00164
+        },
+        {
+          "step": 5,
+          "time_utc": "2026-12-24T04:05:38Z",
+          "clear_rate": 0.0,
+          "cleared": 0,
+          "finished": 16,
+          "groups_mixed": 0,
+          "groups": 2,
+          "mean_acts": 34.0,
+          "play_min": 23.33,
+          "tok_per_sec": 2084.4,
+          "rows": 0,
+          "longest_row": 0,
+          "know_game_rate": null,
+          "know_reply_rate": null,
+          "list_words_per_1k": null,
+          "share6": null,
+          "median_think_words": null,
+          "reciting_ge1": null,
+          "pg_loss": null,
+          "entropy": null,
+          "grad_norm": null,
+          "kl": null
         }
       ]
     },
