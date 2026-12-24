@@ -1,23 +1,13 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-24T15:44:59Z",
+  "updated_utc": "2026-12-24T15:50:02Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
-    "running": 1,
+    "running": 0,
     "queued": 0,
-    "total": 1,
-    "jobs": [
-      {
-        "job_id": "4823290",
-        "name": "Track 2 (1M) Eval",
-        "pool": "Dedicated 4x H200",
-        "state": "RUNNING",
-        "status_detail": "Running",
-        "elapsed": "1:52:19",
-        "purpose": "Zero-shot start22 evaluation (2x H200, high, top_p=1.0)"
-      }
-    ]
+    "total": 0,
+    "jobs": []
   },
   "sft_curves": [
     {
