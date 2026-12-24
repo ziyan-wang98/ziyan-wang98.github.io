@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-24T03:59:53Z",
+  "updated_utc": "2026-12-24T04:04:57Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
@@ -14,7 +14,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "56:23",
+        "elapsed": "1:01:27",
         "purpose": "1.0M unfiltered closed-doc Direct Full-Param SFT"
       },
       {
@@ -23,7 +23,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "2:52:39",
+        "elapsed": "2:57:43",
         "purpose": "Flagship 151K filtered -> 200-step Vanilla Full-Param RL"
       },
       {
@@ -3156,6 +3156,356 @@
           "pct": 100.0,
           "loss": 0.7339,
           "grad_norm": 0.7469,
+          "lr": 5e-07
+        }
+      ]
+    },
+    {
+      "id": "track2-1m",
+      "label": "Track 2 (1.0M unfiltered, 3 ep)",
+      "color": "#cc79a7",
+      "dashed": false,
+      "tokens": "1.0M",
+      "epochs": 3,
+      "n_steps": 48,
+      "init_loss": 1.2008,
+      "final_loss": 0.8415,
+      "min_loss": 0.8386,
+      "points": [
+        {
+          "step": 0,
+          "pct": 2.08,
+          "loss": 1.2008,
+          "grad_norm": 1.6977,
+          "lr": 1.04e-06
+        },
+        {
+          "step": 1,
+          "pct": 4.17,
+          "loss": 1.1663,
+          "grad_norm": 1.6236,
+          "lr": 2.08e-06
+        },
+        {
+          "step": 2,
+          "pct": 6.25,
+          "loss": 1.1867,
+          "grad_norm": 1.6575,
+          "lr": 3.13e-06
+        },
+        {
+          "step": 3,
+          "pct": 8.33,
+          "loss": 1.191,
+          "grad_norm": 1.6214,
+          "lr": 4.17e-06
+        },
+        {
+          "step": 4,
+          "pct": 10.42,
+          "loss": 1.1603,
+          "grad_norm": 1.4739,
+          "lr": 5e-06
+        },
+        {
+          "step": 5,
+          "pct": 12.5,
+          "loss": 1.126,
+          "grad_norm": 1.3312,
+          "lr": 4.99e-06
+        },
+        {
+          "step": 6,
+          "pct": 14.58,
+          "loss": 1.1609,
+          "grad_norm": 1.2552,
+          "lr": 4.97e-06
+        },
+        {
+          "step": 7,
+          "pct": 16.67,
+          "loss": 1.117,
+          "grad_norm": 1.776,
+          "lr": 4.94e-06
+        },
+        {
+          "step": 8,
+          "pct": 18.75,
+          "loss": 1.1111,
+          "grad_norm": 1.1897,
+          "lr": 4.9e-06
+        },
+        {
+          "step": 9,
+          "pct": 20.83,
+          "loss": 1.0834,
+          "grad_norm": 1.2572,
+          "lr": 4.84e-06
+        },
+        {
+          "step": 10,
+          "pct": 22.92,
+          "loss": 1.0907,
+          "grad_norm": 1.2603,
+          "lr": 4.78e-06
+        },
+        {
+          "step": 11,
+          "pct": 25.0,
+          "loss": 1.1277,
+          "grad_norm": 1.2579,
+          "lr": 4.7e-06
+        },
+        {
+          "step": 12,
+          "pct": 27.08,
+          "loss": 1.1255,
+          "grad_norm": 1.2834,
+          "lr": 4.61e-06
+        },
+        {
+          "step": 13,
+          "pct": 29.17,
+          "loss": 1.0693,
+          "grad_norm": 1.4572,
+          "lr": 4.51e-06
+        },
+        {
+          "step": 14,
+          "pct": 31.25,
+          "loss": 1.0591,
+          "grad_norm": 1.0423,
+          "lr": 4.41e-06
+        },
+        {
+          "step": 15,
+          "pct": 33.33,
+          "loss": 1.0184,
+          "grad_norm": 1.0496,
+          "lr": 4.29e-06
+        },
+        {
+          "step": 16,
+          "pct": 35.42,
+          "loss": 1.0204,
+          "grad_norm": 0.9944,
+          "lr": 4.17e-06
+        },
+        {
+          "step": 17,
+          "pct": 37.5,
+          "loss": 1.048,
+          "grad_norm": 0.9283,
+          "lr": 4.04e-06
+        },
+        {
+          "step": 18,
+          "pct": 39.58,
+          "loss": 0.9786,
+          "grad_norm": 0.9057,
+          "lr": 3.9e-06
+        },
+        {
+          "step": 19,
+          "pct": 41.67,
+          "loss": 1.0194,
+          "grad_norm": 0.9379,
+          "lr": 3.76e-06
+        },
+        {
+          "step": 20,
+          "pct": 43.75,
+          "loss": 0.9641,
+          "grad_norm": 0.9184,
+          "lr": 3.61e-06
+        },
+        {
+          "step": 21,
+          "pct": 45.83,
+          "loss": 0.9621,
+          "grad_norm": 0.9506,
+          "lr": 3.46e-06
+        },
+        {
+          "step": 22,
+          "pct": 47.92,
+          "loss": 0.9598,
+          "grad_norm": 0.8789,
+          "lr": 3.3e-06
+        },
+        {
+          "step": 23,
+          "pct": 50.0,
+          "loss": 0.9912,
+          "grad_norm": 0.909,
+          "lr": 3.14e-06
+        },
+        {
+          "step": 24,
+          "pct": 52.08,
+          "loss": 0.9927,
+          "grad_norm": 1.1699,
+          "lr": 2.98e-06
+        },
+        {
+          "step": 25,
+          "pct": 54.17,
+          "loss": 0.9493,
+          "grad_norm": 0.7975,
+          "lr": 2.82e-06
+        },
+        {
+          "step": 26,
+          "pct": 56.25,
+          "loss": 0.9592,
+          "grad_norm": 0.8304,
+          "lr": 2.65e-06
+        },
+        {
+          "step": 27,
+          "pct": 58.33,
+          "loss": 0.971,
+          "grad_norm": 0.8189,
+          "lr": 2.49e-06
+        },
+        {
+          "step": 28,
+          "pct": 60.42,
+          "loss": 0.9621,
+          "grad_norm": 0.8211,
+          "lr": 2.33e-06
+        },
+        {
+          "step": 29,
+          "pct": 62.5,
+          "loss": 0.9235,
+          "grad_norm": 0.9456,
+          "lr": 2.17e-06
+        },
+        {
+          "step": 30,
+          "pct": 64.58,
+          "loss": 0.9268,
+          "grad_norm": 0.8073,
+          "lr": 2.01e-06
+        },
+        {
+          "step": 31,
+          "pct": 66.67,
+          "loss": 0.8933,
+          "grad_norm": 0.8771,
+          "lr": 1.86e-06
+        },
+        {
+          "step": 32,
+          "pct": 68.75,
+          "loss": 0.8934,
+          "grad_norm": 1.3898,
+          "lr": 1.71e-06
+        },
+        {
+          "step": 33,
+          "pct": 70.83,
+          "loss": 0.9233,
+          "grad_norm": 0.7751,
+          "lr": 1.57e-06
+        },
+        {
+          "step": 34,
+          "pct": 72.92,
+          "loss": 0.9008,
+          "grad_norm": 0.9077,
+          "lr": 1.43e-06
+        },
+        {
+          "step": 35,
+          "pct": 75.0,
+          "loss": 0.942,
+          "grad_norm": 0.7488,
+          "lr": 1.3e-06
+        },
+        {
+          "step": 36,
+          "pct": 77.08,
+          "loss": 0.8728,
+          "grad_norm": 0.7646,
+          "lr": 1.18e-06
+        },
+        {
+          "step": 37,
+          "pct": 79.17,
+          "loss": 0.9108,
+          "grad_norm": 0.867,
+          "lr": 1.07e-06
+        },
+        {
+          "step": 38,
+          "pct": 81.25,
+          "loss": 0.8733,
+          "grad_norm": 0.7882,
+          "lr": 9.6e-07
+        },
+        {
+          "step": 39,
+          "pct": 83.33,
+          "loss": 0.9136,
+          "grad_norm": 0.7464,
+          "lr": 8.7e-07
+        },
+        {
+          "step": 40,
+          "pct": 85.42,
+          "loss": 0.8609,
+          "grad_norm": 0.8099,
+          "lr": 7.9e-07
+        },
+        {
+          "step": 41,
+          "pct": 87.5,
+          "loss": 0.8386,
+          "grad_norm": 0.9885,
+          "lr": 7.1e-07
+        },
+        {
+          "step": 42,
+          "pct": 89.58,
+          "loss": 0.8522,
+          "grad_norm": 0.7732,
+          "lr": 6.5e-07
+        },
+        {
+          "step": 43,
+          "pct": 91.67,
+          "loss": 0.8889,
+          "grad_norm": 1.0016,
+          "lr": 5.9e-07
+        },
+        {
+          "step": 44,
+          "pct": 93.75,
+          "loss": 0.8931,
+          "grad_norm": 0.7527,
+          "lr": 5.5e-07
+        },
+        {
+          "step": 45,
+          "pct": 95.83,
+          "loss": 0.9043,
+          "grad_norm": 0.9098,
+          "lr": 5.2e-07
+        },
+        {
+          "step": 46,
+          "pct": 97.92,
+          "loss": 0.8912,
+          "grad_norm": 0.7664,
+          "lr": 5.1e-07
+        },
+        {
+          "step": 47,
+          "pct": 100.0,
+          "loss": 0.8415,
+          "grad_norm": 0.7916,
           "lr": 5e-07
         }
       ]
