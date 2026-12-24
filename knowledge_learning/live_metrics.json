@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-24T12:40:09Z",
+  "updated_utc": "2026-12-24T12:44:51Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
@@ -14,7 +14,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "6:40",
+        "elapsed": "11:22",
         "purpose": "MTP-ON vs MTP-OFF exact parity check on Track 3b-doc start22"
       },
       {
@@ -23,7 +23,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "4:35:09",
+        "elapsed": "4:39:51",
         "purpose": "Flagship 151K filtered -> 200-step Vanilla Full-Param RL"
       },
       {
