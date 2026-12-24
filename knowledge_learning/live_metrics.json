@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-24T15:35:17Z",
+  "updated_utc": "2026-12-24T15:40:02Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
@@ -14,7 +14,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "1:42:37",
+        "elapsed": "1:47:22",
         "purpose": "Zero-shot start22 evaluation (2x H200, high, top_p=1.0)"
       }
     ]
