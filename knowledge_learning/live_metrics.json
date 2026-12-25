@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-25T18:30:31Z",
+  "updated_utc": "2026-12-25T18:36:32Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
@@ -14,7 +14,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "36:57",
+        "elapsed": "42:58",
         "purpose": "Overnight 200-step <=80K Compact Full-Param RL (Option-1 balanced, traj_mean, BF16 SR, KL+TIS)"
       }
     ]
@@ -5034,6 +5034,64 @@
     }
   ],
   "rl_curves": [
+    {
+      "id": "track3b-doc-c80k-opt1-rl",
+      "label": "Track 3b-doc <=80K Compact+Opt1 Balanced RL (Overnight Flagship)",
+      "color": "#004488",
+      "dashed": false,
+      "kind": "main",
+      "n_steps": 1,
+      "latest": {
+        "step": 0,
+        "time_utc": "2026-12-25T18:32:22Z",
+        "clear_rate": 0.0,
+        "cleared": 0,
+        "finished": 16,
+        "groups_mixed": 0,
+        "groups": 2,
+        "mean_acts": 50.0,
+        "play_min": 31.24,
+        "tok_per_sec": 2090.1,
+        "rows": 0,
+        "longest_row": 0,
+        "know_game_rate": null,
+        "know_reply_rate": null,
+        "list_words_per_1k": null,
+        "share6": null,
+        "median_think_words": null,
+        "reciting_ge1": null,
+        "pg_loss": null,
+        "entropy": null,
+        "grad_norm": null,
+        "kl": null
+      },
+      "points": [
+        {
+          "step": 0,
+          "time_utc": "2026-12-25T18:32:22Z",
+          "clear_rate": 0.0,
+          "cleared": 0,
+          "finished": 16,
+          "groups_mixed": 0,
+          "groups": 2,
+          "mean_acts": 50.0,
+          "play_min": 31.24,
+          "tok_per_sec": 2090.1,
+          "rows": 0,
+          "longest_row": 0,
+          "know_game_rate": null,
+          "know_reply_rate": null,
+          "list_words_per_1k": null,
+          "share6": null,
+          "median_think_words": null,
+          "reciting_ge1": null,
+          "pg_loss": null,
+          "entropy": null,
+          "grad_norm": null,
+          "kl": null
+        }
+      ]
+    },
     {
       "id": "track3b-doc-c80k-rl",
       "label": "Track 3b-doc <=80K Compact+24K RL (Pre-Opt1 Archive)",
