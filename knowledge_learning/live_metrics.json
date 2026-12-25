@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-25T16:55:56Z",
+  "updated_utc": "2026-12-25T17:00:36Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
@@ -9,12 +9,12 @@
     "total": 1,
     "jobs": [
       {
-        "job_id": "5155651",
+        "job_id": "5163510",
         "name": "e2k-q4-bench-p0",
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "26:24",
+        "elapsed": "2:10",
         "purpose": "E2K Qwen4-35B-A3B job"
       }
     ]
