@@ -1,23 +1,13 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-25T17:45:58Z",
+  "updated_utc": "2026-12-25T17:50:17Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
-    "running": 1,
+    "running": 0,
     "queued": 0,
-    "total": 1,
-    "jobs": [
-      {
-        "job_id": "5169215",
-        "name": "P0 Leak & Perf Bench",
-        "pool": "Dedicated 4x H200",
-        "state": "RUNNING",
-        "status_detail": "Running",
-        "elapsed": "33:49",
-        "purpose": "3-step Megatron leak-free & topology verification on 4x H200"
-      }
-    ]
+    "total": 0,
+    "jobs": []
   },
   "sft_curves": [
     {
