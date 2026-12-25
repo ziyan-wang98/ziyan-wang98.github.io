@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-25T19:46:41Z",
+  "updated_utc": "2026-12-25T19:50:01Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
@@ -14,7 +14,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "28:13",
+        "elapsed": "31:33",
         "purpose": "Overnight 200-step <=80K Compact Full-Param RL (Option-1 balanced, traj_mean, BF16 SR, KL+TIS)"
       }
     ]
