@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-25T22:40:33Z",
+  "updated_utc": "2026-12-25T22:45:27Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
@@ -14,7 +14,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "36:48",
+        "elapsed": "41:42",
         "purpose": "E2K Qwen4-35B-A3B job"
       }
     ]
@@ -5034,6 +5034,64 @@
     }
   ],
   "rl_curves": [
+    {
+      "id": "track3b-doc-c80k-t0-hist-2x4-rl",
+      "label": "Track 3b-doc <=80K Compact+t0 Level-Start 2x4 RL (Overnight Flagship v4)",
+      "color": "#002244",
+      "dashed": false,
+      "kind": "main",
+      "n_steps": 1,
+      "latest": {
+        "step": 0,
+        "time_utc": "2026-12-25T22:43:22Z",
+        "clear_rate": 0.25,
+        "cleared": 2,
+        "finished": 8,
+        "groups_mixed": 2,
+        "groups": 2,
+        "mean_acts": 55.0,
+        "play_min": 32.21,
+        "tok_per_sec": 1089.4,
+        "rows": 24,
+        "longest_row": 60649,
+        "know_game_rate": null,
+        "know_reply_rate": null,
+        "list_words_per_1k": null,
+        "share6": null,
+        "median_think_words": null,
+        "reciting_ge1": null,
+        "pg_loss": null,
+        "entropy": null,
+        "grad_norm": null,
+        "kl": null
+      },
+      "points": [
+        {
+          "step": 0,
+          "time_utc": "2026-12-25T22:43:22Z",
+          "clear_rate": 0.25,
+          "cleared": 2,
+          "finished": 8,
+          "groups_mixed": 2,
+          "groups": 2,
+          "mean_acts": 55.0,
+          "play_min": 32.21,
+          "tok_per_sec": 1089.4,
+          "rows": 24,
+          "longest_row": 60649,
+          "know_game_rate": null,
+          "know_reply_rate": null,
+          "list_words_per_1k": null,
+          "share6": null,
+          "median_think_words": null,
+          "reciting_ge1": null,
+          "pg_loss": null,
+          "entropy": null,
+          "grad_norm": null,
+          "kl": null
+        }
+      ]
+    },
     {
       "id": "track3b-doc-c80k-opt1-hist-3x4-rl",
       "label": "Track 3b-doc <=80K Compact+Opt1 History 3x4 RL (v3 cut-state 0/47 archive)",
