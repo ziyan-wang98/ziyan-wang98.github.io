@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-25T03:55:12Z",
+  "updated_utc": "2026-12-25T04:00:12Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
@@ -14,7 +14,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "12:26",
+        "elapsed": "17:26",
         "purpose": "E2K Qwen4-35B-A3B job"
       }
     ]
