@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-25T20:15:27Z",
+  "updated_utc": "2026-12-25T20:19:59Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
@@ -9,13 +9,13 @@
     "total": 1,
     "jobs": [
       {
-        "job_id": "5191572",
-        "name": "Track 3b-doc Opt1 RL",
+        "job_id": "5201879",
+        "name": "e2k-q4-opt1-3x4",
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "56:59",
-        "purpose": "Overnight 200-step <=80K Compact Full-Param RL (Option-1 balanced, traj_mean, BF16 SR, KL+TIS)"
+        "elapsed": "2:18",
+        "purpose": "E2K Qwen4-35B-A3B job"
       }
     ]
   },
@@ -5036,9 +5036,9 @@
   "rl_curves": [
     {
       "id": "track3b-doc-c80k-opt1-hist-rl",
-      "label": "Track 3b-doc <=80K Compact+Opt1 History RL (Overnight Flagship v2)",
+      "label": "Track 3b-doc <=80K Compact+Opt1 History 3x6 RL (v2 1-step archive)",
       "color": "#004488",
-      "dashed": false,
+      "dashed": true,
       "kind": "main",
       "n_steps": 1,
       "latest": {
