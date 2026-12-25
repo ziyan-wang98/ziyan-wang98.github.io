@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-25T17:40:54Z",
+  "updated_utc": "2026-12-25T17:45:58Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
@@ -10,12 +10,12 @@
     "jobs": [
       {
         "job_id": "5169215",
-        "name": "e2k-q4-bench-p0",
+        "name": "P0 Leak & Perf Bench",
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "28:45",
-        "purpose": "E2K Qwen4-35B-A3B job"
+        "elapsed": "33:49",
+        "purpose": "3-step Megatron leak-free & topology verification on 4x H200"
       }
     ]
   },
@@ -5036,9 +5036,9 @@
   "rl_curves": [
     {
       "id": "track3b-doc-c80k-rl",
-      "label": "Track 3b-doc <=80K Compact+24K RL (Flagship)",
-      "color": "#005a9c",
-      "dashed": false,
+      "label": "Track 3b-doc <=80K Compact+24K RL (Pre-Opt1 Archive)",
+      "color": "#0072b2",
+      "dashed": true,
       "kind": "main",
       "n_steps": 1,
       "latest": {
