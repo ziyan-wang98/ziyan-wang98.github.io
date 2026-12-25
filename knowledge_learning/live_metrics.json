@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-25T19:10:08Z",
+  "updated_utc": "2026-12-25T19:15:25Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
@@ -14,7 +14,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "2:17",
+        "elapsed": "7:34",
         "purpose": "Overnight 200-step <=80K Compact Full-Param RL (Option-1 balanced, traj_mean, BF16 SR, KL+TIS)"
       }
     ]
@@ -5034,6 +5034,88 @@
     }
   ],
   "rl_curves": [
+    {
+      "id": "track3b-doc-c80k-opt1-hist-rl",
+      "label": "Track 3b-doc <=80K Compact+Opt1 History RL (Overnight Flagship v2)",
+      "color": "#004488",
+      "dashed": false,
+      "kind": "main",
+      "n_steps": 2,
+      "latest": {
+        "step": 1,
+        "time_utc": "",
+        "clear_rate": null,
+        "cleared": 0,
+        "finished": 0,
+        "groups_mixed": 0,
+        "groups": 0,
+        "mean_acts": null,
+        "play_min": null,
+        "tok_per_sec": null,
+        "rows": 0,
+        "longest_row": 0,
+        "know_game_rate": null,
+        "know_reply_rate": null,
+        "list_words_per_1k": null,
+        "share6": null,
+        "median_think_words": null,
+        "reciting_ge1": null,
+        "pg_loss": null,
+        "entropy": null,
+        "grad_norm": null,
+        "kl": null
+      },
+      "points": [
+        {
+          "step": 0,
+          "time_utc": "2026-12-25T19:14:26Z",
+          "clear_rate": null,
+          "cleared": 0,
+          "finished": 0,
+          "groups_mixed": 0,
+          "groups": 0,
+          "mean_acts": null,
+          "play_min": 0.53,
+          "tok_per_sec": 0.0,
+          "rows": 0,
+          "longest_row": 0,
+          "know_game_rate": null,
+          "know_reply_rate": null,
+          "list_words_per_1k": null,
+          "share6": null,
+          "median_think_words": null,
+          "reciting_ge1": 0,
+          "pg_loss": null,
+          "entropy": null,
+          "grad_norm": null,
+          "kl": null
+        },
+        {
+          "step": 1,
+          "time_utc": "",
+          "clear_rate": null,
+          "cleared": 0,
+          "finished": 0,
+          "groups_mixed": 0,
+          "groups": 0,
+          "mean_acts": null,
+          "play_min": null,
+          "tok_per_sec": null,
+          "rows": 0,
+          "longest_row": 0,
+          "know_game_rate": null,
+          "know_reply_rate": null,
+          "list_words_per_1k": null,
+          "share6": null,
+          "median_think_words": null,
+          "reciting_ge1": null,
+          "pg_loss": null,
+          "entropy": null,
+          "grad_norm": null,
+          "kl": null
+        }
+      ]
+    },
     {
       "id": "track3b-doc-c80k-opt1-rl",
       "label": "Track 3b-doc <=80K Compact+Opt1 Uniform RL (v1 Baseline)",
