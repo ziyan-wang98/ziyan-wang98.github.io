@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-25T11:10:33Z",
+  "updated_utc": "2026-12-25T11:15:28Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
@@ -14,7 +14,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "51:37",
+        "elapsed": "56:32",
         "purpose": "E2K Qwen4-35B-A3B job"
       }
     ]
@@ -5034,6 +5034,64 @@
     }
   ],
   "rl_curves": [
+    {
+      "id": "track3b-doc-c80k-rl",
+      "label": "Track 3b-doc <=80K Compact+24K RL (Flagship)",
+      "color": "#005a9c",
+      "dashed": false,
+      "kind": "main",
+      "n_steps": 1,
+      "latest": {
+        "step": 0,
+        "time_utc": "2026-12-25T11:14:03Z",
+        "clear_rate": 0.1379,
+        "cleared": 4,
+        "finished": 32,
+        "groups_mixed": 3,
+        "groups": 4,
+        "mean_acts": 53.53,
+        "play_min": 47.08,
+        "tok_per_sec": 3459.7,
+        "rows": 323,
+        "longest_row": 76731,
+        "know_game_rate": null,
+        "know_reply_rate": null,
+        "list_words_per_1k": null,
+        "share6": null,
+        "median_think_words": null,
+        "reciting_ge1": null,
+        "pg_loss": null,
+        "entropy": null,
+        "grad_norm": null,
+        "kl": null
+      },
+      "points": [
+        {
+          "step": 0,
+          "time_utc": "2026-12-25T11:14:03Z",
+          "clear_rate": 0.1379,
+          "cleared": 4,
+          "finished": 32,
+          "groups_mixed": 3,
+          "groups": 4,
+          "mean_acts": 53.53,
+          "play_min": 47.08,
+          "tok_per_sec": 3459.7,
+          "rows": 323,
+          "longest_row": 76731,
+          "know_game_rate": null,
+          "know_reply_rate": null,
+          "list_words_per_1k": null,
+          "share6": null,
+          "median_think_words": null,
+          "reciting_ge1": null,
+          "pg_loss": null,
+          "entropy": null,
+          "grad_norm": null,
+          "kl": null
+        }
+      ]
+    },
     {
       "id": "smoke10",
       "label": "Smoke Check (smk10, Track 3b-doc TP=2 SP 72k)",
