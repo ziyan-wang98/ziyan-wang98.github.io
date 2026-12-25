@@ -1,13 +1,23 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-25T17:50:17Z",
+  "updated_utc": "2026-12-25T17:55:41Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
-    "running": 0,
+    "running": 1,
     "queued": 0,
-    "total": 0,
-    "jobs": []
+    "total": 1,
+    "jobs": [
+      {
+        "job_id": "5176328",
+        "name": "Track 3b-doc Opt1 RL",
+        "pool": "Dedicated 4x H200",
+        "state": "RUNNING",
+        "status_detail": "Running",
+        "elapsed": "2:07",
+        "purpose": "Overnight 200-step <=80K Compact Full-Param RL (Option-1 balanced, traj_mean, BF16 SR, KL+TIS)"
+      }
+    ]
   },
   "sft_curves": [
     {
