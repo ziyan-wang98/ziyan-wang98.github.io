@@ -1,29 +1,20 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-26T23:45:52Z",
+  "updated_utc": "2026-12-26T23:51:11Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
-    "running": 2,
+    "running": 1,
     "queued": 0,
-    "total": 2,
+    "total": 1,
     "jobs": [
-      {
-        "job_id": "5369489",
-        "name": "e2k-q4-4x4-kl0-15e6",
-        "pool": "Dedicated 4x H200",
-        "state": "RUNNING",
-        "status_detail": "Running",
-        "elapsed": "11:17:03",
-        "purpose": "E2K Qwen4-35B-A3B job"
-      },
       {
         "job_id": "5487202",
         "name": "e2k-q4-eval-i9",
         "pool": "H200 Pool",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "45:29",
+        "elapsed": "50:48",
         "purpose": "E2K Qwen4-35B-A3B job"
       }
     ]
@@ -5063,16 +5054,16 @@
         "tok_per_sec": 1735.7,
         "rows": 14,
         "longest_row": 56300,
-        "know_game_rate": null,
-        "know_reply_rate": null,
-        "list_words_per_1k": null,
-        "share6": null,
-        "median_think_words": null,
-        "reciting_ge1": null,
-        "pg_loss": null,
-        "entropy": null,
-        "grad_norm": null,
-        "kl": null
+        "know_game_rate": 0.125,
+        "know_reply_rate": 0.0022,
+        "list_words_per_1k": 48.36,
+        "share6": 0.0178,
+        "median_think_words": 386.0,
+        "reciting_ge1": 0,
+        "pg_loss": -0.04682,
+        "entropy": 0.0865,
+        "grad_norm": 0.0345,
+        "kl": 0.00249
       },
       "points": [
         {
@@ -5640,16 +5631,16 @@
           "tok_per_sec": 1735.7,
           "rows": 14,
           "longest_row": 56300,
-          "know_game_rate": null,
-          "know_reply_rate": null,
-          "list_words_per_1k": null,
-          "share6": null,
-          "median_think_words": null,
-          "reciting_ge1": null,
-          "pg_loss": null,
-          "entropy": null,
-          "grad_norm": null,
-          "kl": null
+          "know_game_rate": 0.125,
+          "know_reply_rate": 0.0022,
+          "list_words_per_1k": 48.36,
+          "share6": 0.0178,
+          "median_think_words": 386.0,
+          "reciting_ge1": 0,
+          "pg_loss": -0.04682,
+          "entropy": 0.0865,
+          "grad_norm": 0.0345,
+          "kl": 0.00249
         }
       ]
     },
