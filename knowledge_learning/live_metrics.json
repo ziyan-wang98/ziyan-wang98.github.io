@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-26T09:50:24Z",
+  "updated_utc": "2026-12-26T09:55:29Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
@@ -14,7 +14,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "2:33:26",
+        "elapsed": "2:38:31",
         "purpose": "E2K Qwen4-35B-A3B job"
       }
     ]
@@ -5040,30 +5040,30 @@
       "color": "#008000",
       "dashed": false,
       "kind": "main",
-      "n_steps": 4,
+      "n_steps": 5,
       "latest": {
-        "step": 3,
-        "time_utc": "2026-12-26T09:36:17Z",
-        "clear_rate": 0.5714,
-        "cleared": 4,
+        "step": 4,
+        "time_utc": "2026-12-26T09:51:41Z",
+        "clear_rate": 0.125,
+        "cleared": 1,
         "finished": 8,
-        "groups_mixed": 2,
+        "groups_mixed": 1,
         "groups": 2,
-        "mean_acts": 48.62,
-        "play_min": 13.57,
-        "tok_per_sec": 1777.5,
-        "rows": 21,
-        "longest_row": 58535,
-        "know_game_rate": 0.125,
-        "know_reply_rate": 0.0022,
-        "list_words_per_1k": 52.89,
-        "share6": 0.0226,
-        "median_think_words": 999.0,
+        "mean_acts": 55.38,
+        "play_min": 9.8,
+        "tok_per_sec": 1497.6,
+        "rows": 12,
+        "longest_row": 56772,
+        "know_game_rate": 0.375,
+        "know_reply_rate": 0.0062,
+        "list_words_per_1k": 40.78,
+        "share6": 0.0162,
+        "median_think_words": 490.0,
         "reciting_ge1": 0,
-        "pg_loss": -0.20818,
-        "entropy": 0.2484,
-        "grad_norm": 0.0837,
-        "kl": 0.00591
+        "pg_loss": -0.09373,
+        "entropy": 0.1943,
+        "grad_norm": 0.0718,
+        "kl": 0.00391
       },
       "points": [
         {
@@ -5161,6 +5161,30 @@
           "entropy": 0.2484,
           "grad_norm": 0.0837,
           "kl": 0.00591
+        },
+        {
+          "step": 4,
+          "time_utc": "2026-12-26T09:51:41Z",
+          "clear_rate": 0.125,
+          "cleared": 1,
+          "finished": 8,
+          "groups_mixed": 1,
+          "groups": 2,
+          "mean_acts": 55.38,
+          "play_min": 9.8,
+          "tok_per_sec": 1497.6,
+          "rows": 12,
+          "longest_row": 56772,
+          "know_game_rate": 0.375,
+          "know_reply_rate": 0.0062,
+          "list_words_per_1k": 40.78,
+          "share6": 0.0162,
+          "median_think_words": 490.0,
+          "reciting_ge1": 0,
+          "pg_loss": -0.09373,
+          "entropy": 0.1943,
+          "grad_norm": 0.0718,
+          "kl": 0.00391
         }
       ]
     },
