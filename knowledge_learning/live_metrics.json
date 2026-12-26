@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-26T09:05:23Z",
+  "updated_utc": "2026-12-26T09:10:51Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
@@ -14,7 +14,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "1:48:25",
+        "elapsed": "1:53:53",
         "purpose": "E2K Qwen4-35B-A3B job"
       }
     ]
@@ -5040,30 +5040,30 @@
       "color": "#008000",
       "dashed": false,
       "kind": "main",
-      "n_steps": 2,
+      "n_steps": 3,
       "latest": {
-        "step": 1,
-        "time_utc": "2026-12-26T08:46:14Z",
+        "step": 2,
+        "time_utc": "2026-12-26T09:10:22Z",
         "clear_rate": 0.5,
-        "cleared": 3,
+        "cleared": 4,
         "finished": 8,
-        "groups_mixed": 1,
+        "groups_mixed": 2,
         "groups": 2,
-        "mean_acts": 48.12,
-        "play_min": 21.19,
-        "tok_per_sec": 1364.7,
-        "rows": 12,
-        "longest_row": 69483,
-        "know_game_rate": 0.375,
-        "know_reply_rate": 0.0092,
-        "list_words_per_1k": 54.58,
-        "share6": 0.0295,
-        "median_think_words": 1278.0,
-        "reciting_ge1": 0,
-        "pg_loss": -0.09371,
-        "entropy": 0.1525,
-        "grad_norm": 0.0363,
-        "kl": 0.00304
+        "mean_acts": 51.0,
+        "play_min": 18.87,
+        "tok_per_sec": 1811.2,
+        "rows": 24,
+        "longest_row": 71471,
+        "know_game_rate": null,
+        "know_reply_rate": null,
+        "list_words_per_1k": null,
+        "share6": null,
+        "median_think_words": null,
+        "reciting_ge1": null,
+        "pg_loss": null,
+        "entropy": null,
+        "grad_norm": null,
+        "kl": null
       },
       "points": [
         {
@@ -5113,6 +5113,30 @@
           "entropy": 0.1525,
           "grad_norm": 0.0363,
           "kl": 0.00304
+        },
+        {
+          "step": 2,
+          "time_utc": "2026-12-26T09:10:22Z",
+          "clear_rate": 0.5,
+          "cleared": 4,
+          "finished": 8,
+          "groups_mixed": 2,
+          "groups": 2,
+          "mean_acts": 51.0,
+          "play_min": 18.87,
+          "tok_per_sec": 1811.2,
+          "rows": 24,
+          "longest_row": 71471,
+          "know_game_rate": null,
+          "know_reply_rate": null,
+          "list_words_per_1k": null,
+          "share6": null,
+          "median_think_words": null,
+          "reciting_ge1": null,
+          "pg_loss": null,
+          "entropy": null,
+          "grad_norm": null,
+          "kl": null
         }
       ]
     },
