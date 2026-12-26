@@ -1,23 +1,13 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-26T23:51:11Z",
+  "updated_utc": "2026-12-26T23:56:37Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
-    "running": 1,
+    "running": 0,
     "queued": 0,
-    "total": 1,
-    "jobs": [
-      {
-        "job_id": "5487202",
-        "name": "e2k-q4-eval-i9",
-        "pool": "H200 Pool",
-        "state": "RUNNING",
-        "status_detail": "Running",
-        "elapsed": "50:48",
-        "purpose": "E2K Qwen4-35B-A3B job"
-      }
-    ]
+    "total": 0,
+    "jobs": []
   },
   "sft_curves": [
     {
