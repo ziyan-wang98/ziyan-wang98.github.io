@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-26T15:40:27Z",
+  "updated_utc": "2026-12-26T15:46:08Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
@@ -14,7 +14,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "3:11:38",
+        "elapsed": "3:17:19",
         "purpose": "E2K Qwen4-35B-A3B job"
       }
     ]
@@ -5054,16 +5054,16 @@
         "tok_per_sec": 1750.6,
         "rows": 54,
         "longest_row": 72967,
-        "know_game_rate": null,
-        "know_reply_rate": null,
-        "list_words_per_1k": null,
-        "share6": null,
-        "median_think_words": null,
-        "reciting_ge1": null,
-        "pg_loss": null,
-        "entropy": null,
-        "grad_norm": null,
-        "kl": null
+        "know_game_rate": 0.1875,
+        "know_reply_rate": 0.0033,
+        "list_words_per_1k": 58.01,
+        "share6": 0.0261,
+        "median_think_words": 1352.0,
+        "reciting_ge1": 0,
+        "pg_loss": -0.13535,
+        "entropy": 0.2522,
+        "grad_norm": 0.0311,
+        "kl": 0.00313
       },
       "points": [
         {
@@ -5151,16 +5151,16 @@
           "tok_per_sec": 1750.6,
           "rows": 54,
           "longest_row": 72967,
-          "know_game_rate": null,
-          "know_reply_rate": null,
-          "list_words_per_1k": null,
-          "share6": null,
-          "median_think_words": null,
-          "reciting_ge1": null,
-          "pg_loss": null,
-          "entropy": null,
-          "grad_norm": null,
-          "kl": null
+          "know_game_rate": 0.1875,
+          "know_reply_rate": 0.0033,
+          "list_words_per_1k": 58.01,
+          "share6": 0.0261,
+          "median_think_words": 1352.0,
+          "reciting_ge1": 0,
+          "pg_loss": -0.13535,
+          "entropy": 0.2522,
+          "grad_norm": 0.0311,
+          "kl": 0.00313
         }
       ]
     },
