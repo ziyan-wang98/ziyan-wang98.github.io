@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-26T23:40:52Z",
+  "updated_utc": "2026-12-26T23:45:52Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
-    "running": 3,
+    "running": 2,
     "queued": 0,
-    "total": 3,
+    "total": 2,
     "jobs": [
       {
         "job_id": "5369489",
@@ -14,7 +14,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "11:12:03",
+        "elapsed": "11:17:03",
         "purpose": "E2K Qwen4-35B-A3B job"
       },
       {
@@ -23,16 +23,7 @@
         "pool": "H200 Pool",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "40:29",
-        "purpose": "E2K Qwen4-35B-A3B job"
-      },
-      {
-        "job_id": "5492967",
-        "name": "e2k-q4-eval-i19",
-        "pool": "H200 Pool",
-        "state": "RUNNING",
-        "status_detail": "Running",
-        "elapsed": "27:39",
+        "elapsed": "45:29",
         "purpose": "E2K Qwen4-35B-A3B job"
       }
     ]
@@ -5058,30 +5049,30 @@
       "color": "#008000",
       "dashed": false,
       "kind": "main",
-      "n_steps": 23,
+      "n_steps": 24,
       "latest": {
-        "step": 22,
-        "time_utc": "2026-12-26T23:29:55Z",
-        "clear_rate": 0.125,
-        "cleared": 2,
+        "step": 23,
+        "time_utc": "2026-12-26T23:43:42Z",
+        "clear_rate": 0.0714,
+        "cleared": 1,
         "finished": 16,
-        "groups_mixed": 2,
+        "groups_mixed": 1,
         "groups": 4,
-        "mean_acts": 57.06,
-        "play_min": 6.94,
-        "tok_per_sec": 2356.8,
-        "rows": 27,
-        "longest_row": 54913,
-        "know_game_rate": 0.0,
-        "know_reply_rate": 0.0,
-        "list_words_per_1k": 45.91,
-        "share6": 0.0139,
-        "median_think_words": 430.0,
-        "reciting_ge1": 0,
-        "pg_loss": -0.09365,
-        "entropy": 0.1897,
-        "grad_norm": 0.0704,
-        "kl": 0.00455
+        "mean_acts": 54.88,
+        "play_min": 9.44,
+        "tok_per_sec": 1735.7,
+        "rows": 14,
+        "longest_row": 56300,
+        "know_game_rate": null,
+        "know_reply_rate": null,
+        "list_words_per_1k": null,
+        "share6": null,
+        "median_think_words": null,
+        "reciting_ge1": null,
+        "pg_loss": null,
+        "entropy": null,
+        "grad_norm": null,
+        "kl": null
       },
       "points": [
         {
@@ -5635,6 +5626,30 @@
           "entropy": 0.1897,
           "grad_norm": 0.0704,
           "kl": 0.00455
+        },
+        {
+          "step": 23,
+          "time_utc": "2026-12-26T23:43:42Z",
+          "clear_rate": 0.0714,
+          "cleared": 1,
+          "finished": 16,
+          "groups_mixed": 1,
+          "groups": 4,
+          "mean_acts": 54.88,
+          "play_min": 9.44,
+          "tok_per_sec": 1735.7,
+          "rows": 14,
+          "longest_row": 56300,
+          "know_game_rate": null,
+          "know_reply_rate": null,
+          "list_words_per_1k": null,
+          "share6": null,
+          "median_think_words": null,
+          "reciting_ge1": null,
+          "pg_loss": null,
+          "entropy": null,
+          "grad_norm": null,
+          "kl": null
         }
       ]
     },
