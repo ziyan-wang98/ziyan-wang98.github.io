@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-26T23:00:28Z",
+  "updated_utc": "2026-12-26T23:04:24Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
-    "running": 3,
-    "queued": 0,
-    "total": 3,
+    "running": 4,
+    "queued": 1,
+    "total": 5,
     "jobs": [
       {
         "job_id": "5369489",
@@ -14,7 +14,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "10:31:39",
+        "elapsed": "10:35:35",
         "purpose": "E2K Qwen4-35B-A3B job"
       },
       {
@@ -23,7 +23,7 @@
         "pool": "H200 Pool",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "0:05",
+        "elapsed": "4:01",
         "purpose": "E2K Qwen4-35B-A3B job"
       },
       {
@@ -32,7 +32,25 @@
         "pool": "H200 Pool",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "0:05",
+        "elapsed": "4:01",
+        "purpose": "E2K Qwen4-35B-A3B job"
+      },
+      {
+        "job_id": "5492965",
+        "name": "e2k-q4-exp-19",
+        "pool": "H200 Pool",
+        "state": "RUNNING",
+        "status_detail": "Running",
+        "elapsed": "2:25",
+        "purpose": "E2K Qwen4-35B-A3B job"
+      },
+      {
+        "job_id": "5492967",
+        "name": "e2k-q4-eval-i19",
+        "pool": "4x H200 Requeue",
+        "state": "QUEUED",
+        "status_detail": "Queued (after smoke)",
+        "elapsed": "0:00",
         "purpose": "E2K Qwen4-35B-A3B job"
       }
     ]
