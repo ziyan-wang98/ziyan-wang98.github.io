@@ -1,23 +1,13 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-26T07:00:29Z",
+  "updated_utc": "2026-12-26T07:06:42Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
-    "running": 1,
+    "running": 0,
     "queued": 0,
-    "total": 1,
-    "jobs": [
-      {
-        "job_id": "5311838",
-        "name": "e2k-q4-t0-lr5e6",
-        "pool": "Dedicated 4x H200",
-        "state": "RUNNING",
-        "status_detail": "Running",
-        "elapsed": "1:34:01",
-        "purpose": "E2K Qwen4-35B-A3B job"
-      }
-    ]
+    "total": 0,
+    "jobs": []
   },
   "sft_curves": [
     {
@@ -5043,15 +5033,15 @@
       "n_steps": 4,
       "latest": {
         "step": 3,
-        "time_utc": "2026-12-26T07:00:19Z",
+        "time_utc": "2026-12-26T07:03:21Z",
         "clear_rate": 0.0,
         "cleared": 0,
         "finished": 8,
         "groups_mixed": 0,
         "groups": 2,
-        "mean_acts": 58.38,
-        "play_min": 4.16,
-        "tok_per_sec": 1624.5,
+        "mean_acts": 55.25,
+        "play_min": 3.0,
+        "tok_per_sec": 1552.1,
         "rows": 0,
         "longest_row": 0,
         "know_game_rate": null,
@@ -5140,15 +5130,15 @@
         },
         {
           "step": 3,
-          "time_utc": "2026-12-26T07:00:19Z",
+          "time_utc": "2026-12-26T07:03:21Z",
           "clear_rate": 0.0,
           "cleared": 0,
           "finished": 8,
           "groups_mixed": 0,
           "groups": 2,
-          "mean_acts": 58.38,
-          "play_min": 4.16,
-          "tok_per_sec": 1624.5,
+          "mean_acts": 55.25,
+          "play_min": 3.0,
+          "tok_per_sec": 1552.1,
           "rows": 0,
           "longest_row": 0,
           "know_game_rate": null,
