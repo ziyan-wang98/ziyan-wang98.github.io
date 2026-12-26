@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-26T10:50:30Z",
+  "updated_utc": "2026-12-26T10:55:30Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
@@ -14,7 +14,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "35:28",
+        "elapsed": "40:28",
         "purpose": "E2K Qwen4-35B-A3B job"
       }
     ]
@@ -5034,6 +5034,64 @@
     }
   ],
   "rl_curves": [
+    {
+      "id": "track3b-doc-c80k-t0-hist-2x4-posonly-lr2e6-kl05-r6-rl",
+      "label": "Track 3b-doc <=80K Compact+t0 2x4 RL (neg=0, lr=2e-6, KL=0.05, rows=6, Active)",
+      "color": "#008000",
+      "dashed": false,
+      "kind": "main",
+      "n_steps": 1,
+      "latest": {
+        "step": 0,
+        "time_utc": "2026-12-26T10:53:10Z",
+        "clear_rate": 0.125,
+        "cleared": 1,
+        "finished": 8,
+        "groups_mixed": 1,
+        "groups": 2,
+        "mean_acts": 57.5,
+        "play_min": 30.13,
+        "tok_per_sec": 1576.5,
+        "rows": 24,
+        "longest_row": 67355,
+        "know_game_rate": null,
+        "know_reply_rate": null,
+        "list_words_per_1k": null,
+        "share6": null,
+        "median_think_words": null,
+        "reciting_ge1": null,
+        "pg_loss": null,
+        "entropy": null,
+        "grad_norm": null,
+        "kl": null
+      },
+      "points": [
+        {
+          "step": 0,
+          "time_utc": "2026-12-26T10:53:10Z",
+          "clear_rate": 0.125,
+          "cleared": 1,
+          "finished": 8,
+          "groups_mixed": 1,
+          "groups": 2,
+          "mean_acts": 57.5,
+          "play_min": 30.13,
+          "tok_per_sec": 1576.5,
+          "rows": 24,
+          "longest_row": 67355,
+          "know_game_rate": null,
+          "know_reply_rate": null,
+          "list_words_per_1k": null,
+          "share6": null,
+          "median_think_words": null,
+          "reciting_ge1": null,
+          "pg_loss": null,
+          "entropy": null,
+          "grad_norm": null,
+          "kl": null
+        }
+      ]
+    },
     {
       "id": "track3b-doc-c80k-t0-hist-2x4-posonly-lr3e6-rl",
       "label": "Track 3b-doc <=80K Compact+t0 2x4 RL (neg=0, lr=3e-6, KL=0.001 Steps 0-5 archive)",
