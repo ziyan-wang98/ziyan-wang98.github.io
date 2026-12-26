@@ -1,29 +1,20 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-26T00:06:02Z",
+  "updated_utc": "2026-12-26T00:10:28Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
-    "running": 0,
-    "queued": 2,
-    "total": 2,
+    "running": 1,
+    "queued": 0,
+    "total": 1,
     "jobs": [
-      {
-        "job_id": "5218581",
-        "name": "e2k-q4-t0-2x4",
-        "pool": "Dedicated 4x H200",
-        "state": "QUEUED",
-        "status_detail": "Queued",
-        "elapsed": "0:00",
-        "purpose": "E2K Qwen4-35B-A3B job"
-      },
       {
         "job_id": "5240454",
         "name": "e2k-q4-t0-2x4",
         "pool": "Dedicated 4x H200",
-        "state": "QUEUED",
-        "status_detail": "Queued (awaiting GPUs)",
-        "elapsed": "0:00",
+        "state": "RUNNING",
+        "status_detail": "Running",
+        "elapsed": "3:50",
         "purpose": "E2K Qwen4-35B-A3B job"
       }
     ]
