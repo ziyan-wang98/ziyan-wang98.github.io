@@ -1,13 +1,23 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-26T07:06:42Z",
+  "updated_utc": "2026-12-26T07:17:00Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
-    "running": 0,
+    "running": 1,
     "queued": 0,
-    "total": 0,
-    "jobs": []
+    "total": 1,
+    "jobs": [
+      {
+        "job_id": "5330425",
+        "name": "e2k-q4-pos-3e6",
+        "pool": "Dedicated 4x H200",
+        "state": "RUNNING",
+        "status_detail": "Running",
+        "elapsed": "0:02",
+        "purpose": "E2K Qwen4-35B-A3B job"
+      }
+    ]
   },
   "sft_curves": [
     {
@@ -5026,9 +5036,9 @@
   "rl_curves": [
     {
       "id": "track3b-doc-c80k-t0-hist-2x4-lr5e6-rl",
-      "label": "Track 3b-doc <=80K Compact+t0 2x4 RL (lr=5e-6, warmup=0, Active Flagship)",
+      "label": "Track 3b-doc <=80K Compact+t0 2x4 RL (lr=5e-6 neg=1.0 collapse archive)",
       "color": "#c1121f",
-      "dashed": false,
+      "dashed": true,
       "kind": "main",
       "n_steps": 4,
       "latest": {
