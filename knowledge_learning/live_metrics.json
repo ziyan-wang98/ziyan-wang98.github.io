@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-26T06:50:25Z",
+  "updated_utc": "2026-12-26T06:55:27Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
@@ -14,7 +14,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "1:23:57",
+        "elapsed": "1:28:58",
         "purpose": "E2K Qwen4-35B-A3B job"
       }
     ]
@@ -5060,10 +5060,10 @@
         "share6": null,
         "median_think_words": null,
         "reciting_ge1": null,
-        "pg_loss": null,
-        "entropy": null,
-        "grad_norm": null,
-        "kl": null
+        "pg_loss": -1e-05,
+        "entropy": 0.3663,
+        "grad_norm": 0.1304,
+        "kl": 0.00463
       },
       "points": [
         {
@@ -5133,10 +5133,10 @@
           "share6": null,
           "median_think_words": null,
           "reciting_ge1": null,
-          "pg_loss": null,
-          "entropy": null,
-          "grad_norm": null,
-          "kl": null
+          "pg_loss": -1e-05,
+          "entropy": 0.3663,
+          "grad_norm": 0.1304,
+          "kl": 0.00463
         }
       ]
     },
