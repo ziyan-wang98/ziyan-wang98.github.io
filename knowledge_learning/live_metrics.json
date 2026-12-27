@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-27T01:20:31Z",
+  "updated_utc": "2026-12-27T01:25:43Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
@@ -14,7 +14,7 @@
         "pool": "Dedicated 4x H200",
         "state": "RUNNING",
         "status_detail": "Running",
-        "elapsed": "1:20:20",
+        "elapsed": "1:25:32",
         "purpose": "E2K Qwen4-35B-A3B job"
       }
     ]
@@ -5035,10 +5035,68 @@
   ],
   "rl_curves": [
     {
-      "id": "track3b-doc-c80k-t0-hist-4x4-posonly-lr15e6-kl0-r6-rl",
-      "label": "Track 3b-doc <=80K Compact+t0 4x4 RL (neg=0, lr=1.5e-6, KL=0, rows=6, Active)",
+      "id": "track3b-doc-c80k-t0-hist-4x4-posonly-drgrpo160k-lr15e6-kl0-r6-rl",
+      "label": "Track 3b-doc <=80K Compact+t0 4x4 RL (Dr.GRPO 160K, neg=0, lr=1.5e-6, KL=0, Active)",
       "color": "#008000",
       "dashed": false,
+      "kind": "main",
+      "n_steps": 1,
+      "latest": {
+        "step": 0,
+        "time_utc": "2026-12-27T00:52:33Z",
+        "clear_rate": 0.2857,
+        "cleared": 4,
+        "finished": 16,
+        "groups_mixed": 3,
+        "groups": 4,
+        "mean_acts": 51.31,
+        "play_min": 39.61,
+        "tok_per_sec": 2015.1,
+        "rows": 58,
+        "longest_row": 73940,
+        "know_game_rate": 0.25,
+        "know_reply_rate": 0.0052,
+        "list_words_per_1k": 61.93,
+        "share6": 0.0237,
+        "median_think_words": 1598.0,
+        "reciting_ge1": 0,
+        "pg_loss": -0.1349,
+        "entropy": 0.2463,
+        "grad_norm": 0.0355,
+        "kl": 0.00353
+      },
+      "points": [
+        {
+          "step": 0,
+          "time_utc": "2026-12-27T00:52:33Z",
+          "clear_rate": 0.2857,
+          "cleared": 4,
+          "finished": 16,
+          "groups_mixed": 3,
+          "groups": 4,
+          "mean_acts": 51.31,
+          "play_min": 39.61,
+          "tok_per_sec": 2015.1,
+          "rows": 58,
+          "longest_row": 73940,
+          "know_game_rate": 0.25,
+          "know_reply_rate": 0.0052,
+          "list_words_per_1k": 61.93,
+          "share6": 0.0237,
+          "median_think_words": 1598.0,
+          "reciting_ge1": 0,
+          "pg_loss": -0.1349,
+          "entropy": 0.2463,
+          "grad_norm": 0.0355,
+          "kl": 0.00353
+        }
+      ]
+    },
+    {
+      "id": "track3b-doc-c80k-t0-hist-4x4-posonly-lr15e6-kl0-r6-rl",
+      "label": "Track 3b-doc <=80K Compact+t0 4x4 RL (traj_mean Steps 0-23 archive)",
+      "color": "#15803d",
+      "dashed": true,
       "kind": "main",
       "n_steps": 24,
       "latest": {
