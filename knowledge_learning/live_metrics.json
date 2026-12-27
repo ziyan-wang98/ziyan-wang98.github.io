@@ -1,13 +1,23 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-26T23:56:37Z",
+  "updated_utc": "2026-12-27T00:02:17Z",
   "backbone": "Qwen4-35B-A3B",
   "environment": "cd82 (ARC-AGI-3)",
   "queue": {
-    "running": 0,
+    "running": 1,
     "queued": 0,
-    "total": 0,
-    "jobs": []
+    "total": 1,
+    "jobs": [
+      {
+        "job_id": "5507745",
+        "name": "e2k-q4-4x4-drgrpo",
+        "pool": "Dedicated 4x H200",
+        "state": "RUNNING",
+        "status_detail": "Running",
+        "elapsed": "2:06",
+        "purpose": "E2K Qwen4-35B-A3B job"
+      }
+    ]
   },
   "sft_curves": [
     {
