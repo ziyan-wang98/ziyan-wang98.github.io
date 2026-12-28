@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-28T23:20:42Z",
+  "updated_utc": "2026-12-28T23:26:44Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -116,9 +116,9 @@
         "cls": "pos"
       },
       "airline": {
-        "val": "15.15%*",
-        "delta": "",
-        "cls": ""
+        "val": "13.75%",
+        "delta": "-2.5",
+        "cls": "neg"
       },
       "math60": {
         "val": "21.7%",
@@ -131,14 +131,14 @@
         "cls": ""
       },
       "status": {
-        "label": "Running",
-        "kind": "run"
+        "label": "Done",
+        "kind": "done"
       },
       "highlight": true,
       "details": {
         "Stage & Knowledge Source": "Stage 1–3 exact apples-to-apples ICL reference: fixed v01 comprehensive handbook (15.1 KB Telecom / 13.5 KB Airline) — exact same tutorial document absorbed by 3c/3d weights — placed in unmodified Base 2B prompt.",
-        "tau2 Telecom (160 eps)": "pass^1 = 37.50% (60/160); valid = 37.50% (160 valid, 0 inv); avg_tc = 12.1; empty_reply = 8/160",
-        "tau2 Airline (80 eps)": "pass^1 = 15.15% (10/66); valid = 16.13% (62 valid, 4 inv); avg_tc = 11.8; empty_reply = 17/66",
+        "tau2 Telecom (160 eps)": "pass^1 = 37.50% (60/160); valid = 37.50% (160 valid, 0 inv); pass@4 = 60.0% (24/40); pass^4 = 12.5% (5/40); avg_tc = 11.53; empty_reply = 8/160",
+        "tau2 Airline (80 eps)": "pass^1 = 13.75% (11/80); valid = 14.47% (76 valid, 4 inv); pass@4 = 50.0% (10/20); pass^4 = 0.0% (0/20); avg_tc = 9.93; empty_reply = 18/80",
         "Key Takeaway": "Directly compares Tutorial-ICL vs Tutorial-SFT (3c/3d) on identical Stage 3 content (chained in mini4 right after current suite)."
       }
     },
@@ -237,7 +237,7 @@
         "cls": ""
       },
       "status": {
-        "label": "Best S4",
+        "label": "Done",
         "kind": "done"
       },
       "highlight": true,
@@ -246,7 +246,7 @@
         "tau2 Telecom (160 eps)": "pass^1 = 33.75% (54/160); valid = 35.53% (152 valid, 8 inv); pass@4 = 70.0% (28/40); pass^4 = 2.5% (1/40); avg_tc = 7.7; empty_reply = 22/160",
         "tau2 Airline (80 eps)": "pass^1 = 23.75% (19/80); valid = 24.36% (78 valid, 2 inv); pass@4 = 45.0% (9/20); pass^4 = 5.0% (1/20); avg_tc = 10.08; empty_reply = 4/80",
         "Offline Audit": "Turn-1 concepts: Tel — / Air — | tool use: —% / —% | dual-viol: —% / —% | Q&A concepts: — / —",
-        "Key Takeaway": "CURRENT #1 STAGE 4 CHAMPION: Zero manuals, zero prompt rules, zero RL -> +7.50 pp Telecom (33.75%, valid 35.5%) AND +7.50 pp Airline (23.75%) simultaneously, with +28.3 pp MATH-60 retention! Ready in Miles torch_dist for RSI Iter 1."
+        "Key Takeaway": "Strong full-parameter Stage 4 result: +7.50 pp Telecom (33.75%) AND +7.50 pp Airline (23.75%) simultaneously with 50.0% MATH-60 (+28.3 pp) at 0 RL."
       }
     },
     {
@@ -282,12 +282,12 @@
         "tau2 Telecom (160 eps)": "pass^1 = 32.50% (52/160); valid = 32.50% (160 valid, 0 inv); pass@4 = 70.0% (28/40); pass^4 = 2.5% (1/40); avg_tc = 10.54; empty_reply = 6/160",
         "tau2 Airline (80 eps)": "pass^1 = 5.00% (4/80); valid = 5.00% (80 valid, 0 inv); pass@4 = 20.0% (4/20); pass^4 = 0.0% (0/20); avg_tc = 3.5; empty_reply = 57/80",
         "Offline Audit": "Turn-1 concepts: Tel — / Air — | tool use: —% / —% | dual-viol: —% / —% | Q&A concepts: — / —",
-        "Key Takeaway": "LoRA r=32 merge-back preserves Telecom strongly (+6.3 pp to 32.50%, er=6, inv=0), though Airline is still hurt by no-tool v07 demos -> motivates 3f (pure tutorials + LoRA)."
+        "Key Takeaway": "LoRA r=32 merge-back preserves Telecom strongly (+6.3 pp to 32.50%, er=6, inv=0), though Airline is still hurt by no-tool v07 demos -> solved cleanly in 3f."
       }
     },
     {
       "id": "3f",
-      "method": "E2K SFT · Pure Tutorials + LoRA r=32 / 3-ep Variants (Stage 1–4, 0 v07, 0 RL)",
+      "method": "E2K SFT · Pure Tutorials + LoRA r=32 Merge-Back (Stage 1–4, 0 v07, token_mean, 0 RL)",
       "telecom": {
         "val": "34.38%",
         "delta": "+8.1",
@@ -309,14 +309,52 @@
         "cls": ""
       },
       "status": {
-        "label": "Done",
+        "label": "Best S4",
         "kind": "done"
       },
-      "highlight": false,
+      "highlight": true,
       "details": {
-        "Pure Tutorials + LoRA r=32": "LoRA r=32 (alpha=64) merged | loss=token_mean | docs=30 (81,990 tok) | ep=2 | lr=0.0002 | PPL 3.48 -> 1.97",
-        "Pure Tutorials 3-Epoch": "Full-param BF16 SFT (FP32 master) | loss=token_mean | docs=30 (81,990 tok) | ep=3 | lr=1.5e-05 | PPL 3.48 -> 1.18",
-        "tau2 Eval (3-ep)": "Tel: Pending evaluation in 4x H200 suite. | Air: Pending evaluation in 4x H200 suite. | MATH-60: 75.0%"
+        "Training & Corpus": "LoRA r=32 (alpha=64) merged | loss=token_mean | docs=30 (81,990 tok) | ep=2 | lr=0.0002 | PPL 3.48 -> 1.97",
+        "tau2 Telecom (160 eps)": "pass^1 = 34.38% (55/160); valid = 34.38% (160 valid, 0 inv); pass@4 = 62.5% (25/40); pass^4 = 10.0% (4/40); avg_tc = 12.82; empty_reply = 2/160",
+        "tau2 Airline (80 eps)": "pass^1 = 27.50% (22/80); valid = 27.85% (79 valid, 1 inv); pass@4 = 55.0% (11/20); pass^4 = 0.0% (0/20); avg_tc = 10.76; empty_reply = 8/80",
+        "Offline Audit": "Turn-1 concepts: Tel — / Air — | tool use: —% / —% | dual-viol: —% / —% | Q&A concepts: — / —",
+        "Key Takeaway": "NEW #1 STAGE 4 CHAMPION: Closed-book 0-RL hits 34.38% Telecom (+8.1 pp, 100% valid, er=2) AND 27.50% Airline (+11.3 pp, DOUBLE 3a-tut Tutorial-ICL 13.75% and beating 140-step Open-Book RL closed-book 21.25%!), with +20.0 pp MATH-60! Ready in Miles torch_dist."
+      }
+    },
+    {
+      "id": "3f-e3",
+      "method": "E2K SFT · Pure Tutorials Full-Param 3-Epoch (Stage 1–4, 0 v07, token_mean, 0 RL)",
+      "telecom": {
+        "val": "40.00%*",
+        "delta": "",
+        "cls": ""
+      },
+      "airline": {
+        "val": "Run…",
+        "delta": "",
+        "cls": ""
+      },
+      "math60": {
+        "val": "75.0%",
+        "delta": "+53",
+        "cls": "pos"
+      },
+      "arc_cd82": {
+        "val": "—",
+        "delta": "",
+        "cls": ""
+      },
+      "status": {
+        "label": "Running",
+        "kind": "run"
+      },
+      "highlight": true,
+      "details": {
+        "Training & Corpus": "Full-param BF16 SFT (FP32 master) | loss=token_mean | docs=30 (81,990 tok) | ep=3 | lr=1.5e-05 | PPL 3.48 -> 1.18",
+        "tau2 Telecom (160 eps)": "pass^1 = 40.00% (18/45); valid = 40.00% (45 valid, 0 inv); avg_tc = 8.0; empty_reply = 1/45",
+        "tau2 Airline (80 eps)": "Pending evaluation in 4x H200 suite.",
+        "Offline Audit": "Turn-1 concepts: Tel — / Air — | tool use: —% / —% | dual-viol: —% / —% | Q&A concepts: — / —",
+        "Key Takeaway": "3-epoch pure tutorials achieve 75.0% MATH-60 (+53.3 pp!) and record Q&A concept recall (4.6/3.4); currently finishing final tau2-bench pass in mini4."
       }
     },
     {
@@ -3527,9 +3565,9 @@
     },
     {
       "id": "ref_e2k_sft",
-      "label": "Row 3d · E2K SFT 0-RL (33.8% / 23.8%)",
-      "telecom": 33.75,
-      "airline": 23.75,
+      "label": "Row 3f · E2K Pure-Tut LoRA SFT 0-RL (34.4% / 27.5%)",
+      "telecom": 34.38,
+      "airline": 27.5,
       "color": "#0072b2"
     },
     {
@@ -3583,9 +3621,9 @@
         "x": 0,
         "iter": 1,
         "phase": "SFT",
-        "telecom": 33.75,
-        "airline": 23.75,
-        "mean": 28.75,
+        "telecom": 34.38,
+        "airline": 27.5,
+        "mean": 30.94,
         "note": "Iter 1 Stage 1–4 Consolidation (0 RL)"
       }
     ]
