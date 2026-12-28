@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-28T22:45:00Z",
+  "updated_utc": "2026-12-28T22:50:54Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -357,14 +357,14 @@
       "id": "3h",
       "method": "E2K Ablation · Unfiltered 1–3–5 Baseline (skips Stage 2 blind filter, 0 RL)",
       "telecom": {
-        "val": "1.26%*",
-        "delta": "",
-        "cls": ""
+        "val": "1.25%",
+        "delta": "-25.0",
+        "cls": "neg"
       },
       "airline": {
-        "val": "0.00%*",
-        "delta": "",
-        "cls": ""
+        "val": "10.00%",
+        "delta": "-6.2",
+        "cls": "neg"
       },
       "math60": {
         "val": "—",
@@ -377,15 +377,15 @@
         "cls": "neu"
       },
       "status": {
-        "label": "Running",
-        "kind": "run"
+        "label": "Done",
+        "kind": "done"
       },
       "highlight": false,
       "details": {
         "Stage & Purpose": "TTSP-style Stage 1 -> 3 -> 4 ablation skipping Stage 2 blind verification filter to isolate Stage 2 filtering gain.",
         "Training & Corpus": "Full-param BF16 SFT (FP32 master) | loss=doc_mean | docs=49 (112,835 tok) | ep=2 | lr=1.5e-05 | PPL 4.32 -> 1.54",
-        "tau2 Telecom (160 eps)": "pass^1 = 1.26% (2/159); valid = 1.27% (158 valid, 1 inv); avg_tc = 0.0; empty_reply = 149/159",
-        "tau2 Airline (80 eps)": "pass^1 = 0.00% (0/1); valid = 0.00% (1 valid, 0 inv); avg_tc = 0.0; empty_reply = 1/1"
+        "tau2 Telecom (160 eps)": "pass^1 = 1.25% (2/160); valid = 1.26% (159 valid, 1 inv); pass@4 = 5.0% (2/40); pass^4 = 0.0% (0/40); avg_tc = 0.0; empty_reply = 150/160",
+        "tau2 Airline (80 eps)": "pass^1 = 10.00% (8/80); valid = 10.26% (78 valid, 2 inv); pass@4 = 15.0% (3/20); pass^4 = 5.0% (1/20); avg_tc = 0.0; empty_reply = 61/80"
       }
     },
     {
@@ -458,12 +458,12 @@
       "id": "5b",
       "method": "Control: Open-Book RL @140 Evaluated Closed-Book (manual stripped at test)",
       "telecom": {
-        "val": "Queue",
+        "val": "49.35%*",
         "delta": "",
         "cls": ""
       },
       "airline": {
-        "val": "Queue",
+        "val": "Run…",
         "delta": "",
         "cls": ""
       },
@@ -478,13 +478,13 @@
         "cls": ""
       },
       "status": {
-        "label": "Queued",
-        "kind": "part"
+        "label": "Running",
+        "kind": "run"
       },
       "highlight": false,
       "details": {
         "Purpose": "Negative control testing whether 140 steps of open-book RL passively internalize domain rules when manuals are stripped at test time.",
-        "tau2 Telecom (160 eps)": "Pending evaluation in 4x H200 suite.",
+        "tau2 Telecom (160 eps)": "pass^1 = 49.35% (38/77); valid = 51.35% (74 valid, 3 inv); avg_tc = 8.9; empty_reply = 1/77",
         "tau2 Airline (80 eps)": "Pending evaluation in 4x H200 suite.",
         "Offline Audit": "Turn-1 concepts: 1.32 Tel / 1.25 Air (flat vs Base 0.82/1.35) | MATH-60 20/60 (33.3%)."
       }
