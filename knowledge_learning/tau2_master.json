@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-28T22:50:54Z",
+  "updated_utc": "2026-12-28T22:55:50Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -458,12 +458,12 @@
       "id": "5b",
       "method": "Control: Open-Book RL @140 Evaluated Closed-Book (manual stripped at test)",
       "telecom": {
-        "val": "49.35%*",
+        "val": "42.68%*",
         "delta": "",
         "cls": ""
       },
       "airline": {
-        "val": "Run…",
+        "val": "88.89%*",
         "delta": "",
         "cls": ""
       },
@@ -484,8 +484,8 @@
       "highlight": false,
       "details": {
         "Purpose": "Negative control testing whether 140 steps of open-book RL passively internalize domain rules when manuals are stripped at test time.",
-        "tau2 Telecom (160 eps)": "pass^1 = 49.35% (38/77); valid = 51.35% (74 valid, 3 inv); avg_tc = 8.9; empty_reply = 1/77",
-        "tau2 Airline (80 eps)": "Pending evaluation in 4x H200 suite.",
+        "tau2 Telecom (160 eps)": "pass^1 = 42.68% (67/157); valid = 45.58% (147 valid, 10 inv); avg_tc = 9.2; empty_reply = 1/157",
+        "tau2 Airline (80 eps)": "pass^1 = 88.89% (8/9); valid = 100.00% (8 valid, 1 inv); avg_tc = 10.0; empty_reply = 0/9",
         "Offline Audit": "Turn-1 concepts: 1.32 Tel / 1.25 Air (flat vs Base 0.82/1.35) | MATH-60 20/60 (33.3%)."
       }
     },
