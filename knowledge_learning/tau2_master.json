@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-28T22:15:53Z",
+  "updated_utc": "2026-12-28T22:20:29Z",
   "primary_benchmark": "tau2-bench Closed-Book (Qwen3.5-2B) + ARC-AGI-3 (cd82)",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
@@ -267,8 +267,8 @@
       "method": "E2K Weight Injection · LoRA r=32 Merge-Back (Full Corpus)",
       "subtitle": "Stage 1–4: LoRA r=32, alpha=64 merged directly into Qwen3.5-2B (preserves tool calls 62.5%/40%)",
       "telecom": {
-        "val": "40.6%*",
-        "sub": "live 13/32"
+        "val": "36.8%*",
+        "sub": "live 39/106"
       },
       "airline": {
         "val": "Running…",
@@ -292,7 +292,7 @@
         "Pipeline & Stage": "E2K Stage 1–4 (LoRA r=32 merge-back vs full-parameter SFT ablation, strictly closed-book 0 RL).",
         "Knowledge Source & Generator": "Full 3a corpus (30 tutorials + 20 v07 + 6 recall checklists = 56 docs, 86.5K assistant tokens).",
         "Training / Merge Setup": "LoRA r=32 (alpha=64) merge-back | loss=doc_mean | docs=50 (86,538 asst tokens) | epochs=2 | lr=0.0002 | seed=42 | PPL 3.63 -> 2.1",
-        "tau2-bench Telecom (160 eps)": "pass^1 = 40.62% (13/32); valid pass^1 = 40.62% (32 valid, 0 invalid); avg tool calls = 10.1; empty_reply = 0/32",
+        "tau2-bench Telecom (160 eps)": "pass^1 = 36.79% (39/106); valid pass^1 = 36.79% (106 valid, 0 invalid); avg tool calls = 11.2; empty_reply = 5/106",
         "tau2-bench Airline (80 eps)": "Pending evaluation in 4x H200 suite.",
         "Offline Policy & Reasoning Audit": "Turn-1 concepts: Telecom —, Airline — | Turn-1 tool use: —% / —% | Dual-viol: —% / —% | Recall Q&A concepts: — / —",
         "ARC-AGI-3 Reference": "Null-space LoRA merge-back: 6/22 (27.3%) on Qwen4-35B-A3B, 4/22 (18.2%) on Qwen3.8-27B.",
@@ -368,7 +368,7 @@
         "Knowledge Source & Generator": "30 tutorials + 20 no-tool v07 customer-service chat dialogues + 6 recall checklists. Original doc_mean version (5936125) collapsed to 4.38% Tel / 5.00% Air in live Miles Eval 0 (0.01 tool calls/ep) because doc_mean amplified short no-tool v07 docs 13x per token.",
         "Training / Merge Setup": "Exact batch token_mean across 5 runs (s42: MATH 76.7%, s123: 70.0%, s777: 73.3%, e3: 83.3%, self2b_v2: 76.7%) — 5/5 massive MATH-60 gains (+48 to +62 pp vs base!).",
         "Self-2B token_mean Telecom / Airline": "Telecom: pass^1 = 11.25% (18/160); valid pass^1 = 11.25% (160 valid, 0 invalid); pass@4 = 30.0% (12/40); pass^4 = 2.5% (1/40); avg tool calls = 8.71; empty_reply = 59/160 | Airline: pass^1 = 15.00% (12/80); valid pass^1 = 15.58% (77 valid, 3 invalid); pass@4 = 30.0% (6/20); pass^4 = 0.0% (0/20); avg tool calls = 3.92; empty_reply = 25/80",
-        "4B-Ext token_mean s777 / s42 / e3": "s777: Pending evaluation in 4x H200 suite. | s42: pass^1 = 6.25% (10/160); valid pass^1 = 6.25% (160 valid, 0 invalid); avg tool calls = 4.6; empty_reply = 65/160 | e3: Pending evaluation in 4x H200 suite.",
+        "4B-Ext token_mean s777 / s42 / e3": "s777: Pending evaluation in 4x H200 suite. | s42: pass^1 = 6.25% (10/160); valid pass^1 = 6.25% (160 valid, 0 invalid); pass@4 = 20.0% (8/40); pass^4 = 0.0% (0/40); avg tool calls = 2.71; empty_reply = 65/160 | e3: Pending evaluation in 4x H200 suite.",
         "Key Takeaway": "Crucial causal discovery: even though token_mean boosts MATH-60 up to 83.3% (+61.7 pp), keeping the 20 no-tool v07 dialogues still poisons multi-turn tool calling on Telecom (11.25% vs 35%+ on pure tutorials 3d). Dropping no-tool demos (3c/3d) is mandatory."
       }
     },
