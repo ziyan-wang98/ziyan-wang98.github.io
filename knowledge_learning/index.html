@@ -133,6 +133,13 @@ table.vtab td{padding:5px 8px;border-bottom:1px solid var(--line);font-variant-n
 table.vtab tr:last-child td{border-bottom:0}
 @media (max-width:720px){.detail-grid{grid-template-columns:1fr}.detail-grid dd{margin-bottom:6px}table.master .mtag{display:block;margin-left:0}}
 .master-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:10px 0 8px;font-size:13px;color:var(--fg2)}
+.wb-panel{background:#fff;border:1px solid var(--line);border-radius:4px;padding:14px 16px;margin:18px 0}
+.wb-runs{display:flex;flex-wrap:wrap;gap:8px 14px;margin:8px 0 12px;font-size:12.5px}
+.wb-chk{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border:1px solid var(--line);border-radius:3px;cursor:pointer;background:var(--card);user-select:none}
+.wb-chk.on{background:#fff;border-color:var(--fg2);font-weight:500}
+.wb-chk input{margin:0;cursor:pointer}
+.wb-sw{width:14px;height:3px;border-radius:2px;display:inline-block}
+.wb-sw.dash{background:repeating-linear-gradient(90deg,currentColor 0 4px,transparent 4px 7px)!important;height:2px}
 details.legacy{margin-top:24px;border:1px solid var(--line);border-radius:4px;padding:10px 14px;background:var(--card)}
 details.legacy summary{cursor:pointer;font-weight:600;font-size:14.5px;color:var(--fg)}
 </style></head><body>
@@ -366,6 +373,59 @@ details.legacy summary{cursor:pointer;font-weight:600;font-size:14.5px;color:var
 </tbody>
 </table></div>
 <p class="small mut" style="margin-top:8px">Note: <code>*</code> indicates a live in-progress evaluation currently executing on 4× H200 (numbers auto-refresh every 60s from <a href="./tau2_master.json">tau2_master.json</a>). All closed-book tau2-bench rows strip the official 23.3 KB Telecom and 7.7 KB Airline manuals down to minimal 1.2 KB interface headers and evaluate against a frozen <code>Qwen3.6-35B-A3B</code> user-simulator &amp; judge.</p>
+
+<div class="wb-panel" id="rl-curves">
+  <div class="chart-head">
+    <h3>Interactive RL Curve Comparison (W&amp;B-Style · tau2-bench Qwen3.5-2B)</h3>
+    <div class="seg">
+      <span class="small mut" style="align-self:center;margin-right:4px">EMA smooth:</span>
+      <button class="btn-sm" data-wb-smooth="0" type="button">Raw</button>
+      <button class="btn-sm on" data-wb-smooth="0.6" type="button">0.6</button>
+      <button class="btn-sm" data-wb-smooth="0.85" type="button">0.85</button>
+      <button class="btn-sm on" id="wb-toggle-refs" type="button">Show 0-RL Ref Lines</button>
+    </div>
+  </div>
+  <div class="wb-runs" id="wb-run-toggles"></div>
+  <div class="chart-grid2">
+    <div class="chart-card" style="margin:0">
+      <div class="chart-head"><h3>Held-Out Telecom Pass^1 (%)</h3><span class="small mut">160 unseen test eps · step-labeled</span></div>
+      <div class="chart-wrap" id="wb-tel-chart"></div>
+    </div>
+    <div class="chart-card" style="margin:0">
+      <div class="chart-head"><h3>Held-Out Airline Pass^1 (%)</h3><span class="small mut">80 unseen test eps · step-labeled</span></div>
+      <div class="chart-wrap" id="wb-air-chart"></div>
+    </div>
+    <div class="chart-card" style="margin:0">
+      <div class="chart-head"><h3>Per-Step Training Reward (%)</h3><span class="small mut">72 eps/step (9 tasks × group 8)</span></div>
+      <div class="chart-wrap" id="wb-rew-chart"></div>
+    </div>
+    <div class="chart-card" style="margin:0">
+      <div class="chart-head">
+        <h3>RL Diagnostics</h3>
+        <div class="seg">
+          <button class="btn-sm on" data-wb-diag="resp_len" type="button">Resp Len</button>
+          <button class="btn-sm" data-wb-diag="kl" type="button">KL Loss</button>
+          <button class="btn-sm" data-wb-diag="grad_norm" type="button">Grad Norm</button>
+          <button class="btn-sm" data-wb-diag="mismatch" type="button">TITO %</button>
+        </div>
+      </div>
+      <div class="chart-wrap" id="wb-diag-chart"></div>
+    </div>
+  </div>
+</div>
+
+<div class="wb-panel" id="rsi-plot">
+  <div class="chart-head">
+    <h3>Multi-Iteration RSI Progression (M3HF-Style · 40 RL Steps / Iter)</h3>
+    <div class="seg">
+      <button class="btn-sm on" data-rsi-dom="telecom" type="button">Telecom</button>
+      <button class="btn-sm" data-rsi-dom="airline" type="button">Airline</button>
+      <button class="btn-sm" data-rsi-dom="mean" type="button">Mean (Tel+Air)</button>
+    </div>
+  </div>
+  <p class="small mut" style="margin:0 0 10px">Shaded bands mark 40-step RSI rounds (the empirical convergence elbow where both Row 2 Vanilla RL and Row 5 Open-Book RL hit ~90–100% of single-round gain before Airline drift). Blue curve plots E2K Iter 0 Base → Iter 1 Stage 1–4 Consolidation jump (0 RL) → Iter 1–3 continual RL updates.</p>
+  <div class="chart-wrap" id="rsi-stair-chart"></div>
+</div>
 
 <details class="legacy">
 <summary>ARC-AGI-3 (cd82) Detailed Ablation Matrix (Qwen4-35B-A3B &amp; Qwen3.8-27B)</summary>
@@ -971,8 +1031,202 @@ details.legacy summary{cursor:pointer;font-weight:600;font-size:14.5px;color:var
   });
   document.getElementById("mon-refresh").addEventListener("click", fetchMetrics);
 
-  // ---- Interactive Click-to-Expand Master Benchmark Table (tau2_master.json) ----
-  const masterState = { data: null, openIds: new Set() };
+  // ---- Interactive Click-to-Expand Master Benchmark Table + W&B RL Curves + M3HF RSI Plot ----
+  const masterState = { data: null, openIds: new Set(), wbHidden: new Set(), wbSmooth: 0.6, wbRefs: true, wbDiag: "resp_len", rsiDom: "telecom" };
+
+  function emaSmooth(pts, alpha){
+    if(!alpha || alpha <= 0 || pts.length <= 2) return pts;
+    const out = [];
+    let acc = pts[0].y;
+    for(const p of pts){
+      acc = alpha * acc + (1 - alpha) * p.y;
+      out.push({x: p.x, y: Number(acc.toFixed(4)), meta: p.meta});
+    }
+    return out;
+  }
+
+  function renderWbChart(containerId, seriesList, opts){
+    const wrap = document.getElementById(containerId);
+    if(!wrap) return;
+    wrap.innerHTML = "";
+    const active = seriesList.filter(s => s.pts.length > 0);
+    if(!active.length){
+      wrap.appendChild(el("div", {class: "empty-note"}, "Select at least one run above to compare curves."));
+      return;
+    }
+    const W = opts.w || 580, H = opts.h || 245;
+    const m = {t: 14, r: 18, b: 34, l: 50};
+    const pw = W - m.l - m.r, ph = H - m.t - m.b;
+    let xMin = 0, xMax = 10, yMin = Infinity, yMax = -Infinity;
+    for(const s of active){
+      for(const p of s.pts){
+        if(p.x > xMax) xMax = p.x;
+        if(p.y < yMin) yMin = p.y;
+        if(p.y > yMax) yMax = p.y;
+      }
+    }
+    const refs = opts.refs || [];
+    for(const r of refs){
+      if(r.y < yMin) yMin = r.y;
+      if(r.y > yMax) yMax = r.y;
+    }
+    if(opts.yZero) yMin = Math.min(0, yMin);
+    if(opts.yMaxHint) yMax = Math.max(yMax, opts.yMaxHint);
+    if(opts.xMaxHint) xMax = Math.max(xMax, opts.xMaxHint);
+    const yt = niceTicks(yMin, yMax, 5);
+    const xt = niceTicks(xMin, xMax, 7);
+    const sx = x => m.l + ((x - xt.lo) / Math.max(1e-9, xt.hi - xt.lo)) * pw;
+    const sy = y => m.t + ph - ((y - yt.lo) / Math.max(1e-9, yt.hi - yt.lo)) * ph;
+
+    const svg = svgEl("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": opts.title || "RL curve"});
+
+    // Optional shaded RSI iteration bands (M3HF style)
+    if(opts.bands){
+      const fills = ["#f4f8fb", "#f2faf6", "#f7f3fc"];
+      opts.bands.forEach((b, idx) => {
+        const bx0 = sx(Math.max(xt.lo, b.x0)), bx1 = sx(Math.min(xt.hi, b.x1));
+        if(bx1 > bx0){
+          svg.appendChild(svgEl("rect", {x: bx0, y: m.t, width: bx1 - bx0, height: ph, fill: fills[idx % fills.length]}));
+          svg.appendChild(svgEl("line", {x1: bx1, y1: m.t, x2: bx1, y2: m.t + ph, stroke: "#d4d4dc", "stroke-dasharray": "3 3"}));
+          svg.appendChild(svgEl("text", {x: (bx0 + bx1) / 2, y: m.t + 13, "text-anchor": "middle", "font-size": 10, fill: "#52525b", "font-weight": 600}, b.label));
+        }
+      });
+    }
+
+    for(const v of yt.ticks){
+      const y = sy(v);
+      svg.appendChild(svgEl("line", {x1: m.l, y1: y, x2: W - m.r, y2: y, stroke: "#ececf0", "stroke-width": 1}));
+      const lbl = opts.yPct100 ? (Number.isInteger(v) ? v + "%" : v.toFixed(1) + "%") : fmtVal(v, false);
+      svg.appendChild(svgEl("text", {x: m.l - 7, y: y + 3.5, "text-anchor": "end", "font-size": 10, fill: "#686871"}, lbl));
+    }
+    svg.appendChild(svgEl("line", {x1: m.l, y1: m.t + ph, x2: W - m.r, y2: m.t + ph, stroke: "#cdcdd4", "stroke-width": 1.2}));
+    for(const v of xt.ticks){
+      const x = sx(v);
+      svg.appendChild(svgEl("line", {x1: x, y1: m.t + ph, x2: x, y2: m.t + ph + 4, stroke: "#cdcdd4"}));
+      svg.appendChild(svgEl("text", {x: x, y: m.t + ph + 16, "text-anchor": "middle", "font-size": 10, fill: "#686871"}, String(Math.round(v))));
+    }
+    svg.appendChild(svgEl("text", {x: m.l + pw / 2, y: H - 3, "text-anchor": "middle", "font-size": 10.5, fill: "#3f3f46"}, opts.xLabel || "RL Update Step (72 episodes / step)"));
+
+    // Horizontal reference lines
+    for(const r of refs){
+      const ry = sy(r.y);
+      svg.appendChild(svgEl("line", {x1: m.l, y1: ry, x2: W - m.r, y2: ry, stroke: r.color, "stroke-width": 1.2, "stroke-dasharray": "4 4", opacity: 0.75}));
+      svg.appendChild(svgEl("text", {x: W - m.r - 4, y: ry - 3, "text-anchor": "end", "font-size": 9.5, fill: r.color, "font-weight": 500}, r.label));
+    }
+
+    for(const s of active){
+      if(s.pts.length >= 2){
+        const d = s.pts.map(p => `${sx(p.x).toFixed(1)},${sy(p.y).toFixed(1)}`).join(" ");
+        const pl = svgEl("polyline", {points: d, fill: "none", stroke: s.color, "stroke-width": s.width || (s.dashed ? 1.8 : 2.4), "stroke-linejoin": "round", "stroke-linecap": "round"});
+        if(s.dashed) pl.setAttribute("stroke-dasharray", "5 4");
+        svg.appendChild(pl);
+      }
+      if(s.pts.length <= 24){
+        for(const p of s.pts){
+          svg.appendChild(svgEl("circle", {cx: sx(p.x).toFixed(1), cy: sy(p.y).toFixed(1), r: s.dotR || 3.4, fill: s.color, stroke: "#fff", "stroke-width": 1.2}));
+        }
+      }
+    }
+
+    const guide = svgEl("line", {x1: 0, y1: m.t, x2: 0, y2: m.t + ph, stroke: "#111114", "stroke-width": 1, "stroke-dasharray": "3 3", visibility: "hidden"});
+    svg.appendChild(guide);
+    const tip = el("div", {class: "chart-tip"});
+    wrap.appendChild(svg);
+    wrap.appendChild(tip);
+    const hit = svgEl("rect", {x: m.l, y: m.t, width: pw, height: ph, fill: "transparent", style: "cursor:crosshair"});
+    svg.appendChild(hit);
+    hit.addEventListener("mousemove", ev => {
+      const rect = svg.getBoundingClientRect();
+      const rx = ((ev.clientX - rect.left) / rect.width) * W;
+      const xVal = xt.lo + ((rx - m.l) / pw) * (xt.hi - xt.lo);
+      let rows = [], bestX = null, bestDist = Infinity;
+      for(const s of active){
+        let near = null, nd = Infinity;
+        for(const p of s.pts){ const dist = Math.abs(p.x - xVal); if(dist < nd){ nd = dist; near = p; } }
+        if(near){ rows.push({s, p: near}); if(nd < bestDist){ bestDist = nd; bestX = near.x; } }
+      }
+      if(!rows.length) return;
+      const gx = sx(bestX);
+      guide.setAttribute("x1", gx); guide.setAttribute("x2", gx); guide.setAttribute("visibility", "visible");
+      tip.textContent = "";
+      for(const {s, p} of rows){
+        const line = el("div", {});
+        line.appendChild(el("span", {style: `color:${s.color};font-weight:700`}, "● "));
+        const vStr = opts.yPct100 ? p.y.toFixed(2) + "%" : fmtVal(p.y, false);
+        line.appendChild(document.createTextNode(`${s.short}: ${vStr} (${p.meta})`));
+        tip.appendChild(line);
+      }
+      tip.style.display = "block";
+      const px = ev.clientX - rect.left, py = ev.clientY - rect.top;
+      tip.style.left = (px > rect.width * 0.6 ? Math.max(4, px - tip.offsetWidth - 12) : px + 12) + "px";
+      tip.style.top = Math.max(4, py - 14) + "px";
+    });
+    hit.addEventListener("mouseleave", () => { guide.setAttribute("visibility", "hidden"); tip.style.display = "none"; });
+  }
+
+  function renderWbAndRsi(){
+    const d = masterState.data;
+    if(!d || !d.rl_runs) return;
+    const tog = document.getElementById("wb-run-toggles");
+    if(tog){
+      tog.innerHTML = "";
+      for(const r of d.rl_runs){
+        const on = !masterState.wbHidden.has(r.id);
+        const lbl = el("label", {class: "wb-chk" + (on ? " on" : "")});
+        const cb = el("input", {type: "checkbox"});
+        cb.checked = on;
+        cb.addEventListener("change", () => {
+          if(cb.checked) masterState.wbHidden.delete(r.id); else masterState.wbHidden.add(r.id);
+          renderWbAndRsi();
+        });
+        lbl.appendChild(cb);
+        lbl.appendChild(el("span", {class: "wb-sw" + (r.dashed ? " dash" : ""), style: `background:${r.color};color:${r.color}`}));
+        lbl.appendChild(document.createTextNode(r.label));
+        tog.appendChild(lbl);
+      }
+    }
+
+    const vis = d.rl_runs.filter(r => !masterState.wbHidden.has(r.id));
+    const refTel = masterState.wbRefs ? (d.ref_lines || []).map(x => ({label: x.label, y: x.telecom, color: x.color})) : [];
+    const refAir = masterState.wbRefs ? (d.ref_lines || []).map(x => ({label: x.label, y: x.airline, color: x.color})) : [];
+
+    renderWbChart("wb-tel-chart", vis.map(r => ({
+      short: r.short, color: r.color, dashed: r.dashed,
+      pts: (r.eval_pts || []).map(p => ({x: p.step, y: p.telecom, meta: `step ${p.step}`}))
+    })), {yPct100: true, yZero: true, yMaxHint: 85, refs: refTel, title: "Held-out Telecom Pass^1"});
+
+    renderWbChart("wb-air-chart", vis.map(r => ({
+      short: r.short, color: r.color, dashed: r.dashed,
+      pts: (r.eval_pts || []).map(p => ({x: p.step, y: p.airline, meta: `step ${p.step}`}))
+    })), {yPct100: true, yZero: true, yMaxHint: 80, refs: refAir, title: "Held-out Airline Pass^1"});
+
+    renderWbChart("wb-rew-chart", vis.map(r => ({
+      short: r.short, color: r.color, dashed: r.dashed,
+      pts: emaSmooth((r.train_pts || []).filter(p => p.reward !== undefined).map(p => ({x: p.step, y: p.reward, meta: `step ${p.step}`})), masterState.wbSmooth)
+    })), {yPct100: true, yZero: true, yMaxHint: 85, title: "Per-step Train Reward"});
+
+    const df = masterState.wbDiag;
+    renderWbChart("wb-diag-chart", vis.map(r => ({
+      short: r.short, color: r.color, dashed: r.dashed,
+      pts: emaSmooth((r.train_pts || []).filter(p => p[df] !== undefined).map(p => ({x: p.step, y: p[df], meta: `step ${p.step}`})), masterState.wbSmooth)
+    })), {yPct100: df === "mismatch", yZero: true, title: "RL Diagnostics"});
+
+    // M3HF-style Multi-Iteration RSI Plot
+    const rsi = d.rsi_staircase;
+    if(rsi){
+      const dom = masterState.rsiDom;
+      const rsiSeries = [];
+      const ob = d.rl_runs.find(r => r.id === "openbook_rl");
+      const cb = d.rl_runs.find(r => r.id === "vanilla_cb_rl");
+      if(ob) rsiSeries.push({short: "Open-Book RL (Upper)", color: "#71717a", dashed: true, width: 1.7, pts: ob.eval_pts.filter(p => p.step <= 125).map(p => ({x: p.step, y: p[dom], meta: `step ${p.step}`}))});
+      if(cb) rsiSeries.push({short: "Vanilla Closed-Book RL", color: "#d55e00", dashed: false, width: 2.1, pts: cb.eval_pts.map(p => ({x: p.step, y: p[dom], meta: `step ${p.step}`}))});
+      rsiSeries.push({short: "E2K RSI (Iter 0→1→2→3)", color: "#0072b2", dashed: false, width: 3.0, dotR: 4.5, pts: (rsi.e2k_pts || []).map(p => ({x: p.x, y: p[dom], meta: p.note}))});
+      renderWbChart("rsi-stair-chart", rsiSeries, {
+        w: 1120, h: 270, yPct100: true, yZero: true, yMaxHint: 85, xMaxHint: 120,
+        bands: rsi.bands, xLabel: "Cumulative Closed-Book RL Steps (40 steps / RSI Iteration · 72 eps/step)"
+      });
+    }
+  }
 
   function renderMasterTable(){
     const d = masterState.data;
@@ -1065,6 +1319,7 @@ details.legacy summary{cursor:pointer;font-weight:600;font-size:14.5px;color:var
       if(!resp.ok) throw new Error("HTTP " + resp.status);
       masterState.data = await resp.json();
       renderMasterTable();
+      renderWbAndRsi();
     } catch(err){
       const tbody = document.getElementById("master-tbody");
       if(tbody && !masterState.data){
@@ -1088,6 +1343,27 @@ details.legacy summary{cursor:pointer;font-weight:600;font-size:14.5px;color:var
   });
   const refBtn = document.getElementById("master-refresh");
   if(refBtn) refBtn.addEventListener("click", fetchMaster);
+  document.querySelectorAll("[data-wb-smooth]").forEach(btn => btn.addEventListener("click", () => {
+    masterState.wbSmooth = parseFloat(btn.dataset.wbSmooth);
+    document.querySelectorAll("[data-wb-smooth]").forEach(b => b.classList.toggle("on", b === btn));
+    renderWbAndRsi();
+  }));
+  const wbRefBtn = document.getElementById("wb-toggle-refs");
+  if(wbRefBtn) wbRefBtn.addEventListener("click", ev => {
+    masterState.wbRefs = !masterState.wbRefs;
+    ev.currentTarget.classList.toggle("on", masterState.wbRefs);
+    renderWbAndRsi();
+  });
+  document.querySelectorAll("[data-wb-diag]").forEach(btn => btn.addEventListener("click", () => {
+    masterState.wbDiag = btn.dataset.wbDiag;
+    document.querySelectorAll("[data-wb-diag]").forEach(b => b.classList.toggle("on", b === btn));
+    renderWbAndRsi();
+  }));
+  document.querySelectorAll("[data-rsi-dom]").forEach(btn => btn.addEventListener("click", () => {
+    masterState.rsiDom = btn.dataset.rsiDom;
+    document.querySelectorAll("[data-rsi-dom]").forEach(b => b.classList.toggle("on", b === btn));
+    renderWbAndRsi();
+  }));
 
   fetchMetrics();
   fetchMaster();
