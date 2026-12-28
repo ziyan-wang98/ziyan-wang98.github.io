@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-28T22:24:49Z",
+  "updated_utc": "2026-12-28T22:26:24Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -188,7 +188,7 @@
         {
           "name": "LoRA r=32 Merge-Back (Full Corpus)",
           "tel": "32.50% (52/160, er=6, tc=10.9)",
-          "air": "8.70%* (2/23, er=19, tc=10.8)",
+          "air": "8.00%* (4/50, er=42, tc=11.2)",
           "m60": "56.7% (34/60)",
           "note": "r=32 alpha=64 merged into base"
         },
@@ -222,7 +222,7 @@
         },
         {
           "name": "Diagnostic: Full Corpus w/ No-Tool v07 (3 ep)",
-          "tel": "1.85%* (1/54, er=35, tc=2.4)",
+          "tel": "2.47%* (2/81, er=50, tc=2.3)",
           "air": "Running…",
           "m60": "83.3% (50/60)",
           "note": "Peak MATH-60 (83.3%), v07 hurts tools"
