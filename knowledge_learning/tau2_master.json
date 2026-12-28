@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-28T22:55:50Z",
+  "updated_utc": "2026-12-28T23:08:00Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -111,12 +111,12 @@
       "id": "3a-tut",
       "method": "E2K-ICL · Stage 3 Fixed Tutorial (exact SFT handbook in Base 2B prompt)",
       "telecom": {
-        "val": "Queue",
+        "val": "63.33%*",
         "delta": "",
         "cls": ""
       },
       "airline": {
-        "val": "Queue",
+        "val": "Run…",
         "delta": "",
         "cls": ""
       },
@@ -131,13 +131,13 @@
         "cls": ""
       },
       "status": {
-        "label": "Queued",
-        "kind": "part"
+        "label": "Running",
+        "kind": "run"
       },
       "highlight": true,
       "details": {
         "Stage & Knowledge Source": "Stage 1–3 exact apples-to-apples ICL reference: fixed v01 comprehensive handbook (15.1 KB Telecom / 13.5 KB Airline) — exact same tutorial document absorbed by 3c/3d weights — placed in unmodified Base 2B prompt.",
-        "tau2 Telecom (160 eps)": "Pending evaluation in 4x H200 suite.",
+        "tau2 Telecom (160 eps)": "pass^1 = 63.33% (19/30); valid = 63.33% (30 valid, 0 inv); avg_tc = 9.0; empty_reply = 2/30",
         "tau2 Airline (80 eps)": "Pending evaluation in 4x H200 suite.",
         "Key Takeaway": "Directly compares Tutorial-ICL vs Tutorial-SFT (3c/3d) on identical Stage 3 content (chained in mini4 right after current suite)."
       }
@@ -289,12 +289,12 @@
       "id": "3f",
       "method": "E2K SFT · Pure Tutorials + LoRA r=32 / 3-ep Variants (Stage 1–4, 0 v07, 0 RL)",
       "telecom": {
-        "val": "Queue",
+        "val": "55.88%*",
         "delta": "",
         "cls": ""
       },
       "airline": {
-        "val": "Queue",
+        "val": "Run…",
         "delta": "",
         "cls": ""
       },
@@ -309,8 +309,8 @@
         "cls": ""
       },
       "status": {
-        "label": "Queued",
-        "kind": "part"
+        "label": "Running",
+        "kind": "run"
       },
       "highlight": false,
       "details": {
@@ -458,14 +458,14 @@
       "id": "5b",
       "method": "Control: Open-Book RL @140 Evaluated Closed-Book (manual stripped at test)",
       "telecom": {
-        "val": "42.68%*",
-        "delta": "",
-        "cls": ""
+        "val": "41.88%",
+        "delta": "+15.6",
+        "cls": "pos"
       },
       "airline": {
-        "val": "88.89%*",
-        "delta": "",
-        "cls": ""
+        "val": "21.25%",
+        "delta": "+5.0",
+        "cls": "pos"
       },
       "math60": {
         "val": "33.3%",
@@ -478,14 +478,14 @@
         "cls": ""
       },
       "status": {
-        "label": "Running",
-        "kind": "run"
+        "label": "Done",
+        "kind": "done"
       },
       "highlight": false,
       "details": {
         "Purpose": "Negative control testing whether 140 steps of open-book RL passively internalize domain rules when manuals are stripped at test time.",
-        "tau2 Telecom (160 eps)": "pass^1 = 42.68% (67/157); valid = 45.58% (147 valid, 10 inv); avg_tc = 9.2; empty_reply = 1/157",
-        "tau2 Airline (80 eps)": "pass^1 = 88.89% (8/9); valid = 100.00% (8 valid, 1 inv); avg_tc = 10.0; empty_reply = 0/9",
+        "tau2 Telecom (160 eps)": "pass^1 = 41.88% (67/160); valid = 45.27% (148 valid, 12 inv); pass@4 = 77.5% (31/40); pass^4 = 10.0% (4/40); avg_tc = 9.22; empty_reply = 1/160",
+        "tau2 Airline (80 eps)": "pass^1 = 21.25% (17/80); valid = 21.79% (78 valid, 2 inv); pass@4 = 35.0% (7/20); pass^4 = 10.0% (2/20); avg_tc = 10.17; empty_reply = 1/80",
         "Offline Audit": "Turn-1 concepts: 1.32 Tel / 1.25 Air (flat vs Base 0.82/1.35) | MATH-60 20/60 (33.3%)."
       }
     },
@@ -3554,7 +3554,7 @@
         "iter": 1,
         "x0": 0,
         "x1": 40,
-        "label": "Iter 1 · E2K SFT + RL (0–40)"
+        "label": "Iter 1 · SFT + RL (0–40)"
       },
       {
         "iter": 2,
