@@ -99,24 +99,24 @@ ol.refs{font-size:13.5px;color:var(--fg2);padding-left:28px}ol.refs li{margin:5p
 @media (max-width:640px){.chart-grid2{grid-template-columns:1fr}}
 .empty-note{padding:26px 14px;text-align:center;color:var(--mut);font-size:13.5px;background:var(--card);border-radius:3px;border:1px dashed var(--axis)}
 table.qtab td,table.qtab th{font-size:12.5px;padding:6px 10px 6px 0}
-table.master{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums;border-top:2px solid var(--fg);border-bottom:2px solid var(--fg)}
-table.master thead tr.th-grp th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);background:var(--card);padding:6px 10px;border-bottom:1px solid var(--line);text-align:center}
+table.master{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums;border-top:2px solid var(--fg);border-bottom:2px solid var(--fg)}
+table.master thead tr.th-grp th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);background:var(--card);padding:4px 8px;border-bottom:1px solid var(--line);text-align:center}
 table.master thead tr.th-grp th.left{text-align:left}
-table.master thead tr.th-sub th{font-size:12px;font-weight:600;color:var(--fg2);padding:7px 10px;border-bottom:1.5px solid var(--fg2);white-space:nowrap}
+table.master thead tr.th-sub th{font-size:11.5px;font-weight:600;color:var(--fg2);padding:5px 8px;border-bottom:1.5px solid var(--fg2);white-space:nowrap}
 table.master thead tr.th-sub th.num,table.master td.num{text-align:right;white-space:nowrap}
-table.master tr.mrow{cursor:pointer;transition:background .12s ease}
-table.master tr.mrow>td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.master tr.mrow{cursor:pointer;transition:background .1s ease}
+table.master tr.mrow>td{padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:middle;line-height:1.3}
 table.master tr.mrow:hover>td{background:#f2f5f9}
 table.master tr.mrow.hl>td{background:#f4f8fb}
 table.master tr.mrow.hl:hover>td{background:#eaf2f9}
 table.master tr.mrow.open>td{border-bottom-color:transparent;background:#eef4fa}
-table.master td.rid{font:600 12px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--fg2);white-space:nowrap;width:44px}
-table.master .chev{display:inline-block;width:14px;font-size:11px;color:var(--mut);transition:transform .15s ease;margin-right:4px}
+table.master td.rid{font:600 11.5px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--fg2);white-space:nowrap;width:54px}
+table.master .chev{display:inline-block;width:12px;font-size:10px;color:var(--mut);transition:transform .12s ease;margin-right:3px}
 table.master tr.mrow.open .chev{transform:rotate(90deg);color:var(--s1)}
-table.master .mname{font-weight:600;color:var(--fg);white-space:nowrap}
-table.master .mtag{font-size:11.5px;color:var(--mut);margin-left:8px;white-space:nowrap}
-table.master .val{font:600 13.5px/1.2 "IBM Plex Mono",ui-monospace,monospace;color:var(--fg)}
-table.master .dlt{font:500 11px/1.2 "IBM Plex Mono",ui-monospace,monospace;margin-left:5px;padding:1px 4px;border-radius:2px}
+table.master .mname{font-weight:500;color:var(--fg)}
+table.master tr.mrow.hl .mname{font-weight:600}
+table.master .val{font:600 12.5px/1.2 "IBM Plex Mono",ui-monospace,monospace;color:var(--fg)}
+table.master .dlt{font:500 10.5px/1.1 "IBM Plex Mono",ui-monospace,monospace;margin-left:4px;padding:1px 4px;border-radius:2px}
 table.master .dlt.pos{background:#e7f5ee;color:#0b5d3b}
 table.master .dlt.neg{background:#fcebe8;color:#8a2416}
 table.master .dlt.neu{background:var(--chip);color:var(--fg2)}

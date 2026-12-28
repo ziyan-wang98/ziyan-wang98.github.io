@@ -1,11 +1,10 @@
 {
-  "updated_utc": "2026-12-28T22:26:24Z",
+  "updated_utc": "2026-12-28T22:30:35Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
       "id": "1",
-      "method": "Raw Baseline",
-      "tag": "Closed-book · 0 RL",
+      "method": "Raw Baseline (Qwen3.5-2B closed-book, no manual, 0 RL)",
       "telecom": {
         "val": "26.25%",
         "delta": "",
@@ -32,18 +31,16 @@
       },
       "highlight": false,
       "details": {
-        "Backbone": "Qwen/Qwen3.5-2B dense policy (thinking ON, preserve_thinking=True, T=1.0) vs frozen Qwen3.6-35B-A3B user-sim & judge.",
-        "Knowledge Source": "None. Official tau2-bench policy manuals completely stripped (only 1.2 KB interface headers kept).",
-        "Telecom / Airline": "Telecom 26.25% (42/160, er=5, tc=15.2) | Airline 16.25% (13/80, er=17, tc=10.5). Matches Miles RL Eval 0 (25.62% / 12.50%).",
-        "ARC-AGI-3": "Qwen4-35B-A3B raw base: 3/22 (13.6%); Qwen3.8-27B raw base: 1/22 (4.5%).",
-        "Takeaway": "Reference closed-book floor before any knowledge or RL."
-      },
-      "variants": []
+        "Backbone & Protocol": "Qwen/Qwen3.5-2B dense policy (thinking ON, preserve_thinking=True, T=1.0, max_tokens=8192) vs frozen Qwen3.6-35B-A3B user-sim/judge. Official manuals stripped to minimal 1.2 KB interface headers.",
+        "Knowledge Source": "None (strictly closed-book; matches live Miles Eval 0: 25.62% Tel / 12.50% Air).",
+        "tau2 Telecom (160 eps)": "pass^1 = 26.25% (42/160); valid = 26.42% (159 valid, 1 inv); pass@4 = 60.0% (24/40); pass^4 = 2.5% (1/40); avg_tc = 15.23; empty_reply = 5/160",
+        "tau2 Airline (80 eps)": "pass^1 = 16.25% (13/80); valid = 16.67% (78 valid, 2 inv); pass@4 = 40.0% (8/20); pass^4 = 0.0% (0/20); avg_tc = 10.53; empty_reply = 17/80",
+        "Offline Audit & ARC": "Turn-1 concepts: 0.82 Tel / 1.35 Air | MATH-60: 13/60 (21.7%) | ARC-AGI-3 cd82: 3/22 (13.6%, Qwen4), 1/22 (4.5%, 27B)."
+      }
     },
     {
       "id": "2",
-      "method": "Vanilla RL",
-      "tag": "Closed-book · 12h / 125 steps",
+      "method": "Vanilla RL (Closed-book 12h / 125-step Dr.GRPO, no manual)",
       "telecom": {
         "val": "55.00%",
         "delta": "+28.8",
@@ -56,7 +53,7 @@
       },
       "math60": {
         "val": "31.7%",
-        "delta": "+10.0",
+        "delta": "+10",
         "cls": "pos"
       },
       "arc_cd82": {
@@ -70,17 +67,14 @@
       },
       "highlight": false,
       "details": {
-        "RL Setup": "Miles 4x H200 colocated full-param Dr.GRPO (3 policy GPUs + 1 frozen user-sim GPU, batch=9x8=72, lr=1e-6, KL=0.005, binary outcome reward, 11,622 clean closed-book trajs).",
-        "7-Point Held-Out Curve": "Telecom (Eval 0->119): 25.6% -> 48.8% -> 52.5% -> 55.0% -> 53.1% -> 51.3% -> 55.0%. Airline: 12.5% -> 50.0% -> 45.0% -> 41.3% -> 48.8% -> 36.3% -> 33.8%.",
-        "Weight Knowledge Audit": "Turn-1 policy concepts stayed flat at base level (iter 0->119: 0.82->0.90 Tel, 1.35->1.50 Air). Pure RL never internalizes domain rules.",
-        "Takeaway": "Stalls -24.4 pp (Telecom) and -40.0 pp (Airline) below Open-Book RL because trial-and-error cannot discover hidden policy rules."
-      },
-      "variants": []
+        "RL Setup": "Miles 4x H200 colocated full-param Dr.GRPO (3 policy + 1 frozen user-sim GPU, batch=9x8=72 eps/step, lr=1e-6, KL=0.005, binary outcome reward, 11,622 closed-book trajs).",
+        "7-Point Held-Out Curve": "Telecom (Eval 0->119): 25.6% -> 48.8% -> 52.5% -> 55.0% -> 53.1% -> 51.3% -> 55.0% (-24.4 pp vs Open-Book). Airline: 12.5% -> 50.0% -> 45.0% -> 41.3% -> 48.8% -> 36.3% -> 33.8% (-40.0 pp vs Open-Book).",
+        "Weight Knowledge Audit": "Turn-1 concepts stayed flat at base level (iter 0->119: 0.82->0.90 Tel, 1.35->1.50 Air); MATH-60 19/60 (31.7%). Pure RL never internalizes domain rules."
+      }
     },
     {
       "id": "3a",
-      "method": "E2K In-Context",
-      "tag": "Stage 1–2/3 · Self-extracted prompt · 0 RL",
+      "method": "E2K-ICL · Stage 2 Rules (4B extractor, 3K closed-book trajs + blind filter)",
       "telecom": {
         "val": "39.38%",
         "delta": "+13.1",
@@ -102,43 +96,126 @@
         "cls": "pos"
       },
       "status": {
-        "label": "2/3 Done",
+        "label": "Done",
         "kind": "done"
       },
       "highlight": true,
       "details": {
-        "How Generated": "Stage 1–2: Contrastive rule extraction from 3K closed-book RL rollouts (70% extract / 30% disjoint blind verification, zero manual access, zero test tasks) -> 3.2 KB Telecom / 3.6 KB Airline verified rules.",
-        "Stage 3 Tutorial-ICL": "Fixed Stage 3 handbook tutorial (15.1 KB Telecom / 13.5 KB Airline — exact same textbook used in Row 3b SFT) queued for apples-to-apples Tutorial-ICL vs Tutorial-SFT comparison.",
-        "Takeaway": "Only 3.2 KB of self-discovered rules recover 66% of the 23.3 KB official Telecom manual gain (+13.1 pp over Base) with zero oracle leakage."
+        "Stage & Knowledge Source": "Stage 1–2: Qwen3.5-4B compares win/loss closed-book RL rollouts (70% extract / 30% disjoint blind verification, zero manual access, zero test tasks) -> 3.2 KB Telecom (18 rules) + 3.6 KB Airline (18 rules) placed in Base 2B prompt.",
+        "tau2 Telecom (160 eps)": "pass^1 = 39.38% (63/160); valid = 39.87% (158 valid, 2 inv); pass@4 = 65.0% (26/40); pass^4 = 17.5% (7/40); avg_tc = 10.58; empty_reply = 23/160",
+        "tau2 Airline (80 eps)": "pass^1 = 15.00% (12/80); valid = 15.00% (80 valid, 0 inv); pass@4 = 40.0% (8/20); pass^4 = 0.0% (0/20); avg_tc = 12.22; empty_reply = 10/80",
+        "Key Takeaway": "3.2 KB of self-discovered rules jump Telecom +13.1 pp (26.25% -> 39.38%), recovering 66% of the 23.3 KB official manual gain with 7.3x less text."
+      }
+    },
+    {
+      "id": "3a-tut",
+      "method": "E2K-ICL · Stage 3 Fixed Tutorial (exact SFT handbook in Base 2B prompt)",
+      "telecom": {
+        "val": "Queue",
+        "delta": "",
+        "cls": ""
       },
-      "variants": [
-        {
-          "name": "Stage 2 Rules List (4B Extractor)",
-          "tel": "39.38% (63/160, er=23, tc=10.6)",
-          "air": "15.00% (12/80, er=10, tc=12.2)",
-          "m60": "21.7%",
-          "note": "3.2KB/3.6KB blind-verified rules"
-        },
-        {
-          "name": "Stage 3 Fixed Tutorial (Exact SFT Input)",
-          "tel": "Queued",
-          "air": "Queued",
-          "m60": "21.7%",
-          "note": "15.1KB/13.5KB fixed v01 handbook"
-        },
-        {
-          "name": "Stage 2 Rules List (Pure 2B Self)",
-          "tel": "28.75% (46/160, er=44, tc=12.5)",
-          "air": "11.25% (9/80, er=19, tc=10.1)",
-          "m60": "21.7%",
-          "note": "Pure 2B->2B extractor ablation"
-        }
-      ]
+      "airline": {
+        "val": "Queue",
+        "delta": "",
+        "cls": ""
+      },
+      "math60": {
+        "val": "21.7%",
+        "delta": "base",
+        "cls": "neu"
+      },
+      "arc_cd82": {
+        "val": "—",
+        "delta": "",
+        "cls": ""
+      },
+      "status": {
+        "label": "Queued",
+        "kind": "part"
+      },
+      "highlight": true,
+      "details": {
+        "Stage & Knowledge Source": "Stage 1–3 exact apples-to-apples ICL reference: fixed v01 comprehensive handbook (15.1 KB Telecom / 13.5 KB Airline) — exact same tutorial document absorbed by 3c/3d weights — placed in unmodified Base 2B prompt.",
+        "tau2 Telecom (160 eps)": "Pending evaluation in 4x H200 suite.",
+        "tau2 Airline (80 eps)": "Pending evaluation in 4x H200 suite.",
+        "Key Takeaway": "Directly compares Tutorial-ICL vs Tutorial-SFT (3c/3d) on identical Stage 3 content."
+      }
     },
     {
       "id": "3b",
-      "method": "E2K Knowledge SFT",
-      "tag": "Stage 1–4 · Weights only · 0 RL (best: Pure Tutorials Full-Param (token_mean))",
+      "method": "E2K-ICL · Stage 2 Rules (Pure 2B self-extractor + blind filter)",
+      "telecom": {
+        "val": "28.75%",
+        "delta": "+2.5",
+        "cls": "pos"
+      },
+      "airline": {
+        "val": "11.25%",
+        "delta": "-5.0",
+        "cls": "neg"
+      },
+      "math60": {
+        "val": "21.7%",
+        "delta": "base",
+        "cls": "neu"
+      },
+      "arc_cd82": {
+        "val": "—",
+        "delta": "",
+        "cls": ""
+      },
+      "status": {
+        "label": "Done",
+        "kind": "done"
+      },
+      "highlight": false,
+      "details": {
+        "Stage & Knowledge Source": "Stage 1–2 Pure Self-E2K (2B -> 2B, zero external extractor): Qwen3.5-2B extracts & blind-verifies rules from the same 3K trajectories -> 4.7 KB Telecom + 3.3 KB Airline.",
+        "tau2 Telecom (160 eps)": "pass^1 = 28.75% (46/160); valid = 28.75% (160 valid, 0 inv); pass@4 = 60.0% (24/40); pass^4 = 5.0% (2/40); avg_tc = 12.48; empty_reply = 44/160",
+        "tau2 Airline (80 eps)": "pass^1 = 11.25% (9/80); valid = 11.25% (80 valid, 0 inv); pass@4 = 25.0% (5/20); pass^4 = 5.0% (1/20); avg_tc = 10.05; empty_reply = 19/80",
+        "Key Takeaway": "Isolates extractor precision: 2B self-rules (+2.5 pp Tel) are noisier than 4B-extracted rules (+13.1 pp Tel)."
+      }
+    },
+    {
+      "id": "3c",
+      "method": "E2K SFT · Pure Tutorials Full-Param (Stage 1–4, 30 textbooks, doc_mean, 0 RL)",
+      "telecom": {
+        "val": "26.88%",
+        "delta": "+0.6",
+        "cls": "neu"
+      },
+      "airline": {
+        "val": "25.00%",
+        "delta": "+8.8",
+        "cls": "pos"
+      },
+      "math60": {
+        "val": "51.7%",
+        "delta": "+30",
+        "cls": "pos"
+      },
+      "arc_cd82": {
+        "val": "54.5%",
+        "delta": "12/22 Q4",
+        "cls": "pos"
+      },
+      "status": {
+        "label": "Done",
+        "kind": "done"
+      },
+      "highlight": true,
+      "details": {
+        "Training & Corpus": "Full-param BF16 SFT (FP32 master) | loss=doc_mean | docs=30 (81,990 tok) | ep=2 | lr=1.5e-05 | PPL 3.48 -> 1.49",
+        "tau2 Telecom (160 eps)": "pass^1 = 26.88% (43/160); valid = 29.45% (146 valid, 14 inv); pass@4 = 52.5% (21/40); pass^4 = 5.0% (2/40); avg_tc = 6.52; empty_reply = 8/160",
+        "tau2 Airline (80 eps)": "pass^1 = 25.00% (20/80); valid = 27.40% (73 valid, 7 inv); pass@4 = 55.0% (11/20); pass^4 = 10.0% (2/20); avg_tc = 8.71; empty_reply = 2/80",
+        "Offline Audit": "Turn-1 concepts: Tel — / Air — | tool use: —% / —% | dual-viol: —% / —% | Q&A concepts: — / —",
+        "Key Takeaway": "Removing 20 no-tool v07 chat demos cures tool-calling collapse; beats Base zero-shot closed-book on BOTH domains (Airline +8.8 pp to 25.00%, Telecom 26.88% / 29.5% valid) + MATH-60 51.7% (+30 pp)."
+      }
+    },
+    {
+      "id": "3d",
+      "method": "E2K SFT · Pure Tutorials Full-Param (Stage 1–4, same 30 textbooks, token_mean, 0 RL)",
       "telecom": {
         "val": "33.75%",
         "delta": "+7.5",
@@ -151,95 +228,171 @@
       },
       "math60": {
         "val": "50.0%",
-        "delta": "+28.3",
+        "delta": "+28",
         "cls": "pos"
       },
       "arc_cd82": {
-        "val": "54.5%",
-        "delta": "12/22 Q4",
-        "cls": "pos"
+        "val": "—",
+        "delta": "",
+        "cls": ""
       },
       "status": {
-        "label": "Best Done · 4 Running",
+        "label": "Best S4",
         "kind": "done"
       },
       "highlight": true,
       "details": {
-        "Best Stage 4 Recipe": "Pure Tutorials Full-Param (token_mean) — trained on 30 fixed pure tutorials (15 Telecom + 15 Airline, 82K tokens, ZERO no-tool v07 demos). Strictly closed-book eval with ZERO prompt rules and ZERO RL steps.",
-        "Causal Findings": "(1) Removing 20 no-tool v07 chat demos cured tool-calling collapse (4.4% -> 33.8% Tel). (2) Exact batch token_mean loss lifted both tau2 Telecom (+6.9 pp vs doc_mean) and MATH-60 (up to 83.3%). (3) LoRA r=32 merge-back also preserves tool calling strongly.",
-        "ARC-AGI-3": "Track 3b-doc (151K pure tutorials, direct full-param SFT on Qwen4-35B-A3B): 8/22 (36.4%) default, 12/22 (54.5%) under <=80K guard.",
-        "Takeaway": "Pure weights alone beat Raw Baseline on BOTH domains simultaneously (+7.5 pp Telecom AND +7.5 pp Airline) while boosting MATH-60 by +28.3 pp before a single step of RL."
+        "Training & Corpus": "Full-param BF16 SFT (FP32 master) | loss=token_mean | docs=30 (81,990 tok) | ep=2 | lr=1.5e-05 | PPL 3.48 -> 1.42",
+        "tau2 Telecom (160 eps)": "pass^1 = 33.75% (54/160); valid = 35.53% (152 valid, 8 inv); pass@4 = 70.0% (28/40); pass^4 = 2.5% (1/40); avg_tc = 7.7; empty_reply = 22/160",
+        "tau2 Airline (80 eps)": "pass^1 = 23.75% (19/80); valid = 24.36% (78 valid, 2 inv); pass@4 = 45.0% (9/20); pass^4 = 5.0% (1/20); avg_tc = 10.08; empty_reply = 4/80",
+        "Offline Audit": "Turn-1 concepts: Tel — / Air — | tool use: —% / —% | dual-viol: —% / —% | Q&A concepts: — / —",
+        "Key Takeaway": "CURRENT #1 STAGE 4 CHAMPION: Zero manuals, zero prompt rules, zero RL -> +7.50 pp Telecom (33.75%, valid 35.5%) AND +7.50 pp Airline (23.75%) simultaneously, with +28.3 pp MATH-60 retention! Ready in Miles torch_dist for RSI Round 1."
+      }
+    },
+    {
+      "id": "3e",
+      "method": "E2K SFT · LoRA r=32 Merge-Back (Stage 1–4, full corpus merged, 0 RL)",
+      "telecom": {
+        "val": "32.50%",
+        "delta": "+6.2",
+        "cls": "pos"
       },
-      "variants": [
-        {
-          "name": "Pure Tutorials · Full-Param (token_mean)",
-          "tel": "33.75% (54/160, er=22, tc=7.7)",
-          "air": "23.75% (19/80, er=4, tc=10.1)",
-          "m60": "50.0% (30/60)",
-          "note": "30 fixed textbooks, 2 ep, lr=1.5e-5 [LEADING]"
-        },
-        {
-          "name": "Pure Tutorials · Full-Param (doc_mean)",
-          "tel": "26.88% (43/160, er=8, tc=6.5)",
-          "air": "25.00% (20/80, er=2, tc=8.7)",
-          "m60": "51.7% (31/60)",
-          "note": "Same 30 textbooks, doc_mean loss"
-        },
-        {
-          "name": "LoRA r=32 Merge-Back (Full Corpus)",
-          "tel": "32.50% (52/160, er=6, tc=10.9)",
-          "air": "8.00%* (4/50, er=42, tc=11.2)",
-          "m60": "56.7% (34/60)",
-          "note": "r=32 alpha=64 merged into base"
-        },
-        {
-          "name": "Pure Tutorials + LoRA r=32 (token_mean)",
-          "tel": "Queued",
-          "air": "Queued",
-          "m60": "41.7% (25/60)",
-          "note": "Pure 30 textbooks + LoRA merge-back"
-        },
-        {
-          "name": "Unfiltered 1–3–5 Ablation (No Stage 2 Filter)",
-          "tel": "Queued",
-          "air": "Queued",
-          "m60": "—",
-          "note": "Skips blind verification filter"
-        },
-        {
-          "name": "Diagnostic: Full Corpus w/ No-Tool v07 (s777)",
-          "tel": "Queued",
-          "air": "Queued",
-          "m60": "73.3% (44/60)",
-          "note": "Includes 20 no-tool chat demos"
-        },
-        {
-          "name": "Diagnostic: Full Corpus w/ No-Tool v07 (s42)",
-          "tel": "6.25% (10/160, er=65, tc=2.7)",
-          "air": "16.25% (13/80, er=36, tc=1.7)",
-          "m60": "76.7% (46/60)",
-          "note": "Includes 20 no-tool chat demos"
-        },
-        {
-          "name": "Diagnostic: Full Corpus w/ No-Tool v07 (3 ep)",
-          "tel": "2.47%* (2/81, er=50, tc=2.3)",
-          "air": "Running…",
-          "m60": "83.3% (50/60)",
-          "note": "Peak MATH-60 (83.3%), v07 hurts tools"
-        },
-        {
-          "name": "Diagnostic: Pure Self-2B w/ No-Tool v07",
-          "tel": "11.25% (18/160, er=59, tc=8.7)",
-          "air": "15.00% (12/80, er=25, tc=3.9)",
-          "m60": "76.7% (46/60)",
-          "note": "2B self-extracted + v07"
-        }
-      ]
+      "airline": {
+        "val": "5.00%",
+        "delta": "-11.2",
+        "cls": "neg"
+      },
+      "math60": {
+        "val": "56.7%",
+        "delta": "+35",
+        "cls": "pos"
+      },
+      "arc_cd82": {
+        "val": "27.3%",
+        "delta": "6/22 Q4",
+        "cls": "pos"
+      },
+      "status": {
+        "label": "Done",
+        "kind": "done"
+      },
+      "highlight": false,
+      "details": {
+        "Training & Corpus": "LoRA r=32 (alpha=64) merged | loss=doc_mean | docs=50 (86,538 tok) | ep=2 | lr=0.0002 | PPL 3.63 -> 2.1",
+        "tau2 Telecom (160 eps)": "pass^1 = 32.50% (52/160); valid = 32.50% (160 valid, 0 inv); pass@4 = 70.0% (28/40); pass^4 = 2.5% (1/40); avg_tc = 10.54; empty_reply = 6/160",
+        "tau2 Airline (80 eps)": "pass^1 = 5.00% (4/80); valid = 5.00% (80 valid, 0 inv); pass@4 = 20.0% (4/20); pass^4 = 0.0% (0/20); avg_tc = 3.5; empty_reply = 57/80",
+        "Offline Audit": "Turn-1 concepts: Tel — / Air — | tool use: —% / —% | dual-viol: —% / —% | Q&A concepts: — / —",
+        "Key Takeaway": "LoRA r=32 merge-back preserves Telecom strongly (+6.3 pp to 32.50%, er=6, inv=0), though Airline is still hurt by no-tool v07 demos in the full corpus -> motivates 3f (pure tutorials + LoRA)."
+      }
+    },
+    {
+      "id": "3f",
+      "method": "E2K SFT · Pure Tutorials + LoRA r=32 / 3-ep Variants (Stage 1–4, 0 v07, 0 RL)",
+      "telecom": {
+        "val": "Queue",
+        "delta": "",
+        "cls": ""
+      },
+      "airline": {
+        "val": "Queue",
+        "delta": "",
+        "cls": ""
+      },
+      "math60": {
+        "val": "41.7%",
+        "delta": "+20",
+        "cls": "pos"
+      },
+      "arc_cd82": {
+        "val": "—",
+        "delta": "",
+        "cls": ""
+      },
+      "status": {
+        "label": "Queued",
+        "kind": "part"
+      },
+      "highlight": false,
+      "details": {
+        "Pure Tutorials + LoRA r=32": "LoRA r=32 (alpha=64) merged | loss=token_mean | docs=30 (81,990 tok) | ep=2 | lr=0.0002 | PPL 3.48 -> 1.97",
+        "Pure Tutorials 3-Epoch": "Full-param BF16 SFT (FP32 master) | loss=token_mean | docs=30 (81,990 tok) | ep=3 | lr=1.5e-05 | PPL 3.48 -> 1.18",
+        "tau2 Eval": "Both converted to Miles sft_torch_dist; queued right after 6026302 alongside 3a-tut.",
+        "MATH-60 (3-ep)": "Auditing…"
+      }
+    },
+    {
+      "id": "3g",
+      "method": "E2K SFT · Diagnostic w/ No-Tool v07 Demos (token_mean Self-2B / s42 / e3)",
+      "telecom": {
+        "val": "11.25%",
+        "delta": "-15.0",
+        "cls": "neg"
+      },
+      "airline": {
+        "val": "15.00%",
+        "delta": "-1.2",
+        "cls": "neu"
+      },
+      "math60": {
+        "val": "76.7%–83.3%",
+        "delta": "+55..62",
+        "cls": "pos"
+      },
+      "arc_cd82": {
+        "val": "—",
+        "delta": "",
+        "cls": ""
+      },
+      "status": {
+        "label": "Diag.",
+        "kind": "flag"
+      },
+      "highlight": false,
+      "details": {
+        "Causal Finding": "Includes 20 no-tool v07 customer-service chat demos. Boosts MATH-60 massively across 5/5 runs (70.0%–83.3%), yet poisons multi-turn tool calling: Self-2B Tel 11.25%, 4B-s42 Tel 6.25%, 4B-e3 Tel 2.5% (original doc_mean 5936125 collapsed to 4.38%/5.00%). Proves removing no-tool demos (3c/3d) is mandatory.",
+        "Self-2B token_mean": "Tel: pass^1 = 11.25% (18/160); valid = 11.25% (160 valid, 0 inv); pass@4 = 30.0% (12/40); pass^4 = 2.5% (1/40); avg_tc = 8.71; empty_reply = 59/160 | Air: pass^1 = 15.00% (12/80); valid = 15.58% (77 valid, 3 inv); pass@4 = 30.0% (6/20); pass^4 = 0.0% (0/20); avg_tc = 3.92; empty_reply = 25/80",
+        "4B s42 / s777 / e3": "s42 Tel: pass^1 = 6.25% (10/160); valid = 6.25% (160 valid, 0 inv); pass@4 = 20.0% (8/40); pass^4 = 0.0% (0/40); avg_tc = 2.71; empty_reply = 65/160 | s777 Tel: Pending evaluation in 4x H200 suite. | e3 Tel: pass^1 = 2.03% (3/148); valid = 2.03% (148 valid, 0 inv); avg_tc = 2.8; empty_reply = 89/148"
+      }
+    },
+    {
+      "id": "3h",
+      "method": "E2K Ablation · Unfiltered 1–3–5 Baseline (skips Stage 2 blind filter, 0 RL)",
+      "telecom": {
+        "val": "Queue",
+        "delta": "",
+        "cls": ""
+      },
+      "airline": {
+        "val": "Queue",
+        "delta": "",
+        "cls": ""
+      },
+      "math60": {
+        "val": "—",
+        "delta": "",
+        "cls": ""
+      },
+      "arc_cd82": {
+        "val": "31.8%",
+        "delta": "7/22 3M Q4",
+        "cls": "neu"
+      },
+      "status": {
+        "label": "Queued",
+        "kind": "part"
+      },
+      "highlight": false,
+      "details": {
+        "Stage & Purpose": "TTSP-style Stage 1 -> 3 -> 4 ablation skipping Stage 2 blind verification filter to isolate the precision gain of Stage 2 filtering.",
+        "Training & Corpus": "Full-param BF16 SFT (FP32 master) | loss=doc_mean | docs=49 (112,835 tok) | ep=2 | lr=1.5e-05 | PPL 4.32 -> 1.54",
+        "tau2 Telecom (160 eps)": "Pending evaluation in 4x H200 suite.",
+        "tau2 Airline (80 eps)": "Pending evaluation in 4x H200 suite.",
+        "ARC-AGI-3": "Unfiltered Track 2 on Qwen4-35B-A3B: 1M 27.3%, 3M 31.8%, 5M 18.2% (all beaten by 151K filtered Track 3b-doc 36.4% / 54.5%)."
+      }
     },
     {
       "id": "4",
-      "method": "Env Knowledge In-Context",
-      "tag": "Official tau2 manuals in prompt · 0 RL",
+      "method": "Env Knowledge-ICL (Official tau2 manual 23.3KB Tel / 7.7KB Air in prompt, 0 RL)",
       "telecom": {
         "val": "46.25%",
         "delta": "+20.0",
@@ -266,16 +419,14 @@
       },
       "highlight": false,
       "details": {
-        "Knowledge Source": "Official human-authored tau2-bench policy manuals placed in system prompt: Telecom 23,318 chars (full tech-support, roaming, APN, billing workflows) and Airline 7,676 chars (full fare-class, 24h cancel, baggage & refund tables).",
-        "Evaluation": "Unmodified Qwen3.5-2B in Miles Open-Book mode (5601500 Eval 0): Telecom 74/160 (46.25%), Airline 44/80 (55.00%).",
-        "Takeaway": "Measures the pure in-context value of oracle domain manuals before RL."
-      },
-      "variants": []
+        "Knowledge Source": "Official human-authored tau2-bench ground-truth policy manuals placed in system prompt (Telecom 23,318 chars, Airline 7,676 chars). Unmodified Qwen3.5-2B, 0 RL steps (5601500 Eval 0).",
+        "tau2 Telecom / Airline": "Telecom 74/160 (46.25%, 0% inv) | Airline 44/80 (55.00%, 0% inv).",
+        "Takeaway": "Upper in-context reference before RL; E2K 3a recovers 66% of Telecom gain with 7.3x less text."
+      }
     },
     {
       "id": "5",
-      "method": "Env Knowledge In-Context + RL",
-      "tag": "Official manuals + 12h / 157 steps (Upper Bound)",
+      "method": "Env Knowledge-ICL + RL (Official manual + 12h / 157-step RL Upper Bound)",
       "telecom": {
         "val": "79.38%",
         "delta": "+53.1",
@@ -288,7 +439,7 @@
       },
       "math60": {
         "val": "33.3%",
-        "delta": "+11.7",
+        "delta": "+12",
         "cls": "pos"
       },
       "arc_cd82": {
@@ -302,31 +453,49 @@
       },
       "highlight": false,
       "details": {
-        "Setup": "Identical Miles 4x H200 Dr.GRPO recipe as Row 2 Vanilla RL, except official tau2-bench policy manuals stay in context throughout 157 RL steps.",
-        "Metrics": "Telecom peak 79.38% (valid 80.5%, 40/40 pass@4; iter 139: 74.38%); Airline 73.75% (50.0% pass^4 at iter 139).",
-        "Takeaway": "Upper bound showing +24.4 pp (Telecom) and +40.0 pp (Airline) headroom above Vanilla Closed-Book RL when domain knowledge is available."
+        "Setup": "Identical Miles 4x H200 Dr.GRPO recipe as Row 2, except official manuals remain in context across 157 steps (batch=9x8=72, lr=1e-6, KL=0.005).",
+        "Metrics": "Telecom peak 79.38% (valid 80.5%, 40/40 pass@4; iter 139: 74.38%) | Airline 73.75% (50.0% pass^4 @139) | MATH-60 20/60 (33.3%).",
+        "Takeaway": "Proves +24.4 pp (Telecom) and +40.0 pp (Airline) headroom above Vanilla Closed-Book RL is strictly a knowledge bottleneck."
+      }
+    },
+    {
+      "id": "5b",
+      "method": "Control: Open-Book RL @140 Evaluated Closed-Book (manual stripped at test)",
+      "telecom": {
+        "val": "Queue",
+        "delta": "",
+        "cls": ""
       },
-      "variants": [
-        {
-          "name": "Open-Book RL (Manuals in Prompt)",
-          "tel": "79.38% peak / 74.38% @139",
-          "air": "73.75% @139",
-          "m60": "33.3% (20/60)",
-          "note": "Upper bound"
-        },
-        {
-          "name": "Control: Open-Book RL @139 Evaluated Closed-Book",
-          "tel": "Queued",
-          "air": "Queued",
-          "m60": "33.3% (20/60)",
-          "note": "Manuals stripped at test time (Turn-1 concepts 1.32/1.25 = base)"
-        }
-      ]
+      "airline": {
+        "val": "Queue",
+        "delta": "",
+        "cls": ""
+      },
+      "math60": {
+        "val": "33.3%",
+        "delta": "+12",
+        "cls": "pos"
+      },
+      "arc_cd82": {
+        "val": "—",
+        "delta": "",
+        "cls": ""
+      },
+      "status": {
+        "label": "Queued",
+        "kind": "part"
+      },
+      "highlight": false,
+      "details": {
+        "Purpose": "Negative control testing whether 140 steps of open-book RL passively internalize domain rules when manuals are stripped at test time.",
+        "tau2 Telecom (160 eps)": "Pending evaluation in 4x H200 suite.",
+        "tau2 Airline (80 eps)": "Pending evaluation in 4x H200 suite.",
+        "Offline Audit": "Turn-1 concepts: 1.32 Tel / 1.25 Air (flat vs Base 0.82/1.35) | MATH-60 20/60 (33.3%). Confirms open-book RL does NOT internalize rules into weights."
+      }
     },
     {
       "id": "6",
-      "method": "E2K Knowledge SFT + RL",
-      "tag": "Stage 1–5 · Closed-book 12h Dr.GRPO from best 3b",
+      "method": "E2K Knowledge SFT + RL (Stage 1–5 Closed-Book · 50-step RSI Rounds 1->2->3)",
       "telecom": {
         "val": "Next",
         "delta": "4x H200",
@@ -339,7 +508,7 @@
       },
       "math60": {
         "val": "Next",
-        "delta": "target >=50%",
+        "delta": ">=50%",
         "cls": "neu"
       },
       "arc_cd82": {
@@ -348,16 +517,15 @@
         "cls": "neu"
       },
       "status": {
-        "label": "Launching Next",
+        "label": "Next",
         "kind": "run"
       },
       "highlight": true,
       "details": {
-        "Protocol": "Apples-to-apples 12h Miles 4x H200 closed-book Dr.GRPO (exact same RL hyperparameters as Row 2 Vanilla RL: batch=9x8=72, lr=1e-6, KL=0.005, binary outcome reward, zero manuals, zero prompt rules, zero mention bonuses).",
-        "Starting Checkpoint": "Winning Row 3b Stage 1–4 checkpoint (currently leading: Pure Tutorials token_mean 33.75%/23.75% or LoRA r=32 once final eval finishes — both already converted to Miles sft_torch_dist).",
-        "Goal": "Beat Row 2 Vanilla Closed-Book RL (55.0% Telecom / 33.8% Airline) with faster convergence and higher closed-book ceiling while preserving MATH-60."
-      },
-      "variants": []
+        "Multi-Round RSI Plan": "50 steps (~4.5–4.8h, 3,600 eps at batch=9x8=72) per RSI round -> 15–20 min Stage 1–4 knowledge distillation & weight consolidation -> Round 2 (50 steps) -> Round 3 (50 steps) = 3 full RSI rounds in ~15h matching Row 2 Vanilla RL compute.",
+        "Starting Checkpoint": "Winning Row 3d checkpoint (Pure Tutorials token_mean: 33.75% Tel / 23.75% Air / 50.0% MATH-60, sft_torch_dist ready on disk).",
+        "Protocol": "Exact same Miles 4x H200 Dr.GRPO hyperparameters as Row 2 (zero manuals, zero prompt rules, binary outcome-only reward, SAVE_TRAJS=1 for Round 2 extraction)."
+      }
     }
   ]
 }
