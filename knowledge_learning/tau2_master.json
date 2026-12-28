@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-28T23:40:37Z",
+  "updated_utc": "2026-12-28T23:56:27Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -531,14 +531,14 @@
       "id": "6",
       "method": "E2K Knowledge SFT + RL (Stage 1–5 Closed-Book · 40-step RSI Iter 1->2->3)",
       "telecom": {
-        "val": "Next",
-        "delta": "40s/iter",
-        "cls": "neu"
+        "val": "32.50%",
+        "delta": "+6.2",
+        "cls": "pos"
       },
       "airline": {
-        "val": "Next",
-        "delta": "40s/iter",
-        "cls": "neu"
+        "val": "27.50%",
+        "delta": "+11.2",
+        "cls": "pos"
       },
       "math60": {
         "val": "Next",
@@ -551,7 +551,7 @@
         "cls": "neu"
       },
       "status": {
-        "label": "Next",
+        "label": "Step 0",
         "kind": "run"
       },
       "highlight": true,
@@ -3553,6 +3553,27 @@
           "pg_loss": 0.0
         }
       ]
+    },
+    {
+      "id": "e2k_rsi_r1",
+      "label": "Row 6 · E2K RSI Iter 1 (Stage 1–4 + RL 0→0 steps)",
+      "short": "RSI_R1",
+      "color": "#0072b2",
+      "dashed": false,
+      "default_on": true,
+      "steps": 0,
+      "eval_pts": [
+        {
+          "step": 0,
+          "local_step": 0,
+          "telecom": 32.5,
+          "airline": 27.5,
+          "mean": 30.0,
+          "tel_len": 9964.0,
+          "air_len": 13609.0
+        }
+      ],
+      "train_pts": []
     }
   ],
   "ref_lines": [
@@ -3625,6 +3646,15 @@
         "airline": 27.5,
         "mean": 30.94,
         "note": "Iter 1 Stage 1–4 Consolidation (0 RL)"
+      },
+      {
+        "x": 0,
+        "iter": 1,
+        "phase": "RL",
+        "telecom": 32.5,
+        "airline": 27.5,
+        "mean": 30.0,
+        "note": "Iter 1 RL step 0"
       }
     ]
   }
