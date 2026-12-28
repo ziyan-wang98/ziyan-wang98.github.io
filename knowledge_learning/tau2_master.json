@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-28T23:26:44Z",
+  "updated_utc": "2026-12-28T23:40:37Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -325,14 +325,14 @@
       "id": "3f-e3",
       "method": "E2K SFT · Pure Tutorials Full-Param 3-Epoch (Stage 1–4, 0 v07, token_mean, 0 RL)",
       "telecom": {
-        "val": "40.00%*",
-        "delta": "",
-        "cls": ""
+        "val": "35.00%",
+        "delta": "+8.8",
+        "cls": "pos"
       },
       "airline": {
-        "val": "Run…",
-        "delta": "",
-        "cls": ""
+        "val": "21.25%",
+        "delta": "+5.0",
+        "cls": "pos"
       },
       "math60": {
         "val": "75.0%",
@@ -345,14 +345,14 @@
         "cls": ""
       },
       "status": {
-        "label": "Running",
-        "kind": "run"
+        "label": "Done",
+        "kind": "done"
       },
       "highlight": true,
       "details": {
         "Training & Corpus": "Full-param BF16 SFT (FP32 master) | loss=token_mean | docs=30 (81,990 tok) | ep=3 | lr=1.5e-05 | PPL 3.48 -> 1.18",
-        "tau2 Telecom (160 eps)": "pass^1 = 40.00% (18/45); valid = 40.00% (45 valid, 0 inv); avg_tc = 8.0; empty_reply = 1/45",
-        "tau2 Airline (80 eps)": "Pending evaluation in 4x H200 suite.",
+        "tau2 Telecom (160 eps)": "pass^1 = 35.00% (56/160); valid = 35.90% (156 valid, 4 inv); pass@4 = 62.5% (25/40); pass^4 = 7.5% (3/40); avg_tc = 7.52; empty_reply = 10/160",
+        "tau2 Airline (80 eps)": "pass^1 = 21.25% (17/80); valid = 22.37% (76 valid, 4 inv); pass@4 = 45.0% (9/20); pass^4 = 0.0% (0/20); avg_tc = 9.01; empty_reply = 3/80",
         "Offline Audit": "Turn-1 concepts: Tel — / Air — | tool use: —% / —% | dual-viol: —% / —% | Q&A concepts: — / —",
         "Key Takeaway": "3-epoch pure tutorials achieve 75.0% MATH-60 (+53.3 pp!) and record Q&A concept recall (4.6/3.4); currently finishing final tau2-bench pass in mini4."
       }
