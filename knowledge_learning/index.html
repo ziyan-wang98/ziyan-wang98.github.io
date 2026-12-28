@@ -99,11 +99,42 @@ ol.refs{font-size:13.5px;color:var(--fg2);padding-left:28px}ol.refs li{margin:5p
 @media (max-width:640px){.chart-grid2{grid-template-columns:1fr}}
 .empty-note{padding:26px 14px;text-align:center;color:var(--mut);font-size:13.5px;background:var(--card);border-radius:3px;border:1px dashed var(--axis)}
 table.qtab td,table.qtab th{font-size:12.5px;padding:6px 10px 6px 0}
+table.master{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums;border-top:2px solid var(--fg);border-bottom:2px solid var(--fg)}
+table.master thead tr.th-grp th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);background:var(--card);padding:6px 10px;border-bottom:1px solid var(--line);text-align:center}
+table.master thead tr.th-grp th.left{text-align:left}
+table.master thead tr.th-sub th{font-size:12px;font-weight:600;color:var(--fg2);padding:7px 10px;border-bottom:1.5px solid var(--fg2);white-space:nowrap}
+table.master thead tr.th-sub th.num,table.master td.num{text-align:right;white-space:nowrap}
+table.master tr.mrow{cursor:pointer;transition:background .12s ease}
+table.master tr.mrow>td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.master tr.mrow:hover>td{background:#f2f5f9}
+table.master tr.mrow.hl>td{background:#f4f8fb}
+table.master tr.mrow.hl:hover>td{background:#eaf2f9}
+table.master tr.mrow.var>td:nth-child(2){padding-left:24px}
+table.master tr.mrow.open>td{border-bottom-color:transparent;background:#eef4fa}
+table.master td.rid{font:600 12px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--fg2);white-space:nowrap;width:48px}
+table.master .chev{display:inline-block;width:14px;font-size:11px;color:var(--mut);transition:transform .15s ease;margin-right:4px}
+table.master tr.mrow.open .chev{transform:rotate(90deg);color:var(--s1)}
+table.master .mname{font-weight:600;color:var(--fg);display:block;line-height:1.3}
+table.master tr.mrow.var .mname{font-weight:500}
+table.master .msub{font-size:12px;color:var(--mut);display:block;margin-top:2px;line-height:1.35}
+table.master .val{font:600 13.5px/1.25 "IBM Plex Mono",ui-monospace,monospace;color:var(--fg);display:block}
+table.master .vsub{font-size:11px;color:var(--mut);display:block;margin-top:1px}
+table.master tr.drow{display:none}
+table.master tr.drow.open{display:table-row}
+table.master tr.drow>td{padding:0 12px 14px 44px;background:#f8fafc;border-bottom:1.5px solid var(--axis)}
+.detail-card{background:#fff;border:1px solid var(--line);border-left:3px solid var(--s1);border-radius:0 4px 4px 0;padding:12px 16px;margin-top:4px}
+.detail-grid{display:grid;grid-template-columns:195px 1fr;gap:7px 16px;margin:0;font-size:13px;line-height:1.5}
+.detail-grid dt{color:var(--fg2);font-weight:600}
+.detail-grid dd{margin:0;color:var(--fg)}
+@media (max-width:720px){.detail-grid{grid-template-columns:1fr}.detail-grid dd{margin-bottom:6px}}
+.master-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:10px 0 8px;font-size:13px;color:var(--fg2)}
+details.legacy{margin-top:24px;border:1px solid var(--line);border-radius:4px;padding:10px 14px;background:var(--card)}
+details.legacy summary{cursor:pointer;font-weight:600;font-size:14.5px;color:var(--fg)}
 </style></head><body>
 <header class="site"><nav class="report-nav" aria-label="Page sections"><a href="#motivation">Motivation</a><a href="#compare">Compared with</a><a href="#picture">The picture</a><a href="#framework">Framework</a><a href="#monitor"><span class="live-dot-sm"></span>Live Monitor</a><a href="#results">Results</a><a href="#pipeline">Pipeline</a><a href="#setup">Setup</a></nav></header>
 <main>
 <h1>Experience to Knowledge</h1>
-<p class="sub">A model turns its own experience into verified, general knowledge, absorbs it into its weights without hurting reasoning, and uses outcome-only RL to recall and act on it. Current backbone: Qwen4-35B-A3B (previously developed on Qwen3.8-27B). Tested on cd82 from ARC-AGI-3. December 2026.</p>
+<p class="sub">A model turns its own experience into verified, general knowledge, absorbs it into its weights without hurting reasoning, and uses outcome-only RL to recall and act on it. Active closed-book benchmarks: <strong>tau2-bench</strong> (Telecom &amp; Airline on <code>Qwen3.5-2B</code>) and <strong>ARC-AGI-3</strong> (<code>cd82</code> on <code>Qwen4-35B-A3B</code> / <code>Qwen3.8-27B</code>). December 2026.</p>
 
 <section id="motivation" class="tab"><h2 class="sec">Motivation</h2>
 <div class="lede">
@@ -296,8 +327,44 @@ table.qtab td,table.qtab th{font-size:12.5px;padding:6px 10px 6px 0}
 </div>
 </section>
 
-<section id="results" class="tab"><h2 class="sec">Paper results summary</h2>
-<p>Controlled comparison on <code>cd82</code> (ARC-AGI-3, 60-action horizon, half-window <code>&lt;think&gt;</code> retention, strictly zero knowledge in prompts and binary outcome-only reward during RL and evaluation). Our core claim is that verified, generality-filtered knowledge lets a lightweight tutorial + SFT + vanilla RL pipeline match or outperform multi-million-token unfiltered self-pretraining.</p>
+<section id="results" class="tab"><h2 class="sec">Master benchmark table</h2>
+<p>Unified comparison across environments and individual tasks. Rows follow a fixed progression: <strong>(1)</strong> Raw Baseline → <strong>(2)</strong> Vanilla RL → <strong>(3)</strong> E2K In-Context &amp; Stage 1–4 Weight-Injection Variants → <strong>(4)</strong> Environment Knowledge In-Context (Official Manual) → <strong>(5)</strong> Environment Knowledge In-Context + RL (Upper Bound) → <strong>(6)</strong> E2K Knowledge SFT + RL (Stage 1–5). <strong>Click any row to expand full experimental details</strong> (knowledge provenance, extractor/generator, SFT/LoRA/RL hyperparameters, per-task diagnostics, and takeaways).</p>
+
+<div class="master-bar">
+  <span>Master data synced (UTC): <code id="master-updated">Loading…</code> · Evaluator: <code id="master-eval">v2_carry_rc_tito_parity</code></span>
+  <div class="seg">
+    <button class="btn-sm" id="master-expand-all" type="button">Expand all</button>
+    <button class="btn-sm" id="master-collapse-all" type="button">Collapse all</button>
+    <button class="btn-sm" id="master-refresh" type="button">Refresh table</button>
+  </div>
+</div>
+
+<div class="tw" style="margin-top:6px"><table class="master" id="master-table">
+<thead>
+  <tr class="th-grp">
+    <th class="left" rowspan="2" style="vertical-align:bottom">Row</th>
+    <th class="left" rowspan="2" style="vertical-align:bottom">Method <span class="small" style="font-weight:400;text-transform:none">(click row for details)</span></th>
+    <th colspan="2">tau2-bench (Qwen3.5-2B)</th>
+    <th>Reasoning</th>
+    <th>ARC-AGI-3</th>
+    <th rowspan="2" style="vertical-align:bottom">Status</th>
+  </tr>
+  <tr class="th-sub">
+    <th class="num">Telecom (160 eps)</th>
+    <th class="num">Airline (80 eps)</th>
+    <th class="num">MATH-60 (pass@1)</th>
+    <th class="num">cd82 (22 games)</th>
+  </tr>
+</thead>
+<tbody id="master-tbody">
+  <tr><td colspan="7" class="mut">Loading master benchmark table…</td></tr>
+</tbody>
+</table></div>
+<p class="small mut" style="margin-top:8px">Note: <code>*</code> indicates a live in-progress evaluation currently executing on 4× H200 (numbers auto-refresh every 60s from <a href="./tau2_master.json">tau2_master.json</a>). All closed-book tau2-bench rows strip the official 23.3 KB Telecom and 7.7 KB Airline manuals down to minimal 1.2 KB interface headers and evaluate against a frozen <code>Qwen3.6-35B-A3B</code> user-simulator &amp; judge.</p>
+
+<details class="legacy">
+<summary>ARC-AGI-3 (cd82) Detailed Ablation Matrix (Qwen4-35B-A3B &amp; Qwen3.8-27B)</summary>
+<p style="margin-top:10px">Controlled comparison on <code>cd82</code> (ARC-AGI-3, 60-action horizon, half-window <code>&lt;think&gt;</code> retention, strictly zero knowledge in prompts and binary outcome-only reward during RL and evaluation).</p>
 
 <div class="tw"><table class="res">
 <thead><tr>
@@ -468,6 +535,7 @@ table.qtab td,table.qtab th{font-size:12.5px;padding:6px 10px 6px 0}
 † Stage 4 v2 diagnostic: math-only null-space projection preserved held-out math NLL to <code>Δ = −7.2×10⁻⁵</code> and generative MATH pass@1 at <code>58/60 (96.7%, 60/60 closed)</code> while lowering recall PPL (<code>19.68 → 16.54</code> in-game, <code>20.75 → 13.82</code> asked-unseen), but 10 epochs of 100% open-<code>&lt;think&gt;</code> LoRA SFT induced unclosed Turn-1 game thinking (<code>0/8</code> closed, median <code>7,055w</code> vs <code>752w</code> base) and <code>+0.106</code> unprompted game NLL drift.<br>
 ‡ Track 3b open-<code>&lt;think&gt;</code> diagnostic: direct full-parameter SFT (3 ep, no anti-EOS, no merge-back) achieved deep recall (<code>8.46</code> in-game / <code>9.22</code> asked-unseen PPL) with near-zero math NLL drift (<code>Δ = +0.0003</code>), yet 100% open-<code>&lt;think&gt;</code> prefixes with zero <code>&lt;/think&gt;</code> closers still caused <code>0/8</code> closed Turn-1 thinking (<code>7,027w</code>) and <code>9/60</code> unclosed MATH trajectories (<code>49/51 = 96.1%</code> pass when closed; <code>49/60 = 81.7%</code> overall). Switching to pure closed-document pretraining (<strong>Track 3b-doc</strong>, 86 docs, 151K tok, 6 ep, zero merge-back) completely eliminated Turn-1 unclosed thinking (<code>8/8</code> closed Turn-1 with <code>100%</code> tool-call validity; <code>60/60</code> closed MATH at <code>58/60 = 96.7%</code>, <code>Δ = 0.0%</code>; math NLL <code>0.5065</code>) while reaching <code>13.27</code> in-game / <code>13.58</code> asked-unseen / <code>13.01</code> paraphrase-unseen recall PPL. On full 22-game zero-shot <code>start22</code> (strictly zero knowledge in prompts, zero RL), <strong>Track 3b-doc</strong> achieved <strong>8 / 22 (36.4%)</strong>—a <strong>+22.7 pp (2.67×)</strong> jump over raw base (<code>3 / 22 = 13.6%</code>)—with <strong>2.0× spontaneous knowledge activation</strong> in <code>&lt;think&gt;</code> (<code>36.16 vs 18.31</code> list words/1k, <code>37.47 vs 18.04</code> goal words/1k, <code>8/22 vs 2/22</code> games citing list phrases, and <code>0</code> verbatim recitations). Stop breakdown (<code>8 cleared, 5 episode_done, 5 unclosed, 4 no_tool_call</code>) yields a <strong>61.5% (8/13)</strong> clear rate on format-clean rollouts (vs <code>3/20 = 15.0%</code> raw base), highlighting immediate headroom for replay-mixed SFT and pure outcome-only RL. Head-to-head against all three unfiltered scales—<strong>Track 2 (1.0M tok, 48 steps: 6/22 = 27.3%, 6/17 = 35.3% conditional, 54.66 list words/1k, +0.0519 drift)</strong>, <strong>Track 2 (3.0M tok, 138 steps: 7/22 = 31.8%, 7/17 = 41.2% conditional, 72.75 list words/1k, +0.1155 drift)</strong>, and <strong>Track 2 (5.0M tok, 231 steps: 4/22 = 18.2%, 4/11 = 36.4% conditional, 11/22 unclosed, +0.1402 drift)</strong>—unfiltered TTSP forms an inverted-U peaking around 3M before over-training degrades 5M, while <strong>Track 3b-doc</strong> outperforms every unfiltered scale using <strong>6.6×–33× fewer tokens</strong> (<code>151K</code> vs <code>1.0M–5.0M</code>), up to <strong>7.7× fewer SFT steps</strong>, and <strong>1.5×–4.1× lower base drift</strong>—achieving <strong>61.5% vs 35.3%–41.2%</strong> conditional clear rate despite lower raw rule-word density, directly isolating the precision gain of Stage 2 dual filtering.<br>
 § <strong>Stage 3 Tutorial Ablation (<code>Track 3b-rawlist</code>)</strong>: training directly on the <em>exact same</em> 156 dual-filtered rules verbatim (<code>19,955</code> unique tokens, 15 shuffled epochs, identical 30 steps and <code>lr=5e-6</code>, zero tutorials, zero merge-back) preserved MATH identically (<code>58/60 = 96.7%</code>), memorized verbatim recall even more tightly (<code>12.47 / 12.37</code> vs <code>13.27 / 13.58</code> PPL), and emitted denser rule vocabulary mid-game (<code>63.64</code> clean73 / <code>79.88</code> v2 list words/1k, <code>13/22</code> games citing v2 phrases, <code>0</code> recitations)—yet collapsed to <strong>0 / 22 (0.0%)</strong> zero-shot clears (<code>0 / 9 = 0.0%</code> even on format-clean episodes, worse than raw base <code>3 / 22</code>), with paraphrase PPL degrading (<code>13.01 → 15.28</code>), <code>no_list</code> drift worsening <code>1.8×</code> (<code>+0.0618</code> vs <code>+0.0343</code>), and <code>13/22 (59.1%)</code> format breaks (<code>10 unclosed + 3 no_tool_call</code>). Together with Track 2 (5M) and Track 3a (v1), this closes all three architectural ablations: Stage 2 filtering and Stage 3 multi-angle tutorials are both indispensable, whereas Stage 4 null-space merge-back can be replaced by closed-document direct full-parameter SFT. A controlled on-policy (<code>T=1.0, top_p=1.0</code>) reasoning-effort sweep on Track 3b-doc further confirmed a sharp inverted-U peak at default <code>effort=high</code>: <code>low</code> <strong>4/22 (18.2%)</strong> (<code>10</code> unclosed, mean <code>4,652</code> tok) &lt; <strong><code>high</code> 8/22 (36.4%)</strong> (<code>5</code> unclosed, mean <code>4,359</code> tok) &gt; <code>xhigh</code> <strong>6/22 (27.3%)</strong> (<code>6/7 = 85.7%</code> when closed, but <code>14/22</code> truncated at the 32K single-reply cap, mean <code>5,791</code> tok). A subsequent 4-cell pure-multimodal VLM probe and lossless-text <code>8K</code>-budget probe (<code>0/22</code> across all 4 cells) proved <code>cd82</code> requires <code>&gt;8K</code> reasoning turns (<code>8/8</code> wins needed <code>12K–25K</code> turns). Finally, a 4-GPU controlled causal diagnostic on Track 3b-doc decisively falsified lowering sampling temperature (<code>T=0.6</code> exact single-variable replica: <strong>0/22</strong> clears vs <code>8/22</code> at <code>T=1.0</code>, Fisher <code>p = 0.0036</code>; <code>unclosed</code> loops quadrupled from <code>5/22 = 22.7%</code> to <strong><code>20/22 = 90.9%</code></strong>, Fisher <code>p = 9×10⁻⁶</code>) and zero-shot <code>&lt;notes&gt;</code> carry-forward (<strong>0/22</strong>, <code>1.9%</code> compliance, <code>59%</code> <code>no_tool_call</code>), locking exact on-policy <code>T=1.0, top_p=1.0, top_k=-1</code>. A follow-up 4-GPU Batch-2 validation proved lossless per-action diff compaction cuts max prompt <code>2.1×–2.8×</code> (<code>89K/139K → 41K/49K</code>) strictly inside <code>≤65K</code> while preserving <code>67%–71%</code> conditional clear rate (vs <code>15.4%</code> Raw Base under the same neutral recall-first prompt, Fisher <code>p = 0.022</code>), and isolated the exact remaining bottleneck: <code>7/8</code> winning episodes need a <code>15K–24.6K</code> reasoning turn, so <code>12K</code> soft-close eliminated <code>unclosed</code> (<code>0/22</code>) yet interrupted solve turns (<code>3/22</code>). Locking the resulting sweet spot in Batch-3 (<code>ctx=81,920</code>, lossless compaction, <code>kt=36K</code>, <code>24K</code> loop guard with forced bridge tokens masked <code>loss_mask=0</code>, unmodified default prompt) jumped <strong>Track 3b-doc</strong> to a new closed-book zero-shot peak of <strong>12 / 22 (54.5%)</strong> with <strong>0</strong> <code>unclosed</code>, <strong>0</strong> <code>no_tool_call</code>, <strong>0</strong> <code>compaction</code>, peak sequence <code>77.2K ≤ 81.9K</code> (<code>1.8×</code> smaller than <code>139K</code> while <code>+18.2 pp</code> higher), and only <code>4.9%</code> (<code>66/1,358</code>) soft-closed turns—significantly outperforming the exact single-variable <code>80K</code> natural-thinking control (<code>4/22 = 18.2%</code>, <code>14</code> unclosed/ntc, Fisher <code>p = 0.0268</code>), <code>65K+20K</code> (<code>2/22</code>, <code>9</code> compactions, <code>p = 0.0028</code>), and Raw Base (<code>3/22</code>, <code>p = 0.0097</code>), while leaving Turn-0 recall (<code>12.3/1k</code> vs <code>136.3/1k</code> open-book) as the clear target for upcoming <code>≤80K</code> 4× H200 full-parameter Miles GRPO.</p>
+</details>
 
 <div class="grid2">
 <div class="box"><b>Simplified Architecture Ablation (1–2–3 → Direct SFT → Vanilla RL)</b><p>Because verified rules are absorbed inside rich multi-context tutorials rather than isolated snippets, we directly test dropping Stage 4 LoRA merge-back in favor of full-parameter SFT on 4× H200, followed by strictly vanilla full-parameter GRPO (keeping only half-window <code>&lt;think&gt;</code> context management, removing asymmetric clipping, Fork-PG, OPSM, KL loss, TIS, win replay, and Goldilocks sampling).</p></div>
@@ -898,8 +966,110 @@ table.qtab td,table.qtab th{font-size:12.5px;padding:6px 10px 6px 0}
   });
   document.getElementById("mon-refresh").addEventListener("click", fetchMetrics);
 
+  // ---- Interactive Click-to-Expand Master Benchmark Table (tau2_master.json) ----
+  const masterState = { data: null, openIds: new Set() };
+
+  function renderMasterTable(){
+    const d = masterState.data;
+    const tbody = document.getElementById("master-tbody");
+    if(!d || !tbody) return;
+    const upd = document.getElementById("master-updated");
+    if(upd) upd.textContent = d.updated_utc || "—";
+    const evEl = document.getElementById("master-eval");
+    if(evEl && d.evaluator_version) evEl.textContent = d.evaluator_version;
+    tbody.innerHTML = "";
+
+    for(const r of (d.rows || [])){
+      const isOpen = masterState.openIds.has(r.id);
+      const cls = ["mrow"];
+      if(r.highlight) cls.push("hl");
+      if(r.is_variant) cls.push("var");
+      if(isOpen) cls.push("open");
+      const tr = el("tr", {class: cls.join(" "), tabindex: "0", role: "button", "aria-expanded": String(isOpen)});
+
+      const tdId = el("td", {class: "rid"});
+      tdId.appendChild(el("span", {class: "chev"}, "▸"));
+      tdId.appendChild(document.createTextNode(r.id));
+      tr.appendChild(tdId);
+
+      const tdM = el("td");
+      tdM.appendChild(el("span", {class: "mname"}, r.method));
+      if(r.subtitle) tdM.appendChild(el("span", {class: "msub"}, r.subtitle));
+      tr.appendChild(tdM);
+
+      for(const key of ["telecom", "airline", "math60", "arc_cd82"]){
+        const cell = r[key] || {val: "—", sub: ""};
+        const td = el("td", {class: "num"});
+        td.appendChild(el("span", {class: "val"}, cell.val || "—"));
+        if(cell.sub) td.appendChild(el("span", {class: "vsub"}, cell.sub));
+        tr.appendChild(td);
+      }
+
+      const tdSt = el("td");
+      const st = r.status || {label: "—", kind: ""};
+      tdSt.appendChild(el("span", {class: "badge " + (st.kind || "")}, st.label));
+      tr.appendChild(tdSt);
+
+      const toggle = () => {
+        if(masterState.openIds.has(r.id)) masterState.openIds.delete(r.id);
+        else masterState.openIds.add(r.id);
+        renderMasterTable();
+      };
+      tr.addEventListener("click", toggle);
+      tr.addEventListener("keydown", ev => {
+        if(ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); toggle(); }
+      });
+      tbody.appendChild(tr);
+
+      const dtr = el("tr", {class: "drow" + (isOpen ? " open" : "")});
+      const dtd = el("td", {colspan: "7"});
+      const card = el("div", {class: "detail-card"});
+      const dl = el("dl", {class: "detail-grid"});
+      for(const [k, v] of Object.entries(r.details || {})){
+        dl.appendChild(el("dt", {}, k));
+        dl.appendChild(el("dd", {}, v));
+      }
+      card.appendChild(dl);
+      dtd.appendChild(card);
+      dtr.appendChild(dtd);
+      tbody.appendChild(dtr);
+    }
+  }
+
+  async function fetchMaster(){
+    try{
+      const resp = await fetch("./tau2_master.json?t=" + Date.now(), {cache: "no-store"});
+      if(!resp.ok) throw new Error("HTTP " + resp.status);
+      masterState.data = await resp.json();
+      renderMasterTable();
+    } catch(err){
+      const tbody = document.getElementById("master-tbody");
+      if(tbody && !masterState.data){
+        tbody.innerHTML = "";
+        const tr = el("tr");
+        tr.appendChild(el("td", {colspan: "7", class: "mut"}, "Failed to load tau2_master.json (" + err.message + ")"));
+        tbody.appendChild(tr);
+      }
+    }
+  }
+
+  const expAll = document.getElementById("master-expand-all");
+  if(expAll) expAll.addEventListener("click", () => {
+    if(masterState.data) for(const r of masterState.data.rows) masterState.openIds.add(r.id);
+    renderMasterTable();
+  });
+  const colAll = document.getElementById("master-collapse-all");
+  if(colAll) colAll.addEventListener("click", () => {
+    masterState.openIds.clear();
+    renderMasterTable();
+  });
+  const refBtn = document.getElementById("master-refresh");
+  if(refBtn) refBtn.addEventListener("click", fetchMaster);
+
   fetchMetrics();
+  fetchMaster();
   setInterval(fetchMetrics, 60000);
+  setInterval(fetchMaster, 60000);
 })();
 </script>
 </body></html>
