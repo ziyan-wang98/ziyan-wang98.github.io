@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-28T22:32:15Z",
+  "updated_utc": "2026-12-28T22:35:39Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -351,7 +351,7 @@
       "details": {
         "Causal Finding": "Includes 20 no-tool v07 customer-service chat demos. Boosts MATH-60 massively across 5/5 runs (70.0%–83.3%), yet poisons multi-turn tool calling: Self-2B Tel 11.25%, 4B-s42 Tel 6.25%, 4B-e3 Tel 2.5% (original doc_mean 5936125 collapsed to 4.38%/5.00%). Proves removing no-tool demos (3c/3d) is mandatory.",
         "Self-2B token_mean": "Tel: pass^1 = 11.25% (18/160); valid = 11.25% (160 valid, 0 inv); pass@4 = 30.0% (12/40); pass^4 = 2.5% (1/40); avg_tc = 8.71; empty_reply = 59/160 | Air: pass^1 = 15.00% (12/80); valid = 15.58% (77 valid, 3 inv); pass@4 = 30.0% (6/20); pass^4 = 0.0% (0/20); avg_tc = 3.92; empty_reply = 25/80",
-        "4B s42 / s777 / e3": "s42 Tel: pass^1 = 6.25% (10/160); valid = 6.25% (160 valid, 0 inv); pass@4 = 20.0% (8/40); pass^4 = 0.0% (0/40); avg_tc = 2.71; empty_reply = 65/160 | s777 Tel: pass^1 = 12.12% (4/33); valid = 12.50% (32 valid, 1 inv); avg_tc = 5.3; empty_reply = 15/33 | e3 Tel: pass^1 = 1.90% (3/158); valid = 1.90% (158 valid, 0 inv); avg_tc = 2.9; empty_reply = 90/158"
+        "4B s42 / s777 / e3": "s42 Tel: pass^1 = 6.25% (10/160); valid = 6.25% (160 valid, 0 inv); pass@4 = 20.0% (8/40); pass^4 = 0.0% (0/40); avg_tc = 2.71; empty_reply = 65/160 | s777 Tel: pass^1 = 7.53% (7/93); valid = 7.61% (92 valid, 1 inv); avg_tc = 5.2; empty_reply = 47/93 | e3 Tel: pass^1 = 1.88% (3/160); valid = 1.88% (160 valid, 0 inv); pass@4 = 7.5% (3/40); pass^4 = 0.0% (0/40); avg_tc = 1.31; empty_reply = 90/160"
       }
     },
     {
