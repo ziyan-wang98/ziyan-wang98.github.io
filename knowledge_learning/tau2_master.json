@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-29T03:35:40Z",
+  "updated_utc": "2026-12-29T03:42:18Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -601,13 +601,13 @@
       "id": "6",
       "method": "E2K Pure Self-2B MAX-CoT SFT + RL (Stage 1–5 Closed-Book · 40-step RSI Iter 1->2->3)",
       "telecom": {
-        "val": "Next",
-        "delta": "40s/iter",
-        "cls": "neu"
+        "val": "33.12%",
+        "delta": "+6.9",
+        "cls": "pos"
       },
       "airline": {
-        "val": "Next",
-        "delta": "40s/iter",
+        "val": "12.50%",
+        "delta": "-3.8",
         "cls": "neu"
       },
       "math60": {
@@ -621,7 +621,7 @@
         "cls": "neu"
       },
       "status": {
-        "label": "Next",
+        "label": "Step 0",
         "kind": "run"
       },
       "highlight": true,
@@ -3625,6 +3625,27 @@
       ]
     },
     {
+      "id": "e2k_rsi_r1",
+      "label": "Row 6 · Pure Self-2B Max-CoT RSI Iter 1 (Stage 1–4 + RL 0→0 steps)",
+      "short": "RSI_R1",
+      "color": "#0072b2",
+      "dashed": false,
+      "default_on": true,
+      "steps": 0,
+      "eval_pts": [
+        {
+          "step": 0,
+          "local_step": 0,
+          "telecom": 33.12,
+          "airline": 12.5,
+          "mean": 22.81,
+          "tel_len": 7757.0,
+          "air_len": 11056.0
+        }
+      ],
+      "train_pts": []
+    },
+    {
       "id": "e2k_rsi_r1_4b",
       "label": "Archive · 4B-no-CoT 3f RSI Iter 1 (28 steps, peak 44.7% @10)",
       "short": "RSI_R1_4B",
@@ -4025,6 +4046,15 @@
         "airline": 15.0,
         "mean": 24.06,
         "note": "Iter 1 Pure Self-2B Max-CoT Stage 1–4 (0 RL)"
+      },
+      {
+        "x": 0,
+        "iter": 1,
+        "phase": "RL",
+        "telecom": 33.12,
+        "airline": 12.5,
+        "mean": 22.81,
+        "note": "Iter 1 RL step 0"
       }
     ]
   }
