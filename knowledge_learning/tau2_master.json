@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-29T10:29:44Z",
+  "updated_utc": "2026-12-29T10:36:55Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -4084,12 +4084,12 @@
     },
     {
       "id": "e2k_rsi_r2",
-      "label": "Row 6 · Pure Self-2B Max-CoT RSI Iter 2 (Revise + RL 40→9 steps)",
+      "label": "Row 6 · Pure Self-2B Max-CoT RSI Iter 2 (Revise + RL 40→12 steps)",
       "short": "RSI_R2",
       "color": "#009e73",
       "dashed": false,
       "default_on": true,
-      "steps": 9,
+      "steps": 12,
       "eval_pts": [
         {
           "step": 40,
@@ -4210,6 +4210,33 @@
           "kl": 0.02169,
           "grad_norm": 0.229,
           "pg_loss": 0.0
+        },
+        {
+          "step": 50,
+          "local_step": 10,
+          "reward": 73.61,
+          "resp_len": 7452.0,
+          "mismatch": 4.17,
+          "kl": 0.02416,
+          "grad_norm": 0.235,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 51,
+          "local_step": 11,
+          "reward": 58.33,
+          "resp_len": 6822.0,
+          "mismatch": 0.0,
+          "kl": 0.0285,
+          "grad_norm": 0.27,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 52,
+          "local_step": 12,
+          "reward": 84.72,
+          "resp_len": 6653.0,
+          "mismatch": 2.78
         }
       ]
     },
