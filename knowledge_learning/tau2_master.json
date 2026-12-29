@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-29T21:28:17Z",
+  "updated_utc": "2026-12-29T21:37:18Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -603,13 +603,13 @@
       "id": "6",
       "method": "E2K Pure Self-2B MAX-CoT SFT + RL (Stage 1–5 Closed-Book · 40-step RSI Iter 1→5)",
       "telecom": {
-        "val": "64.38%",
-        "delta": "+38.1",
+        "val": "59.38%",
+        "delta": "+33.1",
         "cls": "pos"
       },
       "airline": {
-        "val": "43.75%",
-        "delta": "+27.5",
+        "val": "47.50%",
+        "delta": "+31.2",
         "cls": "pos"
       },
       "math60": {
@@ -623,7 +623,7 @@
         "cls": "neu"
       },
       "status": {
-        "label": "Step 120",
+        "label": "Step 129",
         "kind": "run"
       },
       "highlight": true,
@@ -5002,12 +5002,12 @@
     },
     {
       "id": "e2k_rsi_r4",
-      "label": "Row 6 · Pure Self-2B Max-CoT RSI Iter 4 (Revise + RL 120→129 steps)",
+      "label": "Row 6 · Pure Self-2B Max-CoT RSI Iter 4 (Revise + RL 120→130 steps)",
       "short": "RSI_R4",
       "color": "#e69f00",
       "dashed": false,
       "default_on": true,
-      "steps": 9,
+      "steps": 10,
       "eval_pts": [
         {
           "step": 120,
@@ -5017,6 +5017,15 @@
           "mean": 54.06,
           "tel_len": 5081.0,
           "air_len": 8720.0
+        },
+        {
+          "step": 129,
+          "local_step": 9,
+          "telecom": 59.38,
+          "airline": 47.5,
+          "mean": 53.44,
+          "tel_len": 5259.0,
+          "air_len": 7554.0
         }
       ],
       "train_pts": [
@@ -5119,17 +5128,27 @@
           "kl": 0.01429,
           "grad_norm": 0.292,
           "pg_loss": 0.0
+        },
+        {
+          "step": 130,
+          "local_step": 10,
+          "reward": 54.17,
+          "resp_len": 5644.0,
+          "mismatch": 2.78,
+          "kl": 0.01464,
+          "grad_norm": 0.307,
+          "pg_loss": 0.0
         }
       ]
     },
     {
       "id": "vanilla_cb_4b_rl",
-      "label": "Scaling · Qwen3.5-4B Vanilla Closed-Book RL (63 steps)",
+      "label": "Scaling · Qwen3.5-4B Vanilla Closed-Book RL (65 steps)",
       "short": "VANILLA_CB_4B_RL",
       "color": "#db2777",
       "dashed": true,
       "default_on": false,
-      "steps": 63,
+      "steps": 65,
       "eval_pts": [
         {
           "step": 0,
@@ -5808,6 +5827,26 @@
           "kl": 0.12047,
           "grad_norm": 0.168,
           "pg_loss": 0.0
+        },
+        {
+          "step": 64,
+          "local_step": 64,
+          "reward": 83.33,
+          "resp_len": 4751.0,
+          "mismatch": 0.0,
+          "kl": 0.11029,
+          "grad_norm": 0.113,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 65,
+          "local_step": 65,
+          "reward": 62.5,
+          "resp_len": 6226.0,
+          "mismatch": 0.0,
+          "kl": 0.10851,
+          "grad_norm": 0.115,
+          "pg_loss": 0.0
         }
       ]
     },
@@ -6362,6 +6401,15 @@
         "airline": 43.75,
         "mean": 54.06,
         "note": "Iter 4 RL step 120"
+      },
+      {
+        "x": 129,
+        "iter": 4,
+        "phase": "RL",
+        "telecom": 59.38,
+        "airline": 47.5,
+        "mean": 53.44,
+        "note": "Iter 4 RL step 129"
       }
     ]
   }
