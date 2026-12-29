@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-29T01:30:57Z",
+  "updated_utc": "2026-12-29T01:36:10Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -531,13 +531,13 @@
       "id": "6",
       "method": "E2K Knowledge SFT + RL (Stage 1–5 Closed-Book · 40-step RSI Iter 1->2->3)",
       "telecom": {
-        "val": "51.88%",
-        "delta": "+25.6",
+        "val": "43.12%",
+        "delta": "+16.9",
         "cls": "pos"
       },
       "airline": {
-        "val": "37.50%",
-        "delta": "+21.2",
+        "val": "36.25%",
+        "delta": "+20.0",
         "cls": "pos"
       },
       "math60": {
@@ -551,7 +551,7 @@
         "cls": "neu"
       },
       "status": {
-        "label": "Step 9",
+        "label": "Step 19",
         "kind": "run"
       },
       "highlight": true,
@@ -3580,6 +3580,15 @@
           "mean": 44.69,
           "tel_len": 8858.0,
           "air_len": 11472.0
+        },
+        {
+          "step": 19,
+          "local_step": 19,
+          "telecom": 43.12,
+          "airline": 36.25,
+          "mean": 39.69,
+          "tel_len": 9027.0,
+          "air_len": 12010.0
         }
       ],
       "train_pts": [
@@ -3874,6 +3883,15 @@
         "airline": 37.5,
         "mean": 44.69,
         "note": "Iter 1 RL step 9"
+      },
+      {
+        "x": 19,
+        "iter": 1,
+        "phase": "RL",
+        "telecom": 43.12,
+        "airline": 36.25,
+        "mean": 39.69,
+        "note": "Iter 1 RL step 19"
       }
     ]
   }
