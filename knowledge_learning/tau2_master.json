@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-29T18:56:24Z",
+  "updated_utc": "2026-12-29T19:01:41Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -4544,12 +4544,12 @@
     },
     {
       "id": "e2k_rsi_r3",
-      "label": "Row 6 · Pure Self-2B Max-CoT RSI Iter 3 (Revise + RL 80→105 steps)",
+      "label": "Row 6 · Pure Self-2B Max-CoT RSI Iter 3 (Revise + RL 80→107 steps)",
       "short": "RSI_R3",
       "color": "#7c3aed",
       "dashed": false,
       "default_on": true,
-      "steps": 25,
+      "steps": 27,
       "eval_pts": [
         {
           "step": 80,
@@ -4839,17 +4839,37 @@
           "kl": 0.02488,
           "grad_norm": 0.259,
           "pg_loss": 0.0
+        },
+        {
+          "step": 106,
+          "local_step": 26,
+          "reward": 61.11,
+          "resp_len": 6703.0,
+          "mismatch": 5.56,
+          "kl": 0.02512,
+          "grad_norm": 0.27,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 107,
+          "local_step": 27,
+          "reward": 56.94,
+          "resp_len": 7511.0,
+          "mismatch": 12.5,
+          "kl": 0.02372,
+          "grad_norm": 0.288,
+          "pg_loss": 0.0
         }
       ]
     },
     {
       "id": "vanilla_cb_4b_rl",
-      "label": "Scaling · Qwen3.5-4B Vanilla Closed-Book RL (29 steps)",
+      "label": "Scaling · Qwen3.5-4B Vanilla Closed-Book RL (31 steps)",
       "short": "VANILLA_CB_4B_RL",
       "color": "#db2777",
       "dashed": true,
       "default_on": false,
-      "steps": 29,
+      "steps": 31,
       "eval_pts": [
         {
           "step": 0,
@@ -5170,6 +5190,23 @@
           "kl": 0.0488,
           "grad_norm": 0.201,
           "pg_loss": 0.0
+        },
+        {
+          "step": 30,
+          "local_step": 30,
+          "reward": 43.06,
+          "resp_len": 8556.0,
+          "mismatch": 0.0,
+          "kl": 0.05585,
+          "grad_norm": 0.189,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 31,
+          "local_step": 31,
+          "reward": 62.5,
+          "resp_len": 6641.0,
+          "mismatch": 0.0
         }
       ]
     },
