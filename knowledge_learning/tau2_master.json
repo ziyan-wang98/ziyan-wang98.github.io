@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-29T18:31:49Z",
+  "updated_utc": "2026-12-29T18:36:17Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -603,13 +603,13 @@
       "id": "6",
       "method": "E2K Pure Self-2B MAX-CoT SFT + RL (Stage 1–5 Closed-Book · 40-step RSI Iter 1→5)",
       "telecom": {
-        "val": "67.50%",
-        "delta": "+41.2",
+        "val": "59.38%",
+        "delta": "+33.1",
         "cls": "pos"
       },
       "airline": {
-        "val": "46.25%",
-        "delta": "+30.0",
+        "val": "47.50%",
+        "delta": "+31.2",
         "cls": "pos"
       },
       "math60": {
@@ -623,7 +623,7 @@
         "cls": "neu"
       },
       "status": {
-        "label": "Step 89",
+        "label": "Step 99",
         "kind": "run"
       },
       "highlight": true,
@@ -4568,6 +4568,15 @@
           "mean": 56.88,
           "tel_len": 5468.0,
           "air_len": 9043.0
+        },
+        {
+          "step": 99,
+          "local_step": 19,
+          "telecom": 59.38,
+          "airline": 47.5,
+          "mean": 53.44,
+          "tel_len": 5392.0,
+          "air_len": 8311.0
         }
       ],
       "train_pts": [
@@ -4775,12 +4784,12 @@
     },
     {
       "id": "vanilla_cb_4b_rl",
-      "label": "Scaling · Qwen3.5-4B Vanilla Closed-Book RL (24 steps)",
+      "label": "Scaling · Qwen3.5-4B Vanilla Closed-Book RL (25 steps)",
       "short": "VANILLA_CB_4B_RL",
       "color": "#db2777",
       "dashed": true,
       "default_on": false,
-      "steps": 24,
+      "steps": 25,
       "eval_pts": [
         {
           "step": 0,
@@ -5050,6 +5059,16 @@
           "mismatch": 0.0,
           "kl": 0.05877,
           "grad_norm": 0.208,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 25,
+          "local_step": 25,
+          "reward": 48.61,
+          "resp_len": 7002.0,
+          "mismatch": 1.39,
+          "kl": 0.05467,
+          "grad_norm": 0.201,
           "pg_loss": 0.0
         }
       ]
@@ -5563,6 +5582,15 @@
         "airline": 46.25,
         "mean": 56.88,
         "note": "Iter 3 RL step 89"
+      },
+      {
+        "x": 99,
+        "iter": 3,
+        "phase": "RL",
+        "telecom": 59.38,
+        "airline": 47.5,
+        "mean": 53.44,
+        "note": "Iter 3 RL step 99"
       }
     ]
   }
