@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-29T13:36:41Z",
+  "updated_utc": "2026-12-29T13:42:37Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -4561,7 +4561,18 @@
           "air_len": 9728.0
         }
       ],
-      "train_pts": []
+      "train_pts": [
+        {
+          "step": 80,
+          "local_step": 0,
+          "reward": 72.22,
+          "resp_len": 5555.0,
+          "mismatch": 2.78,
+          "kl": 0.0,
+          "grad_norm": 0.261,
+          "pg_loss": 0.0
+        }
+      ]
     },
     {
       "id": "e2k_rsi_r1_4b",
