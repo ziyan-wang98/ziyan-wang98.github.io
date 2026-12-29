@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-29T15:06:19Z",
+  "updated_utc": "2026-12-29T15:11:24Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -4766,7 +4766,10 @@
           "local_step": 19,
           "reward": 50.0,
           "resp_len": 8172.0,
-          "mismatch": 9.72
+          "mismatch": 9.72,
+          "kl": 0.04165,
+          "grad_norm": 0.253,
+          "pg_loss": 0.0
         }
       ]
     },
