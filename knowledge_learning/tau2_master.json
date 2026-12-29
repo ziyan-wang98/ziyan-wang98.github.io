@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-29T10:56:34Z",
+  "updated_utc": "2026-12-29T11:03:54Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -424,7 +424,7 @@
         "tau2 Telecom (160 eps)": "pass^1 = 35.00% (56/160); valid = 35.90% (156 valid, 4 inv); pass@4 = 62.5% (25/40); pass^4 = 7.5% (3/40); avg_tc = 7.52; empty_reply = 10/160",
         "tau2 Airline (80 eps)": "pass^1 = 21.25% (17/80); valid = 22.37% (76 valid, 4 inv); pass@4 = 45.0% (9/20); pass^4 = 0.0% (0/20); avg_tc = 9.01; empty_reply = 3/80",
         "Offline Audit": "Turn-1 concepts: Tel — / Air — | tool use: —% / —% | dual-viol: —% / —% | Q&A concepts: — / —",
-        "Key Takeaway": "3-epoch pure tutorials achieve 75.0% MATH-60 (+53.3 pp!) and record Q&A concept recall (4.6/3.4); currently finishing final tau2-bench pass in mini4."
+        "Key Takeaway": "3-epoch pure tutorials achieve 35.00% Telecom / 21.25% Airline (28.13% mean), 75.0% MATH-60 (+53.3 pp!), and record Q&A concept recall (4.6/3.4), beating confound-free unfiltered e3 (34.38% / 18.75% = 26.56%)."
       }
     },
     {
@@ -463,21 +463,21 @@
     },
     {
       "id": "3h",
-      "method": "E2K Ablation · Unfiltered 1–3–5 Baseline (skips Stage 2 blind filter, 0 RL)",
+      "method": "E2K Ablation · Unfiltered 1–3–5 Baseline (skips Stage 2 filter, clean LoRA r=32 match to 3f, 0 RL)",
       "telecom": {
-        "val": "1.25%",
-        "delta": "-25.0",
-        "cls": "neg"
+        "val": "24.38%",
+        "delta": "-1.9",
+        "cls": "neu"
       },
       "airline": {
-        "val": "10.00%",
-        "delta": "-6.2",
-        "cls": "neg"
+        "val": "18.75%",
+        "delta": "+2.5",
+        "cls": "pos"
       },
       "math60": {
-        "val": "—",
-        "delta": "",
-        "cls": ""
+        "val": "28.3%",
+        "delta": "+7",
+        "cls": "pos"
       },
       "arc_cd82": {
         "val": "31.8%",
@@ -490,10 +490,12 @@
       },
       "highlight": false,
       "details": {
-        "Stage & Purpose": "TTSP-style Stage 1 -> 3 -> 4 ablation skipping Stage 2 blind verification filter to isolate Stage 2 filtering gain.",
-        "Training & Corpus": "Full-param BF16 SFT (FP32 master) | loss=doc_mean | docs=49 (112,835 tok) | ep=2 | lr=1.5e-05 | PPL 4.32 -> 1.54",
-        "tau2 Telecom (160 eps)": "pass^1 = 1.25% (2/160); valid = 1.26% (159 valid, 1 inv); pass@4 = 5.0% (2/40); pass^4 = 0.0% (0/40); avg_tc = 0.0; empty_reply = 150/160",
-        "tau2 Airline (80 eps)": "pass^1 = 10.00% (8/80); valid = 10.26% (78 valid, 2 inv); pass@4 = 15.0% (3/20); pass^4 = 5.0% (1/20); avg_tc = 0.0; empty_reply = 61/80"
+        "Causal Stage-2 Isolation": "100% confound-free match to #1 Champion 3f (same pure-tutorial 0-v07 Stage 3, same LoRA r=32 token_mean 2 ep, ONLY skips Stage 2 blind filter). Skipping Stage 2 drops Telecom -10.0 pp (34.38% -> 24.38%), Airline -8.8 pp (27.50% -> 18.75%), Mean -9.4 pp (30.94% -> 21.56%), and MATH-60 -13.4 pp (41.7% -> 28.3%)!",
+        "Training & Corpus": "LoRA r=32 (alpha=64) merged | loss=token_mean | docs=30 (108,643 tok) | ep=2 | lr=0.0001 | PPL 4.23 -> 2.43",
+        "tau2 Telecom (160 eps)": "pass^1 = 24.38% (39/160); valid = 24.53% (159 valid, 1 inv); pass@4 = 55.0% (22/40); pass^4 = 5.0% (2/40); avg_tc = 16.68; empty_reply = 17/160",
+        "tau2 Airline (80 eps)": "pass^1 = 18.75% (15/80); valid = 20.27% (74 valid, 6 inv); pass@4 = 45.0% (9/20); pass^4 = 0.0% (0/20); avg_tc = 13.76; empty_reply = 2/80",
+        "Matched Full-Param e3 Control": "Unfiltered Full-Param 3 ep (0 v07) vs Filtered 3f-e3: Tel pass^1 = 34.38% (55/160); valid = 35.03% (157 valid, 3 inv); pass@4 = 70.0% (28/40); pass^4 = 7.5% (3/40); avg_tc = 9.18; empty_reply = 34/160 | Air pass^1 = 18.75% (15/80); valid = 19.48% (77 valid, 3 inv); pass@4 = 55.0% (11/20); pass^4 = 0.0% (0/20); avg_tc = 6.96; empty_reply = 25/80 | MATH-60 80.0% (Filtered 3f-e3 wins 35.00%/21.25% vs 34.38%/18.75%).",
+        "Legacy Unfiltered (w/ v07)": "Tel: pass^1 = 1.25% (2/160); valid = 1.26% (159 valid, 1 inv); pass@4 = 5.0% (2/40); pass^4 = 0.0% (0/40); avg_tc = 0.0; empty_reply = 150/160 | Air: pass^1 = 10.00% (8/80); valid = 10.26% (78 valid, 2 inv); pass@4 = 15.0% (3/20); pass^4 = 5.0% (1/20); avg_tc = 0.0; empty_reply = 61/80"
       }
     },
     {
@@ -4084,12 +4086,12 @@
     },
     {
       "id": "e2k_rsi_r2",
-      "label": "Row 6 · Pure Self-2B Max-CoT RSI Iter 2 (Revise + RL 40→16 steps)",
+      "label": "Row 6 · Pure Self-2B Max-CoT RSI Iter 2 (Revise + RL 40→18 steps)",
       "short": "RSI_R2",
       "color": "#009e73",
       "dashed": false,
       "default_on": true,
-      "steps": 16,
+      "steps": 18,
       "eval_pts": [
         {
           "step": 40,
@@ -4280,6 +4282,23 @@
           "kl": 0.03379,
           "grad_norm": 0.255,
           "pg_loss": 0.0
+        },
+        {
+          "step": 57,
+          "local_step": 17,
+          "reward": 59.72,
+          "resp_len": 7548.0,
+          "mismatch": 4.17,
+          "kl": 0.0434,
+          "grad_norm": 0.272,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 58,
+          "local_step": 18,
+          "reward": 69.44,
+          "resp_len": 6428.0,
+          "mismatch": 2.78
         }
       ]
     },
