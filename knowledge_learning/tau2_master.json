@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-29T07:26:04Z",
+  "updated_utc": "2026-12-29T08:04:34Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -601,14 +601,14 @@
       "id": "6",
       "method": "E2K Pure Self-2B MAX-CoT SFT + RL (Stage 1–5 Closed-Book · 40-step RSI Iter 1->2->3)",
       "telecom": {
-        "val": "58.13%",
-        "delta": "+31.9",
+        "val": "30.00%",
+        "delta": "+3.8",
         "cls": "pos"
       },
       "airline": {
-        "val": "47.50%",
-        "delta": "+31.2",
-        "cls": "pos"
+        "val": "7.50%",
+        "delta": "-8.8",
+        "cls": "neu"
       },
       "math60": {
         "val": "35.0%+",
@@ -621,7 +621,7 @@
         "cls": "neu"
       },
       "status": {
-        "label": "Step 39",
+        "label": "Step 40",
         "kind": "run"
       },
       "highlight": true,
@@ -4083,6 +4083,35 @@
       ]
     },
     {
+      "id": "e2k_rsi_r2",
+      "label": "Row 6 · Pure Self-2B Max-CoT RSI Iter 2 (Revise + RL 40→0 steps)",
+      "short": "RSI_R2",
+      "color": "#009e73",
+      "dashed": false,
+      "default_on": true,
+      "steps": 0,
+      "eval_pts": [
+        {
+          "step": 40,
+          "local_step": 0,
+          "telecom": 30.0,
+          "airline": 7.5,
+          "mean": 18.75,
+          "tel_len": 8935.0,
+          "air_len": 11367.0
+        }
+      ],
+      "train_pts": [
+        {
+          "step": 40,
+          "local_step": 0,
+          "reward": 33.33,
+          "resp_len": 8784.0,
+          "mismatch": 2.78
+        }
+      ]
+    },
+    {
       "id": "e2k_rsi_r1_4b",
       "label": "Archive · 4B-no-CoT 3f RSI Iter 1 (28 steps, peak 44.7% @10)",
       "short": "RSI_R1_4B",
@@ -4528,6 +4557,15 @@
         "airline": 47.5,
         "mean": 52.81,
         "note": "Iter 1 RL step 39"
+      },
+      {
+        "x": 40,
+        "iter": 2,
+        "phase": "RL",
+        "telecom": 30.0,
+        "airline": 7.5,
+        "mean": 18.75,
+        "note": "Iter 2 RL step 40"
       }
     ]
   }
