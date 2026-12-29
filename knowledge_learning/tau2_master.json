@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-29T18:41:49Z",
+  "updated_utc": "2026-12-29T18:47:17Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -4544,12 +4544,12 @@
     },
     {
       "id": "e2k_rsi_r3",
-      "label": "Row 6 · Pure Self-2B Max-CoT RSI Iter 3 (Revise + RL 80→101 steps)",
+      "label": "Row 6 · Pure Self-2B Max-CoT RSI Iter 3 (Revise + RL 80→102 steps)",
       "short": "RSI_R3",
       "color": "#7c3aed",
       "dashed": false,
       "default_on": true,
-      "steps": 21,
+      "steps": 22,
       "eval_pts": [
         {
           "step": 80,
@@ -4799,17 +4799,27 @@
           "kl": 0.02321,
           "grad_norm": 0.241,
           "pg_loss": 0.0
+        },
+        {
+          "step": 102,
+          "local_step": 22,
+          "reward": 56.94,
+          "resp_len": 5409.0,
+          "mismatch": 0.0,
+          "kl": 0.02622,
+          "grad_norm": 0.322,
+          "pg_loss": 0.0
         }
       ]
     },
     {
       "id": "vanilla_cb_4b_rl",
-      "label": "Scaling · Qwen3.5-4B Vanilla Closed-Book RL (26 steps)",
+      "label": "Scaling · Qwen3.5-4B Vanilla Closed-Book RL (27 steps)",
       "short": "VANILLA_CB_4B_RL",
       "color": "#db2777",
       "dashed": true,
       "default_on": false,
-      "steps": 26,
+      "steps": 27,
       "eval_pts": [
         {
           "step": 0,
@@ -5099,6 +5109,16 @@
           "mismatch": 0.0,
           "kl": 0.06311,
           "grad_norm": 0.172,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 27,
+          "local_step": 27,
+          "reward": 48.61,
+          "resp_len": 9474.0,
+          "mismatch": 1.39,
+          "kl": 0.05564,
+          "grad_norm": 0.216,
           "pg_loss": 0.0
         }
       ]
