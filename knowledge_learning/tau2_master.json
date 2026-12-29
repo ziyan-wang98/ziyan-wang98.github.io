@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-29T15:11:24Z",
+  "updated_utc": "2026-12-29T15:16:58Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -603,13 +603,13 @@
       "id": "6",
       "method": "E2K Pure Self-2B MAX-CoT SFT + RL (Stage 1–5 Closed-Book · 40-step RSI Iter 1->2->3)",
       "telecom": {
-        "val": "55.00%",
-        "delta": "+28.8",
+        "val": "46.25%",
+        "delta": "+20.0",
         "cls": "pos"
       },
       "airline": {
-        "val": "41.25%",
-        "delta": "+25.0",
+        "val": "42.50%",
+        "delta": "+26.2",
         "cls": "pos"
       },
       "math60": {
@@ -623,7 +623,7 @@
         "cls": "neu"
       },
       "status": {
-        "label": "Step 89",
+        "label": "Step 99",
         "kind": "run"
       },
       "highlight": true,
@@ -4544,12 +4544,12 @@
     },
     {
       "id": "e2k_rsi_r3",
-      "label": "Row 6 · Pure Self-2B Max-CoT RSI Iter 3 (Revise + RL 80→99 steps)",
+      "label": "Row 6 · Pure Self-2B Max-CoT RSI Iter 3 (Revise + RL 80→100 steps)",
       "short": "RSI_R3",
       "color": "#7c3aed",
       "dashed": false,
       "default_on": true,
-      "steps": 19,
+      "steps": 20,
       "eval_pts": [
         {
           "step": 80,
@@ -4568,6 +4568,15 @@
           "mean": 48.12,
           "tel_len": 7959.0,
           "air_len": 10241.0
+        },
+        {
+          "step": 99,
+          "local_step": 19,
+          "telecom": 46.25,
+          "airline": 42.5,
+          "mean": 44.38,
+          "tel_len": 7601.0,
+          "air_len": 10044.0
         }
       ],
       "train_pts": [
@@ -4769,6 +4778,16 @@
           "mismatch": 9.72,
           "kl": 0.04165,
           "grad_norm": 0.253,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 100,
+          "local_step": 20,
+          "reward": 43.06,
+          "resp_len": 7623.0,
+          "mismatch": 9.72,
+          "kl": 0.04636,
+          "grad_norm": 0.271,
           "pg_loss": 0.0
         }
       ]
@@ -5282,6 +5301,15 @@
         "airline": 41.25,
         "mean": 48.12,
         "note": "Iter 3 RL step 89"
+      },
+      {
+        "x": 99,
+        "iter": 3,
+        "phase": "RL",
+        "telecom": 46.25,
+        "airline": 42.5,
+        "mean": 44.38,
+        "note": "Iter 3 RL step 99"
       }
     ]
   }
