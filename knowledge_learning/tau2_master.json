@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-29T01:15:54Z",
+  "updated_utc": "2026-12-29T01:21:04Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -3556,12 +3556,12 @@
     },
     {
       "id": "e2k_rsi_r1",
-      "label": "Row 6 · E2K RSI Iter 1 (Stage 1–4 + RL 0→15 steps)",
+      "label": "Row 6 · E2K RSI Iter 1 (Stage 1–4 + RL 0→17 steps)",
       "short": "RSI_R1",
       "color": "#0072b2",
       "dashed": false,
       "default_on": true,
-      "steps": 15,
+      "steps": 17,
       "eval_pts": [
         {
           "step": 0,
@@ -3741,6 +3741,26 @@
           "mismatch": 1.39,
           "kl": 0.03376,
           "grad_norm": 0.26,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 16,
+          "local_step": 16,
+          "reward": 48.61,
+          "resp_len": 9766.0,
+          "mismatch": 6.94,
+          "kl": 0.0485,
+          "grad_norm": 0.331,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 17,
+          "local_step": 17,
+          "reward": 50.0,
+          "resp_len": 8938.0,
+          "mismatch": 2.78,
+          "kl": 0.04551,
+          "grad_norm": 0.261,
           "pg_loss": 0.0
         }
       ]
