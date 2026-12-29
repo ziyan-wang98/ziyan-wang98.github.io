@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-29T19:56:10Z",
+  "updated_utc": "2026-12-29T20:01:39Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -4984,18 +4984,21 @@
           "local_step": 39,
           "reward": 58.33,
           "resp_len": 7299.0,
-          "mismatch": 4.17
+          "mismatch": 4.17,
+          "kl": 0.02899,
+          "grad_norm": 0.208,
+          "pg_loss": 0.0
         }
       ]
     },
     {
       "id": "vanilla_cb_4b_rl",
-      "label": "Scaling · Qwen3.5-4B Vanilla Closed-Book RL (42 steps)",
+      "label": "Scaling · Qwen3.5-4B Vanilla Closed-Book RL (43 steps)",
       "short": "VANILLA_CB_4B_RL",
       "color": "#db2777",
       "dashed": true,
       "default_on": false,
-      "steps": 42,
+      "steps": 43,
       "eval_pts": [
         {
           "step": 0,
@@ -5451,7 +5454,20 @@
           "local_step": 42,
           "reward": 45.83,
           "resp_len": 6318.0,
-          "mismatch": 0.0
+          "mismatch": 0.0,
+          "kl": 0.07571,
+          "grad_norm": 0.172,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 43,
+          "local_step": 43,
+          "reward": 54.17,
+          "resp_len": 6086.0,
+          "mismatch": 0.0,
+          "kl": 0.08463,
+          "grad_norm": 0.233,
+          "pg_loss": 0.0
         }
       ]
     },
