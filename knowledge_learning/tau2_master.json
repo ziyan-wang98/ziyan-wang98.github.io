@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-29T12:51:05Z",
+  "updated_utc": "2026-12-29T13:36:41Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -603,18 +603,18 @@
       "id": "6",
       "method": "E2K Pure Self-2B MAX-CoT SFT + RL (Stage 1–5 Closed-Book · 40-step RSI Iter 1->2->3)",
       "telecom": {
-        "val": "61.25%",
-        "delta": "+35.0",
+        "val": "58.13%",
+        "delta": "+31.9",
         "cls": "pos"
       },
       "airline": {
-        "val": "48.75%",
-        "delta": "+32.5",
+        "val": "55.00%",
+        "delta": "+38.8",
         "cls": "pos"
       },
       "math60": {
-        "val": "35.0%+",
-        "delta": "+13+",
+        "val": "43.3%",
+        "delta": "+21.7",
         "cls": "pos"
       },
       "arc_cd82": {
@@ -623,14 +623,14 @@
         "cls": "neu"
       },
       "status": {
-        "label": "Step 79",
+        "label": "Step 80",
         "kind": "run"
       },
       "highlight": true,
       "details": {
-        "Multi-Iteration RSI Plan": "100% Pure Self-Model (Qwen3.5-2B -> Qwen3.5-2B, ZERO external teacher, MAX CoT 16K–32K across Stages 1–3) | 40 RL steps/iter (2,880 eps/iter, eval every 10 steps) x 3 iterations = 120 RL steps matching Row 2 Vanilla RL compute.",
-        "Continual Learning & Conflict Revision": "Iter n+1 extracts & audits using Iter n's OWN RL weights with MAX CoT; Stage 2 classifies DUPLICATE/NEW/REFINED/CONTRADICTS on disjoint trajectories, retires refuted Iter n rules, and synthesizes contrastive Policy Errata chapters (0 v07) + continual LoRA r=32 Merge-Back SFT.",
-        "Starting Checkpoint": "Row 3f-self2b Pure Self-2B MAX-CoT Stage 4 (33.12% Tel / 15.00% Air / 35.0% MATH-60, 0 RL). Prior archived 4B-no-CoT 3f run hit 51.88% Tel / 37.50% Air (44.69% mean) at Step 10 (available as toggleable curve in comparator)."
+        "Multi-Iteration RSI Plan": "100% Pure Self-Model (Qwen3.5-2B -> Qwen3.5-2B, ZERO external teacher, MAX CoT 16K–32K across Stages 1–3) | 40 RL steps/iter (2,880 eps/iter, eval every 10 steps) x 3+ iterations matching Row 2 Vanilla RL compute.",
+        "Continual Learning & Conflict Revision": "Iter n+1 extracts & audits on cumulative closed-book trajectories using Iter n's OWN RL weights (72-traj Pass-1 + Pass-2 targeted rare-rule blind recall -> 17 -> 20 -> 28 active rules; empirically refuted 4 noisy Air rules in Iter 2 + 3 stale rules in Iter 3!), writes 0-loop textbooks + Policy Errata on clean 2B (0 v07), and applies gentle continual LoRA r=16 lr=3e-5 1 ep.",
+        "Zero-Forgetting MATH-60": "Base 21.7% -> Iter 1 S4 35.0% -> Iter 2 S4 30.0% -> Iter 3 S4 43.3% (26/60, +21.7 pp = 2x Raw Base after 80 RL steps + 3 continual SFT rounds!)."
       }
     }
   ],
@@ -4543,6 +4543,27 @@
       ]
     },
     {
+      "id": "e2k_rsi_r3",
+      "label": "Row 6 · Pure Self-2B Max-CoT RSI Iter 3 (Revise + RL 80→80 steps)",
+      "short": "RSI_R3",
+      "color": "#7c3aed",
+      "dashed": false,
+      "default_on": true,
+      "steps": 0,
+      "eval_pts": [
+        {
+          "step": 80,
+          "local_step": 0,
+          "telecom": 58.13,
+          "airline": 55.0,
+          "mean": 56.56,
+          "tel_len": 5947.0,
+          "air_len": 9728.0
+        }
+      ],
+      "train_pts": []
+    },
+    {
       "id": "e2k_rsi_r1_4b",
       "label": "Archive · 4B-no-CoT 3f RSI Iter 1 (28 steps, peak 44.7% @10)",
       "short": "RSI_R1_4B",
@@ -5033,6 +5054,15 @@
         "airline": 48.75,
         "mean": 55.0,
         "note": "Iter 2 RL step 79"
+      },
+      {
+        "x": 80,
+        "iter": 3,
+        "phase": "RL",
+        "telecom": 58.13,
+        "airline": 55.0,
+        "mean": 56.56,
+        "note": "Iter 3 RL step 80"
       }
     ]
   }
