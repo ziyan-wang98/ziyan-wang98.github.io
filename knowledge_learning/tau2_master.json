@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-29T18:01:23Z",
+  "updated_utc": "2026-12-29T18:06:23Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -4544,12 +4544,12 @@
     },
     {
       "id": "e2k_rsi_r3",
-      "label": "Row 6 · Pure Self-2B Max-CoT RSI Iter 3 (Revise + RL 80→91 steps)",
+      "label": "Row 6 · Pure Self-2B Max-CoT RSI Iter 3 (Revise + RL 80→92 steps)",
       "short": "RSI_R3",
       "color": "#7c3aed",
       "dashed": false,
       "default_on": true,
-      "steps": 11,
+      "steps": 12,
       "eval_pts": [
         {
           "step": 80,
@@ -4690,6 +4690,16 @@
           "kl": 0.01764,
           "grad_norm": 0.36,
           "pg_loss": 0.0
+        },
+        {
+          "step": 92,
+          "local_step": 12,
+          "reward": 88.89,
+          "resp_len": 5160.0,
+          "mismatch": 1.39,
+          "kl": 0.0207,
+          "grad_norm": 0.165,
+          "pg_loss": 0.0
         }
       ]
     },
@@ -4710,6 +4720,15 @@
           "mean": 33.75,
           "tel_len": 5739.0,
           "air_len": 7840.0
+        },
+        {
+          "step": 19,
+          "local_step": 19,
+          "telecom": 63.12,
+          "airline": 51.25,
+          "mean": 57.19,
+          "tel_len": 8194.0,
+          "air_len": 8375.0
         }
       ],
       "train_pts": [
