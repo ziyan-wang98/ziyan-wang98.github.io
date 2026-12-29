@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-29T21:01:21Z",
+  "updated_utc": "2026-12-29T21:06:46Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -5002,12 +5002,12 @@
     },
     {
       "id": "e2k_rsi_r4",
-      "label": "Row 6 · Pure Self-2B Max-CoT RSI Iter 4 (Revise + RL 120→121 steps)",
+      "label": "Row 6 · Pure Self-2B Max-CoT RSI Iter 4 (Revise + RL 120→123 steps)",
       "short": "RSI_R4",
       "color": "#e69f00",
       "dashed": false,
       "default_on": true,
-      "steps": 1,
+      "steps": 3,
       "eval_pts": [
         {
           "step": 120,
@@ -5039,17 +5039,37 @@
           "kl": 0.00054,
           "grad_norm": 0.2,
           "pg_loss": 0.0
+        },
+        {
+          "step": 122,
+          "local_step": 2,
+          "reward": 75.0,
+          "resp_len": 4555.0,
+          "mismatch": 5.56,
+          "kl": 0.0011,
+          "grad_norm": 0.266,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 123,
+          "local_step": 3,
+          "reward": 63.89,
+          "resp_len": 4662.0,
+          "mismatch": 1.39,
+          "kl": 0.00284,
+          "grad_norm": 0.22,
+          "pg_loss": 0.0
         }
       ]
     },
     {
       "id": "vanilla_cb_4b_rl",
-      "label": "Scaling · Qwen3.5-4B Vanilla Closed-Book RL (58 steps)",
+      "label": "Scaling · Qwen3.5-4B Vanilla Closed-Book RL (59 steps)",
       "short": "VANILLA_CB_4B_RL",
       "color": "#db2777",
       "dashed": true,
       "default_on": false,
-      "steps": 58,
+      "steps": 59,
       "eval_pts": [
         {
           "step": 0,
@@ -5668,6 +5688,16 @@
           "mismatch": 1.39,
           "kl": 0.10361,
           "grad_norm": 0.204,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 59,
+          "local_step": 59,
+          "reward": 65.28,
+          "resp_len": 6136.0,
+          "mismatch": 1.39,
+          "kl": 0.09685,
+          "grad_norm": 0.15,
           "pg_loss": 0.0
         }
       ]
