@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-30T06:11:27Z",
+  "updated_utc": "2026-12-30T06:16:16Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -637,12 +637,12 @@
   "rl_runs": [
     {
       "id": "vanilla_cb_rl",
-      "label": "Row 2 · Vanilla Closed-Book RL (125 steps · 72 eps/step)",
-      "short": "Vanilla CB RL (125s)",
+      "label": "Row 2 · Vanilla Closed-Book RL (126 steps · 72 eps/step)",
+      "short": "Vanilla CB RL (126s)",
       "color": "#d55e00",
       "dashed": false,
       "default_on": true,
-      "steps": 125,
+      "steps": 126,
       "eval_pts": [
         {
           "step": 0,
@@ -1967,6 +1967,16 @@
           "mismatch": 2.78,
           "kl": 0.06552,
           "grad_norm": 0.259,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 126,
+          "local_step": 126,
+          "reward": 52.78,
+          "resp_len": 12530.0,
+          "mismatch": 4.17,
+          "kl": 0.05828,
+          "grad_norm": 0.157,
           "pg_loss": 0.0
         }
       ]
