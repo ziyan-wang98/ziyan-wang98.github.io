@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-30T09:46:10Z",
+  "updated_utc": "2026-12-30T09:56:05Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -42,13 +42,13 @@
       "id": "2",
       "method": "Vanilla RL (Closed-book 159 steps · 72 eps/step · Dr.GRPO)",
       "telecom": {
-        "val": "53.12%",
-        "delta": "+26.9",
+        "val": "60.62%",
+        "delta": "+34.4",
         "cls": "pos"
       },
       "airline": {
-        "val": "31.25%",
-        "delta": "+15.0",
+        "val": "57.50%",
+        "delta": "+41.2",
         "cls": "pos"
       },
       "math60": {
@@ -715,6 +715,15 @@
           "mean": 42.19,
           "tel_len": 10107.0,
           "air_len": 15990.0
+        },
+        {
+          "step": 159,
+          "local_step": 159,
+          "telecom": 60.62,
+          "airline": 57.5,
+          "mean": 59.06,
+          "tel_len": 9757.0,
+          "air_len": 11017.0
         }
       ],
       "train_pts": [
@@ -2313,7 +2322,10 @@
           "local_step": 159,
           "reward": 66.67,
           "resp_len": 5274.0,
-          "mismatch": 0.0
+          "mismatch": 0.0,
+          "kl": 0.09214,
+          "grad_norm": 0.245,
+          "pg_loss": 0.0
         }
       ]
     },
