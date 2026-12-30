@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-30T05:38:05Z",
+  "updated_utc": "2026-12-30T05:46:49Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -1915,8 +1915,8 @@
           "reward": 63.89,
           "resp_len": 7511.0,
           "mismatch": 1.39,
-          "kl": 0.06834,
-          "grad_norm": 0.226,
+          "kl": 0.06848,
+          "grad_norm": 0.208,
           "pg_loss": 0.0
         },
         {
@@ -5918,12 +5918,12 @@
     },
     {
       "id": "e2k_rsi_r6",
-      "label": "Row 6 · Pure Self-2B Max-CoT RSI Iter 6 (Revise + RL 200→208 steps)",
+      "label": "Row 6 · Pure Self-2B Max-CoT RSI Iter 6 (Revise + RL 200→209 steps)",
       "short": "RSI_R6",
       "color": "#0f766e",
       "dashed": false,
       "default_on": true,
-      "steps": 8,
+      "steps": 9,
       "eval_pts": [
         {
           "step": 200,
@@ -5933,6 +5933,15 @@
           "mean": 54.37,
           "tel_len": 5910.0,
           "air_len": 8535.0
+        },
+        {
+          "step": 209,
+          "local_step": 9,
+          "telecom": 60.0,
+          "airline": 27.5,
+          "mean": 43.75,
+          "tel_len": 7207.0,
+          "air_len": 9364.0
         }
       ],
       "train_pts": [
@@ -6024,6 +6033,16 @@
           "mismatch": 100.0,
           "kl": 0.01484,
           "grad_norm": 0.233,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 209,
+          "local_step": 9,
+          "reward": 79.17,
+          "resp_len": 5513.0,
+          "mismatch": 100.0,
+          "kl": 0.01586,
+          "grad_norm": 0.149,
           "pg_loss": 0.0
         }
       ]
