@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-30T15:48:27Z",
+  "updated_utc": "2026-12-30T16:03:42Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -4484,12 +4484,12 @@
     },
     {
       "id": "e2k_rsi_v2",
-      "label": "Row 6b · Clean RSI-v2 + MVIB Token Filter (From Scratch · 0→53 steps)",
-      "short": "RSI-v2 + Token Filter (53s)",
+      "label": "Row 6b · Explicit Stage 1–4 RSI-v2 (From Scratch · Stage-2 MVIB · 0→57 steps)",
+      "short": "Explicit RSI-v2 (57s)",
       "color": "#0072b2",
       "dashed": false,
       "default_on": true,
-      "steps": 53,
+      "steps": 57,
       "eval_pts": [
         {
           "step": 0,
@@ -5094,6 +5094,46 @@
           "mismatch": 0.0,
           "kl": 0.05713,
           "grad_norm": 0.215,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 54,
+          "local_step": 34,
+          "reward": 56.94,
+          "resp_len": 6781.0,
+          "mismatch": 0.0,
+          "kl": 0.05542,
+          "grad_norm": 0.251,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 55,
+          "local_step": 35,
+          "reward": 59.72,
+          "resp_len": 6472.0,
+          "mismatch": 0.0,
+          "kl": 0.06846,
+          "grad_norm": 0.244,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 56,
+          "local_step": 36,
+          "reward": 47.22,
+          "resp_len": 9911.0,
+          "mismatch": 4.17,
+          "kl": 0.05098,
+          "grad_norm": 0.19,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 57,
+          "local_step": 37,
+          "reward": 66.67,
+          "resp_len": 7050.0,
+          "mismatch": 4.17,
+          "kl": 0.06517,
+          "grad_norm": 0.22,
           "pg_loss": 0.0
         }
       ]
