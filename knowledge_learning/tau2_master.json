@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-30T07:21:23Z",
+  "updated_utc": "2026-12-30T07:26:29Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -6063,6 +6063,15 @@
           "mean": 58.13,
           "tel_len": 5647.0,
           "air_len": 9321.0
+        },
+        {
+          "step": 209,
+          "local_step": 9,
+          "telecom": 65.62,
+          "airline": 53.75,
+          "mean": 59.69,
+          "tel_len": 6056.0,
+          "air_len": 9046.0
         }
       ],
       "train_pts": [
