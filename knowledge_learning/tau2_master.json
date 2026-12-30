@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-30T04:10:59Z",
+  "updated_utc": "2026-12-30T04:56:37Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -5915,6 +5915,27 @@
           "pg_loss": 0.0
         }
       ]
+    },
+    {
+      "id": "e2k_rsi_r6",
+      "label": "Row 6 · Pure Self-2B Max-CoT RSI Iter 6 (Revise + RL 200→200 steps)",
+      "short": "RSI_R6",
+      "color": "#0f766e",
+      "dashed": false,
+      "default_on": true,
+      "steps": 0,
+      "eval_pts": [
+        {
+          "step": 200,
+          "local_step": 0,
+          "telecom": 62.5,
+          "airline": 46.25,
+          "mean": 54.37,
+          "tel_len": 5910.0,
+          "air_len": 8535.0
+        }
+      ],
+      "train_pts": []
     },
     {
       "id": "vanilla_cb_4b_rl",
