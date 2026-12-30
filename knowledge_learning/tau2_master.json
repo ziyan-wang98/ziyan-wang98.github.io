@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-30T09:41:08Z",
+  "updated_utc": "2026-12-30T09:46:10Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -40,7 +40,7 @@
     },
     {
       "id": "2",
-      "method": "Vanilla RL (Closed-book 158 steps · 72 eps/step · Dr.GRPO)",
+      "method": "Vanilla RL (Closed-book 159 steps · 72 eps/step · Dr.GRPO)",
       "telecom": {
         "val": "53.12%",
         "delta": "+26.9",
@@ -62,7 +62,7 @@
         "cls": "neu"
       },
       "status": {
-        "label": "158 steps",
+        "label": "159 steps",
         "kind": "run"
       },
       "highlight": false,
@@ -603,13 +603,13 @@
       "id": "6",
       "method": "E2K Pure Self-2B MAX-CoT SFT + RL (Stage 1–5 Closed-Book · 40-step RSI Iter 1→5)",
       "telecom": {
-        "val": "59.38%",
-        "delta": "+33.1",
+        "val": "65.62%",
+        "delta": "+39.4",
         "cls": "pos"
       },
       "airline": {
-        "val": "46.25%",
-        "delta": "+30.0",
+        "val": "52.50%",
+        "delta": "+36.2",
         "cls": "pos"
       },
       "math60": {
@@ -623,7 +623,7 @@
         "cls": "neu"
       },
       "status": {
-        "label": "Step 219",
+        "label": "Step 229",
         "kind": "run"
       },
       "highlight": true,
@@ -637,12 +637,12 @@
   "rl_runs": [
     {
       "id": "vanilla_cb_rl",
-      "label": "Row 2 · Vanilla Closed-Book RL (158 steps · 72 eps/step)",
-      "short": "Vanilla CB RL (158s)",
+      "label": "Row 2 · Vanilla Closed-Book RL (159 steps · 72 eps/step)",
+      "short": "Vanilla CB RL (159s)",
       "color": "#d55e00",
       "dashed": false,
       "default_on": true,
-      "steps": 158,
+      "steps": 159,
       "eval_pts": [
         {
           "step": 0,
@@ -2307,6 +2307,13 @@
           "kl": 0.07691,
           "grad_norm": 0.239,
           "pg_loss": 0.0
+        },
+        {
+          "step": 159,
+          "local_step": 159,
+          "reward": 66.67,
+          "resp_len": 5274.0,
+          "mismatch": 0.0
         }
       ]
     },
@@ -6299,6 +6306,15 @@
           "mean": 52.81,
           "tel_len": 6696.0,
           "air_len": 9632.0
+        },
+        {
+          "step": 229,
+          "local_step": 39,
+          "telecom": 65.62,
+          "airline": 52.5,
+          "mean": 59.06,
+          "tel_len": 5873.0,
+          "air_len": 9714.0
         }
       ],
       "train_pts": [
@@ -8929,6 +8945,15 @@
         "airline": 46.25,
         "mean": 52.81,
         "note": "Iter 6 RL step 219"
+      },
+      {
+        "x": 229,
+        "iter": 6,
+        "phase": "RL",
+        "telecom": 65.62,
+        "airline": 52.5,
+        "mean": 59.06,
+        "note": "Iter 6 RL step 229"
       }
     ]
   }
