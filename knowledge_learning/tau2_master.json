@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-30T03:56:12Z",
+  "updated_utc": "2026-12-30T04:01:53Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -5460,12 +5460,12 @@
     },
     {
       "id": "e2k_rsi_r5",
-      "label": "Row 6 · Pure Self-2B Max-CoT RSI Iter 5 (Revise + RL 160→197 steps)",
+      "label": "Row 6 · Pure Self-2B Max-CoT RSI Iter 5 (Revise + RL 160→199 steps)",
       "short": "RSI_R5",
       "color": "#c43c19",
       "dashed": false,
       "default_on": true,
-      "steps": 37,
+      "steps": 39,
       "eval_pts": [
         {
           "step": 160,
@@ -5884,17 +5884,37 @@
           "kl": 0.02632,
           "grad_norm": 0.291,
           "pg_loss": 0.0
+        },
+        {
+          "step": 198,
+          "local_step": 38,
+          "reward": 72.22,
+          "resp_len": 7155.0,
+          "mismatch": 6.94,
+          "kl": 0.02908,
+          "grad_norm": 0.226,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 199,
+          "local_step": 39,
+          "reward": 80.56,
+          "resp_len": 4312.0,
+          "mismatch": 11.11,
+          "kl": 0.03025,
+          "grad_norm": 0.251,
+          "pg_loss": 0.0
         }
       ]
     },
     {
       "id": "vanilla_cb_4b_rl",
-      "label": "Scaling · Qwen3.5-4B Vanilla Closed-Book RL (143 steps)",
+      "label": "Scaling · Qwen3.5-4B Vanilla Closed-Book RL (144 steps)",
       "short": "VANILLA_CB_4B_RL",
       "color": "#db2777",
       "dashed": true,
       "default_on": false,
-      "steps": 143,
+      "steps": 144,
       "eval_pts": [
         {
           "step": 0,
@@ -7405,7 +7425,20 @@
           "local_step": 143,
           "reward": 62.5,
           "resp_len": 6986.0,
-          "mismatch": 2.78
+          "mismatch": 2.78,
+          "kl": 0.0839,
+          "grad_norm": 0.161,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 144,
+          "local_step": 144,
+          "reward": 62.5,
+          "resp_len": 7130.0,
+          "mismatch": 1.39,
+          "kl": 0.09538,
+          "grad_norm": 0.182,
+          "pg_loss": 0.0
         }
       ]
     },
