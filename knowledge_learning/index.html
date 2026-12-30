@@ -316,7 +316,7 @@ details.legacy summary{cursor:pointer;font-weight:600;font-size:14.5px;color:var
 
 <div class="wb-panel" id="rsi-plot">
   <div class="chart-head">
-    <h3>Multi-Iteration RSI Progression (40 RL Steps / Iter)</h3>
+    <h3>Multi-Iteration RSI Progression (Clean RSI-v2 + MVIB Token Filter)</h3>
     <div class="seg">
       <button class="btn-sm on" data-rsi-dom="telecom" type="button">Telecom</button>
       <button class="btn-sm" data-rsi-dom="airline" type="button">Airline</button>
@@ -324,9 +324,57 @@ details.legacy summary{cursor:pointer;font-weight:600;font-size:14.5px;color:var
       <button class="btn-sm on" id="rsi-toggle-tight" type="button">Tight Y-Axis</button>
     </div>
   </div>
-  <p class="small mut" style="margin:0 0 8px">Shaded bands mark 40-step RSI rounds (matching the empirical step-39 convergence elbow of both Vanilla Closed-Book RL and Open-Book RL). Blue curve plots E2K Iter 0 Base → Iter 1 Stage 1–4 Consolidation jump (0 RL) → multi-iteration continual RL updates.</p>
+  <p class="small mut" style="margin:0 0 8px">Clean From-Scratch <code>RSI-v2</code> (blue: raw Base 2B + empty rulebook <code>{}</code> + Pass-3 Popperian Counterexample Refinement + Topical-Neighbor MVIB Token Filter active from Iter 1, matched RL <code>lr=1e-6, KL=0.005</code>). Compare directly against complete Legacy <code>RSI-v1</code> (No Token Filter, 0→230 steps, teal in the W&amp;B panel above) and compute-matched Vanilla Closed-Book RL (orange).</p>
   <div class="legend" id="rsi-legend" style="margin-bottom:8px"></div>
   <div class="chart-wrap" id="rsi-stair-chart" style="max-width:980px;margin:0 auto"></div>
+</div>
+
+<div class="wb-panel" id="mvib-token-filter">
+  <div class="chart-head">
+    <h3>Token-Level MVIB Mutual-Information Filter (Zero Regex · Forward-Only)</h3>
+    <span class="small mut">Evaluated on 108 B6-v7 candidate rules + live RSI-v2 B1 (80 rules) · Qwen3.5-2B</span>
+  </div>
+  <p class="small mut" style="margin:0 0 10px">Scores every rule token via <code>s_cross = max_k log q(y_t|c_2^(k)) - log q(y_t|c_null)</code> (cross-task generalizable MI) vs <code>s_private = log q(y_t|c_1) - max_k log q(y_t|c_2^(k))</code> (single-task private leak), with <code>mvib = (1+β)s_cross - β s_same</code> (<code>β=0.5</code>). Switching <code>c_2</code> from random task slices to top-3 TF-IDF topical neighbors eliminates rare-topic false flags while sharpening private-leak detection.</p>
+  <div class="tw"><table class="res">
+    <thead><tr>
+      <th>MVIB Token Filter Variant</th>
+      <th>Cross-View Construction (<code>c_2</code>)</th>
+      <th>Rare Valid Topic FP (<code>PROBE-GIFTCERT</code>)</th>
+      <th>Private ID Leak (<code>PROBE-IFOYYZ</code>)</th>
+      <th>Single-Task Budget / Poison Ban (<code>$650</code>, <code>R6-AIR-29</code>)</th>
+      <th>Tel Spearman (<code>mvib</code> vs <code>adj_lift</code>)</th>
+      <th>108-Rule Precision</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td>Random-Slice MVIB (v1)</td>
+        <td>3 random disjoint task slices</td>
+        <td><span class="badge flag">10.99 (False Flag)</span></td>
+        <td>1.04 (#1/#2 token)</td>
+        <td>Missed</td>
+        <td>+0.037</td>
+        <td>Noisy on rare topics</td>
+      </tr>
+      <tr>
+        <td>Topical-Neighbor MVIB (Hard ≥5.5)</td>
+        <td>Top-3 TF-IDF nearest disjoint tasks</td>
+        <td><strong>0.26</strong> (<strong>42× lower</strong>, #1 MVIB +2.37)</td>
+        <td><strong>10.25</strong> (<strong>10× sharper</strong>, #1/108)</td>
+        <td>Missed <code>$650</code> (3.53) / <code>R6-AIR-29</code> (5.11)</td>
+        <td><strong>+0.197</strong> (<strong>5.4×</strong>; B1 live +0.176)</td>
+        <td><span class="badge done">100% (0 FP)</span></td>
+      </tr>
+      <tr class="ours">
+        <td><strong>2-Tier Topical-MVIB (Active in B2+)</strong></td>
+        <td>Top-3 TF-IDF neighbors + <code>hard≥5.5</code> OR (<code>soft≥3.5 &amp; mvib&lt;0.5</code>)</td>
+        <td><strong>0.26 (0 FP)</strong></td>
+        <td><strong>10.25 (Caught)</strong></td>
+        <td><strong>Both Caught</strong> (<code>R1-AIR-17</code> 3.53 / <code>R6-AIR-29</code> 5.11)</td>
+        <td><strong>+0.197</strong> (Air B1 <code>s_private</code> −0.128)</td>
+        <td><span class="badge done">100% (0 FP)</span></td>
+      </tr>
+    </tbody>
+  </table></div>
 </div>
 
 <details class="legacy">
