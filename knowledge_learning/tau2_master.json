@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-30T07:16:53Z",
+  "updated_utc": "2026-12-30T07:21:23Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -637,12 +637,12 @@
   "rl_runs": [
     {
       "id": "vanilla_cb_rl",
-      "label": "Row 2 · Vanilla Closed-Book RL (137 steps · 72 eps/step)",
-      "short": "Vanilla CB RL (137s)",
+      "label": "Row 2 · Vanilla Closed-Book RL (138 steps · 72 eps/step)",
+      "short": "Vanilla CB RL (138s)",
       "color": "#d55e00",
       "dashed": false,
       "default_on": true,
-      "steps": 137,
+      "steps": 138,
       "eval_pts": [
         {
           "step": 0,
@@ -2084,7 +2084,20 @@
           "local_step": 137,
           "reward": 73.61,
           "resp_len": 9779.0,
-          "mismatch": 1.39
+          "mismatch": 1.39,
+          "kl": 0.0609,
+          "grad_norm": 0.228,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 138,
+          "local_step": 138,
+          "reward": 68.06,
+          "resp_len": 8644.0,
+          "mismatch": 4.17,
+          "kl": 0.07237,
+          "grad_norm": 0.144,
+          "pg_loss": 0.0
         }
       ]
     },
@@ -6035,12 +6048,12 @@
     },
     {
       "id": "e2k_rsi_r6",
-      "label": "Row 6 · Pure Self-2B Max-CoT RSI Iter 6 (Revise + RL 200→208 steps)",
+      "label": "Row 6 · Pure Self-2B Max-CoT RSI Iter 6 (Revise + RL 200→209 steps)",
       "short": "RSI_R6",
       "color": "#0f766e",
       "dashed": false,
       "default_on": true,
-      "steps": 8,
+      "steps": 9,
       "eval_pts": [
         {
           "step": 200,
@@ -6141,6 +6154,16 @@
           "mismatch": 4.17,
           "kl": 0.00411,
           "grad_norm": 0.249,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 209,
+          "local_step": 9,
+          "reward": 65.28,
+          "resp_len": 6039.0,
+          "mismatch": 2.78,
+          "kl": 0.00544,
+          "grad_norm": 0.173,
           "pg_loss": 0.0
         }
       ]
