@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-30T13:45:57Z",
+  "updated_utc": "2026-12-30T13:51:09Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -603,13 +603,13 @@
       "id": "6",
       "method": "E2K Pure Self-2B MAX-CoT SFT + RL (Stage 1–5 Closed-Book · 40-step RSI Iter 1→5)",
       "telecom": {
-        "val": "53.12%",
-        "delta": "+26.9",
+        "val": "43.75%",
+        "delta": "+17.5",
         "cls": "pos"
       },
       "airline": {
-        "val": "23.75%",
-        "delta": "+7.5",
+        "val": "31.25%",
+        "delta": "+15.0",
         "cls": "pos"
       },
       "math60": {
@@ -623,7 +623,7 @@
         "cls": "neu"
       },
       "status": {
-        "label": "Step 20",
+        "label": "Step 29",
         "kind": "run"
       },
       "highlight": true,
@@ -2691,7 +2691,10 @@
           "local_step": 195,
           "reward": 52.78,
           "resp_len": 6879.0,
-          "mismatch": 4.17
+          "mismatch": 4.17,
+          "kl": 0.07372,
+          "grad_norm": 0.305,
+          "pg_loss": 0.0
         }
       ]
     },
@@ -4394,6 +4397,15 @@
           "mean": 38.44,
           "tel_len": 11285.0,
           "air_len": 12821.0
+        },
+        {
+          "step": 29,
+          "local_step": 9,
+          "telecom": 43.75,
+          "airline": 31.25,
+          "mean": 37.5,
+          "tel_len": 6372.0,
+          "air_len": 9825.0
         }
       ],
       "train_pts": [
@@ -9420,6 +9432,15 @@
         "airline": 23.75,
         "mean": 38.44,
         "note": "Clean RSI-v2 Iter 1 step 20"
+      },
+      {
+        "x": 29,
+        "iter": 1,
+        "phase": "RL",
+        "telecom": 43.75,
+        "airline": 31.25,
+        "mean": 37.5,
+        "note": "Clean RSI-v2 Iter 1 step 29"
       }
     ]
   }
