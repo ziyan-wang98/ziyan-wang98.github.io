@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-30T14:31:33Z",
+  "updated_utc": "2026-12-30T14:36:17Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -603,13 +603,13 @@
       "id": "6",
       "method": "E2K Pure Self-2B MAX-CoT SFT + RL (Stage 1–5 Closed-Book · 40-step RSI Iter 1→5)",
       "telecom": {
-        "val": "43.75%",
-        "delta": "+17.5",
+        "val": "50.00%",
+        "delta": "+23.8",
         "cls": "pos"
       },
       "airline": {
-        "val": "31.25%",
-        "delta": "+15.0",
+        "val": "32.50%",
+        "delta": "+16.2",
         "cls": "pos"
       },
       "math60": {
@@ -623,7 +623,7 @@
         "cls": "neu"
       },
       "status": {
-        "label": "Step 29",
+        "label": "Step 39",
         "kind": "run"
       },
       "highlight": true,
@@ -4475,6 +4475,15 @@
           "mean": 37.5,
           "tel_len": 6372.0,
           "air_len": 9825.0
+        },
+        {
+          "step": 39,
+          "local_step": 19,
+          "telecom": 50.0,
+          "airline": 32.5,
+          "mean": 41.25,
+          "tel_len": 6922.0,
+          "air_len": 10499.0
         }
       ],
       "train_pts": [
@@ -9436,6 +9445,15 @@
         "airline": 31.25,
         "mean": 37.5,
         "note": "Clean RSI-v2 Iter 1 step 29"
+      },
+      {
+        "x": 39,
+        "iter": 1,
+        "phase": "RL",
+        "telecom": 50.0,
+        "airline": 32.5,
+        "mean": 41.25,
+        "note": "Clean RSI-v2 Iter 1 step 39"
       }
     ]
   }
