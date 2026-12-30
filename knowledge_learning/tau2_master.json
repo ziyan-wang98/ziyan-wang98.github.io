@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-30T10:21:56Z",
+  "updated_utc": "2026-12-30T10:26:55Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -40,7 +40,7 @@
     },
     {
       "id": "2",
-      "method": "Vanilla RL (Closed-book 162 steps · 72 eps/step · Dr.GRPO)",
+      "method": "Vanilla RL (Closed-book 163 steps · 72 eps/step · Dr.GRPO)",
       "telecom": {
         "val": "60.62%",
         "delta": "+34.4",
@@ -62,7 +62,7 @@
         "cls": "neu"
       },
       "status": {
-        "label": "162 steps",
+        "label": "163 steps",
         "kind": "run"
       },
       "highlight": false,
@@ -603,14 +603,14 @@
       "id": "6",
       "method": "E2K Pure Self-2B MAX-CoT SFT + RL (Stage 1–5 Closed-Book · 40-step RSI Iter 1→5)",
       "telecom": {
-        "val": "65.62%",
-        "delta": "+39.4",
+        "val": "28.75%",
+        "delta": "+2.5",
         "cls": "pos"
       },
       "airline": {
-        "val": "52.50%",
-        "delta": "+36.2",
-        "cls": "pos"
+        "val": "16.25%",
+        "delta": "+0.0",
+        "cls": "neu"
       },
       "math60": {
         "val": "45.0%",
@@ -623,7 +623,7 @@
         "cls": "neu"
       },
       "status": {
-        "label": "Step 229",
+        "label": "Step 0",
         "kind": "run"
       },
       "highlight": true,
@@ -637,12 +637,12 @@
   "rl_runs": [
     {
       "id": "vanilla_cb_rl",
-      "label": "Row 2 · Vanilla Closed-Book RL (162 steps · 72 eps/step)",
-      "short": "Vanilla CB RL (162s)",
+      "label": "Row 2 · Vanilla Closed-Book RL (163 steps · 72 eps/step)",
+      "short": "Vanilla CB RL (163s)",
       "color": "#d55e00",
       "dashed": false,
       "default_on": true,
-      "steps": 162,
+      "steps": 163,
       "eval_pts": [
         {
           "step": 0,
@@ -2356,6 +2356,16 @@
           "kl": 0.08031,
           "grad_norm": 0.174,
           "pg_loss": 0.0
+        },
+        {
+          "step": 163,
+          "local_step": 163,
+          "reward": 75.0,
+          "resp_len": 7871.0,
+          "mismatch": 1.39,
+          "kl": 0.08651,
+          "grad_norm": 0.197,
+          "pg_loss": 0.0
         }
       ]
     },
@@ -4013,6 +4023,27 @@
           "pg_loss": 0.0
         }
       ]
+    },
+    {
+      "id": "e2k_rsi_v2",
+      "label": "Row 6 · Clean RSI-v2 From Scratch (Popper + Topical-MVIB · 0→0 steps)",
+      "short": "Clean RSI-v2 (0s)",
+      "color": "#0072b2",
+      "dashed": false,
+      "default_on": true,
+      "steps": 0,
+      "eval_pts": [
+        {
+          "step": 0,
+          "local_step": 0,
+          "telecom": 28.75,
+          "airline": 16.25,
+          "mean": 22.5,
+          "tel_len": 7637.0,
+          "air_len": 11104.0
+        }
+      ],
+      "train_pts": []
     },
     {
       "id": "vanilla_cb_4b_rl",
@@ -8672,40 +8703,22 @@
     "step_per_iter": 40,
     "bands": [
       {
-        "iter": 1,
+        "iter": 0,
         "x0": 0,
-        "x1": 40,
-        "label": "Legacy Iter 1 (0–40)"
+        "x1": 20,
+        "label": "R0 · Base Explore (0–20)"
+      },
+      {
+        "iter": 1,
+        "x0": 20,
+        "x1": 60,
+        "label": "Iter 1 · Popper+MVIB (20–60)"
       },
       {
         "iter": 2,
-        "x0": 40,
-        "x1": 80,
-        "label": "Legacy Iter 2 (40–80)"
-      },
-      {
-        "iter": 3,
-        "x0": 80,
-        "x1": 120,
-        "label": "Legacy Iter 3 (80–120)"
-      },
-      {
-        "iter": 4,
-        "x0": 120,
-        "x1": 160,
-        "label": "Legacy Iter 4 (120–160)"
-      },
-      {
-        "iter": 5,
-        "x0": 160,
-        "x1": 190,
-        "label": "Legacy Iter 5 (160–190)"
-      },
-      {
-        "iter": 6,
-        "x0": 190,
-        "x1": 230,
-        "label": "Legacy Iter 6 (190–230)"
+        "x0": 60,
+        "x1": 100,
+        "label": "Iter 2 · Popper+MVIB (60–100)"
       }
     ],
     "e2k_pts": [
@@ -8716,286 +8729,16 @@
         "telecom": 26.25,
         "airline": 16.25,
         "mean": 21.25,
-        "note": "Iter 0 Raw Base"
+        "note": "Step 0 Raw Base"
       },
       {
         "x": 0,
-        "iter": 1,
-        "phase": "SFT",
-        "telecom": 33.12,
-        "airline": 15.0,
-        "mean": 24.06,
-        "note": "Iter 1 Pure Self-2B Max-CoT Stage 1–4 (0 RL)"
-      },
-      {
-        "x": 0,
-        "iter": 1,
+        "iter": 0,
         "phase": "RL",
-        "telecom": 33.12,
-        "airline": 12.5,
-        "mean": 22.81,
-        "note": "Legacy Iter 1 RL step 0"
-      },
-      {
-        "x": 9,
-        "iter": 1,
-        "phase": "RL",
-        "telecom": 53.12,
-        "airline": 25.0,
-        "mean": 39.06,
-        "note": "Legacy Iter 1 RL step 9"
-      },
-      {
-        "x": 19,
-        "iter": 1,
-        "phase": "RL",
-        "telecom": 50.0,
-        "airline": 48.75,
-        "mean": 49.38,
-        "note": "Legacy Iter 1 RL step 19"
-      },
-      {
-        "x": 29,
-        "iter": 1,
-        "phase": "RL",
-        "telecom": 65.0,
-        "airline": 48.75,
-        "mean": 56.88,
-        "note": "Legacy Iter 1 RL step 29"
-      },
-      {
-        "x": 39,
-        "iter": 1,
-        "phase": "RL",
-        "telecom": 58.13,
-        "airline": 47.5,
-        "mean": 52.81,
-        "note": "Legacy Iter 1 RL step 39"
-      },
-      {
-        "x": 40,
-        "iter": 2,
-        "phase": "RL",
-        "telecom": 54.37,
-        "airline": 56.25,
-        "mean": 55.31,
-        "note": "Legacy Iter 2 RL step 40"
-      },
-      {
-        "x": 49,
-        "iter": 2,
-        "phase": "RL",
-        "telecom": 65.0,
-        "airline": 42.5,
-        "mean": 53.75,
-        "note": "Legacy Iter 2 RL step 49"
-      },
-      {
-        "x": 59,
-        "iter": 2,
-        "phase": "RL",
-        "telecom": 57.5,
-        "airline": 56.25,
-        "mean": 56.88,
-        "note": "Legacy Iter 2 RL step 59"
-      },
-      {
-        "x": 69,
-        "iter": 2,
-        "phase": "RL",
-        "telecom": 62.5,
-        "airline": 55.0,
-        "mean": 58.75,
-        "note": "Legacy Iter 2 RL step 69"
-      },
-      {
-        "x": 79,
-        "iter": 2,
-        "phase": "RL",
-        "telecom": 61.25,
-        "airline": 48.75,
-        "mean": 55.0,
-        "note": "Legacy Iter 2 RL step 79"
-      },
-      {
-        "x": 80,
-        "iter": 3,
-        "phase": "RL",
-        "telecom": 58.75,
-        "airline": 50.0,
-        "mean": 54.37,
-        "note": "Legacy Iter 3 RL step 80"
-      },
-      {
-        "x": 89,
-        "iter": 3,
-        "phase": "RL",
-        "telecom": 67.5,
-        "airline": 46.25,
-        "mean": 56.88,
-        "note": "Legacy Iter 3 RL step 89"
-      },
-      {
-        "x": 99,
-        "iter": 3,
-        "phase": "RL",
-        "telecom": 59.38,
-        "airline": 47.5,
-        "mean": 53.44,
-        "note": "Legacy Iter 3 RL step 99"
-      },
-      {
-        "x": 109,
-        "iter": 3,
-        "phase": "RL",
-        "telecom": 56.88,
-        "airline": 46.25,
-        "mean": 51.56,
-        "note": "Legacy Iter 3 RL step 109"
-      },
-      {
-        "x": 119,
-        "iter": 3,
-        "phase": "RL",
-        "telecom": 65.62,
-        "airline": 46.25,
-        "mean": 55.94,
-        "note": "Legacy Iter 3 RL step 119"
-      },
-      {
-        "x": 120,
-        "iter": 4,
-        "phase": "RL",
-        "telecom": 64.38,
-        "airline": 43.75,
-        "mean": 54.06,
-        "note": "Legacy Iter 4 RL step 120"
-      },
-      {
-        "x": 129,
-        "iter": 4,
-        "phase": "RL",
-        "telecom": 59.38,
-        "airline": 47.5,
-        "mean": 53.44,
-        "note": "Legacy Iter 4 RL step 129"
-      },
-      {
-        "x": 139,
-        "iter": 4,
-        "phase": "RL",
-        "telecom": 60.62,
-        "airline": 58.75,
-        "mean": 59.69,
-        "note": "Legacy Iter 4 RL step 139"
-      },
-      {
-        "x": 149,
-        "iter": 4,
-        "phase": "RL",
-        "telecom": 62.5,
-        "airline": 50.0,
-        "mean": 56.25,
-        "note": "Legacy Iter 4 RL step 149"
-      },
-      {
-        "x": 159,
-        "iter": 4,
-        "phase": "RL",
-        "telecom": 65.0,
-        "airline": 46.25,
-        "mean": 55.62,
-        "note": "Legacy Iter 4 RL step 159"
-      },
-      {
-        "x": 160,
-        "iter": 5,
-        "phase": "RL",
-        "telecom": 66.88,
-        "airline": 48.75,
-        "mean": 57.81,
-        "note": "Legacy Iter 5 RL step 160"
-      },
-      {
-        "x": 169,
-        "iter": 5,
-        "phase": "RL",
-        "telecom": 63.75,
-        "airline": 43.75,
-        "mean": 53.75,
-        "note": "Legacy Iter 5 RL step 169"
-      },
-      {
-        "x": 179,
-        "iter": 5,
-        "phase": "RL",
-        "telecom": 65.62,
-        "airline": 45.0,
-        "mean": 55.31,
-        "note": "Legacy Iter 5 RL step 179"
-      },
-      {
-        "x": 189,
-        "iter": 5,
-        "phase": "RL",
-        "telecom": 63.75,
-        "airline": 50.0,
-        "mean": 56.88,
-        "note": "Legacy Iter 5 RL step 189"
-      },
-      {
-        "x": 199,
-        "iter": 5,
-        "phase": "RL",
-        "telecom": 65.0,
-        "airline": 50.0,
-        "mean": 57.5,
-        "note": "Legacy Iter 5 RL step 199"
-      },
-      {
-        "x": 190,
-        "iter": 6,
-        "phase": "RL",
-        "telecom": 70.0,
-        "airline": 46.25,
-        "mean": 58.13,
-        "note": "Legacy Iter 6 RL step 190"
-      },
-      {
-        "x": 199,
-        "iter": 6,
-        "phase": "RL",
-        "telecom": 65.62,
-        "airline": 53.75,
-        "mean": 59.69,
-        "note": "Legacy Iter 6 RL step 199"
-      },
-      {
-        "x": 209,
-        "iter": 6,
-        "phase": "RL",
-        "telecom": 59.38,
-        "airline": 47.5,
-        "mean": 53.44,
-        "note": "Legacy Iter 6 RL step 209"
-      },
-      {
-        "x": 219,
-        "iter": 6,
-        "phase": "RL",
-        "telecom": 59.38,
-        "airline": 46.25,
-        "mean": 52.81,
-        "note": "Legacy Iter 6 RL step 219"
-      },
-      {
-        "x": 229,
-        "iter": 6,
-        "phase": "RL",
-        "telecom": 65.62,
-        "airline": 52.5,
-        "mean": 59.06,
-        "note": "Legacy Iter 6 RL step 229"
+        "telecom": 28.75,
+        "airline": 16.25,
+        "mean": 22.5,
+        "note": "Clean RSI-v2 Iter 0 step 0"
       }
     ]
   }
