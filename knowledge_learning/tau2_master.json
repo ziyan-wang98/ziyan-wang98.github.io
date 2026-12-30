@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-30T12:47:14Z",
+  "updated_utc": "2026-12-30T12:52:11Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -40,7 +40,7 @@
     },
     {
       "id": "2",
-      "method": "Vanilla RL (Closed-book 185 steps · 72 eps/step · Dr.GRPO)",
+      "method": "Vanilla RL (Closed-book 186 steps · 72 eps/step · Dr.GRPO)",
       "telecom": {
         "val": "59.38%",
         "delta": "+33.1",
@@ -62,7 +62,7 @@
         "cls": "neu"
       },
       "status": {
-        "label": "185 steps",
+        "label": "186 steps",
         "kind": "run"
       },
       "highlight": false,
@@ -637,12 +637,12 @@
   "rl_runs": [
     {
       "id": "vanilla_cb_rl",
-      "label": "Row 2 · Vanilla Closed-Book RL (185 steps · 72 eps/step)",
-      "short": "Vanilla CB RL (185s)",
+      "label": "Row 2 · Vanilla Closed-Book RL (186 steps · 72 eps/step)",
+      "short": "Vanilla CB RL (186s)",
       "color": "#d55e00",
       "dashed": false,
       "default_on": true,
-      "steps": 185,
+      "steps": 186,
       "eval_pts": [
         {
           "step": 0,
@@ -2594,6 +2594,16 @@
           "mismatch": 4.17,
           "kl": 0.07069,
           "grad_norm": 0.239,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 186,
+          "local_step": 186,
+          "reward": 38.89,
+          "resp_len": 10853.0,
+          "mismatch": 5.56,
+          "kl": 0.06393,
+          "grad_norm": 0.196,
           "pg_loss": 0.0
         }
       ]
