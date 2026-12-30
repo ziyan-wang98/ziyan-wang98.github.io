@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-30T15:32:09Z",
+  "updated_utc": "2026-12-30T15:41:22Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -4484,12 +4484,12 @@
     },
     {
       "id": "e2k_rsi_v2",
-      "label": "Row 6b · Clean RSI-v2 + MVIB Token Filter (From Scratch · 0→50 steps)",
-      "short": "RSI-v2 + Token Filter (50s)",
+      "label": "Row 6b · Clean RSI-v2 + MVIB Token Filter (From Scratch · 0→52 steps)",
+      "short": "RSI-v2 + Token Filter (52s)",
       "color": "#0072b2",
       "dashed": false,
       "default_on": true,
-      "steps": 50,
+      "steps": 52,
       "eval_pts": [
         {
           "step": 0,
@@ -5065,6 +5065,23 @@
           "kl": 0.06094,
           "grad_norm": 0.287,
           "pg_loss": 0.0
+        },
+        {
+          "step": 51,
+          "local_step": 31,
+          "reward": 26.39,
+          "resp_len": 7723.0,
+          "mismatch": 4.17,
+          "kl": 0.05088,
+          "grad_norm": 0.204,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 52,
+          "local_step": 32,
+          "reward": 41.67,
+          "resp_len": 8537.0,
+          "mismatch": 2.78
         }
       ]
     },
