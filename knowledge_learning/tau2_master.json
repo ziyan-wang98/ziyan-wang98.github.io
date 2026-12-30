@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-30T01:06:06Z",
+  "updated_utc": "2026-12-30T01:11:47Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -5460,12 +5460,12 @@
     },
     {
       "id": "e2k_rsi_r5",
-      "label": "Row 6 · Pure Self-2B Max-CoT RSI Iter 5 (Revise + RL 160→161 steps)",
+      "label": "Row 6 · Pure Self-2B Max-CoT RSI Iter 5 (Revise + RL 160→162 steps)",
       "short": "RSI_R5",
       "color": "#c43c19",
       "dashed": false,
       "default_on": true,
-      "steps": 1,
+      "steps": 2,
       "eval_pts": [
         {
           "step": 160,
@@ -5493,18 +5493,31 @@
           "local_step": 1,
           "reward": 73.61,
           "resp_len": 4984.0,
-          "mismatch": 1.39
+          "mismatch": 1.39,
+          "kl": 0.00054,
+          "grad_norm": 0.349,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 162,
+          "local_step": 2,
+          "reward": 72.22,
+          "resp_len": 5858.0,
+          "mismatch": 1.39,
+          "kl": 0.00102,
+          "grad_norm": 0.222,
+          "pg_loss": 0.0
         }
       ]
     },
     {
       "id": "vanilla_cb_4b_rl",
-      "label": "Scaling · Qwen3.5-4B Vanilla Closed-Book RL (106 steps)",
+      "label": "Scaling · Qwen3.5-4B Vanilla Closed-Book RL (108 steps)",
       "short": "VANILLA_CB_4B_RL",
       "color": "#db2777",
       "dashed": true,
       "default_on": false,
-      "steps": 106,
+      "steps": 108,
       "eval_pts": [
         {
           "step": 0,
@@ -6630,6 +6643,26 @@
           "mismatch": 1.39,
           "kl": 0.08967,
           "grad_norm": 0.168,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 107,
+          "local_step": 107,
+          "reward": 84.72,
+          "resp_len": 5238.0,
+          "mismatch": 0.0,
+          "kl": 0.09778,
+          "grad_norm": 0.176,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 108,
+          "local_step": 108,
+          "reward": 54.17,
+          "resp_len": 5805.0,
+          "mismatch": 1.39,
+          "kl": 0.08557,
+          "grad_norm": 0.258,
           "pg_loss": 0.0
         }
       ]
