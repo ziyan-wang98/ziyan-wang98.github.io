@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-30T07:41:00Z",
+  "updated_utc": "2026-12-30T07:45:56Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -637,12 +637,12 @@
   "rl_runs": [
     {
       "id": "vanilla_cb_rl",
-      "label": "Row 2 · Vanilla Closed-Book RL (139 steps · 72 eps/step)",
-      "short": "Vanilla CB RL (139s)",
+      "label": "Row 2 · Vanilla Closed-Book RL (140 steps · 72 eps/step)",
+      "short": "Vanilla CB RL (140s)",
       "color": "#d55e00",
       "dashed": false,
       "default_on": true,
-      "steps": 139,
+      "steps": 140,
       "eval_pts": [
         {
           "step": 0,
@@ -2116,6 +2116,16 @@
           "mismatch": 5.56,
           "kl": 0.06495,
           "grad_norm": 0.222,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 140,
+          "local_step": 140,
+          "reward": 27.78,
+          "resp_len": 13413.0,
+          "mismatch": 8.33,
+          "kl": 0.05427,
+          "grad_norm": 0.16,
           "pg_loss": 0.0
         }
       ]
@@ -6067,12 +6077,12 @@
     },
     {
       "id": "e2k_rsi_r6",
-      "label": "Row 6 · Pure Self-2B Max-CoT RSI Iter 6 (Revise + RL 200→211 steps)",
+      "label": "Row 6 · Pure Self-2B Max-CoT RSI Iter 6 (Revise + RL 200→212 steps)",
       "short": "RSI_R6",
       "color": "#0f766e",
       "dashed": false,
       "default_on": true,
-      "steps": 11,
+      "steps": 12,
       "eval_pts": [
         {
           "step": 200,
@@ -6212,6 +6222,16 @@
           "mismatch": 0.0,
           "kl": 0.00642,
           "grad_norm": 0.2,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 212,
+          "local_step": 12,
+          "reward": 43.06,
+          "resp_len": 7222.0,
+          "mismatch": 0.0,
+          "kl": 0.00696,
+          "grad_norm": 0.257,
           "pg_loss": 0.0
         }
       ]
