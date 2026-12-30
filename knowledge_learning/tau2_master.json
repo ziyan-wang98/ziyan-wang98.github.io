@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-30T11:30:50Z",
+  "updated_utc": "2026-12-30T11:37:29Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -4136,12 +4136,12 @@
     },
     {
       "id": "e2k_rsi_v2",
-      "label": "Row 6 · Clean RSI-v2 From Scratch (Popper + Topical-MVIB · 0→11 steps)",
-      "short": "Clean RSI-v2 (11s)",
+      "label": "Row 6 · Clean RSI-v2 From Scratch (Popper + Topical-MVIB · 0→13 steps)",
+      "short": "Clean RSI-v2 (13s)",
       "color": "#0072b2",
       "dashed": false,
       "default_on": true,
-      "steps": 11,
+      "steps": 13,
       "eval_pts": [
         {
           "step": 0,
@@ -4281,6 +4281,26 @@
           "mismatch": 2.78,
           "kl": 0.02752,
           "grad_norm": 0.28,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 12,
+          "local_step": 12,
+          "reward": 31.94,
+          "resp_len": 11928.0,
+          "mismatch": 5.56,
+          "kl": 0.01932,
+          "grad_norm": 0.223,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 13,
+          "local_step": 13,
+          "reward": 65.28,
+          "resp_len": 8878.0,
+          "mismatch": 1.39,
+          "kl": 0.04003,
+          "grad_norm": 0.281,
           "pg_loss": 0.0
         }
       ]
