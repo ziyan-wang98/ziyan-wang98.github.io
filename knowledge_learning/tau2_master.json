@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-30T11:37:29Z",
+  "updated_utc": "2026-12-30T11:40:51Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -40,7 +40,7 @@
     },
     {
       "id": "2",
-      "method": "Vanilla RL (Closed-book 174 steps · 72 eps/step · Dr.GRPO)",
+      "method": "Vanilla RL (Closed-book 175 steps · 72 eps/step · Dr.GRPO)",
       "telecom": {
         "val": "60.62%",
         "delta": "+34.4",
@@ -62,7 +62,7 @@
         "cls": "neu"
       },
       "status": {
-        "label": "174 steps",
+        "label": "175 steps",
         "kind": "run"
       },
       "highlight": false,
@@ -637,12 +637,12 @@
   "rl_runs": [
     {
       "id": "vanilla_cb_rl",
-      "label": "Row 2 · Vanilla Closed-Book RL (174 steps · 72 eps/step)",
-      "short": "Vanilla CB RL (174s)",
+      "label": "Row 2 · Vanilla Closed-Book RL (175 steps · 72 eps/step)",
+      "short": "Vanilla CB RL (175s)",
       "color": "#d55e00",
       "dashed": false,
       "default_on": true,
-      "steps": 174,
+      "steps": 175,
       "eval_pts": [
         {
           "step": 0,
@@ -2476,6 +2476,16 @@
           "kl": 0.07628,
           "grad_norm": 0.177,
           "pg_loss": 0.0
+        },
+        {
+          "step": 175,
+          "local_step": 175,
+          "reward": 55.56,
+          "resp_len": 9260.0,
+          "mismatch": 4.17,
+          "kl": 0.07473,
+          "grad_norm": 0.193,
+          "pg_loss": 0.0
         }
       ]
     },
@@ -4136,12 +4146,12 @@
     },
     {
       "id": "e2k_rsi_v2",
-      "label": "Row 6 · Clean RSI-v2 From Scratch (Popper + Topical-MVIB · 0→13 steps)",
-      "short": "Clean RSI-v2 (13s)",
+      "label": "Row 6 · Clean RSI-v2 From Scratch (Popper + Topical-MVIB · 0→14 steps)",
+      "short": "Clean RSI-v2 (14s)",
       "color": "#0072b2",
       "dashed": false,
       "default_on": true,
-      "steps": 13,
+      "steps": 14,
       "eval_pts": [
         {
           "step": 0,
@@ -4301,6 +4311,16 @@
           "mismatch": 1.39,
           "kl": 0.04003,
           "grad_norm": 0.281,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 14,
+          "local_step": 14,
+          "reward": 40.28,
+          "resp_len": 12345.0,
+          "mismatch": 5.56,
+          "kl": 0.02681,
+          "grad_norm": 0.236,
           "pg_loss": 0.0
         }
       ]
