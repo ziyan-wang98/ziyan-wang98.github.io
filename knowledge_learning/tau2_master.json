@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-30T02:56:05Z",
+  "updated_utc": "2026-12-30T03:01:18Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -5460,12 +5460,12 @@
     },
     {
       "id": "e2k_rsi_r5",
-      "label": "Row 6 · Pure Self-2B Max-CoT RSI Iter 5 (Revise + RL 160→184 steps)",
+      "label": "Row 6 · Pure Self-2B Max-CoT RSI Iter 5 (Revise + RL 160→185 steps)",
       "short": "RSI_R5",
       "color": "#c43c19",
       "dashed": false,
       "default_on": true,
-      "steps": 24,
+      "steps": 25,
       "eval_pts": [
         {
           "step": 160,
@@ -5741,18 +5741,31 @@
           "local_step": 24,
           "reward": 58.33,
           "resp_len": 7369.0,
-          "mismatch": 2.78
+          "mismatch": 2.78,
+          "kl": 0.01939,
+          "grad_norm": 0.282,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 185,
+          "local_step": 25,
+          "reward": 54.17,
+          "resp_len": 8781.0,
+          "mismatch": 5.56,
+          "kl": 0.02077,
+          "grad_norm": 0.24,
+          "pg_loss": 0.0
         }
       ]
     },
     {
       "id": "vanilla_cb_4b_rl",
-      "label": "Scaling · Qwen3.5-4B Vanilla Closed-Book RL (130 steps)",
+      "label": "Scaling · Qwen3.5-4B Vanilla Closed-Book RL (131 steps)",
       "short": "VANILLA_CB_4B_RL",
       "color": "#db2777",
       "dashed": true,
       "default_on": false,
-      "steps": 130,
+      "steps": 131,
       "eval_pts": [
         {
           "step": 0,
@@ -7124,7 +7137,20 @@
           "local_step": 130,
           "reward": 72.22,
           "resp_len": 4490.0,
-          "mismatch": 1.39
+          "mismatch": 1.39,
+          "kl": 0.10703,
+          "grad_norm": 0.189,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 131,
+          "local_step": 131,
+          "reward": 70.83,
+          "resp_len": 4712.0,
+          "mismatch": 0.0,
+          "kl": 0.10305,
+          "grad_norm": 0.23,
+          "pg_loss": 0.0
         }
       ]
     },
