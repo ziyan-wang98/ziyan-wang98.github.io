@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-31T06:03:35Z",
+  "updated_utc": "2026-12-31T07:02:51Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -603,13 +603,13 @@
       "id": "6",
       "method": "E2K Pure Self-2B MAX-CoT SFT + RL (Stage 1–5 Closed-Book · 40-step RSI Iter 1→5)",
       "telecom": {
-        "val": "61.88%",
-        "delta": "+35.6",
+        "val": "65.00%",
+        "delta": "+38.8",
         "cls": "pos"
       },
       "airline": {
-        "val": "60.00%",
-        "delta": "+43.8",
+        "val": "56.25%",
+        "delta": "+40.0",
         "cls": "pos"
       },
       "math60": {
@@ -623,7 +623,7 @@
         "cls": "neu"
       },
       "status": {
-        "label": "Step 119",
+        "label": "Step 120",
         "kind": "run"
       },
       "highlight": true,
@@ -9295,12 +9295,12 @@
     },
     {
       "id": "e2k_4b_rsi",
-      "label": "4B Flagship · Pure Self-4B E2K RSI (Step-40 Fork · Popper + 2-Tier MVIB · 0→119 steps)",
-      "short": "4B E2K RSI (119s)",
+      "label": "4B Flagship · Pure Self-4B E2K RSI (Step-40 Fork · Popper + 2-Tier MVIB · 0→120 steps)",
+      "short": "4B E2K RSI (120s)",
       "color": "#9333ea",
       "dashed": false,
       "default_on": true,
-      "steps": 119,
+      "steps": 120,
       "eval_pts": [
         {
           "step": 0,
@@ -9418,6 +9418,15 @@
           "mean": 60.94,
           "tel_len": 5783.0,
           "air_len": 6846.0
+        },
+        {
+          "step": 120,
+          "local_step": 0,
+          "telecom": 65.0,
+          "airline": 56.25,
+          "mean": 60.62,
+          "tel_len": 5766.0,
+          "air_len": 7633.0
         }
       ],
       "train_pts": [
@@ -10620,6 +10629,13 @@
           "kl": 0.02125,
           "grad_norm": 0.248,
           "pg_loss": 0.0
+        },
+        {
+          "step": 120,
+          "local_step": 0,
+          "reward": 58.33,
+          "resp_len": 6569.0,
+          "mismatch": 1.39
         }
       ]
     },
@@ -12549,6 +12565,12 @@
         "x0": 80,
         "x1": 120,
         "label": "Iter 2 · 4B Popper+2-Tier MVIB (80–120)"
+      },
+      {
+        "iter": 3,
+        "x0": 120,
+        "x1": 160,
+        "label": "Iter 3 · 4B Popper+2-Tier MVIB (120–160)"
       }
     ],
     "e2k_pts": [
@@ -12677,6 +12699,15 @@
         "airline": 60.0,
         "mean": 60.94,
         "note": "Pure Self-4B E2K RSI Iter 2 step 119"
+      },
+      {
+        "x": 120,
+        "iter": 3,
+        "phase": "RL",
+        "telecom": 65.0,
+        "airline": 56.25,
+        "mean": 60.62,
+        "note": "Pure Self-4B E2K RSI Iter 3 step 120"
       }
     ]
   }
