@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-31T18:27:16Z",
+  "updated_utc": "2026-12-31T19:08:17Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -40,7 +40,7 @@
     },
     {
       "id": "2",
-      "method": "Vanilla RL (Closed-book 259 steps · 72 eps/step · Dr.GRPO)",
+      "method": "Vanilla RL (Closed-book 267 steps · 72 eps/step · Dr.GRPO)",
       "telecom": {
         "val": "60.62%",
         "delta": "+34.4",
@@ -62,7 +62,7 @@
         "cls": "neu"
       },
       "status": {
-        "label": "259 steps",
+        "label": "267 steps",
         "kind": "done"
       },
       "highlight": false,
@@ -637,12 +637,12 @@
   "rl_runs": [
     {
       "id": "vanilla_cb_rl",
-      "label": "Row 2 · Vanilla Closed-Book RL (259 steps · 72 eps/step)",
-      "short": "Vanilla CB RL (259s)",
+      "label": "Row 2 · Vanilla Closed-Book RL (267 steps · 72 eps/step)",
+      "short": "Vanilla CB RL (267s)",
       "color": "#d55e00",
       "dashed": false,
       "default_on": true,
-      "steps": 259,
+      "steps": 267,
       "eval_pts": [
         {
           "step": 0,
@@ -3370,6 +3370,86 @@
           "mismatch": 6.94,
           "kl": 0.09796,
           "grad_norm": 0.22,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 260,
+          "local_step": 260,
+          "reward": 51.39,
+          "resp_len": 12295.0,
+          "mismatch": 19.44,
+          "kl": 0.07059,
+          "grad_norm": 0.16,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 261,
+          "local_step": 261,
+          "reward": 34.72,
+          "resp_len": 9883.0,
+          "mismatch": 5.56,
+          "kl": 0.07283,
+          "grad_norm": 0.142,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 262,
+          "local_step": 262,
+          "reward": 77.78,
+          "resp_len": 6224.0,
+          "mismatch": 5.56,
+          "kl": 0.09248,
+          "grad_norm": 0.188,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 263,
+          "local_step": 263,
+          "reward": 59.72,
+          "resp_len": 7710.0,
+          "mismatch": 1.39,
+          "kl": 0.08017,
+          "grad_norm": 0.157,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 264,
+          "local_step": 264,
+          "reward": 66.67,
+          "resp_len": 5422.0,
+          "mismatch": 4.17,
+          "kl": 0.10331,
+          "grad_norm": 0.28,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 265,
+          "local_step": 265,
+          "reward": 69.44,
+          "resp_len": 6856.0,
+          "mismatch": 5.56,
+          "kl": 0.0976,
+          "grad_norm": 0.227,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 266,
+          "local_step": 266,
+          "reward": 45.83,
+          "resp_len": 6887.0,
+          "mismatch": 1.39,
+          "kl": 0.09597,
+          "grad_norm": 0.279,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 267,
+          "local_step": 267,
+          "reward": 54.17,
+          "resp_len": 8543.0,
+          "mismatch": 2.78,
+          "kl": 0.0895,
+          "grad_norm": 0.172,
           "pg_loss": 0.0
         }
       ]
@@ -13162,12 +13242,12 @@
     },
     {
       "id": "openbook_4b_rl",
-      "label": "Upper Bound · Qwen3.5-4B Open-Book Official-Manual RL (111 steps)",
+      "label": "Upper Bound · Qwen3.5-4B Open-Book Official-Manual RL (119 steps)",
       "short": "OPENBOOK_4B_RL",
       "color": "#16a34a",
       "dashed": false,
       "default_on": true,
-      "steps": 111,
+      "steps": 119,
       "eval_pts": [
         {
           "step": 0,
@@ -13222,6 +13302,15 @@
           "mean": 80.62,
           "tel_len": 3255.0,
           "air_len": 6845.0
+        },
+        {
+          "step": 119,
+          "local_step": 119,
+          "telecom": 77.5,
+          "airline": 83.75,
+          "mean": 80.62,
+          "tel_len": 4341.0,
+          "air_len": 7743.0
         }
       ],
       "train_pts": [
@@ -14343,6 +14432,86 @@
           "mismatch": 1.39,
           "kl": 0.10229,
           "grad_norm": 0.198,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 112,
+          "local_step": 112,
+          "reward": 83.33,
+          "resp_len": 4188.0,
+          "mismatch": 0.0,
+          "kl": 0.09071,
+          "grad_norm": 0.179,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 113,
+          "local_step": 113,
+          "reward": 77.78,
+          "resp_len": 4012.0,
+          "mismatch": 1.39,
+          "kl": 0.10784,
+          "grad_norm": 0.177,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 114,
+          "local_step": 114,
+          "reward": 81.94,
+          "resp_len": 5081.0,
+          "mismatch": 0.0,
+          "kl": 0.09727,
+          "grad_norm": 0.189,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 115,
+          "local_step": 115,
+          "reward": 80.56,
+          "resp_len": 4507.0,
+          "mismatch": 1.39,
+          "kl": 0.10113,
+          "grad_norm": 0.207,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 116,
+          "local_step": 116,
+          "reward": 75.0,
+          "resp_len": 4869.0,
+          "mismatch": 0.0,
+          "kl": 0.10003,
+          "grad_norm": 0.19,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 117,
+          "local_step": 117,
+          "reward": 75.0,
+          "resp_len": 4561.0,
+          "mismatch": 1.39,
+          "kl": 0.10591,
+          "grad_norm": 0.182,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 118,
+          "local_step": 118,
+          "reward": 75.0,
+          "resp_len": 4042.0,
+          "mismatch": 0.0,
+          "kl": 0.10584,
+          "grad_norm": 0.181,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 119,
+          "local_step": 119,
+          "reward": 98.61,
+          "resp_len": 3370.0,
+          "mismatch": 1.39,
+          "kl": 0.09701,
+          "grad_norm": 0.048,
           "pg_loss": 0.0
         }
       ]
