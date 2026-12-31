@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-31T10:40:16Z",
+  "updated_utc": "2026-12-31T12:04:26Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -40,7 +40,7 @@
     },
     {
       "id": "2",
-      "method": "Vanilla RL (Closed-book 207 steps · 72 eps/step · Dr.GRPO)",
+      "method": "Vanilla RL (Closed-book 213 steps · 72 eps/step · Dr.GRPO)",
       "telecom": {
         "val": "61.88%",
         "delta": "+35.6",
@@ -62,7 +62,7 @@
         "cls": "neu"
       },
       "status": {
-        "label": "207 steps",
+        "label": "213 steps",
         "kind": "run"
       },
       "highlight": false,
@@ -637,12 +637,12 @@
   "rl_runs": [
     {
       "id": "vanilla_cb_rl",
-      "label": "Row 2 · Vanilla Closed-Book RL (207 steps · 72 eps/step)",
-      "short": "Vanilla CB RL (207s)",
+      "label": "Row 2 · Vanilla Closed-Book RL (213 steps · 72 eps/step)",
+      "short": "Vanilla CB RL (213s)",
       "color": "#d55e00",
       "dashed": false,
       "default_on": true,
-      "steps": 207,
+      "steps": 213,
       "eval_pts": [
         {
           "step": 0,
@@ -2768,61 +2768,121 @@
         {
           "step": 202,
           "local_step": 202,
-          "reward": 75.0,
-          "resp_len": 5786.0,
-          "mismatch": 1.39,
-          "kl": 0.08881,
-          "grad_norm": 0.233,
+          "reward": 73.61,
+          "resp_len": 5662.0,
+          "mismatch": 0.0,
+          "kl": 0.08301,
+          "grad_norm": 0.186,
           "pg_loss": 0.0
         },
         {
           "step": 203,
           "local_step": 203,
-          "reward": 70.83,
-          "resp_len": 6316.0,
+          "reward": 66.67,
+          "resp_len": 6151.0,
           "mismatch": 1.39,
-          "kl": 0.09017,
-          "grad_norm": 0.226,
+          "kl": 0.08463,
+          "grad_norm": 0.222,
           "pg_loss": 0.0
         },
         {
           "step": 204,
           "local_step": 204,
           "reward": 65.28,
-          "resp_len": 5132.0,
-          "mismatch": 1.39,
-          "kl": 0.0875,
-          "grad_norm": 0.353,
+          "resp_len": 4971.0,
+          "mismatch": 2.78,
+          "kl": 0.08899,
+          "grad_norm": 0.303,
           "pg_loss": 0.0
         },
         {
           "step": 205,
           "local_step": 205,
-          "reward": 59.72,
-          "resp_len": 5582.0,
-          "mismatch": 1.39,
-          "kl": 0.08376,
-          "grad_norm": 0.211,
+          "reward": 51.39,
+          "resp_len": 7239.0,
+          "mismatch": 4.17,
+          "kl": 0.07621,
+          "grad_norm": 0.293,
           "pg_loss": 0.0
         },
         {
           "step": 206,
           "local_step": 206,
-          "reward": 51.39,
-          "resp_len": 7567.0,
-          "mismatch": 5.56,
-          "kl": 0.08007,
-          "grad_norm": 0.229,
+          "reward": 52.78,
+          "resp_len": 7743.0,
+          "mismatch": 2.78,
+          "kl": 0.08258,
+          "grad_norm": 0.184,
           "pg_loss": 0.0
         },
         {
           "step": 207,
           "local_step": 207,
-          "reward": 61.11,
-          "resp_len": 5354.0,
-          "mismatch": 2.78,
-          "kl": 0.07716,
+          "reward": 54.17,
+          "resp_len": 9125.0,
+          "mismatch": 0.0,
+          "kl": 0.07196,
+          "grad_norm": 0.231,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 208,
+          "local_step": 208,
+          "reward": 68.06,
+          "resp_len": 7797.0,
+          "mismatch": 1.39,
+          "kl": 0.0703,
+          "grad_norm": 0.226,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 209,
+          "local_step": 209,
+          "reward": 80.56,
+          "resp_len": 6436.0,
+          "mismatch": 4.17,
+          "kl": 0.08383,
           "grad_norm": 0.225,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 210,
+          "local_step": 210,
+          "reward": 41.67,
+          "resp_len": 7713.0,
+          "mismatch": 2.78,
+          "kl": 0.08181,
+          "grad_norm": 0.244,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 211,
+          "local_step": 211,
+          "reward": 73.61,
+          "resp_len": 8857.0,
+          "mismatch": 2.78,
+          "kl": 0.07964,
+          "grad_norm": 0.156,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 212,
+          "local_step": 212,
+          "reward": 58.33,
+          "resp_len": 8359.0,
+          "mismatch": 5.56,
+          "kl": 0.07504,
+          "grad_norm": 0.175,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 213,
+          "local_step": 213,
+          "reward": 61.11,
+          "resp_len": 8404.0,
+          "mismatch": 2.78,
+          "kl": 0.0764,
+          "grad_norm": 0.212,
           "pg_loss": 0.0
         }
       ]
@@ -12615,12 +12675,12 @@
     },
     {
       "id": "openbook_4b_rl",
-      "label": "Upper Bound · Qwen3.5-4B Open-Book Official-Manual RL (0 steps)",
+      "label": "Upper Bound · Qwen3.5-4B Open-Book Official-Manual RL (19 steps)",
       "short": "OPENBOOK_4B_RL",
       "color": "#16a34a",
       "dashed": false,
       "default_on": true,
-      "steps": 0,
+      "steps": 19,
       "eval_pts": [
         {
           "step": 0,
@@ -12630,6 +12690,15 @@
           "mean": 75.0,
           "tel_len": 5037.0,
           "air_len": 8791.0
+        },
+        {
+          "step": 19,
+          "local_step": 19,
+          "telecom": 64.38,
+          "airline": 86.25,
+          "mean": 75.31,
+          "tel_len": 5622.0,
+          "air_len": 8133.0
         }
       ],
       "train_pts": [
@@ -12638,7 +12707,200 @@
           "local_step": 0,
           "reward": 72.22,
           "resp_len": 6285.0,
-          "mismatch": 1.39
+          "mismatch": 1.39,
+          "kl": 0.0,
+          "grad_norm": 0.265,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 1,
+          "local_step": 1,
+          "reward": 70.83,
+          "resp_len": 6250.0,
+          "mismatch": 0.0,
+          "kl": 0.00085,
+          "grad_norm": 0.215,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 2,
+          "local_step": 2,
+          "reward": 69.44,
+          "resp_len": 4445.0,
+          "mismatch": 1.39,
+          "kl": 0.0035,
+          "grad_norm": 0.349,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 3,
+          "local_step": 3,
+          "reward": 80.56,
+          "resp_len": 4151.0,
+          "mismatch": 1.39,
+          "kl": 0.00803,
+          "grad_norm": 0.224,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 4,
+          "local_step": 4,
+          "reward": 86.11,
+          "resp_len": 5227.0,
+          "mismatch": 0.0,
+          "kl": 0.01193,
+          "grad_norm": 0.231,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 5,
+          "local_step": 5,
+          "reward": 62.5,
+          "resp_len": 4977.0,
+          "mismatch": 0.0,
+          "kl": 0.01384,
+          "grad_norm": 0.347,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 6,
+          "local_step": 6,
+          "reward": 63.89,
+          "resp_len": 6650.0,
+          "mismatch": 6.94,
+          "kl": 0.01433,
+          "grad_norm": 0.278,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 7,
+          "local_step": 7,
+          "reward": 81.94,
+          "resp_len": 4012.0,
+          "mismatch": 0.0,
+          "kl": 0.03088,
+          "grad_norm": 0.287,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 8,
+          "local_step": 8,
+          "reward": 69.44,
+          "resp_len": 6452.0,
+          "mismatch": 0.0,
+          "kl": 0.0263,
+          "grad_norm": 0.257,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 9,
+          "local_step": 9,
+          "reward": 66.67,
+          "resp_len": 4950.0,
+          "mismatch": 0.0,
+          "kl": 0.03907,
+          "grad_norm": 0.197,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 10,
+          "local_step": 10,
+          "reward": 62.5,
+          "resp_len": 5812.0,
+          "mismatch": 0.0,
+          "kl": 0.0363,
+          "grad_norm": 0.231,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 11,
+          "local_step": 11,
+          "reward": 87.5,
+          "resp_len": 4168.0,
+          "mismatch": 0.0,
+          "kl": 0.03952,
+          "grad_norm": 0.15,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 12,
+          "local_step": 12,
+          "reward": 68.06,
+          "resp_len": 6402.0,
+          "mismatch": 0.0,
+          "kl": 0.03936,
+          "grad_norm": 0.239,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 13,
+          "local_step": 13,
+          "reward": 90.28,
+          "resp_len": 5054.0,
+          "mismatch": 0.0,
+          "kl": 0.05128,
+          "grad_norm": 0.15,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 14,
+          "local_step": 14,
+          "reward": 73.61,
+          "resp_len": 5546.0,
+          "mismatch": 0.0,
+          "kl": 0.05353,
+          "grad_norm": 0.217,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 15,
+          "local_step": 15,
+          "reward": 77.78,
+          "resp_len": 8124.0,
+          "mismatch": 0.0,
+          "kl": 0.03611,
+          "grad_norm": 0.202,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 16,
+          "local_step": 16,
+          "reward": 76.39,
+          "resp_len": 4645.0,
+          "mismatch": 1.39,
+          "kl": 0.06354,
+          "grad_norm": 0.196,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 17,
+          "local_step": 17,
+          "reward": 69.44,
+          "resp_len": 7532.0,
+          "mismatch": 0.0,
+          "kl": 0.03925,
+          "grad_norm": 0.216,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 18,
+          "local_step": 18,
+          "reward": 76.39,
+          "resp_len": 8115.0,
+          "mismatch": 1.39,
+          "kl": 0.05183,
+          "grad_norm": 0.149,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 19,
+          "local_step": 19,
+          "reward": 73.61,
+          "resp_len": 6050.0,
+          "mismatch": 1.39,
+          "kl": 0.06251,
+          "grad_norm": 0.27,
+          "pg_loss": 0.0
         }
       ]
     },
