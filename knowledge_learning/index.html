@@ -871,12 +871,12 @@ details.legacy summary{cursor:pointer;font-weight:600;font-size:14.5px;color:var
     renderWbChart("wb-air-chart", vis.map(r => ({
       short: r.short, color: r.color, dashed: r.dashed,
       pts: (r.eval_pts || []).map(p => ({x: p.step, y: p.airline, meta: `step ${p.step}`}))
-    })), {yPct100: true, yZero: true, yMaxHint: 80, refs: refAir, title: "Held-out Airline Pass^1"});
+    })), {yPct100: true, yZero: true, yMaxHint: 100, refs: refAir, title: "Held-out Airline Pass^1"});
 
     renderWbChart("wb-rew-chart", vis.map(r => ({
       short: r.short, color: r.color, dashed: r.dashed,
       pts: emaSmooth((r.train_pts || []).filter(p => p.reward !== undefined).map(p => ({x: p.step, y: p.reward, meta: `step ${p.step}`})), masterState.wbSmooth)
-    })), {yPct100: true, yZero: true, yMaxHint: 85, title: "Per-step Train Reward"});
+    })), {yPct100: true, yZero: true, yMaxHint: 100, title: "Per-step Train Reward"});
 
     const df = masterState.wbDiag;
     renderWbChart("wb-diag-chart", vis.map(r => ({
@@ -933,7 +933,7 @@ details.legacy summary{cursor:pointer;font-weight:600;font-size:14.5px;color:var
         iterBands.push({iter: i, x0: i * 40, x1: (i + 1) * 40, label: i === 0 ? "R0 (0–40)" : `Iter ${i} (${i*40}–${(i+1)*40})`});
       }
       renderWbChart("rsi-stair-chart", visRsi, {
-        w: 840, h: 385, yPct100: true, yZero: !masterState.rsiTightY, yMaxHint: masterState.rsiTightY ? null : 85, xMaxHint: Math.max(120, nIter * 40),
+        w: 840, h: 385, yPct100: true, yZero: !masterState.rsiTightY, yMaxHint: masterState.rsiTightY ? null : 95, xMaxHint: Math.max(120, nIter * 40),
         bands: iterBands, xLabel: "Cumulative Closed-Book RL Steps (40 steps / RSI Iteration · 72 eps/step)"
       });
     }
