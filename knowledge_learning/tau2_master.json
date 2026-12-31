@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-31T21:41:45Z",
+  "updated_utc": "2026-12-31T21:54:08Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -40,7 +40,7 @@
     },
     {
       "id": "2",
-      "method": "Vanilla RL (Closed-book 299 steps · 72 eps/step · Dr.GRPO)",
+      "method": "Vanilla RL (Closed-book 302 steps · 72 eps/step · Dr.GRPO)",
       "telecom": {
         "val": "64.38%",
         "delta": "+38.1",
@@ -62,7 +62,7 @@
         "cls": "neu"
       },
       "status": {
-        "label": "299 steps",
+        "label": "302 steps",
         "kind": "done"
       },
       "highlight": false,
@@ -603,13 +603,13 @@
       "id": "6",
       "method": "E2K Pure Self-2B MAX-CoT SFT + RL (Stage 1–5 Closed-Book · 40-step RSI Iter 1→5)",
       "telecom": {
-        "val": "61.88%",
-        "delta": "+35.6",
+        "val": "57.50%",
+        "delta": "+31.2",
         "cls": "pos"
       },
       "airline": {
-        "val": "58.75%",
-        "delta": "+42.5",
+        "val": "63.75%",
+        "delta": "+47.5",
         "cls": "pos"
       },
       "math60": {
@@ -623,7 +623,7 @@
         "cls": "neu"
       },
       "status": {
-        "label": "Step 169",
+        "label": "Step 179",
         "kind": "run"
       },
       "highlight": true,
@@ -637,12 +637,12 @@
   "rl_runs": [
     {
       "id": "vanilla_cb_rl",
-      "label": "Row 2 · Vanilla Closed-Book RL (299 steps · 72 eps/step)",
-      "short": "Vanilla CB RL (299s)",
+      "label": "Row 2 · Vanilla Closed-Book RL (302 steps · 72 eps/step)",
+      "short": "Vanilla CB RL (302s)",
       "color": "#d55e00",
       "dashed": false,
       "default_on": true,
-      "steps": 299,
+      "steps": 302,
       "eval_pts": [
         {
           "step": 0,
@@ -3788,6 +3788,36 @@
           "mismatch": 5.56,
           "kl": 0.10462,
           "grad_norm": 0.208,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 300,
+          "local_step": 300,
+          "reward": 81.94,
+          "resp_len": 7506.0,
+          "mismatch": 6.94,
+          "kl": 0.1123,
+          "grad_norm": 0.187,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 301,
+          "local_step": 301,
+          "reward": 66.67,
+          "resp_len": 8515.0,
+          "mismatch": 6.94,
+          "kl": 0.10617,
+          "grad_norm": 0.242,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 302,
+          "local_step": 302,
+          "reward": 54.17,
+          "resp_len": 9550.0,
+          "mismatch": 4.17,
+          "kl": 0.10279,
+          "grad_norm": 0.204,
           "pg_loss": 0.0
         }
       ]
@@ -10260,12 +10290,12 @@
     },
     {
       "id": "e2k_4b_rsi",
-      "label": "4B Flagship · Pure Self-4B E2K RSI (Step-40 Fork · Popper + 2-Tier MVIB · 0→178 steps)",
-      "short": "4B E2K RSI (178s)",
+      "label": "4B Flagship · Pure Self-4B E2K RSI (Step-40 Fork · Popper + 2-Tier MVIB · 0→179 steps)",
+      "short": "4B E2K RSI (179s)",
       "color": "#9333ea",
       "dashed": false,
       "default_on": true,
-      "steps": 178,
+      "steps": 179,
       "eval_pts": [
         {
           "step": 0,
@@ -10446,6 +10476,15 @@
           "mean": 60.31,
           "tel_len": 6138.0,
           "air_len": 7225.0
+        },
+        {
+          "step": 179,
+          "local_step": 19,
+          "telecom": 57.5,
+          "airline": 63.75,
+          "mean": 60.62,
+          "tel_len": 9723.0,
+          "air_len": 7526.0
         }
       ],
       "train_pts": [
@@ -12237,6 +12276,16 @@
           "mismatch": 5.56,
           "kl": 0.03119,
           "grad_norm": 0.11,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 179,
+          "local_step": 19,
+          "reward": 56.94,
+          "resp_len": 7474.0,
+          "mismatch": 9.72,
+          "kl": 0.03773,
+          "grad_norm": 0.255,
           "pg_loss": 0.0
         }
       ]
