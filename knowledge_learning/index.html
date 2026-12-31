@@ -316,15 +316,15 @@ details.legacy summary{cursor:pointer;font-weight:600;font-size:14.5px;color:var
 
 <div class="wb-panel" id="rsi-plot">
   <div class="chart-head">
-    <h3>Multi-Iteration RSI Progression (Explicit Stage 1–4 RSI-v2 · Iterative)</h3>
+    <h3>Multi-Iteration RSI Progression (2B vs 4B · Explicit Stage 1–4 + MVIB Token Filter)</h3>
     <div class="seg">
-      <button class="btn-sm on" data-rsi-dom="telecom" type="button">Telecom</button>
+      <button class="btn-sm" data-rsi-dom="telecom" type="button">Telecom</button>
       <button class="btn-sm" data-rsi-dom="airline" type="button">Airline</button>
-      <button class="btn-sm" data-rsi-dom="mean" type="button">Mean (Tel+Air)</button>
+      <button class="btn-sm on" data-rsi-dom="mean" type="button">Mean (Tel+Air)</button>
       <button class="btn-sm on" id="rsi-toggle-tight" type="button">Tight Y-Axis</button>
     </div>
   </div>
-  <p class="small mut" style="margin:0 0 8px">Clean From-Scratch <code>RSI-v2</code> (blue: raw Base 2B + empty rulebook <code>{}</code> + Pass-3 Popperian Counterexample Refinement + Topical-Neighbor MVIB Token Filter active from Iter 1, matched RL <code>lr=1e-6, KL=0.005</code>). Compare directly against complete Legacy <code>RSI-v1</code> (No Token Filter, 0→230 steps, teal in the W&amp;B panel above) and compute-matched Vanilla Closed-Book RL (orange).</p>
+  <p class="small mut" style="margin:0 0 8px">Side-by-side comparison of <strong>4B Pure Self-E2K RSI + 2-Tier MVIB Filter</strong> (purple) vs <strong>4B Vanilla Closed-Book RL</strong> (pink dashed), alongside <strong>2B Best RSI</strong> (Legacy <code>RSI-v1</code> no-filter, emerald), <strong>2B Explicit RSI-v3 + 2-Tier MVIB Filter</strong> (blue), and <strong>2B Vanilla Closed-Book RL</strong> (orange dashed). Click any legend item below to toggle individual curves.</p>
   <div class="legend" id="rsi-legend" style="margin-bottom:8px"></div>
   <div class="chart-wrap" id="rsi-stair-chart" style="max-width:980px;margin:0 auto"></div>
 </div>
@@ -332,7 +332,7 @@ details.legacy summary{cursor:pointer;font-weight:600;font-size:14.5px;color:var
 <div class="wb-panel" id="mvib-token-filter">
   <div class="chart-head">
     <h3>Token-Level MVIB Mutual-Information Filter (Zero Regex · Forward-Only)</h3>
-    <span class="small mut">Evaluated on 108 B6-v7 candidate rules + live RSI-v2 B1 (80 rules) · Qwen3.5-2B</span>
+    <span class="small mut">Evaluated on 2B (108 B6-v7 + 80 RSI-v2/v3 rules) &amp; 4B (80 B1 rules) · Zero External Teacher</span>
   </div>
   <p class="small mut" style="margin:0 0 10px">Scores every rule token via <code>s_cross = max_k log q(y_t|c_2^(k)) - log q(y_t|c_null)</code> (cross-task generalizable MI) vs <code>s_private = log q(y_t|c_1) - max_k log q(y_t|c_2^(k))</code> (single-task private leak), with <code>mvib = (1+β)s_cross - β s_same</code> (<code>β=0.5</code>). Switching <code>c_2</code> from random task slices to top-3 TF-IDF topical neighbors eliminates rare-topic false flags while sharpening private-leak detection.</p>
   <div class="tw"><table class="res">
@@ -364,13 +364,22 @@ details.legacy summary{cursor:pointer;font-weight:600;font-size:14.5px;color:var
         <td><strong>+0.197</strong> (<strong>5.4×</strong>; B1 live +0.176)</td>
         <td><span class="badge done">100% (0 FP)</span></td>
       </tr>
-      <tr class="ours">
-        <td><strong>2-Tier Topical-MVIB (Active in B2+)</strong></td>
+      <tr>
+        <td><strong>2-Tier Topical-MVIB (2B Live B1_v3)</strong></td>
         <td>Top-3 TF-IDF neighbors + <code>hard≥5.5</code> OR (<code>soft≥3.5 &amp; mvib&lt;0.5</code>)</td>
         <td><strong>0.26 (0 FP)</strong></td>
         <td><strong>10.25 (Caught)</strong></td>
-        <td><strong>Both Caught</strong> (<code>R1-AIR-17</code> 3.53 / <code>R6-AIR-29</code> 5.11)</td>
+        <td><strong>Both Caught</strong> (<code>$650</code> 3.53 / <code>R6-AIR-29</code> 5.11; live-rewrote 1/12)</td>
         <td><strong>+0.197</strong> (Air B1 <code>s_private</code> −0.128)</td>
+        <td><span class="badge done">100% (0 FP)</span></td>
+      </tr>
+      <tr class="ours">
+        <td><strong>2-Tier Topical-MVIB (Qwen3.5-4B Live B1)</strong></td>
+        <td>Same zero-regex 2-Tier MVIB on pure self-4B (80 candidates)</td>
+        <td><strong>0 FP</strong></td>
+        <td><strong>0/7 Active Leaked</strong></td>
+        <td><strong>Clean Air Rules</strong> (<code>adj_lift</code> up to +0.85, 0/5 Popper falsified)</td>
+        <td><strong>Air +0.349</strong> (<code>s_cross</code> +0.345 / <code>s_private</code> <strong>−0.407</strong>, 2.5× 2B!)</td>
         <td><span class="badge done">100% (0 FP)</span></td>
       </tr>
     </tbody>
@@ -696,7 +705,7 @@ details.legacy summary{cursor:pointer;font-weight:600;font-size:14.5px;color:var
   }
 
   // ---- Interactive Click-to-Expand Result Table + RL Curves + Multi-Iteration RSI Progression ----
-  const masterState = { data: null, openIds: new Set(), wbHidden: new Set(), wbSmooth: 0.6, wbRefs: true, wbDiag: "resp_len", rsiDom: "telecom", rsiTightY: true };
+  const masterState = { data: null, openIds: new Set(), wbHidden: new Set(), rsiHidden: new Set(["e2k_rsi_v3", "openbook_rl"]), wbSmooth: 0.6, wbRefs: true, wbDiag: "resp_len", rsiDom: "mean", rsiTightY: true };
 
   function emaSmooth(pts, alpha){
     if(!alpha || alpha <= 0 || pts.length <= 2) return pts;
@@ -875,30 +884,56 @@ details.legacy summary{cursor:pointer;font-weight:600;font-size:14.5px;color:var
       pts: emaSmooth((r.train_pts || []).filter(p => p[df] !== undefined).map(p => ({x: p.step, y: p[df], meta: `step ${p.step}`})), masterState.wbSmooth)
     })), {yPct100: df === "mismatch", yZero: true, title: "RL Diagnostics"});
 
-    // Multi-Iteration RSI Progression Plot (tall readable aspect ratio + tight Y axis + inline legend)
+    // Multi-Iteration RSI Progression Plot (2B Best RSI + 2B MVIB + 4B RSI+MVIB + Vanilla Controls, interactive toggles)
     const rsi = d.rsi_staircase;
-    if(rsi){
+    if(rsi && d.rl_runs){
       const dom = masterState.rsiDom;
-      const maxBandX = Math.max(120, ...(rsi.bands || []).map(b => b.x1 || 120));
-      const rsiSeries = [];
-      const ob = d.rl_runs.find(r => r.id === "openbook_rl");
-      const cb = d.rl_runs.find(r => r.id === "vanilla_cb_rl");
-      if(ob) rsiSeries.push({short: "Row 5 · Env Knowledge Open-Book RL (Upper Bound)", color: "#71717a", dashed: true, width: 1.9, pts: ob.eval_pts.filter(p => p.step <= maxBandX + 5).map(p => ({x: p.step, y: p[dom], meta: `step ${p.step}`}))});
-      if(cb) rsiSeries.push({short: "Row 2 · Vanilla Closed-Book RL", color: "#d55e00", dashed: false, width: 2.3, pts: cb.eval_pts.filter(p => p.step <= maxBandX + 5).map(p => ({x: p.step, y: p[dom], meta: `step ${p.step}`}))});
-      rsiSeries.push({short: "Row 6 · E2K Multi-Iteration RSI", color: "#0072b2", dashed: false, width: 3.1, dotR: 4.8, pts: (rsi.e2k_pts || []).map(p => ({x: p.x, y: p[dom], meta: p.note}))});
+      const byId = {};
+      for(const r of d.rl_runs) byId[r.id] = r;
+      const specs = [
+        {id: "e2k_4b_rsi", short: "4B · Pure Self-4B E2K RSI + 2-Tier MVIB Filter", color: "#9333ea", dashed: false, width: 3.2, dotR: 4.8},
+        {id: "vanilla_cb_4b_rl", short: "4B · Vanilla Closed-Book RL (No Stage 1–4)", color: "#db2777", dashed: true, width: 2.3, dotR: 3.5},
+        {id: "e2k_rsi_v1_full", short: "2B · Best RSI (Legacy RSI-v1, No Token Filter)", color: "#009e73", dashed: false, width: 2.6, dotR: 3.8},
+        {id: "e2k_rsi_v3_kl2e2", short: "2B · Explicit RSI-v3 + 2-Tier MVIB (KL=0.02)", color: "#0072b2", dashed: false, width: 2.5, dotR: 4.0},
+        {id: "e2k_rsi_v3", short: "2B · Explicit RSI-v3 + 2-Tier MVIB (KL=0.005)", color: "#6366f1", dashed: true, width: 2.0, dotR: 3.2},
+        {id: "vanilla_cb_rl", short: "2B · Vanilla Closed-Book RL (No Stage 1–4)", color: "#d55e00", dashed: true, width: 2.1, dotR: 3.2},
+        {id: "openbook_rl", short: "2B · Env Knowledge Open-Book RL (Upper Bound)", color: "#71717a", dashed: true, width: 1.8, dotR: 2.8},
+      ];
+      const allRsiSeries = [];
+      for(const sp of specs){
+        const run = byId[sp.id];
+        if(!run || !(run.eval_pts && run.eval_pts.length)) continue;
+        allRsiSeries.push({
+          id: sp.id, short: sp.short, color: sp.color, dashed: sp.dashed, width: sp.width, dotR: sp.dotR,
+          pts: run.eval_pts.map(p => ({x: p.step, y: p[dom], meta: `step ${p.step}`}))
+        });
+      }
       const rleg = document.getElementById("rsi-legend");
       if(rleg){
         rleg.innerHTML = "";
-        for(const s of rsiSeries){
-          const item = el("span", {class: "leg-item", style: "cursor:default"});
+        for(const s of allRsiSeries){
+          const off = masterState.rsiHidden.has(s.id);
+          const item = el("span", {class: "leg-item" + (off ? " off" : ""), title: "Click to toggle curve"});
           item.appendChild(el("span", {class: "leg-sw" + (s.dashed ? " dash" : ""), style: `background:${s.color};color:${s.color}`}));
           item.appendChild(document.createTextNode(s.short));
+          item.addEventListener("click", () => {
+            if(masterState.rsiHidden.has(s.id)) masterState.rsiHidden.delete(s.id);
+            else masterState.rsiHidden.add(s.id);
+            renderWbAndRsi();
+          });
           rleg.appendChild(item);
         }
       }
-      renderWbChart("rsi-stair-chart", rsiSeries, {
-        w: 840, h: 365, yPct100: true, yZero: !masterState.rsiTightY, yMaxHint: masterState.rsiTightY ? null : 85, xMaxHint: maxBandX,
-        bands: rsi.bands, xLabel: "Cumulative Closed-Book RL Steps (40 steps / RSI Iteration · 72 eps/step)"
+      const visRsi = allRsiSeries.filter(s => !masterState.rsiHidden.has(s.id));
+      const maxVisX = Math.max(80, ...visRsi.flatMap(s => s.pts.map(p => p.x)));
+      const iterBands = [];
+      const nIter = Math.ceil((maxVisX + 1) / 40);
+      for(let i = 0; i < nIter; i++){
+        iterBands.push({iter: i, x0: i * 40, x1: (i + 1) * 40, label: i === 0 ? "R0 (0–40)" : `Iter ${i} (${i*40}–${(i+1)*40})`});
+      }
+      renderWbChart("rsi-stair-chart", visRsi, {
+        w: 840, h: 385, yPct100: true, yZero: !masterState.rsiTightY, yMaxHint: masterState.rsiTightY ? null : 85, xMaxHint: Math.max(120, nIter * 40),
+        bands: iterBands, xLabel: "Cumulative Closed-Book RL Steps (40 steps / RSI Iteration · 72 eps/step)"
       });
     }
   }
