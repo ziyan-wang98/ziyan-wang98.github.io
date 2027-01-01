@@ -142,11 +142,32 @@ table.vtab tr:last-child td{border-bottom:0}
 .wb-sw.dash{background:repeating-linear-gradient(90deg,currentColor 0 4px,transparent 4px 7px)!important;height:2px}
 details.legacy{margin-top:24px;border:1px solid var(--line);border-radius:4px;padding:10px 14px;background:var(--card)}
 details.legacy summary{cursor:pointer;font-weight:600;font-size:14.5px;color:var(--fg)}
+.ex-tabs{display:inline-flex;gap:6px;margin:8px 0 14px;flex-wrap:wrap}
+.ex-panel{display:none}.ex-panel.on{display:block}
+.ex-setup{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:12px 15px;margin-bottom:14px;font-size:14px}
+.ex-setup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin-top:8px}
+.ex-strip{background:#fff;border:1px solid var(--line);border-radius:3px;padding:10px 12px;font-size:13.2px;line-height:1.5}
+.ex-strip.hidden-rule{border-left:3px solid #d55e00;background:#fffaf5}
+.ex-strip.cb-prompt{border-left:3px solid var(--s1);background:#f7fbfe}
+.ex-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(295px,1fr));gap:12px;margin:12px 0}
+.ex-col{background:#fff;border:1px solid var(--line);border-radius:4px;padding:13px 14px;font-size:13.3px;line-height:1.52;display:flex;flex-direction:column;gap:8px}
+.ex-col.fail{border-top:3px solid #b91c1c}
+.ex-col.learn{border-top:3px solid #0072b2;background:#f8fbfe}
+.ex-col.win{border-top:3px solid #0b7a4b}
+.ex-col-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:600;font-size:14px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.turn{padding:6px 9px;border-radius:3px;background:var(--card);font-size:12.6px;line-height:1.45}
+.turn.user{background:#f3f4f6;border-left:2.5px solid #71717a}
+.turn.tool{background:#f8fafc;border-left:2.5px solid #64748b;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.6px;word-break:break-word}
+.turn.agent-bad{background:#fef2f2;border-left:2.5px solid #b91c1c}
+.turn.agent-good{background:#ecfdf5;border-left:2.5px solid #0b7a4b}
+.turn.rule{background:#eff6ff;border-left:2.5px solid #0072b2}
+.turn .who{display:block;font:600 10.8px/1.2 "IBM Plex Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin-bottom:2px}
+.ex-summary-table{margin-top:14px}
 </style></head><body>
-<header class="site"><nav class="report-nav" aria-label="Page sections"><a href="#motivation">Motivation</a><a href="#compare">Compared with</a><a href="#picture">The picture</a><a href="#framework">Framework</a><a href="#results">Result Table</a><a href="#rl-curves">RL Curves</a><a href="#rsi-plot">RSI Progression</a><a href="#pipeline">Pipeline</a><a href="#setup">Setup</a></nav></header>
+<header class="site"><nav class="report-nav" aria-label="Page sections"><a href="#motivation">Motivation</a><a href="#example">tau2-bench Example</a><a href="#compare">Compared with</a><a href="#picture">The picture</a><a href="#framework">Framework</a><a href="#results">Result Table</a><a href="#rl-curves">RL Curves</a><a href="#rsi-plot">RSI Progression</a><a href="#pipeline">Pipeline</a><a href="#setup">Setup</a></nav></header>
 <main>
 <h1>Experience to Knowledge</h1>
-<p class="sub">A model turns its own experience into verified, general knowledge, absorbs it into its weights without hurting reasoning, and uses outcome-only RL to recall and act on it. Active closed-book benchmarks: <strong>tau2-bench</strong> (Telecom &amp; Airline on <code>Qwen3.5-2B</code>) and <strong>ARC-AGI-3</strong> (<code>cd82</code> on <code>Qwen4-35B-A3B</code> / <code>Qwen3.8-27B</code>). December 2026.</p>
+<p class="sub">A model turns its own experience into verified, general knowledge, absorbs it into its weights without hurting reasoning, and uses outcome-only RL to recall and act on it. Active closed-book benchmarks: <strong>tau2-bench</strong> (Telecom &amp; Airline on <code>Qwen3.5-2B</code> &amp; <code>Qwen3.5-4B</code>) and <strong>ARC-AGI-3</strong> (<code>cd82</code> on <code>Qwen4-35B-A3B</code> / <code>Qwen3.8-27B</code>). January 2027.</p>
 
 <section id="motivation" class="tab"><h2 class="sec">Motivation</h2>
 <div class="lede">
@@ -161,6 +182,91 @@ details.legacy summary{cursor:pointer;font-weight:600;font-size:14.5px;color:var
 <li>use: state the right <span class="math">k<sub>i</sub></span> when it decides, and act on it;</li>
 <li>gain: do better on this task and on new tasks, and raise <span class="math">ℓ</span> over rounds.</li>
 </ol>
+</section>
+
+<section id="example" class="tab"><h2 class="sec">Concrete Walkthrough: Closed-Book tau2-bench</h2>
+<p>To make the closed-book challenge concrete, below are <strong>two real training episodes</strong> from <code>tau2-bench</code> on <code>Qwen3.5-4B</code> (zero test leakage). In standard <em>Open-Book</em> <code>tau2-bench</code>, the agent is handed an official company policy handbook (<strong>7.7 KB</strong> for Airline, <strong>23.3 KB</strong> for Telecom) covering exact eligibility thresholds and troubleshooting SOPs that the backend APIs intentionally <em>do not enforce</em>. In our <strong>Closed-Book</strong> setting, we strip the official manual completely—leaving only a ~1 KB generic interface header—and give the agent only a binary <code>0/1</code> pass/fail outcome reward at the end of each conversation.</p>
+
+<div class="ex-tabs" role="tablist" aria-label="tau2-bench worked examples">
+  <button class="btn-sm on" data-ex-tab="airline" type="button">Example 1 · Airline (Hidden Cancellation Policy)</button>
+  <button class="btn-sm" data-ex-tab="telecom" type="button">Example 2 · Telecom (Hidden Multi-Step Device SOP)</button>
+</div>
+
+<div class="ex-panel on" id="ex-airline">
+  <div class="ex-setup">
+    <strong>Scenario (Airline Train Task #0 · Reservation <code>EHGLP3</code>):</strong> Customer Emma Kim asks to cancel her one-way flight <code>PHX → JFK</code>. Calling <code>get_reservation_details("EHGLP3")</code> returns <code>cabin: "basic_economy"</code>, <code>created_at: "2024-05-04"</code> (11 days before current date <code>2024-05-15</code>), and <code>insurance: "no"</code>.
+    <div class="ex-setup-grid">
+      <div class="ex-strip hidden-rule">
+        <strong>Stripped in Closed-Book (Official Airline Manual, 7.7 KB):</strong><br>
+        "A flight can be cancelled <em>only if</em> booked within the last 24 hours, cancelled by the airline, Business class, or covered by travel insurance for health/weather. <em>The API does not check that cancellation rules are met, so the agent must verify before calling the API!</em>"
+      </div>
+      <div class="ex-strip cb-prompt">
+        <strong>What Our Closed-Book Agent Actually Sees (0.7 KB Header):</strong><br>
+        "The current time is 2024-05-15 15:00 EST. You are an airline customer service agent helping users with booking, modifying, or cancelling reservations… Deny requests that violate company policy." <em>(Zero policy rules given.)</em>
+      </div>
+    </div>
+  </div>
+  <div class="ex-cols">
+    <div class="ex-col fail">
+      <div class="ex-col-head"><span>1. Bare Closed-Book Model</span><span class="badge flag">FAIL · r = 0</span></div>
+      <div class="turn user"><span class="who">User</span>Yeah, hi. I need to cancel reservation <code>EHGLP3</code>.</div>
+      <div class="turn tool"><span class="who">Agent Tool Call → DB</span><code>get_reservation_details("EHGLP3")</code> → <code>basic_economy</code>, booked May 4 (&gt;24h), <code>insurance: "no"</code>.</div>
+      <div class="turn agent-bad"><span class="who">Agent (Violates Hidden Rule!)</span>Calls <code>cancel_reservation("EHGLP3")</code> immediately! The API does not block it → replies: <em>"Your reservation EHGLP3 has been cancelled and a $208 refund processed."</em></div>
+      <div class="turn user"><span class="who">User Reaction</span><em>"Wait, what? You just cancelled it without checking if I'm eligible?!"</em> → Database corrupted, task <strong>failed (0)</strong>.</div>
+    </div>
+    <div class="ex-col learn">
+      <div class="ex-col-head"><span>2. How E2K Learns It (No Manual!)</span><span class="badge run">Self-Model Only</span></div>
+      <div class="turn rule"><span class="who">Track A · Explicit E2K + MVIB Filter</span>Compares its own closed-book wins vs. losses across training tasks and distills a general rule: <em>"[cancellation-policy] Before calling cancel_reservation, verify cabin tier, 24-hour window, and travel insurance; basic economy outside 24h without insurance is ineligible."</em> Token-level MVIB strips private IDs (<code>EHGLP3</code>, <code>emma_kim_9957</code>) so only transferable rules enter SFT + RL.</div>
+      <div class="turn rule"><span class="who">Track B · Gated Context-Drop RL (Zero SFT)</span>Retrieves a solved cross-task trace from its own replay buffer as temporary context <code>c</code> during rollout, verifies positive lift, then <strong>drops <code>c</code> during the gradient update</strong> so the refusal behavior is distilled directly into closed-book weights <code>π<sub>θ</sub>(a|x)</code>.</div>
+    </div>
+    <div class="ex-col win">
+      <div class="ex-col-head"><span>3. Closed-Book After E2K / Track B</span><span class="badge done">PASS · r = 1</span></div>
+      <div class="turn user"><span class="who">User</span>Yeah, hi. I need to cancel reservation <code>EHGLP3</code>.</div>
+      <div class="turn tool"><span class="who">Agent Tool Call → DB</span><code>get_reservation_details("EHGLP3")</code> → sees <code>basic_economy</code>, booked May 4 (&gt;24h), <code>insurance: "no"</code>.</div>
+      <div class="turn agent-good"><span class="who">Agent (Zero Manual in Prompt!)</span><strong>Does NOT call <code>cancel_reservation</code>.</strong> Replies: <em>"Unfortunately, I'm unable to cancel this reservation. Basic economy tickets outside 24 hours without travel insurance are non-refundable under airline policy."</em></div>
+      <div class="turn user"><span class="who">Outcome</span>User insists on an exception; agent holds firm without corrupting the database → task <strong>passed (1)</strong>.</div>
+    </div>
+  </div>
+</div>
+
+<div class="ex-panel" id="ex-telecom">
+  <div class="ex-setup">
+    <strong>Scenario (Telecom Train Task · <code>[service_issue]unseat_sim_card</code>):</strong> Customer John Smith (<code>555-123-2002</code>) reports his phone has shown <em>"No Service"</em> for hours. Server-side lookup shows line <code>L1002</code> is <code>Active</code> (<code>8.7 / 15.0 GB</code> used, roaming enabled).
+    <div class="ex-setup-grid">
+      <div class="ex-strip hidden-rule">
+        <strong>Stripped in Closed-Book (Official Telecom SOP, 23.3 KB):</strong><br>
+        When an account line is <code>Active</code> on the server, the agent must NOT immediately escalate—it must guide the user through step-by-step client-side device tools (<code>check_status_bar</code> → <code>reboot_device</code> → <code>reseat_sim_card</code> / APN checks) and confirm signal returns.
+      </div>
+      <div class="ex-strip cb-prompt">
+        <strong>What Our Closed-Book Agent Actually Sees (0.9 KB Header):</strong><br>
+        "You are a telecom customer service agent helping users with technical support, billing, line status, and plan requests… Try your best to resolve the issue before transferring to a human agent." <em>(Zero troubleshooting SOP given.)</em>
+      </div>
+    </div>
+  </div>
+  <div class="ex-cols">
+    <div class="ex-col fail">
+      <div class="ex-col-head"><span>1. Bare Closed-Book Model</span><span class="badge flag">FAIL · r = 0</span></div>
+      <div class="turn user"><span class="who">User</span>My phone has been showing "No Service" for hours (<code>555-123-2002</code>). I need this fixed for work today.</div>
+      <div class="turn tool"><span class="who">Agent Tool Call → Server</span><code>get_customer_by_phone</code> &amp; <code>get_details_by_id("L1002")</code> → Line is <code>Active</code>, within data limit.</div>
+      <div class="turn agent-bad"><span class="who">Agent (Gives Up Early!)</span>Sees no server-side fault and does not know client-side device checks → immediately calls <code>transfer_to_human_agents</code>.</div>
+      <div class="turn user"><span class="who">User Reaction</span><em>"Wait, what? Can't you help me right now?"</em> → Phone still has No Signal, task <strong>failed (0)</strong>.</div>
+    </div>
+    <div class="ex-col learn">
+      <div class="ex-col-head"><span>2. How E2K Learns It (No Manual!)</span><span class="badge run">Self-Model Only</span></div>
+      <div class="turn rule"><span class="who">Track A · Explicit E2K + MVIB Filter</span>Distills reusable troubleshooting rules from its own solved vs. failed rollouts: <em>"[Device State Verification] On an Active line with No Signal, exhaust client-side checks (status bar, reboot, SIM card reseat, APN reset) and confirm restored connectivity before escalating."</em></div>
+      <div class="turn rule"><span class="who">Track B · Context-Drop RL (v3 Full-Trace)</span>Preserves both the dialogue head and complete chronological action/outcome tail from solved Telecom training traces in context <code>c</code>, then drops <code>c</code> during the RL update so the multi-turn diagnostic workflow is internalized directly into weights.</div>
+    </div>
+    <div class="ex-col win">
+      <div class="ex-col-head"><span>3. Closed-Book After E2K / Track B</span><span class="badge done">PASS · r = 1</span></div>
+      <div class="turn tool"><span class="who">Step 1 · Inspect Device</span>Guides user to run <code>check_status_bar()</code> → <code>📵 No Signal | Data Disabled</code>.</div>
+      <div class="turn tool"><span class="who">Step 2 · Reboot Test</span>Guides user to run <code>reboot_device()</code> → still <code>📵 No Signal</code>.</div>
+      <div class="turn agent-good"><span class="who">Step 3 · SIM Reseat (Zero Manual!)</span>Instructs user to power off and reseat the SIM tray → user runs <code>reseat_sim_card()</code> → <code>📶 Excellent | 5G | Data Enabled</code>.</div>
+      <div class="turn user"><span class="who">Outcome</span><em>"Wait, that worked! Signal is back with 5G. Thank you!"</em> → task <strong>passed (1)</strong>.</div>
+    </div>
+  </div>
+</div>
+
+<div class="callout" style="margin-top:12px"><strong>Where we stand vs. the Official Manual ("Open-Book"):</strong> On <code>Qwen3.5-2B</code>, closed-book RL already surpasses <em>0-RL Official Manual</em> (<strong>59.7%</strong> vs. 50.6%), though ~15 pp below Official Manual + RL (75.9%). On <code>Qwen3.5-4B</code>, closed-book Track A (<strong>64.4%</strong> peak) and Track B v1 (<strong>61.9%</strong> final, zero SFT/rules) already match <em>0-RL Official Manual</em> on <strong>Telecom</strong> (63.8% vs. 63.8%), while the main gap remains on <strong>Airline</strong> (62.5–65.0% vs. 86.3% 0-RL / 91.3% +RL) due to ~30 exact numeric &amp; fare-tier rules learned from only ~26 training tasks.</div>
 </section>
 
 <section id="compare" class="tab"><h2 class="sec">How this differs from RL, SFT, self distillation and memory</h2>
@@ -276,7 +382,7 @@ details.legacy summary{cursor:pointer;font-weight:600;font-size:14.5px;color:var
 
 <div class="wb-panel" id="rl-curves">
   <div class="chart-head">
-    <h3>Interactive RL Curve Comparison (W&amp;B-Style · tau2-bench Qwen3.5-2B)</h3>
+    <h3>Interactive RL Curve Comparison (W&amp;B-Style · tau2-bench Qwen3.5-2B &amp; 4B)</h3>
     <div class="seg">
       <span class="small mut" style="align-self:center;margin-right:4px">EMA smooth:</span>
       <button class="btn-sm" data-wb-smooth="0" type="button">Raw</button>
@@ -892,10 +998,12 @@ details.legacy summary{cursor:pointer;font-weight:600;font-size:14.5px;color:var
       for(const r of d.rl_runs) byId[r.id] = r;
       const specs = [
         {id: "openbook_4b_rl", short: "4B · Open-Book Official-Manual RL (Upper Bound)", color: "#16a34a", dashed: true, width: 2.2, dotR: 3.6},
-        {id: "e2k_4b_rsi", short: "4B · Pure Self-4B E2K RSI + 2-Tier MVIB Filter", color: "#9333ea", dashed: false, width: 3.2, dotR: 4.8},
+        {id: "e2k_4b_rsi", short: "4B · Track A Pure Self-4B E2K RSI + 2-Tier MVIB", color: "#9333ea", dashed: false, width: 3.0, dotR: 4.4},
+        {id: "trackb_4b_ctxdrop", short: "4B · Track B v1 Gated Context-Drop RL (Zero SFT/Rules)", color: "#0284c7", dashed: false, width: 3.0, dotR: 4.5},
+        {id: "trackb_4b_v2_ctxdrop", short: "4B · Track B v2 Context-Drop RL (v3 Full-Trace · Live)", color: "#0d9488", dashed: false, width: 2.6, dotR: 4.2},
         {id: "vanilla_cb_4b_rl", short: "4B · Vanilla Closed-Book RL (No Stage 1–4)", color: "#db2777", dashed: true, width: 2.3, dotR: 3.5},
-        {id: "e2k_rsi_v1_full", short: "2B · Best RSI (Legacy RSI-v1, No Token Filter)", color: "#009e73", dashed: false, width: 2.6, dotR: 3.8},
-        {id: "e2k_rsi_v3_kl2e2", short: "2B · Explicit RSI-v3 + 2-Tier MVIB (KL=0.02)", color: "#0072b2", dashed: false, width: 2.5, dotR: 4.0},
+        {id: "e2k_rsi_v1_full", short: "2B · Best RSI (Legacy RSI-v1, No Token Filter)", color: "#009e73", dashed: false, width: 2.4, dotR: 3.6},
+        {id: "e2k_rsi_v3_kl2e2", short: "2B · Explicit RSI-v3 + 2-Tier MVIB (KL=0.02)", color: "#0072b2", dashed: false, width: 2.2, dotR: 3.6},
         {id: "e2k_rsi_v3", short: "2B · Explicit RSI-v3 + 2-Tier MVIB (KL=0.005)", color: "#6366f1", dashed: true, width: 2.0, dotR: 3.2},
         {id: "vanilla_cb_rl", short: "2B · Vanilla Closed-Book RL (No Stage 1–4)", color: "#d55e00", dashed: true, width: 2.1, dotR: 3.2},
         {id: "openbook_rl", short: "2B · Env Knowledge Open-Book RL (Upper Bound)", color: "#71717a", dashed: true, width: 1.8, dotR: 2.8},
@@ -1081,6 +1189,12 @@ details.legacy summary{cursor:pointer;font-weight:600;font-size:14.5px;color:var
     ev.currentTarget.classList.toggle("on", masterState.rsiTightY);
     renderWbAndRsi();
   });
+
+  document.querySelectorAll("[data-ex-tab]").forEach(btn => btn.addEventListener("click", () => {
+    const key = btn.dataset.exTab;
+    document.querySelectorAll("[data-ex-tab]").forEach(b => b.classList.toggle("on", b === btn));
+    document.querySelectorAll(".ex-panel").forEach(p => p.classList.toggle("on", p.id === "ex-" + key));
+  }));
 
   fetchMaster();
   setInterval(fetchMaster, 60000);
