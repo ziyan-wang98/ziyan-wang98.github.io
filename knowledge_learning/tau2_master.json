@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2027-01-01T00:00:08Z",
+  "updated_utc": "2027-01-01T00:13:56Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -15336,6 +15336,35 @@
           "kl": 0.09701,
           "grad_norm": 0.048,
           "pg_loss": 0.0
+        }
+      ]
+    },
+    {
+      "id": "e2k_4b_r4_v4_kl15",
+      "label": "4B Ablation · E2K v4 R4 Anchored KL=0.015 LR=5e-7 (160→160 steps)",
+      "short": "4B_R4_V4_KL15",
+      "color": "#7c3aed",
+      "dashed": false,
+      "default_on": true,
+      "steps": 0,
+      "eval_pts": [
+        {
+          "step": 160,
+          "local_step": 0,
+          "telecom": 68.75,
+          "airline": 53.75,
+          "mean": 61.25,
+          "tel_len": 6337.0,
+          "air_len": 7899.0
+        }
+      ],
+      "train_pts": [
+        {
+          "step": 160,
+          "local_step": 0,
+          "reward": 68.06,
+          "resp_len": 7542.0,
+          "mismatch": 1.39
         }
       ]
     },
