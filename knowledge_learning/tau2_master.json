@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2027-01-01T03:59:25Z",
+  "updated_utc": "2027-01-01T05:28:14Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -15338,6 +15338,27 @@
           "pg_loss": 0.0
         }
       ]
+    },
+    {
+      "id": "e2k_4b_reset_s40_k4v4",
+      "label": "4B Clean Reset · Step-40 + Single-Shot 25-Rule SFT → Loose-KL RL (40→40 steps)",
+      "short": "4B_RESET_S40_K4V4",
+      "color": "#ea580c",
+      "dashed": false,
+      "default_on": true,
+      "steps": 0,
+      "eval_pts": [
+        {
+          "step": 40,
+          "local_step": 0,
+          "telecom": 57.5,
+          "airline": 50.0,
+          "mean": 53.75,
+          "tel_len": 6593.0,
+          "air_len": 8993.0
+        }
+      ],
+      "train_pts": []
     },
     {
       "id": "e2k_4b_r4_v4_kl15",
