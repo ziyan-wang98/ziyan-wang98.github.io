@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-31T23:05:16Z",
+  "updated_utc": "2027-01-01T00:00:08Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -603,13 +603,13 @@
       "id": "6",
       "method": "E2K Pure Self-2B MAX-CoT SFT + RL (Stage 1–5 Closed-Book · 40-step RSI Iter 1→5)",
       "telecom": {
-        "val": "64.38%",
-        "delta": "+38.1",
+        "val": "55.62%",
+        "delta": "+29.4",
         "cls": "pos"
       },
       "airline": {
-        "val": "55.00%",
-        "delta": "+38.8",
+        "val": "57.50%",
+        "delta": "+41.2",
         "cls": "pos"
       },
       "math60": {
@@ -623,7 +623,7 @@
         "cls": "neu"
       },
       "status": {
-        "label": "Step 189",
+        "label": "Step 199",
         "kind": "run"
       },
       "highlight": true,
@@ -10300,12 +10300,12 @@
     },
     {
       "id": "e2k_4b_rsi",
-      "label": "4B Flagship · Pure Self-4B E2K RSI (Step-40 Fork · Popper + 2-Tier MVIB · 0→190 steps)",
-      "short": "4B E2K RSI (190s)",
+      "label": "4B Flagship · Pure Self-4B E2K RSI (Step-40 Fork · Popper + 2-Tier MVIB · 0→199 steps)",
+      "short": "4B E2K RSI (199s)",
       "color": "#9333ea",
       "dashed": false,
       "default_on": true,
-      "steps": 190,
+      "steps": 199,
       "eval_pts": [
         {
           "step": 0,
@@ -10504,6 +10504,15 @@
           "mean": 59.69,
           "tel_len": 8987.0,
           "air_len": 8567.0
+        },
+        {
+          "step": 199,
+          "local_step": 39,
+          "telecom": 55.62,
+          "airline": 57.5,
+          "mean": 56.56,
+          "tel_len": 8890.0,
+          "air_len": 8842.0
         }
       ],
       "train_pts": [
@@ -12415,6 +12424,96 @@
           "mismatch": 1.39,
           "kl": 0.05481,
           "grad_norm": 0.197,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 191,
+          "local_step": 31,
+          "reward": 47.22,
+          "resp_len": 11184.0,
+          "mismatch": 5.56,
+          "kl": 0.0328,
+          "grad_norm": 0.178,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 192,
+          "local_step": 32,
+          "reward": 65.28,
+          "resp_len": 6501.0,
+          "mismatch": 2.78,
+          "kl": 0.04818,
+          "grad_norm": 0.166,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 193,
+          "local_step": 33,
+          "reward": 56.94,
+          "resp_len": 7621.0,
+          "mismatch": 6.94,
+          "kl": 0.05107,
+          "grad_norm": 0.218,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 194,
+          "local_step": 34,
+          "reward": 62.5,
+          "resp_len": 6288.0,
+          "mismatch": 2.78,
+          "kl": 0.05388,
+          "grad_norm": 0.142,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 195,
+          "local_step": 35,
+          "reward": 58.33,
+          "resp_len": 8285.0,
+          "mismatch": 2.78,
+          "kl": 0.04265,
+          "grad_norm": 0.206,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 196,
+          "local_step": 36,
+          "reward": 65.28,
+          "resp_len": 5858.0,
+          "mismatch": 2.78,
+          "kl": 0.05126,
+          "grad_norm": 0.239,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 197,
+          "local_step": 37,
+          "reward": 68.06,
+          "resp_len": 4777.0,
+          "mismatch": 1.39,
+          "kl": 0.06751,
+          "grad_norm": 0.193,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 198,
+          "local_step": 38,
+          "reward": 66.67,
+          "resp_len": 8406.0,
+          "mismatch": 5.56,
+          "kl": 0.04799,
+          "grad_norm": 0.149,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 199,
+          "local_step": 39,
+          "reward": 73.61,
+          "resp_len": 6793.0,
+          "mismatch": 1.39,
+          "kl": 0.05879,
+          "grad_norm": 0.16,
           "pg_loss": 0.0
         }
       ]
@@ -15800,6 +15899,51 @@
         "airline": 53.75,
         "mean": 58.75,
         "note": "Pure Self-4B E2K RSI Iter 3 step 159"
+      },
+      {
+        "x": 160,
+        "iter": 4,
+        "phase": "RL",
+        "telecom": 62.5,
+        "airline": 55.0,
+        "mean": 58.75,
+        "note": "Pure Self-4B E2K RSI Iter 4 step 160"
+      },
+      {
+        "x": 169,
+        "iter": 4,
+        "phase": "RL",
+        "telecom": 61.88,
+        "airline": 58.75,
+        "mean": 60.31,
+        "note": "Pure Self-4B E2K RSI Iter 4 step 169"
+      },
+      {
+        "x": 179,
+        "iter": 4,
+        "phase": "RL",
+        "telecom": 57.5,
+        "airline": 63.75,
+        "mean": 60.62,
+        "note": "Pure Self-4B E2K RSI Iter 4 step 179"
+      },
+      {
+        "x": 189,
+        "iter": 4,
+        "phase": "RL",
+        "telecom": 64.38,
+        "airline": 55.0,
+        "mean": 59.69,
+        "note": "Pure Self-4B E2K RSI Iter 4 step 189"
+      },
+      {
+        "x": 199,
+        "iter": 4,
+        "phase": "RL",
+        "telecom": 55.62,
+        "airline": 57.5,
+        "mean": 56.56,
+        "note": "Pure Self-4B E2K RSI Iter 4 step 199"
       }
     ]
   }
