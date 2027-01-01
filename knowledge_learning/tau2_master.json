@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2027-01-01T18:13:50Z",
+  "updated_utc": "2027-01-01T19:38:17Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -15341,12 +15341,12 @@
     },
     {
       "id": "trackb_4b_ctxdrop",
-      "label": "Track B · Qwen3.5-4B Single-Loop Gated Context-Drop RL (80 steps)",
+      "label": "Track B v1 · Qwen3.5-4B Single-Loop Gated Context-Drop RL (100 steps)",
       "short": "TRACKB_4B_CTXDROP",
       "color": "#0284c7",
       "dashed": false,
       "default_on": true,
-      "steps": 80,
+      "steps": 100,
       "eval_pts": [
         {
           "step": 0,
@@ -15392,6 +15392,15 @@
           "mean": 55.94,
           "tel_len": 3805.0,
           "air_len": 4169.0
+        },
+        {
+          "step": 99,
+          "local_step": 99,
+          "telecom": 60.62,
+          "airline": 62.5,
+          "mean": 61.56,
+          "tel_len": 4357.0,
+          "air_len": 5101.0
         }
       ],
       "train_pts": [
@@ -16204,6 +16213,206 @@
           "kl": 0.17803,
           "grad_norm": 0.176,
           "pg_loss": -0.04167
+        },
+        {
+          "step": 81,
+          "local_step": 81,
+          "reward": 86.11,
+          "resp_len": 2173.0,
+          "mismatch": 0.0,
+          "kl": 0.23631,
+          "grad_norm": 0.141,
+          "pg_loss": -0.02778
+        },
+        {
+          "step": 82,
+          "local_step": 82,
+          "reward": 50.0,
+          "resp_len": 4673.0,
+          "mismatch": 0.0,
+          "kl": 0.17049,
+          "grad_norm": 0.268,
+          "pg_loss": -0.09028
+        },
+        {
+          "step": 83,
+          "local_step": 83,
+          "reward": 44.44,
+          "resp_len": 3239.0,
+          "mismatch": 2.78,
+          "kl": 0.19824,
+          "grad_norm": 0.158,
+          "pg_loss": -0.01389
+        },
+        {
+          "step": 84,
+          "local_step": 84,
+          "reward": 45.83,
+          "resp_len": 5463.0,
+          "mismatch": 6.94,
+          "kl": 0.17254,
+          "grad_norm": 0.195,
+          "pg_loss": -0.03819
+        },
+        {
+          "step": 85,
+          "local_step": 85,
+          "reward": 51.39,
+          "resp_len": 4868.0,
+          "mismatch": 6.94,
+          "kl": 0.16314,
+          "grad_norm": 0.228,
+          "pg_loss": -0.06597
+        },
+        {
+          "step": 86,
+          "local_step": 86,
+          "reward": 38.89,
+          "resp_len": 5988.0,
+          "mismatch": 6.94,
+          "kl": 0.15579,
+          "grad_norm": 0.182,
+          "pg_loss": -0.03819
+        },
+        {
+          "step": 87,
+          "local_step": 87,
+          "reward": 41.67,
+          "resp_len": 5136.0,
+          "mismatch": 2.78,
+          "kl": 0.14888,
+          "grad_norm": 0.113,
+          "pg_loss": -0.01042
+        },
+        {
+          "step": 88,
+          "local_step": 88,
+          "reward": 65.28,
+          "resp_len": 4158.0,
+          "mismatch": 4.17,
+          "kl": 0.16582,
+          "grad_norm": 0.169,
+          "pg_loss": -0.06944
+        },
+        {
+          "step": 89,
+          "local_step": 89,
+          "reward": 33.33,
+          "resp_len": 6921.0,
+          "mismatch": 4.17,
+          "kl": 0.13213,
+          "grad_norm": 0.167,
+          "pg_loss": -0.05903
+        },
+        {
+          "step": 90,
+          "local_step": 90,
+          "reward": 65.28,
+          "resp_len": 4931.0,
+          "mismatch": 4.17,
+          "kl": 0.1689,
+          "grad_norm": 0.244,
+          "pg_loss": -0.07292
+        },
+        {
+          "step": 91,
+          "local_step": 91,
+          "reward": 30.56,
+          "resp_len": 5399.0,
+          "mismatch": 4.17,
+          "kl": 0.15349,
+          "grad_norm": 0.162,
+          "pg_loss": -0.03819
+        },
+        {
+          "step": 92,
+          "local_step": 92,
+          "reward": 56.94,
+          "resp_len": 5988.0,
+          "mismatch": 9.72,
+          "kl": 0.15783,
+          "grad_norm": 0.255,
+          "pg_loss": -0.11111
+        },
+        {
+          "step": 93,
+          "local_step": 93,
+          "reward": 45.83,
+          "resp_len": 5449.0,
+          "mismatch": 9.72,
+          "kl": 0.15632,
+          "grad_norm": 0.271,
+          "pg_loss": -0.08333
+        },
+        {
+          "step": 94,
+          "local_step": 94,
+          "reward": 44.44,
+          "resp_len": 6427.0,
+          "mismatch": 8.33,
+          "kl": 0.14181,
+          "grad_norm": 0.178,
+          "pg_loss": -0.04861
+        },
+        {
+          "step": 95,
+          "local_step": 95,
+          "reward": 58.33,
+          "resp_len": 4960.0,
+          "mismatch": 9.72,
+          "kl": 0.17296,
+          "grad_norm": 0.191,
+          "pg_loss": -0.05556
+        },
+        {
+          "step": 96,
+          "local_step": 96,
+          "reward": 65.28,
+          "resp_len": 4974.0,
+          "mismatch": 4.17,
+          "kl": 0.17654,
+          "grad_norm": 0.231,
+          "pg_loss": -0.07639
+        },
+        {
+          "step": 97,
+          "local_step": 97,
+          "reward": 65.28,
+          "resp_len": 5253.0,
+          "mismatch": 1.39,
+          "kl": 0.16998,
+          "grad_norm": 0.215,
+          "pg_loss": -0.0625
+        },
+        {
+          "step": 98,
+          "local_step": 98,
+          "reward": 80.56,
+          "resp_len": 2767.0,
+          "mismatch": 1.39,
+          "kl": 0.21007,
+          "grad_norm": 0.215,
+          "pg_loss": -0.0625
+        },
+        {
+          "step": 99,
+          "local_step": 99,
+          "reward": 55.56,
+          "resp_len": 3173.0,
+          "mismatch": 1.39,
+          "kl": 0.19263,
+          "grad_norm": 0.222,
+          "pg_loss": -0.06597
+        },
+        {
+          "step": 100,
+          "local_step": 100,
+          "reward": 54.17,
+          "resp_len": 5182.0,
+          "mismatch": 2.78,
+          "kl": 0.17008,
+          "grad_norm": 0.174,
+          "pg_loss": -0.05556
         }
       ]
     },
