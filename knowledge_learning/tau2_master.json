@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2027-01-01T01:09:56Z",
+  "updated_utc": "2027-01-01T02:04:25Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -15341,12 +15341,12 @@
     },
     {
       "id": "e2k_4b_r4_v4_kl15",
-      "label": "4B Ablation · E2K v4 R4 Anchored KL=0.015 LR=5e-7 (160→170 steps)",
+      "label": "4B Ablation · E2K v4 R4 Anchored KL=0.015 LR=5e-7 (160→180 steps)",
       "short": "4B_R4_V4_KL15",
       "color": "#7c3aed",
       "dashed": false,
       "default_on": true,
-      "steps": 10,
+      "steps": 20,
       "eval_pts": [
         {
           "step": 160,
@@ -15365,6 +15365,15 @@
           "mean": 61.56,
           "tel_len": 8609.0,
           "air_len": 8349.0
+        },
+        {
+          "step": 179,
+          "local_step": 19,
+          "telecom": 60.62,
+          "airline": 53.75,
+          "mean": 57.19,
+          "tel_len": 8366.0,
+          "air_len": 8549.0
         }
       ],
       "train_pts": [
@@ -15477,6 +15486,103 @@
           "kl": 0.00403,
           "grad_norm": 0.13,
           "pg_loss": 0.0
+        },
+        {
+          "step": 171,
+          "local_step": 11,
+          "reward": 76.39,
+          "resp_len": 8070.0,
+          "mismatch": 5.56,
+          "kl": 0.0048,
+          "grad_norm": 0.138,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 172,
+          "local_step": 12,
+          "reward": 69.44,
+          "resp_len": 7196.0,
+          "mismatch": 1.39,
+          "kl": 0.00533,
+          "grad_norm": 0.179,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 173,
+          "local_step": 13,
+          "reward": 83.33,
+          "resp_len": 7525.0,
+          "mismatch": 1.39,
+          "kl": 0.00553,
+          "grad_norm": 0.097,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 174,
+          "local_step": 14,
+          "reward": 45.83,
+          "resp_len": 9968.0,
+          "mismatch": 1.39,
+          "kl": 0.00586,
+          "grad_norm": 0.192,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 175,
+          "local_step": 15,
+          "reward": 59.72,
+          "resp_len": 9631.0,
+          "mismatch": 0.0,
+          "kl": 0.00416,
+          "grad_norm": 0.138,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 176,
+          "local_step": 16,
+          "reward": 66.67,
+          "resp_len": 7458.0,
+          "mismatch": 2.78,
+          "kl": 0.00709,
+          "grad_norm": 0.171,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 177,
+          "local_step": 17,
+          "reward": 52.78,
+          "resp_len": 7926.0,
+          "mismatch": 0.0,
+          "kl": 0.00567,
+          "grad_norm": 0.195,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 178,
+          "local_step": 18,
+          "reward": 54.17,
+          "resp_len": 8614.0,
+          "mismatch": 4.17,
+          "kl": 0.00654,
+          "grad_norm": 0.185,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 179,
+          "local_step": 19,
+          "reward": 56.94,
+          "resp_len": 8483.0,
+          "mismatch": 2.78,
+          "kl": 0.007,
+          "grad_norm": 0.165,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 180,
+          "local_step": 20,
+          "reward": 65.28,
+          "resp_len": 8074.0,
+          "mismatch": 2.78
         }
       ]
     },
