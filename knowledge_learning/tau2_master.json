@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2027-01-02T12:52:05Z",
+  "updated_utc": "2027-01-02T14:01:02Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -12514,6 +12514,148 @@
           "mismatch": 1.39,
           "kl": 0.05879,
           "grad_norm": 0.16,
+          "pg_loss": 0.0
+        }
+      ]
+    },
+    {
+      "id": "tracka_4b_pure_tut_rl",
+      "label": "Track A Flagship · Qwen3.5-4B Pure-Tutorial 1.16M Raw-CPT (ep1 Full-Param CE, 54.4% 0-RL) → Stage 5 RL (11 steps)",
+      "short": "TRACKA_4B_PURE_TUT_RL",
+      "color": "#2563eb",
+      "dashed": false,
+      "default_on": true,
+      "steps": 11,
+      "eval_pts": [
+        {
+          "step": 0,
+          "local_step": 0,
+          "telecom": 56.25,
+          "airline": 52.5,
+          "mean": 54.37,
+          "tel_len": 6901.0,
+          "air_len": 7006.0
+        }
+      ],
+      "train_pts": [
+        {
+          "step": 0,
+          "local_step": 0,
+          "reward": 40.28,
+          "resp_len": 7838.0,
+          "mismatch": 5.56,
+          "kl": 0.0,
+          "grad_norm": 0.258,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 1,
+          "local_step": 1,
+          "reward": 34.72,
+          "resp_len": 7623.0,
+          "mismatch": 2.78,
+          "kl": 0.00065,
+          "grad_norm": 0.237,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 2,
+          "local_step": 2,
+          "reward": 65.28,
+          "resp_len": 6105.0,
+          "mismatch": 0.0,
+          "kl": 0.00164,
+          "grad_norm": 0.305,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 3,
+          "local_step": 3,
+          "reward": 55.56,
+          "resp_len": 5448.0,
+          "mismatch": 2.78,
+          "kl": 0.0048,
+          "grad_norm": 0.292,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 4,
+          "local_step": 4,
+          "reward": 68.06,
+          "resp_len": 6675.0,
+          "mismatch": 0.0,
+          "kl": 0.00921,
+          "grad_norm": 0.229,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 5,
+          "local_step": 5,
+          "reward": 59.72,
+          "resp_len": 6540.0,
+          "mismatch": 1.39,
+          "kl": 0.01149,
+          "grad_norm": 0.192,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 6,
+          "local_step": 6,
+          "reward": 33.33,
+          "resp_len": 8329.0,
+          "mismatch": 5.56,
+          "kl": 0.01262,
+          "grad_norm": 0.176,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 7,
+          "local_step": 7,
+          "reward": 66.67,
+          "resp_len": 7076.0,
+          "mismatch": 4.17,
+          "kl": 0.02254,
+          "grad_norm": 0.219,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 8,
+          "local_step": 8,
+          "reward": 63.89,
+          "resp_len": 7813.0,
+          "mismatch": 5.56,
+          "kl": 0.01915,
+          "grad_norm": 0.226,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 9,
+          "local_step": 9,
+          "reward": 63.89,
+          "resp_len": 5424.0,
+          "mismatch": 0.0,
+          "kl": 0.02616,
+          "grad_norm": 0.227,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 10,
+          "local_step": 10,
+          "reward": 70.83,
+          "resp_len": 6231.0,
+          "mismatch": 4.17,
+          "kl": 0.02586,
+          "grad_norm": 0.2,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 11,
+          "local_step": 11,
+          "reward": 52.78,
+          "resp_len": 7463.0,
+          "mismatch": 1.39,
+          "kl": 0.02819,
+          "grad_norm": 0.277,
           "pg_loss": 0.0
         }
       ]
