@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2027-01-02T00:58:17Z",
+  "updated_utc": "2027-01-02T01:13:30Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -12520,12 +12520,12 @@
     },
     {
       "id": "vanilla_cb_4b_rl",
-      "label": "Scaling · Qwen3.5-4B Vanilla Closed-Book RL (179 steps)",
+      "label": "Scaling · Qwen3.5-4B Vanilla Closed-Book RL (183 steps)",
       "short": "VANILLA_CB_4B_RL",
       "color": "#db2777",
       "dashed": false,
       "default_on": true,
-      "steps": 179,
+      "steps": 183,
       "eval_pts": [
         {
           "step": 0,
@@ -14417,6 +14417,46 @@
           "mismatch": 2.78,
           "kl": 0.08141,
           "grad_norm": 0.147,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 180,
+          "local_step": 180,
+          "reward": 68.06,
+          "resp_len": 9768.0,
+          "mismatch": 0.0,
+          "kl": 0.0872,
+          "grad_norm": 0.177,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 181,
+          "local_step": 181,
+          "reward": 61.11,
+          "resp_len": 6664.0,
+          "mismatch": 0.0,
+          "kl": 0.1057,
+          "grad_norm": 0.159,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 182,
+          "local_step": 182,
+          "reward": 77.78,
+          "resp_len": 6558.0,
+          "mismatch": 0.0,
+          "kl": 0.10564,
+          "grad_norm": 0.129,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 183,
+          "local_step": 183,
+          "reward": 59.72,
+          "resp_len": 7583.0,
+          "mismatch": 0.0,
+          "kl": 0.0891,
+          "grad_norm": 0.161,
           "pg_loss": 0.0
         }
       ]
@@ -16999,6 +17039,15 @@
           "mean": 35.62,
           "tel_len": 5192.0,
           "air_len": 6040.0
+        },
+        {
+          "step": 39,
+          "local_step": 39,
+          "telecom": 53.75,
+          "airline": 47.5,
+          "mean": 50.62,
+          "tel_len": 11688.0,
+          "air_len": 8002.0
         }
       ],
       "train_pts": [
@@ -17397,7 +17446,10 @@
           "local_step": 39,
           "reward": 47.22,
           "resp_len": 8731.0,
-          "mismatch": 16.67
+          "mismatch": 16.67,
+          "kl": 0.10668,
+          "grad_norm": 0.18,
+          "pg_loss": -0.05854
         }
       ]
     },
