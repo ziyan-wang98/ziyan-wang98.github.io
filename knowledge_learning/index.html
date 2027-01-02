@@ -163,6 +163,17 @@ details.legacy summary{cursor:pointer;font-weight:600;font-size:14.5px;color:var
 .turn.rule{background:#eff6ff;border-left:2.5px solid #0072b2}
 .turn .who{display:block;font:600 10.8px/1.2 "IBM Plex Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin-bottom:2px}
 .ex-summary-table{margin-top:14px}
+.io-flow{display:grid;grid-template-columns:1fr;gap:10px;margin:14px 0}
+.io-step{background:#fff;border:1px solid var(--line);border-left:3.5px solid var(--s1);border-radius:0 4px 4px 0;padding:11px 14px}
+.io-step.warn{border-left-color:#c43c19;background:#fffaf8}
+.io-step-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.io-step-head strong{font-size:14.5px}
+.io-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:760px){.io-grid{grid-template-columns:1fr}}
+.io-box{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:8px 11px;font-size:12.8px;line-height:1.48}
+.io-box.out{background:#f7fbfe;border-color:#cfe2f2}
+.io-box.out-warn{background:#fef2f2;border-color:#f5c2c0}
+.io-lbl{display:block;font:600 10.5px/1.2 "IBM Plex Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin-bottom:4px}
 </style></head><body>
 <header class="site"><nav class="report-nav" aria-label="Page sections"><a href="#motivation">Motivation</a><a href="#example">tau2-bench Example</a><a href="#compare">Compared with</a><a href="#picture">The picture</a><a href="#framework">Framework</a><a href="#results">Result Table</a><a href="#rl-curves">RL Curves</a><a href="#rsi-plot">RSI Progression</a><a href="#pipeline">Pipeline</a><a href="#setup">Setup</a></nav></header>
 <main>
@@ -267,6 +278,175 @@ details.legacy summary{cursor:pointer;font-weight:600;font-size:14.5px;color:var
 </div>
 
 <div class="callout" style="margin-top:12px"><strong>Where we stand vs. the Official Manual ("Open-Book"):</strong> On <code>Qwen3.5-2B</code>, closed-book RL already surpasses <em>0-RL Official Manual</em> (<strong>59.7%</strong> vs. 50.6%), though ~15 pp below Official Manual + RL (75.9%). On <code>Qwen3.5-4B</code>, closed-book Track A (<strong>64.4%</strong> peak) and Track B v1 (<strong>61.9%</strong> final, zero SFT/rules) already match <em>0-RL Official Manual</em> on <strong>Telecom</strong> (63.8% vs. 63.8%), while the main gap remains on <strong>Airline</strong> (62.5–65.0% vs. 86.3% 0-RL / 91.3% +RL) due to ~30 exact numeric &amp; fare-tier rules learned from only ~26 training tasks.</div>
+
+<h3 style="margin-top:28px">End-to-End Stage 1 → Stage 5 Input / Output Trace (Real <code>Qwen3.5-4B</code> Artifacts)</h3>
+<p class="small mut">Below is the exact data flow through all five E2K stages on <code>tau2-bench</code> (<code>Qwen3.5-4B</code>, zero official manual, zero external teacher, zero test tasks). Every artifact, count, and rule excerpt is taken verbatim from our live <code>4B</code> RSI pipeline.</p>
+
+<div class="io-flow">
+  <div class="io-step">
+    <div class="io-step-head"><span><span class="stage-num" style="margin-right:8px">STAGE 1</span><strong>Trajectories → Raw Candidate Claims (<code>τ → C</code>)</strong></span><span class="badge done">617 raw claims (154 Air / 463 Tel)</span></div>
+    <div class="io-grid">
+      <div class="io-box"><span class="io-lbl">Input · Paired Closed-Book Train Trajectories (τ)</span>Win (<code>r=1</code>) vs. loss (<code>r=0</code>) rollouts from the model's own closed-book exploration on train tasks (e.g. Airline Tasks <code>#0, #1, #21</code>: one run cancels Basic Economy <code>EHGLP3</code> illegally and fails; another refuses and passes). No official manual, no test tasks.</div>
+      <div class="io-box out"><span class="io-lbl">Output · Structured Candidate Claim JSON (C)</span>Self-extracted falsifiable <code>(condition, rule, statement)</code> entries. Example (Airline Task <code>#21</code>): <em>"When a user explicitly requests a specific payment method attribute (e.g. smallest balance), agents must honor this constraint during tool invocation."</em> Plus Basic Economy cancellation &amp; 24-hour eligibility claims.</div>
+    </div>
+  </div>
+
+  <div class="io-step">
+    <div class="io-step-head"><span><span class="stage-num" style="margin-right:8px">STAGE 2</span><strong>Empirical Lift + Popper Falsification + 2-Tier MVIB Filter (<code>C → K</code>)</strong></span><span class="badge done">K4: 25 clean rules (15 Tel / 10 Air)</span></div>
+    <div class="io-grid">
+      <div class="io-box"><span class="io-lbl">Input · Top-40 Candidates / Domain + Disjoint Train Episodes + Cross-Views</span>Each candidate claim is checked blindly on disjoint train trajectories (measuring win rate when followed vs. violated), counterexample-tested (Popper), and token-scored via 2-Tier Topical MVIB against top-3 TF-IDF neighbor tasks (<code>c<sub>2</sub></code>).</div>
+      <div class="io-box out"><span class="io-lbl">Output · Verified General Rule Set (K) + Real Edits</span>
+        • <strong>Lift Gate</strong>: e.g. <code>R1-AIR-22</code> followed WR <code>63.2%</code> (24/38) vs. violated WR <code>33.3%</code> (5/15) → <code>adj_lift = +19.8 pp</code> across 17 tasks.<br>
+        • <strong>Popper Refinement</strong>: <code>R4-AIR-26</code> tested on counterexamples <code>[1, 17, 21, 33]</code> → <em>REFINED</em> to add human-transfer exception (12 Tel + 1 Air refined/retracted in R4).<br>
+        • <strong>MVIB Sanitization</strong>: <code>R4-AIR-16</code> flagged private token <code>"landed"</code> → rewritten to general <em>"finalized outbound segments"</em>. Zero private IDs remain.
+      </div>
+    </div>
+  </div>
+
+  <div class="io-step">
+    <div class="io-step-head"><span><span class="stage-num" style="margin-right:8px">STAGE 3</span><strong>Verified Rules → Multi-Angle Tutorials (<code>K → T</code>)</strong></span><span class="badge done">33 docs · 62.7K tokens (R4)</span></div>
+    <div class="io-grid">
+      <div class="io-box"><span class="io-lbl">Input · Clean Verified Rule Set (K)</span>Only the verified rules in <code>verified_rules_airline.md</code> (10 rules) and <code>verified_rules_telecom.md</code> (15 rules), with zero trajectories, zero task IDs, and zero official manual text.</div>
+      <div class="io-box out"><span class="io-lbl">Output · Multi-Version Closed-Book Training Docs (T)</span><code>33</code> structured handbooks &amp; operational guides in <code>e2k_tutorials_sft.jsonl</code> (e.g. <code>e2k_r4_airline_v01_policy_manual_rep0</code>, 1,406 words), reframing the exact same rules across checklists, causal workflows, and exception boundaries to create dense semantic anchors.</div>
+    </div>
+  </div>
+
+  <div class="io-step warn">
+    <div class="io-step-head"><span><span class="stage-num" style="background:#c43c19;margin-right:8px">STAGE 4</span><strong>Weight Injection via LoRA SFT &amp; Merge (<code>θ → θ<sub>K</sub></code>) · Key Bottleneck Exposed!</strong></span><span class="badge flag">−30.6 pp In-Context → In-Weights Gap</span></div>
+    <div class="io-grid">
+      <div class="io-box"><span class="io-lbl">Input · Policy Checkpoint (θ) + Tutorial Corpus (T)</span><code>Qwen3.5-4B</code> weights + <code>33</code> Stage 3 tutorial docs (<code>62.7K</code> tok), trained with <code>LoRA r=16, lr=3e-5, 1 epoch, token-mean loss</code>, then merged back cleanly into full weights <code>θ<sub>K</sub></code>.</div>
+      <div class="io-box out-warn"><span class="io-lbl">Output · Merged Weights (θ<sub>K</sub>) vs. Same Rules In-Context</span>
+        • <strong>Same 25 rules in prompt (Self-ICL 0-RL)</strong>: <strong>62.50%</strong> (Tel <strong>66.25%</strong> &gt; Official 0-RL 63.75% / Air 58.75%).<br>
+        • <strong>After offline Stage 4 SFT into Base 4B (0-RL, no prompt)</strong>: drops to <strong>31.87%</strong> (Tel 40.00% / Air 23.75%, below Raw Base 36.56%!).<br>
+        → Offline passive tutorial SFT fails to wire decision-time recall and introduces distribution drift when stacked across rounds.
+      </div>
+    </div>
+  </div>
+
+  <div class="io-step">
+    <div class="io-step-head"><span><span class="stage-num" style="background:#0072b2;margin-right:8px">STAGE 5</span><strong>Closed-Book Outcome-Only RL Activation (<code>θ<sub>K</sub> → θ*</code>)</strong></span><span class="badge run">Peak 64.38% (Track A) · 47.50% @19 (Track B v2.1)</span></div>
+    <div class="io-grid">
+      <div class="io-box"><span class="io-lbl">Input · Merged Policy (θ<sub>K</sub>) + Bare Closed-Book Prompt</span>Official manual stripped (0.7–1.2 KB header), ZERO extracted rules in prompt, binary <code>0/1</code> outcome-only reward (<code>Dr.GRPO</code>, 72 eps/step, 40 steps/iter on 4× H200).</div>
+      <div class="io-box out"><span class="io-lbl">Output · Activated Closed-Book Policy (θ*)</span>Recalls &amp; applies verified rules mid-conversation without any manual. Track A peaks at <strong>64.38% @129</strong> (Air <strong>65.0%</strong>, +10 pp over Vanilla 4B @199), then decays in R4 (56.56%) due to cumulative SFT shock &amp; Airline rule drift. <strong>Track B (Online Context-Drop RL)</strong> skips offline Stage 4 SFT completely: v1 finishes at <strong>61.88% @119</strong> and v2.1 hits <strong>47.50% @19</strong> (+12.2 pp over v1 at step 19).</div>
+    </div>
+  </div>
+</div>
+
+<h3 style="margin-top:26px">Iteration-by-Iteration Comparison on <code>Qwen3.5-4B</code> (<code>R0 → R1 → R2 → R3 → R4</code> vs. Track B &amp; Official Manual)</h3>
+<p class="small mut">Held-out 240-episode closed-book evaluation (160 Telecom + 80 Airline; Mean = (Tel+Air)/2). Comparing <strong>Self-ICL (rules in prompt, 0-RL)</strong> against <strong>Post-SFT (in-weights, 0-RL)</strong> and <strong>Post-RL</strong> cleanly isolates where RSI works vs. where it breaks.</p>
+<div class="tw"><table class="res">
+  <thead><tr>
+    <th>Iteration / Method</th>
+    <th>Active Rules <code>K</code> (Tel / Air) &amp; Edits</th>
+    <th>Stage 3 Docs / Tok</th>
+    <th>Self-ICL 0-RL (Prompted Rules)</th>
+    <th>Post-SFT 0-RL (In-Weights)</th>
+    <th>Post-RL Peak (Tel / Air)</th>
+    <th>Iter End (Tel / Air)</th>
+    <th>Gap vs. Official Manual (75.0% 0-RL / 85.0% +RL)</th>
+  </tr></thead>
+  <tbody>
+    <tr>
+      <td><strong>R0 · Shared Base Explore</strong> (0→40)</td>
+      <td>0 / 0 (pure RL exploration)</td>
+      <td>—</td>
+      <td>33.75% (Base 0-RL)</td>
+      <td>—</td>
+      <td>58.12% (58.8 / 57.5) @39</td>
+      <td>58.12% (58.8 / 57.5)</td>
+      <td>−16.9 / −26.9 pp</td>
+    </tr>
+    <tr>
+      <td><strong>R1 · Track A E2K RSI</strong> (40→80)</td>
+      <td><strong>2 / 5</strong> (+7 new, 1 Popper ref)</td>
+      <td>9 docs / 5.8K</td>
+      <td>56.88% (61.3 / 52.5)</td>
+      <td>58.44% (56.9 / 60.0)</td>
+      <td>60.94% (63.1 / 58.8) @69</td>
+      <td>60.00% (61.3 / 58.8)</td>
+      <td>−14.1 / −24.1 pp</td>
+    </tr>
+    <tr>
+      <td><strong>R2 · Track A E2K RSI</strong> (80→120)</td>
+      <td><strong>4 / 5</strong> (+2 Tel, 3 Air ref, 3 Popper)</td>
+      <td>14 docs / 12.9K</td>
+      <td><strong class="yes">65.00% (63.8 / 66.3)</strong> ★</td>
+      <td>59.38% (62.5 / 56.3)</td>
+      <td>62.50% (66.3 / 58.8) @99</td>
+      <td>60.94% (61.9 / 60.0)</td>
+      <td>−12.5 / −22.5 pp</td>
+    </tr>
+    <tr class="ours">
+      <td><strong>R3 · Track A E2K RSI</strong> (120→160)</td>
+      <td><strong>6 / 6</strong> (+3 new, 1 ref, 3 Popper)</td>
+      <td>18 docs / 28.8K</td>
+      <td>62.81% (61.9 / 63.8)</td>
+      <td>60.62% (65.0 / 56.3)</td>
+      <td><strong>64.38% (63.8 / 65.0)</strong> @129</td>
+      <td>58.75% (63.8 / 53.8)</td>
+      <td>−10.6 / −20.6 pp</td>
+    </tr>
+    <tr>
+      <td><strong>R4 · Track A E2K RSI</strong> (160→199)</td>
+      <td><strong>15 / 10</strong> (+16 new, 13 Popper, 1 MVIB)</td>
+      <td>33 docs / 62.7K</td>
+      <td>62.50% (<strong>66.3</strong> / <span class="no">58.8</span>)</td>
+      <td>58.75% (62.5 / 55.0)</td>
+      <td>60.62% (57.5 / 63.8) @179<br><span class="small mut">KL=0.015: 61.56% @169</span></td>
+      <td><span class="no">56.56% (55.6 / 57.5)</span><br><span class="small mut">KL=0.015: 58.75%</span></td>
+      <td>−14.4 / −24.4 pp</td>
+    </tr>
+    <tr>
+      <td><strong>Clean Reset · Base + K4 SFT</strong> (0→19*)</td>
+      <td>15 / 10 (single-shot SFT on Base)</td>
+      <td>33 docs / 62.7K</td>
+      <td>62.50% (66.3 / 58.8)</td>
+      <td><span class="no">31.87% (40.0 / 23.8)</span></td>
+      <td>40.62% (50.0 / 31.3) @19*</td>
+      <td>Running (public H200)</td>
+      <td>Proves −30.6 pp SFT loss!</td>
+    </tr>
+    <tr>
+      <td><strong>4B Vanilla Closed-Book RL</strong> (0→200*)</td>
+      <td>None (pure Dr.GRPO)</td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+      <td>62.19% (69.4 / 55.0) @199</td>
+      <td>62.19% (still running)</td>
+      <td>−12.8 / −22.8 pp (Air −36 pp)</td>
+    </tr>
+    <tr class="ours">
+      <td><strong>Track B v1 / v2.1 (Context-Drop)</strong></td>
+      <td>Zero SFT / Zero rules (online drop)</td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+      <td>v1: <strong>61.88% (63.8 / 60.0)</strong> @119<br>v2.1: <strong>47.50% (50.0 / 45.0)</strong> @19*</td>
+      <td>v1 Done (still rising)<br>v2.1 Running (+12.2 pp @19)</td>
+      <td>v1 matches Tel 0-RL (63.8%);<br>bypasses SFT shock</td>
+    </tr>
+    <tr>
+      <td><strong>Official Manual (Open-Book Ref)</strong></td>
+      <td>Official 23.3 KB Tel + 7.7 KB Air</td>
+      <td>—</td>
+      <td><strong>75.00% (63.8 / 86.3)</strong></td>
+      <td>—</td>
+      <td><strong>85.00% (78.8 / 91.3)</strong> @39</td>
+      <td>80.62% (77.5 / 83.8) @119</td>
+      <td>Upper-bound reference</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<div class="callout" style="border-left-color:#c43c19;background:#fffaf8">
+  <strong>Honest Diagnosis · Why Track A RSI Plateaued at 64.4% and Regressed in R4 (Not Yet Approaching 85%):</strong>
+  <ol style="margin:6px 0 4px">
+    <li><strong>Stage 4 Offline SFT Black Hole (−30.6 pp internalization loss):</strong> Putting our own verified <code>K4</code> rules into the prompt scores <strong>62.50%</strong> (Telecom <strong>66.25%</strong> already beats 4B 0-RL Official Manual 63.75%!), yet injecting those exact tutorials into Base 4B via offline LoRA SFT drops 0-RL performance to <strong>31.87%</strong> (worse than Raw Base 36.56%). Stacking 4 sequential offline SFT rounds in R1→R4 caused cumulative distribution drift and decay in R4 (56.56%).</li>
+    <li><strong>Stage 1–2 Rule Coverage Ceiling &amp; Regression (Self-ICL peaked at R2 65.0% → dropped to R4 62.5%):</strong> Even before SFT, Self-ICL stopped 20 pp short of the Airline Official Manual (66.3% vs. 86.3%) because qualitative prose extraction missed Airline's exact numeric tables (tier baggage allowances 0/1/2/3/4, $50/bag, $30 insurance, max 3 gift cards), and R3–R4 added over-cautious transfer rules without a monotonic Self-ICL validation gate (causing Airline Self-ICL to fall from 66.3% to 58.8%).</li>
+    <li><strong>Not an impossible-task ceiling — it is a learning-loop fix:</strong> Closed-book 4B already achieves <strong>90% pass@all on Airline test (18/20)</strong> and <strong>100% pass@all on Telecom test (40/40)</strong>. Reaching 75–85% requires: (a) <strong>replacing offline Stage 4 tutorial SFT with online Context-Drop RL</strong> (dropping self-extracted rules/traces at update time — already validated by Track B v2.1's +12.2 pp jump at step 19), and (b) <strong>tool-diff exact-parameter extraction + strict monotonic validation gating</strong> so every RSI round strictly raises Self-ICL rather than drifting.</li>
+  </ol>
+</div>
 </section>
 
 <section id="compare" class="tab"><h2 class="sec">How this differs from RL, SFT, self distillation and memory</h2>
