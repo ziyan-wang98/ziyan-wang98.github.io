@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2027-01-02T01:50:03Z",
+  "updated_utc": "2027-01-02T02:32:59Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -12520,12 +12520,12 @@
     },
     {
       "id": "vanilla_cb_4b_rl",
-      "label": "Scaling · Qwen3.5-4B Vanilla Closed-Book RL (191 steps)",
+      "label": "Scaling · Qwen3.5-4B Vanilla Closed-Book RL (200 steps)",
       "short": "VANILLA_CB_4B_RL",
       "color": "#db2777",
       "dashed": false,
       "default_on": true,
-      "steps": 191,
+      "steps": 200,
       "eval_pts": [
         {
           "step": 0,
@@ -12616,6 +12616,15 @@
           "mean": 59.69,
           "tel_len": 7132.0,
           "air_len": 8493.0
+        },
+        {
+          "step": 199,
+          "local_step": 199,
+          "telecom": 69.38,
+          "airline": 55.0,
+          "mean": 62.19,
+          "tel_len": 6074.0,
+          "air_len": 8111.0
         }
       ],
       "train_pts": [
@@ -14538,6 +14547,93 @@
           "kl": 0.09727,
           "grad_norm": 0.154,
           "pg_loss": 0.0
+        },
+        {
+          "step": 192,
+          "local_step": 192,
+          "reward": 79.17,
+          "resp_len": 7279.0,
+          "mismatch": 0.0,
+          "kl": 0.0994,
+          "grad_norm": 0.181,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 193,
+          "local_step": 193,
+          "reward": 37.5,
+          "resp_len": 8029.0,
+          "mismatch": 0.0,
+          "kl": 0.09194,
+          "grad_norm": 0.19,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 194,
+          "local_step": 194,
+          "reward": 43.06,
+          "resp_len": 7819.0,
+          "mismatch": 0.0,
+          "kl": 0.08321,
+          "grad_norm": 0.202,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 195,
+          "local_step": 195,
+          "reward": 75.0,
+          "resp_len": 4897.0,
+          "mismatch": 0.0,
+          "kl": 0.12749,
+          "grad_norm": 0.167,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 196,
+          "local_step": 196,
+          "reward": 59.72,
+          "resp_len": 6473.0,
+          "mismatch": 0.0,
+          "kl": 0.08239,
+          "grad_norm": 0.134,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 197,
+          "local_step": 197,
+          "reward": 56.94,
+          "resp_len": 7047.0,
+          "mismatch": 0.0,
+          "kl": 0.09642,
+          "grad_norm": 0.159,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 198,
+          "local_step": 198,
+          "reward": 62.5,
+          "resp_len": 5735.0,
+          "mismatch": 0.0,
+          "kl": 0.10139,
+          "grad_norm": 0.243,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 199,
+          "local_step": 199,
+          "reward": 75.0,
+          "resp_len": 6986.0,
+          "mismatch": 1.39,
+          "kl": 0.10561,
+          "grad_norm": 0.117,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 200,
+          "local_step": 200,
+          "reward": 79.17,
+          "resp_len": 5196.0,
+          "mismatch": 1.39
         }
       ]
     },
@@ -17094,6 +17190,108 @@
       ]
     },
     {
+      "id": "trackb_4b_v21_ctxdrop",
+      "label": "Track B v2.1 · Qwen3.5-4B Context-Drop RL (v3 Full-Trace + Strict Fuel + Exact Dr.GRPO + RepGuard + KL=0.01 · 7 steps)",
+      "short": "TRACKB_4B_V21_CTXDROP",
+      "color": "#059669",
+      "dashed": false,
+      "default_on": true,
+      "steps": 7,
+      "eval_pts": [
+        {
+          "step": 0,
+          "local_step": 0,
+          "telecom": 43.12,
+          "airline": 30.0,
+          "mean": 36.56,
+          "tel_len": 5817.0,
+          "air_len": 7735.0
+        }
+      ],
+      "train_pts": [
+        {
+          "step": 0,
+          "local_step": 0,
+          "reward": 36.11,
+          "resp_len": 6205.0,
+          "mismatch": 1.39,
+          "kl": 0.0,
+          "grad_norm": 0.28,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 1,
+          "local_step": 1,
+          "reward": 30.56,
+          "resp_len": 6231.0,
+          "mismatch": 1.39,
+          "kl": 0.00067,
+          "grad_norm": 0.348,
+          "pg_loss": -0.05208
+        },
+        {
+          "step": 2,
+          "local_step": 2,
+          "reward": 66.67,
+          "resp_len": 3899.0,
+          "mismatch": 1.39,
+          "kl": 0.00277,
+          "grad_norm": 0.478,
+          "pg_loss": -0.09028
+        },
+        {
+          "step": 3,
+          "local_step": 3,
+          "reward": 58.33,
+          "resp_len": 3536.0,
+          "mismatch": 0.0,
+          "kl": 0.01142,
+          "grad_norm": 0.444,
+          "pg_loss": -0.10417
+        },
+        {
+          "step": 4,
+          "local_step": 4,
+          "reward": 56.94,
+          "resp_len": 4614.0,
+          "mismatch": 0.0,
+          "kl": 0.02809,
+          "grad_norm": 0.315,
+          "pg_loss": -0.04514
+        },
+        {
+          "step": 5,
+          "local_step": 5,
+          "reward": 27.78,
+          "resp_len": 4795.0,
+          "mismatch": 0.0,
+          "kl": 0.04538,
+          "grad_norm": 0.346,
+          "pg_loss": -0.04167
+        },
+        {
+          "step": 6,
+          "local_step": 6,
+          "reward": 20.83,
+          "resp_len": 5293.0,
+          "mismatch": 1.39,
+          "kl": 0.04383,
+          "grad_norm": 0.286,
+          "pg_loss": -0.04861
+        },
+        {
+          "step": 7,
+          "local_step": 7,
+          "reward": 38.89,
+          "resp_len": 4238.0,
+          "mismatch": 0.0,
+          "kl": 0.08373,
+          "grad_norm": 0.445,
+          "pg_loss": -0.15972
+        }
+      ]
+    },
+    {
       "id": "trackb_4b_v2_ctxdrop",
       "label": "Archive · Track B v2 Ablation (Floor4096 Rep Blowup @40 · 44 steps)",
       "short": "TRACKB_4B_V2_CTXDROP",
@@ -18434,6 +18632,38 @@
           "mismatch": 9.72,
           "kl": 0.05371,
           "grad_norm": 0.175,
+          "pg_loss": 0.0
+        }
+      ]
+    },
+    {
+      "id": "e2k_4b_reset_base_k4v4",
+      "label": "4B Clean Reset · Pure Base + Single-Shot 25-Rule SFT → Loose-KL RL (0 steps)",
+      "short": "4B_RESET_BASE_K4V4",
+      "color": "#f59e0b",
+      "dashed": false,
+      "default_on": true,
+      "steps": 0,
+      "eval_pts": [
+        {
+          "step": 0,
+          "local_step": 0,
+          "telecom": 40.0,
+          "airline": 23.75,
+          "mean": 31.87,
+          "tel_len": 5842.0,
+          "air_len": 8324.0
+        }
+      ],
+      "train_pts": [
+        {
+          "step": 0,
+          "local_step": 0,
+          "reward": 44.44,
+          "resp_len": 7174.0,
+          "mismatch": 0.0,
+          "kl": 0.0,
+          "grad_norm": 0.245,
           "pg_loss": 0.0
         }
       ]
