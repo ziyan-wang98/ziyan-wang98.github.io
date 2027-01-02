@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2027-01-02T09:13:00Z",
+  "updated_utc": "2027-01-02T09:19:02Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -17961,12 +17961,12 @@
     },
     {
       "id": "trackb_4b_v21_ctxdrop",
-      "label": "Track B v2.1 · Qwen3.5-4B Context-Drop RL (v3 Full-Trace + Strict Fuel + Exact Dr.GRPO + RepGuard + KL=0.01 · 98 steps)",
+      "label": "Track B v2.1 · Qwen3.5-4B Context-Drop RL (v3 Full-Trace + Strict Fuel + Exact Dr.GRPO + RepGuard + KL=0.01 · 99 steps)",
       "short": "TRACKB_4B_V21_CTXDROP",
       "color": "#059669",
       "dashed": false,
       "default_on": true,
-      "steps": 98,
+      "steps": 99,
       "eval_pts": [
         {
           "step": 0,
@@ -19004,6 +19004,16 @@
           "kl": 0.1153,
           "grad_norm": 0.169,
           "pg_loss": -0.04514
+        },
+        {
+          "step": 99,
+          "local_step": 99,
+          "reward": 65.28,
+          "resp_len": 5350.0,
+          "mismatch": 1.39,
+          "kl": 0.13314,
+          "grad_norm": 0.168,
+          "pg_loss": -0.02083
         }
       ]
     },
