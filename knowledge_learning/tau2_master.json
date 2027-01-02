@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2027-01-02T01:13:30Z",
+  "updated_utc": "2027-01-02T01:50:03Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -12520,12 +12520,12 @@
     },
     {
       "id": "vanilla_cb_4b_rl",
-      "label": "Scaling · Qwen3.5-4B Vanilla Closed-Book RL (183 steps)",
+      "label": "Scaling · Qwen3.5-4B Vanilla Closed-Book RL (191 steps)",
       "short": "VANILLA_CB_4B_RL",
       "color": "#db2777",
       "dashed": false,
       "default_on": true,
-      "steps": 183,
+      "steps": 191,
       "eval_pts": [
         {
           "step": 0,
@@ -14457,6 +14457,86 @@
           "mismatch": 0.0,
           "kl": 0.0891,
           "grad_norm": 0.161,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 184,
+          "local_step": 184,
+          "reward": 58.33,
+          "resp_len": 6218.0,
+          "mismatch": 0.0,
+          "kl": 0.10405,
+          "grad_norm": 0.14,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 185,
+          "local_step": 185,
+          "reward": 55.56,
+          "resp_len": 5604.0,
+          "mismatch": 0.0,
+          "kl": 0.11175,
+          "grad_norm": 0.202,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 186,
+          "local_step": 186,
+          "reward": 72.22,
+          "resp_len": 7051.0,
+          "mismatch": 0.0,
+          "kl": 0.10681,
+          "grad_norm": 0.146,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 187,
+          "local_step": 187,
+          "reward": 52.78,
+          "resp_len": 6689.0,
+          "mismatch": 1.39,
+          "kl": 0.10967,
+          "grad_norm": 0.161,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 188,
+          "local_step": 188,
+          "reward": 56.94,
+          "resp_len": 5944.0,
+          "mismatch": 0.0,
+          "kl": 0.10721,
+          "grad_norm": 0.193,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 189,
+          "local_step": 189,
+          "reward": 66.67,
+          "resp_len": 6687.0,
+          "mismatch": 0.0,
+          "kl": 0.08006,
+          "grad_norm": 0.202,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 190,
+          "local_step": 190,
+          "reward": 76.39,
+          "resp_len": 3923.0,
+          "mismatch": 1.39,
+          "kl": 0.11826,
+          "grad_norm": 0.208,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 191,
+          "local_step": 191,
+          "reward": 75.0,
+          "resp_len": 6311.0,
+          "mismatch": 0.0,
+          "kl": 0.09727,
+          "grad_norm": 0.154,
           "pg_loss": 0.0
         }
       ]
@@ -17015,12 +17095,12 @@
     },
     {
       "id": "trackb_4b_v2_ctxdrop",
-      "label": "Track B v2 · Qwen3.5-4B Context-Drop RL (v3 Full-Trace + Strict Fuel + Floor4096 · 39 steps)",
+      "label": "Archive · Track B v2 Ablation (Floor4096 Rep Blowup @40 · 44 steps)",
       "short": "TRACKB_4B_V2_CTXDROP",
       "color": "#0d9488",
-      "dashed": false,
-      "default_on": true,
-      "steps": 39,
+      "dashed": true,
+      "default_on": false,
+      "steps": 44,
       "eval_pts": [
         {
           "step": 0,
@@ -17450,6 +17530,53 @@
           "kl": 0.10668,
           "grad_norm": 0.18,
           "pg_loss": -0.05854
+        },
+        {
+          "step": 40,
+          "local_step": 40,
+          "reward": 27.78,
+          "resp_len": 13488.0,
+          "mismatch": 18.06,
+          "kl": 0.07398,
+          "grad_norm": 0.148,
+          "pg_loss": -0.00347
+        },
+        {
+          "step": 41,
+          "local_step": 41,
+          "reward": 52.78,
+          "resp_len": 12461.0,
+          "mismatch": 9.72,
+          "kl": 0.08533,
+          "grad_norm": 0.095,
+          "pg_loss": 0.01042
+        },
+        {
+          "step": 42,
+          "local_step": 42,
+          "reward": 37.5,
+          "resp_len": 11796.0,
+          "mismatch": 8.33,
+          "kl": 0.09846,
+          "grad_norm": 0.188,
+          "pg_loss": -0.05642
+        },
+        {
+          "step": 43,
+          "local_step": 43,
+          "reward": 62.5,
+          "resp_len": 9808.0,
+          "mismatch": 6.94,
+          "kl": 0.11049,
+          "grad_norm": 0.144,
+          "pg_loss": -0.0383
+        },
+        {
+          "step": 44,
+          "local_step": 44,
+          "reward": 50.0,
+          "resp_len": 9467.0,
+          "mismatch": 4.17
         }
       ]
     },
