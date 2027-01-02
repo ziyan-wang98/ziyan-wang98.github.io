@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2027-01-02T10:21:33Z",
+  "updated_utc": "2027-01-02T10:26:39Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -17961,12 +17961,12 @@
     },
     {
       "id": "trackb_4b_v21_ctxdrop",
-      "label": "Track B v2.1 · Qwen3.5-4B Context-Drop RL (v3 Full-Trace + Strict Fuel + Exact Dr.GRPO + RepGuard + KL=0.01 · 114 steps)",
+      "label": "Track B v2.1 · Qwen3.5-4B Context-Drop RL (v3 Full-Trace + Strict Fuel + Exact Dr.GRPO + RepGuard + KL=0.01 · 115 steps)",
       "short": "TRACKB_4B_V21_CTXDROP",
       "color": "#059669",
       "dashed": false,
       "default_on": true,
-      "steps": 114,
+      "steps": 115,
       "eval_pts": [
         {
           "step": 0,
@@ -19169,7 +19169,20 @@
           "local_step": 114,
           "reward": 70.83,
           "resp_len": 5118.0,
-          "mismatch": 0.0
+          "mismatch": 0.0,
+          "kl": 0.13478,
+          "grad_norm": 0.184,
+          "pg_loss": -0.04514
+        },
+        {
+          "step": 115,
+          "local_step": 115,
+          "reward": 81.94,
+          "resp_len": 4510.0,
+          "mismatch": 1.39,
+          "kl": 0.12961,
+          "grad_norm": 0.192,
+          "pg_loss": -0.06597
         }
       ]
     },
@@ -20520,12 +20533,12 @@
     },
     {
       "id": "e2k_4b_reset_base_k4v4",
-      "label": "4B Clean Reset · Pure Base + Single-Shot 25-Rule SFT → Loose-KL RL (88 steps)",
+      "label": "4B Clean Reset · Pure Base + Single-Shot 25-Rule SFT → Loose-KL RL (89 steps)",
       "short": "4B_RESET_BASE_K4V4",
       "color": "#f59e0b",
       "dashed": false,
       "default_on": true,
-      "steps": 88,
+      "steps": 89,
       "eval_pts": [
         {
           "step": 0,
@@ -21462,6 +21475,16 @@
           "mismatch": 8.33,
           "kl": 0.07376,
           "grad_norm": 0.233,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 89,
+          "local_step": 89,
+          "reward": 55.56,
+          "resp_len": 7737.0,
+          "mismatch": 15.28,
+          "kl": 0.06206,
+          "grad_norm": 0.19,
           "pg_loss": 0.0
         }
       ]
