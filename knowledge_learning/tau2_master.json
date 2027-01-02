@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2027-01-02T10:31:28Z",
+  "updated_utc": "2027-01-02T10:36:46Z",
   "evaluator_version": "v2_carry_rc_tito_parity",
   "rows": [
     {
@@ -17961,12 +17961,12 @@
     },
     {
       "id": "trackb_4b_v21_ctxdrop",
-      "label": "Track B v2.1 · Qwen3.5-4B Context-Drop RL (v3 Full-Trace + Strict Fuel + Exact Dr.GRPO + RepGuard + KL=0.01 · 116 steps)",
+      "label": "Track B v2.1 · Qwen3.5-4B Context-Drop RL (v3 Full-Trace + Strict Fuel + Exact Dr.GRPO + RepGuard + KL=0.01 · 117 steps)",
       "short": "TRACKB_4B_V21_CTXDROP",
       "color": "#059669",
       "dashed": false,
       "default_on": true,
-      "steps": 116,
+      "steps": 117,
       "eval_pts": [
         {
           "step": 0,
@@ -19193,6 +19193,16 @@
           "kl": 0.12804,
           "grad_norm": 0.202,
           "pg_loss": -0.08333
+        },
+        {
+          "step": 117,
+          "local_step": 117,
+          "reward": 51.39,
+          "resp_len": 6017.0,
+          "mismatch": 1.39,
+          "kl": 0.10781,
+          "grad_norm": 0.152,
+          "pg_loss": -0.03819
         }
       ]
     },
@@ -20543,12 +20553,12 @@
     },
     {
       "id": "e2k_4b_reset_base_k4v4",
-      "label": "4B Clean Reset · Pure Base + Single-Shot 25-Rule SFT → Loose-KL RL (90 steps)",
+      "label": "4B Clean Reset · Pure Base + Single-Shot 25-Rule SFT → Loose-KL RL (91 steps)",
       "short": "4B_RESET_BASE_K4V4",
       "color": "#f59e0b",
       "dashed": false,
       "default_on": true,
-      "steps": 90,
+      "steps": 91,
       "eval_pts": [
         {
           "step": 0,
@@ -21505,6 +21515,16 @@
           "mismatch": 13.89,
           "kl": 0.06989,
           "grad_norm": 0.167,
+          "pg_loss": 0.0
+        },
+        {
+          "step": 91,
+          "local_step": 91,
+          "reward": 69.44,
+          "resp_len": 6894.0,
+          "mismatch": 9.72,
+          "kl": 0.08028,
+          "grad_norm": 0.206,
           "pg_loss": 0.0
         }
       ]
